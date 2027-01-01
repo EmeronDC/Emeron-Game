@@ -7,6 +7,7 @@ Each picture gets up to three files: name.png (colour), name_n.png (which way ea
 faces, so that light falls on it as if it had volume) and name_e.png (the parts that glow).
 The ground of the village is painted from village_ground.png, where one pixel is one tile:
 green is grass, brown is road, grey is ash.
+The hunter's attacks, guard and roll are in draw_actions.py.
 """
 import numpy as np, math, os, sys
 from PIL import Image
@@ -493,4 +494,5 @@ def noise_at(x,y): return .5+.5*math.sin(x*.021+1)*math.cos(y*.027)
 PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground)
-for name in (sys.argv[1:] or PARTS): PARTS[name]()
+if __name__=="__main__":
+    for name in (sys.argv[1:] or PARTS): PARTS[name]()

@@ -7,6 +7,8 @@ const THICKNESS := 3.0
 ## How far above the ground it flies. Walls are checked at ground level.
 const HEIGHT := 6.0
 const LONGEST_STEP := 5.0
+## The arrow shows only after this many pixels, so that it is not drawn across the shooter.
+const HIDDEN_AT_FIRST := 10.0
 
 var _shooter: WeaponAttack
 var _attack: AttackData
@@ -14,6 +16,9 @@ var _direction: Vector2
 var _distance_left: float
 var _position: Vector2 # The exact position. The picture sits on whole pixels.
 var _shape := CircleShape2D.new()
+
+@onready var _picture: Sprite2D = $Picture
+@onready var _shadow: Sprite2D = $Shadow
 
 
 func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction: Vector2) -> void:
@@ -23,8 +28,12 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 	_distance_left = attack.arrow_range
 	_position = from
 	_shape.radius = THICKNESS
-	rotation = direction.angle()
+	# One of 32 drawings, so that the arrow keeps clean pixels at every angle.
+	var picture := wrapi(roundi(direction.angle() / TAU * _picture.hframes), 0, _picture.hframes)
+	_picture.frame = picture
+	_shadow.frame = picture
 	global_position = from.round()
+	hide()
 
 
 func _physics_process(delta: float) -> void:
@@ -39,6 +48,7 @@ func _physics_process(delta: float) -> void:
 			queue_free()
 			return
 	global_position = _position.round()
+	visible = _distance_left < _attack.arrow_range - HIDDEN_AT_FIRST
 	if _distance_left <= 0.0:
 		queue_free()
 
@@ -62,10 +72,3 @@ func _hits_target() -> bool:
 		if target and _shooter.report_hit(_attack, target, _direction):
 			return true
 	return false
-
-
-func _draw() -> void:
-	draw_line(Vector2(-9, 0), Vector2(3, 0), Color("2a2a33"), 3.0)
-	draw_line(Vector2(-8, 0), Vector2(0, 0), Color("c79a5b"), 1.0)
-	draw_line(Vector2(0, 0), Vector2(3, 0), Color("dfe6ee"), 1.0)
-	draw_rect(Rect2(-10, -1, 3, 3), Color("e8dcc0"))

@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/drawings/bow_light.tres" id="light_drawings"]
+[ext_resource type="Resource" path="res://resources/drawings/bow_heavy.tres" id="heavy_drawings"]
 
 [sub_resource type="Resource" id="light"]
 script = ExtResource("1")
+drawings = ExtResource("light_drawings")
 damage = 11.0
 stamina_cost = 9.0
 stagger = 6.0
@@ -19,6 +22,7 @@ arrow_range = 200.0
 
 [sub_resource type="Resource" id="heavy"]
 script = ExtResource("1")
+drawings = ExtResource("heavy_drawings")
 damage = 28.0
 stamina_cost = 26.0
 stagger = 18.0

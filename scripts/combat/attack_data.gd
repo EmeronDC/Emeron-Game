@@ -38,6 +38,10 @@ extends Resource
 ## How far the arrow flies, in pixels.
 @export var arrow_range: float = 200.0
 
+@export_group("Pictures")
+## How it looks. The pictures stretch to fit the timing above, never the other way round.
+@export var drawings: ActionDrawings
+
 @export_group("When an enemy uses it")
 ## The enemy picks this attack when the player is between these distances, in pixels.
 @export var min_distance: float = 0.0

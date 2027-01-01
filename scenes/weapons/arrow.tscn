@@ -1,7 +1,23 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/arrow.gd" id="arrow"]
+[ext_resource type="Texture2D" path="res://art/effects/arrow.png" id="colour"]
+[ext_resource type="Texture2D" path="res://art/effects/arrow_n.png" id="shape"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("colour")
+normal_texture = ExtResource("shape")
 
 [node name="Arrow" type="Node2D"]
 z_index = 4
 script = ExtResource("arrow")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+modulate = Color(0.05, 0.04, 0.1, 0.35)
+position = Vector2(2, 9)
+texture = ExtResource("colour")
+hframes = 32
+
+[node name="Picture" type="Sprite2D" parent="."]
+texture = SubResource("lit")
+hframes = 32
