@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillTree" format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/skill_tree.gd" id="tree"]
+[ext_resource type="Script" path="res://scripts/progress/skill_data.gd" id="skill"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("skill")
+id = &"sharp_edge"
+title = "Sharp edge"
+description = "Light attacks do 15% more damage."
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("skill")
+id = &"third_strike"
+title = "Third strike"
+description = "Every third light hit in a row does double damage. Being hit breaks the row."
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("skill")
+id = &"no_mercy"
+title = "No mercy"
+description = "40% more damage to enemies who are stunned or open after a parry."
+
+[resource]
+script = ExtResource("tree")
+title = "Melee"
+skills = Array[ExtResource("skill")]([SubResource("s0"), SubResource("s1"), SubResource("s2")])

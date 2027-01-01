@@ -18,6 +18,10 @@ extends Resource
 @export_multiline var halfway_dialogue: PackedStringArray = []
 ## What the hunter receives when the step is completed.
 @export var gives: Array[ItemData] = []
+## What he learns from it.
+@export var experience: int = 0
+## Somebody teaches him. From now on he can give out points.
+@export var unlocks_skills: bool = false
 ## The hunter is at full health again when the step is completed.
 @export var heals: bool = false
 ## The screen goes black and this many hours pass when the step is completed.

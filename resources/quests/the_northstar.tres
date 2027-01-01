@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
 [ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+[ext_resource type="Resource" path="res://resources/quests/the_hideouts.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -142,5 +143,4 @@ has_power = true
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
 opening = PackedStringArray("A week later, the forest ends, and there is nothing but grass and sky.", "Eiran: The Long Meadows. Aldric used to tell us about them. He said that you can see tomorrow's weather from here.", "Eiran: The castle is somewhere in the east. So that's where I go.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12")])
-ending_title = "TO BE CONTINUED"
-ending_text = "The Northstar has more hideouts to visit, and a general is on his way."
+next_part = ExtResource("next")

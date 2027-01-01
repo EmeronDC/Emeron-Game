@@ -44,6 +44,11 @@ func restore() -> void:
 	changed.emit(value, maximum)
 
 
+func gain(amount: float) -> void:
+	value = minf(value + amount, maximum)
+	changed.emit(value, maximum)
+
+
 ## Takes up to this amount. Returns false once nothing is left.
 func drain(amount: float) -> bool:
 	value = maxf(value - amount, 0.0)

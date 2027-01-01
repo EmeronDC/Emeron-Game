@@ -7,6 +7,9 @@ signal changed
 var coins: int = 0
 ## Everything owned, worn or not.
 var items: Array[ItemData] = []
+## What he gets without wearing anything, from his attributes.
+var extra_health: float = 0.0
+var extra_stamina: float = 0.0
 ## What is worn, by place.
 var worn: Dictionary[ItemData.Slot, ItemData] = {}
 
@@ -30,21 +33,21 @@ func add_item(item: ItemData) -> void:
 func wear(item: ItemData) -> void:
 	if item in items:
 		worn[item.slot] = item
-		_update_bonuses()
+		update_bonuses()
 
 
 func take_off(slot: ItemData.Slot) -> void:
 	if worn.erase(slot):
-		_update_bonuses()
+		update_bonuses()
 
 
 func is_worn(item: ItemData) -> bool:
 	return worn.get(item.slot) == item
 
 
-func _update_bonuses() -> void:
-	var health := _bare_health
-	var stamina := _bare_stamina
+func update_bonuses() -> void:
+	var health := _bare_health + extra_health
+	var stamina := _bare_stamina + extra_stamina
 	for item: ItemData in worn.values():
 		health += item.health_bonus
 		stamina += item.stamina_bonus

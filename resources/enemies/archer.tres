@@ -30,6 +30,7 @@ display_name = "King's archer"
 description = "He shoots from far away and steps back when you come close. He wears no steel."
 advice = "Watch the red line and step aside when it stays still. Close in between two shots."
 portrait = SubResource("portrait")
+experience = 25
 max_health = 60.0
 move_speed = 54.0
 sight_distance = 190.0

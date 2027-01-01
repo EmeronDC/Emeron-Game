@@ -1,7 +1,7 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the first part of chapter 2, where Eiran crosses the open meadows and joins the blue guerrillas of the Northstar, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
+Right now it holds the first two parts of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, and frees their hideouts in the Fenwood, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
 while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any part.
 The pictures are original and drawn by the scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
@@ -24,6 +24,7 @@ sounds are still placeholders.
 | Pause menu, settings, save and leave | Esc | Start |
 | Talk, examine, next line | F (a click or Space also shows the next line) | A |
 | Gear: what you wear and own | I | Back |
+| Skills: give out points (from chapter 2, part 2 on) | T | (third tab of the gear screen) |
 | Glossary of animals and enemies | G | (second tab of the gear screen) |
 | Full screen on or off | F11 | |
 | Try again after dying, or play again at the end | R or Enter | Start |
@@ -35,6 +36,9 @@ progress: you wake up where you came into the map, and the enemies that are left
 
 **Gear:** clothes and amulets only help while you wear them. Click something in your bag to put it on, and click
 it again on the left to take it off.
+
+**Experience and skills:** from chapter 2, part 2 on, enemies, missions and new places give experience. Every level gives one
+point for an attribute and one for a skill. Press T to give them out. You can take all points back at any time.
 
 **Saving:** the game saves by itself at every step of the story, and "Continue" on the start menu goes on from there.
 There is one saved game. Leaving in the middle of a fight keeps who was already beaten. On Windows the files are in
@@ -58,7 +62,7 @@ stunned and takes more damage.
 | --- | --- |
 | `scenes/main/` | The scene that opens first. It joins the maps, the hunter and the quest. Also the practice fight. |
 | `scenes/allies/` | The friends who fight beside Eiran. |
-| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, Greyford, the outpost, its treasure room, the wilderness, the open meadows, and the first version of the burned village. |
+| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, Greyford, the outpost, its treasure room, the wilderness, the open meadows, the Fenwood, and the first version of the burned village. |
 | `scenes/player/` | The hunter: body, picture, collision and camera. |
 | `scenes/enemies/` | Enemies. |
 | `scenes/ui/` | The bars, the task, the story box with the speaker's face and messages. |
@@ -87,6 +91,9 @@ anything. If you change how far or wide a sword attack reaches, redraw it with t
 `tools/art/draw_actions.py` (the hunter) or `tools/art/draw_army.py` (the king's army), or the trail will not match what it hits.
 What everybody wears is written down in `tools/art/looks.py`. The numbers of each enemy are in `resources/enemies/`.
 
+Skills are in `resources/skills/`, one file per tree. How much experience an enemy gives is in `resources/enemies/`, and the size
+of the levels is at the top of `scripts/progress/progress.gd`.
+
 To change how long a day takes or when night falls, open `scenes/main/main.tscn` and click **DayClock**.
 
 To change the fight, double-click `resources/weapons/sword.tres`, `bow.tres`,
@@ -107,6 +114,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/outpost_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/crystal_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/save_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/meadows_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/hideouts_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/army_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd

@@ -26,6 +26,12 @@ func take_damage(amount: float) -> void:
 		died.emit()
 
 
+func heal(amount: float) -> void:
+	if not is_dead() and value < maximum:
+		value = minf(value + amount, maximum)
+		changed.emit(value, maximum)
+
+
 ## Back to full health, also after dying.
 func restore() -> void:
 	value = maximum

@@ -1,5 +1,30 @@
 # Development Log
 
+## Milestone 18: Chapter 2, part 2, the hideouts (2027-01-01)
+
+**Built:** experience, levels, attributes and skills, and the Fenwood, a second open map (2048 x 1472) behind the toll gate.
+Eiran frees the hideout at the old mill, burns the supplies in the quarry at night and beats Captain Osric.
+
+**Experience and skills**
+- `Progress` on the player holds experience, 4 attributes and the learned skills. The 4 trees with 3 skills each are `SkillTree` files in `resources/skills/`. A skill needs the one above it.
+- It is locked until Brannoch teaches him (`QuestStep.unlocks_skills`). Before that nothing counts, so the approved fights of the earlier parts are unchanged.
+- Level 2 takes 100 experience, and each level after it 50 more than the one before. He begins this part with at least 470, which is level 4.
+- `WeaponAttack.adjust` changes a copy of the attack when it hits. The weapon files are never changed.
+- The skill screen is the third tab of the gear screen. The story step `spend_point` is done when the screen is closed.
+
+**Maps that are connected**
+- `main.gd` remembers for each map what was changed and who is beaten, also in the saved game.
+- `QuestData.already_happened` lists what earlier parts changed, so the meadows look right when this part is chosen on the start menu.
+- `Doorway.opens_in` opens a door only in certain parts. `Level.is_open_map`: after dying he wakes up where he came in.
+- The Fenwood has six places: the old mill, the quarry, the silent chapel, the wolves' den, the drowned village and the lookout. Three of them hold a gift.
+
+**Captain Osric** uses the script of Captain Varrek with other attacks: a row of spear thrusts that ends with a wide sweep.
+
+**Tested** in Godot 4.8 stable on Linux: all fifteen automatic checks pass, `tests/hideouts_test.gd` is new. The exported game was
+checked with `tests/export_check.gd`. Not tried on a real Windows PC.
+
+**Guesses:** all texts and names (Marek, Yrsa, Osric), every number of the skills and levels, the gifts, the strength of Osric, the T key.
+
 ## Milestone 17: Chapter 2, part 1, the Northstar (2027-01-01)
 
 **Built:** the Long Meadows, the first large open map (2560 x 1472), and the blue guerrillas. They surround Eiran on the road,

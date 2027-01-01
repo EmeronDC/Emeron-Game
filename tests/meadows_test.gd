@@ -204,10 +204,8 @@ func _test_end() -> void:
 	await _read_all()
 	await _wait(10)
 	_check(_owns("Northstar coat") == 1, "he gets a blue coat")
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "part 1 of chapter 2 ends")
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
+	await _until_talk()
+	_check(SaveGame.read()["part"].contains("the_hideouts"), "part 1 of chapter 2 ends, and part 2 begins")
 
 
 func _win(from: Vector2, title: String) -> void:

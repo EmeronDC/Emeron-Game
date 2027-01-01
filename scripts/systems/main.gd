@@ -5,6 +5,9 @@ extends Node2D
 ## How much of his health an enemy in a hopeless fight loses before he has had enough.
 const HOPELESS_LOSS := 0.4
 
+## What he learns from finding a new place.
+const DISCOVERY_EXPERIENCE := 20
+
 ## The parts of the story that can be chosen on the start menu.
 @export var parts: Array[QuestData] = []
 ## What is seen behind the start menu.
@@ -32,6 +35,10 @@ var _changed_things: Array[NodePath] = []
 ## Enemies who live here without a quest, by the name of their spawn place, and who of them is beaten.
 var _locals: Dictionary[StringName, Enemy] = {}
 var _beaten_locals: Array[StringName] = []
+## He gave out a point, and the skill screen is still open.
+var _spent_point: bool = false
+## The other maps of this part: what is changed there, and who is beaten. By the file of the map.
+var _other_maps: Dictionary[String, Dictionary] = {}
 ## The quest is in the middle of a talk or a change, which can't be saved halfway.
 var _in_scene: bool = false
 
@@ -79,6 +86,9 @@ func _ready() -> void:
 	_player.spectral.held_back.connect(func() -> void: _happen(&"power_held"))
 	_explorer.player = _player
 	_explorer.discovered.connect(_display.show_discovery)
+	_explorer.discovered.connect(func(_title: String, _found: int, _of: int) -> void: _player.progress.gain(DISCOVERY_EXPERIENCE))
+	_player.progress.level_reached.connect(_display.show_level)
+	_player.progress.point_spent.connect(func() -> void: _spent_point = true)
 	# These come last, when the step is fully set up.
 	_log.step_started.connect(_save.unbind(1))
 	_log.progressed.connect(_save.unbind(1))
@@ -115,10 +125,13 @@ func _begin_part(quest: QuestData) -> void:
 	_player.health.restore()
 	if quest.has_power and not _player.spectral.is_unlocked:
 		_player.spectral.unlock()
+	if quest.has_skills:
+		_player.progress.unlock(quest.experience)
 	_player.stamina.restore()
 	_display.hide_task()
 	_clock.hour = quest.hour
-	_enter_level(quest.level, quest.arrive_at)
+	_forget_maps()
+	_enter_level(quest.level, quest.arrive_at, quest)
 	_write_save(quest)
 	if quest.starts_lying:
 		_player.collapse()
@@ -159,22 +172,39 @@ func _continue(saved: Dictionary) -> void:
 	_player.stamina.restore()
 	_display.hide_task()
 	_clock.hour = float(saved.get("hour", quest.hour))
-	_enter_level(load(level_path), "PlayerSpawn")
+	_forget_maps()
+	for path: String in saved.get("other_maps", {}):
+		_other_maps[path] = saved["other_maps"][path]
+	_enter_level(load(level_path), "PlayerSpawn", quest)
 	_restore_level(saved, quest, step)
 	await _display.show_part(quest)
 	_log.resume(quest, step, int(saved.get("done", 0)))
+
+
+func _forget_maps() -> void:
+	_other_maps.clear()
+	if _level:
+		remove_child(_level)
+		_level.queue_free()
+		_level = null
+
+
+## Something that was changed before is changed again, after the map was loaded.
+func _change_again(path: String, step: QuestStep) -> void:
+	var thing := _level.get_node_or_null(path) as Interactable
+	if thing == null or NodePath(path) in _changed_things:
+		return
+	thing.change_surroundings()
+	_changed_things.append(NodePath(path))
+	if step and thing.id == step.target and step.count > 1:
+		thing.id = &"" # It was already counted.
 
 
 ## Puts everything in the level back to how it was.
 func _restore_level(saved: Dictionary, quest: QuestData, step: int) -> void:
 	_killed.assign(saved.get("killed", []))
 	for path: String in saved.get("changed", []):
-		var thing := _level.get_node_or_null(path) as Interactable
-		if thing:
-			thing.change_surroundings()
-			_changed_things.append(NodePath(path))
-			if thing.id == quest.steps[step].target and quest.steps[step].count > 1:
-				thing.id = &"" # It was already counted.
+		_change_again(path, quest.steps[step])
 	# Whoever was beaten before does not stand there again.
 	var beaten: Array[StringName] = []
 	for i in step:
@@ -218,6 +248,7 @@ func _write_save(quest: QuestData, finished: bool = false) -> void:
 		"killed": _killed.map(func(place: StringName) -> String: return place),
 		"changed": _changed_things.map(func(path: NodePath) -> String: return path),
 		"beaten_locals": _beaten_locals.map(func(place: StringName) -> String: return place),
+		"other_maps": _other_maps,
 		"discovered": _explorer.found.map(func(place: StringName) -> String: return place),
 		"hunter": SaveGame.hunter_state(_player),
 		"glossary": SaveGame.glossary_state(_glossary),
@@ -248,6 +279,10 @@ func _notification(what: int) -> void:
 
 
 func _process(_delta: float) -> void:
+	# After the skill screen is closed.
+	if _spent_point and not get_tree().paused:
+		_spent_point = false
+		_happen(&"spend_point")
 	_check_places()
 	if not _monsters.is_empty():
 		_display.marker.goal = _nearest_monster()
@@ -265,10 +300,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("glossary") and not _waiting_to_retry:
 		get_viewport().set_input_as_handled()
 		_gear.open(GearScreen.Page.GLOSSARY)
+	elif event.is_action_pressed("skills") and not _waiting_to_retry and _player.progress.is_unlocked:
+		get_viewport().set_input_as_handled()
+		_gear.open(GearScreen.Page.SKILLS)
 
 
 ## Puts the hunter in another map, at the marker with this name.
-func _enter_level(scene: PackedScene, arrive_at: String) -> void:
+func _enter_level(scene: PackedScene, arrive_at: String, quest: QuestData = _log.quest) -> void:
+	if _level and quest:
+		_other_maps[_level.scene_file_path] = {
+			"changed": _changed_things.map(func(path: NodePath) -> String: return path),
+			"beaten": _beaten_locals.map(func(place: StringName) -> String: return place),
+		}
 	_monsters.clear()
 	_onlookers.clear()
 	_changed_things.clear()
@@ -282,11 +325,12 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 	_level.name = "Level"
 	add_child(_level)
 	move_child(_level, 0)
+	_recall_level(quest)
 	_atmosphere = _level.get_node("Atmosphere")
 	_atmosphere.set_night(_clock.is_night(), 0.0)
 
 	_player.global_position = (_level.get_node(arrive_at) as Marker2D).global_position
-	_retry_place = (_level.get_node("PlayerSpawn") as Marker2D).global_position
+	_retry_place = _player.global_position if _level.is_open_map else (_level.get_node("PlayerSpawn") as Marker2D).global_position
 	_call_allies()
 	_camera.set_limits(_level.camera_area)
 	_camera.jump_to_target()
@@ -305,6 +349,24 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 	_log.report(_level.id)
 
 
+## What earlier parts of the story changed here, and what he did here before he left.
+func _recall_level(quest: QuestData) -> void:
+	if quest == null:
+		return
+	for path in quest.already_happened:
+		if path.get_slice("/", 0) == _level.id:
+			_change_again(path.trim_prefix(_level.id + "/"), null)
+	var known: Dictionary = _other_maps.get(_level.scene_file_path, {})
+	for path: String in known.get("changed", []):
+		_change_again(path, _log.current_step())
+	_beaten_locals.assign(known.get("beaten", []))
+	_other_maps.erase(_level.scene_file_path)
+	# He finds everything only once, also in a later part.
+	for thing: Interactable in get_tree().get_nodes_in_group(Interactable.GROUP):
+		if thing.gives.any(func(item: ItemData) -> bool: return item in _player.belongings.items):
+			thing.gives = []
+
+
 func _on_used(thing: Interactable) -> void:
 	if thing.tells_about:
 		_glossary.add_seen(thing.tells_about)
@@ -315,7 +377,7 @@ func _on_used(thing: Interactable) -> void:
 		_log.report(thing.id)
 	elif _log.is_waiting_for(thing.id):
 		await _finish_with(thing)
-	elif thing is Doorway and _log.step_index >= (thing as Doorway).opens_at_step:
+	elif thing is Doorway and (thing as Doorway).is_open(_log.quest, _log.step_index):
 		_enter_level(load((thing as Doorway).level), (thing as Doorway).arrive_at)
 	elif not thing.gives.is_empty():
 		_find_gift(thing)
@@ -372,6 +434,8 @@ func _finish_with(thing: Interactable) -> void:
 	if step.lets_time_pass():
 		await _display.fade_in()
 	await _walk_in(thing)
+	if step.unlocks_skills:
+		_player.progress.unlock(_log.quest.experience)
 	if step.unlocks_power:
 		await _display.flash_out()
 	if not step.dialogue_after.is_empty():
@@ -408,6 +472,9 @@ func _on_step_started(step: QuestStep) -> void:
 	_display.show_task(_log.quest.title, _log.objective_text(), step.hint)
 	_set_goals(step)
 	_check_clothes()
+	# If he has nothing left to give out, he has done it already.
+	_spent_point = (step.target == &"spend_point"
+			and _player.progress.attribute_points() + _player.progress.skill_points() == 0)
 	if step.target == &"power_full" and _player.spectral.is_full():
 		_log.report(step.target)
 		return
@@ -463,6 +530,7 @@ func _on_hopeless_health_changed(_value: float, _maximum: float) -> void:
 
 func _on_step_completed(step: QuestStep) -> void:
 	_killed.clear()
+	_player.progress.gain(step.experience)
 	if step.heals:
 		_player.health.restore()
 		_player.stamina.restore()
@@ -482,7 +550,7 @@ func _set_goals(step: QuestStep) -> void:
 		if thing.id == step.target:
 			if goal == null or goal is Doorway or _distance_to(thing) < _distance_to(goal):
 				goal = thing
-		elif goal == null and thing is Doorway:
+		elif goal == null and thing is Doorway and (thing as Doorway).is_open(_log.quest, _log.step_index):
 			goal = thing
 	for place: QuestPlace in get_tree().get_nodes_in_group(QuestPlace.GROUP):
 		if place.id == step.target:
@@ -490,7 +558,7 @@ func _set_goals(step: QuestStep) -> void:
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
 		if spawn.id == step.target and spawn.name not in _killed and spawn.name not in _monsters:
 			_place_monster(spawn)
-	if step.target == &"wear_gear":
+	if step.target in [&"wear_gear", &"spend_point"]:
 		goal = null # That happens on the gear screen.
 	_display.marker.goal = goal if _monsters.is_empty() else _nearest_monster()
 
@@ -546,6 +614,7 @@ func _on_local_died(place: StringName, kind: EnemyData) -> void:
 	_locals.erase(place)
 	_beaten_locals.append(place)
 	_glossary.add_beaten(kind)
+	_player.progress.gain(kind.experience)
 	_save_before_leaving()
 
 
@@ -566,6 +635,7 @@ func _on_monster_died(place: StringName, id: StringName, kind: EnemyData) -> voi
 	_monsters.erase(place)
 	_killed.append(place)
 	_glossary.add_beaten(kind)
+	_player.progress.gain(kind.experience)
 	if not _log.is_waiting_for(id) or _finishing_step:
 		return # More deer than the quest needs.
 	var step := _log.current_step()

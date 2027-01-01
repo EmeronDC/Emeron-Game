@@ -28,6 +28,12 @@
 [ext_resource type="Script" path="res://scripts/player/spectral_visual.gd" id="spectral_visual"]
 [ext_resource type="SpriteFrames" path="res://art/characters/hunter_eyes.tres" id="eyes"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_spectral.wav" id="spectral_sound"]
+[ext_resource type="Script" path="res://scripts/progress/progress.gd" id="progress"]
+[ext_resource type="Script" path="res://scripts/progress/skill_tree.gd" id="skill_tree"]
+[ext_resource type="Resource" path="res://resources/skills/melee.tres" id="t_melee"]
+[ext_resource type="Resource" path="res://resources/skills/ranged.tres" id="t_ranged"]
+[ext_resource type="Resource" path="res://resources/skills/spectral.tres" id="t_spectral"]
+[ext_resource type="Resource" path="res://resources/skills/defence.tres" id="t_defence"]
 
 [sub_resource type="Gradient" id="spectral_colors"]
 offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
@@ -159,6 +165,10 @@ script = ExtResource("guard")
 
 [node name="Belongings" type="Node" parent="."]
 script = ExtResource("belongings")
+
+[node name="Progress" type="Node" parent="."]
+script = ExtResource("progress")
+trees = Array[ExtResource("skill_tree")]([ExtResource("t_melee"), ExtResource("t_ranged"), ExtResource("t_spectral"), ExtResource("t_defence")])
 
 [node name="OwnLight" type="PointLight2D" parent="."]
 position = Vector2(-6, -22)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActionDrawings" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/action_drawings.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/characters/yrsa_bow_lit.tres" id="lit"]
+[ext_resource type="Texture2D" path="res://art/characters/yrsa_bow_e.png" id="shine"]
+
+[resource]
+script = ExtResource("1")
+picture = ExtResource("lit")
+shine = ExtResource("shine")
+size = 48
+prepare = 6
+strike = 1
+recover = 2
+walk_steps = 4

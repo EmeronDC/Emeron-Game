@@ -24,6 +24,8 @@ signal held_back
 @export var being_hit: float = 8.0
 
 var value: float = 0.0
+## How fast it fills. 1 is normal.
+var filling: float = 1.0
 var is_unlocked: bool = false
 ## The next time he wants to release the full power, it stays in him.
 var stays_in: bool = false
@@ -43,7 +45,7 @@ func is_full() -> bool:
 func gain(amount: float) -> void:
 	if not is_unlocked or is_full():
 		return
-	value = minf(value + amount, maximum)
+	value = minf(value + amount * filling, maximum)
 	changed.emit(value, maximum)
 	if is_full():
 		filled.emit()

@@ -1,0 +1,179 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadows.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/aldrics_ring.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Talk to Brannoch"
+hint = ""
+target = &"brannoch_day"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: Morning, hunter. Morcant is five days away, maybe four.", "Brannoch: Our two nearest hideouts are in the Fenwood, behind the toll gate. Old Marek has the mill. Yrsa has the quarry.", "Brannoch: I sent a messenger to both of them. None came back.", "Eiran: Then I'll go.", "Brannoch: First sit down. I watched you fight. You do everything a little, like a man who learned alone.", "Eiran: I did learn alone.", "Brannoch: I trained two hundred soldiers. The good ones all did the same thing: after each fight, they asked what it had taught them.", "Brannoch: You have been through enough to fill a book. So decide. What do you want to be good at?")
+dialogue_after = PackedStringArray("Eiran closes his eyes. The wolves. The outpost. The crystal. The road.", "Brannoch: Well? Strong, quick, hard to kill? It's your choice, and you can change your mind later.")
+unlocks_skills = true
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Give out your first points"
+hint = "Press T. Choose an attribute or a skill. You can take all points back at any time."
+target = &"spend_point"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Brannoch: Good. I would have chosen something else, but I'm not you.", "Brannoch: Isolde and Tamsin come with you. Look at Isolde, she is ready since yesterday.")
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Go through the toll gate in the east"
+hint = "The king's men guard it."
+target = &"fenwood"
+count = 1
+prompt = ""
+dialogue = PackedStringArray()
+heals = true
+experience = 40
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Go into the Fenwood"
+hint = ""
+target = &"fen_edge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Tamsin: The Fenwood. It smells like wet dog.", "Isolde: Good place to hide. No soldier likes wet feet.", "Isolde: The mill is behind the river, to the north. Marek cooks at this time of the day. You can always smell it.", "Eiran: I smell smoke. That's not cooking.")
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Find the hideout at the old mill"
+hint = "Over the bridge, then north."
+target = &"mill"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("A voice: The door holds! Next one who touches it gets an arrow in the foot!", "Isolde: That's Marek. He's still alive, and he's still rude.", "Eiran: They all look at the door. Nobody looks at us.", "Tamsin: I love it when that happens.")
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Free the mill"
+hint = ""
+target = &"mill_attack"
+count = 4
+prompt = ""
+dialogue = PackedStringArray("Isolde: Marek! Open up, it's us!", "A voice: Behind you, you beautiful idiots! There are more on the road!")
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Stop the soldiers from the road"
+hint = ""
+target = &"mill_second"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Tamsin: That was the last one.", "Isolde: The door is opening.")
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Go to the door of the mill"
+hint = ""
+target = &"mill_free"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Three people come out into the light. One of them holds a frying pan.")
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Talk to Marek"
+hint = ""
+target = &"marek"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Marek: Three days! Three days in there, with nine arrows and a bag of onions.", "Isolde: You look terrible, Marek.", "Marek: I looked terrible before. Who is the boy with the lamps in his face?", "Eiran: Eiran.", "Marek: Ah. The one who talks to stones. I expected somebody taller.", "Eiran: Morcant is coming. Brannoch wants everybody together before he is here.", "Marek: Then you have to get Yrsa first. Captain Osric took the quarry, and all her people with it.", "Marek: He lets them break stones from morning to night. The king needs a new statue, it seems.", "Eiran: How many soldiers?", "Marek: Too many for the front door. So we don't use the front door. Sit, eat an onion, and wait until it's dark.")
+dialogue_after = PackedStringArray("Marek: Listen. An army is a big stomach with boots. Burn what it eats, and it stops walking.", "Marek: There are three piles of supplies in that quarry. Light them, and they will run around like chickens.", "Marek: My people watch the woods for you from now on. Good hunting.")
+experience = 60
+rests_until = 22.0
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Go to the quarry"
+hint = "Back to the road, then east."
+target = &"quarry_edge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Isolde: There it is. Two guards in the yard, the rest in the tents.", "Tamsin: They sleep with their boots off. I can see their toes.", "Eiran: Then we have as long as it takes to put on a boot. Three fires. Go.")
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Set fire to the supplies"
+hint = ""
+target = &"supplies"
+count = 3
+prompt = "Set fire to it"
+dialogue = PackedStringArray()
+experience = 40
+
+[sub_resource type="Resource" id="step_12"]
+script = ExtResource("step")
+objective = "Beat the soldiers from the tents"
+hint = "A heavy attack opens the shield. Parry the assassin."
+target = &"quarry_guards"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Osric: My arrows. My flour. My SLEEP!", "Osric: I know you. Green eyes. You are the one who killed Varrek.", "Eiran: He asked for it.", "Osric: Varrek was a loud man with a short sword. I am neither.")
+heals = true
+
+[sub_resource type="Resource" id="step_13"]
+script = ExtResource("step")
+objective = "Beat Captain Osric"
+hint = "His spear needs room. Stay close, and strike when he is out of breath."
+target = &"osric"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Osric: You think... this is a victory? You came here. All of you.", "Osric: So who is in the meadows?", "Eiran: What do you mean?", "Osric: Five days. That is what we wanted you to believe.")
+halfway_dialogue = PackedStringArray("Osric: Keep your distance, peasant!", "Eiran: No, I don't think I will.")
+
+[sub_resource type="Resource" id="step_14"]
+script = ExtResource("step")
+objective = "Open the cage"
+hint = ""
+target = &"cage"
+count = 1
+prompt = "Open the cage"
+dialogue = PackedStringArray("Yrsa: If this is a dream, please don't wake me before the door is open.", "Eiran: You can come out.", "Yrsa: You have a nice voice for a dream.")
+experience = 80
+
+[sub_resource type="Resource" id="step_15"]
+script = ExtResource("step")
+objective = "Talk to Yrsa"
+hint = ""
+target = &"yrsa"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Yrsa: I am Yrsa. These are my people, or what is left of them. They broke stones for nineteen days and told Osric nothing.", "Isolde: Yrsa, he said something about the meadows. He said that Morcant isn't five days away.", "Yrsa: He isn't. He rode past here last night, with two hundred men. They had cloth around the hooves.", "Eiran: Cloth?", "Yrsa: So that nobody hears them. He learned that from Brannoch.")
+dialogue_after = PackedStringArray("The sun comes up in the east. But the sky in the west is red, too.", "Tamsin: The meadows. The grass is burning.", "Isolde: Brannoch. Hale. All the new ones...", "Eiran: Everybody who can walk, comes with me. Now.")
+rests_until = 6.5
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 2, part 2"
+part_title = "The hideouts"
+level = ExtResource("level")
+arrive_at = "CampMorning"
+hour = 7.0
+has_power = true
+has_skills = false
+experience = 470
+already_happened = PackedStringArray("meadows/Objects/Ambush", "meadows/Objects/HeldBack", "meadows/Objects/Brannoch", "meadows/Objects/CampArrival", "meadows/Objects/Camp/Brannoch", "meadows/Objects/Wagon", "meadows/Objects/Camp/BrannochFire", "meadows/Objects/NewDay")
+wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
+opening = PackedStringArray("Three days later. Every night, somebody new sits at the fire.", "Eiran: We were thirty-two. Now I can't count them any more.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14"), SubResource("step_15")])
+ending_title = "TO BE CONTINUED"
+ending_text = "General Morcant is in the meadows, and the grass is burning."

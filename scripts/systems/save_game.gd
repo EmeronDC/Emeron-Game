@@ -55,6 +55,7 @@ static func hunter_state(player: Player) -> Dictionary:
 		"worn": worn,
 		"has_power": player.spectral.is_unlocked,
 		"power": player.spectral.value,
+		"progress": player.progress.state(),
 	}
 
 
@@ -73,6 +74,7 @@ static func restore_hunter(player: Player, state: Dictionary) -> void:
 			player.belongings.add_item(item)
 			if worn.has(float(i)):
 				player.belongings.wear(item)
+	player.progress.restore(state.get("progress", {}))
 	if state.get("has_power", false):
 		player.spectral.unlock()
 		player.spectral.gain(float(state.get("power", 0.0)))

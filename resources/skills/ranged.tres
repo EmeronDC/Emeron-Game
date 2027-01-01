@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillTree" format=3]
+
+[ext_resource type="Script" path="res://scripts/progress/skill_tree.gd" id="tree"]
+[ext_resource type="Script" path="res://scripts/progress/skill_data.gd" id="skill"]
+
+[sub_resource type="Resource" id="s0"]
+script = ExtResource("skill")
+id = &"steady_hand"
+title = "Steady hand"
+description = "The strong shot is ready a quarter sooner."
+
+[sub_resource type="Resource" id="s1"]
+script = ExtResource("skill")
+id = &"through_and_through"
+title = "Through and through"
+description = "The strong shot flies on through everybody it hits."
+
+[sub_resource type="Resource" id="s2"]
+script = ExtResource("skill")
+id = &"far_sight"
+title = "Far sight"
+description = "Arrows do 30% more damage to enemies who are far away."
+
+[resource]
+script = ExtResource("tree")
+title = "Ranged"
+skills = Array[ExtResource("skill")]([SubResource("s0"), SubResource("s1"), SubResource("s2")])

@@ -13,6 +13,7 @@ display_name = "Deer"
 description = "Shy and fast. It feeds the whole village."
 advice = "It hears you when you are close. One strong arrow from far away is enough."
 portrait = SubResource("portrait")
+experience = 5
 max_health = 26.0
 move_speed = 112.0
 sight_distance = 75.0
