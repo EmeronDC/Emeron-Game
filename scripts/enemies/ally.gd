@@ -52,12 +52,17 @@ func _think(delta: float) -> Vector2:
 		return Vector2.ZERO
 	if leader.velocity.length() > 20.0:
 		_leader_way = leader.velocity.normalized()
-	if state != State.ATTACK and global_position.distance_to(leader.global_position) > LOST_DISTANCE:
-		global_position = leader.global_position + _offset()
+	_keep_up()
 	var walk := super(delta)
 	if state == State.WAIT:
 		return _follow(delta) if foe == null else Vector2.ZERO
 	return walk
+
+
+## A friend who got lost is beside the hunter again.
+func _keep_up() -> void:
+	if state != State.ATTACK and global_position.distance_to(leader.global_position) > LOST_DISTANCE:
+		global_position = leader.global_position + _offset()
 
 
 ## The nearest soldier who is after the hunter.

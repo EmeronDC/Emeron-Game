@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadows.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/aldrics_ring.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Follow the road through the meadows"
+hint = "Some paths leave the road. There is something to find at the end of each."
+target = &"signpost"
+count = 1
+prompt = "Read"
+dialogue = PackedStringArray("\"North: the Singing Stones. South: the king's road. East: the castle, four days on foot.\"", "Eiran: Somebody has scratched a star into the wood. The blue paint is still wet.", "Eiran: I saw that star before. On a shield in the king's treasure room.")
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Go on to the east"
+hint = ""
+target = &"ambush"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("A bird calls. Another one answers.", "Eiran: That's no bird I know.")
+dialogue_after = PackedStringArray("Isolde: Not one more step, friend. Put the bow where I can see it.", "Eiran: Out of the grass. I didn't even hear you.", "Tamsin: Look at his eyes, Isolde. They're green. It's him!", "Isolde: Five of us, one of you. Be clever.", "Eiran: I was clever once. Everybody died. Not again.")
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Release the power"
+hint = "They are all around you. Press E."
+target = &"power_held"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Green light runs up the blade. The grass bends away from him.", "A voice: Stand down! All of you!", "A voice: Swords away. That is an order.")
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Talk to their leader"
+hint = ""
+target = &"brannoch"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: And you. Keep that light where it is. I need these people.", "Eiran: You fight like the king's men. I know those swords.", "Brannoch: We were the king's men. His best. Now look at the colour of the coat.", "Brannoch: I am Brannoch. We were the Northstar, two hundred of us. When a castle was too strong for the army, we opened its gates at night.", "Brannoch: Nobody in the king's army was allowed to speak our name. We did what we were told. I'm not proud of all of it.", "Brannoch: Then he told me to burn a village that had already opened its gates.", "Eiran: And did you?", "Brannoch: I said no. He laughed, and said that he valued honest men. He invited the whole Northstar to a feast.", "Brannoch: We knew too much, and now we had said no. His generals locked the doors. Thirty-one of us got out.", "Eiran: My village said no, too. I'm the only one who got out.", "Brannoch: Then you know why we can't just go home.", "Brannoch: A man with green eyes killed Captain Varrek. We've been looking for you for days. Isolde has a strange way to say hello.", "Isolde: He looked dangerous!", "Brannoch: Nobody beats that army in the open. So we don't stand in the open. We cut a bridge, we burn a wagon, and we are gone before they count their dead.", "Brannoch: A hundred small bites. Even a bear falls over one day.", "Eiran: I want the king.", "Brannoch: So do thirty-one others. Get in line.", "Eiran: Together, then.")
+dialogue_after = PackedStringArray("Brannoch and the others step into the grass, and they are gone. Isolde stays.", "Isolde: No hard feelings? Good. Our camp is in the north-east, behind the trees.", "Isolde: And our people walk these roads now. If you get into trouble, one of them may be close. May be.")
+hours_pass = 0.25
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Go to the hidden camp"
+hint = "Isolde comes with you."
+target = &"hideout"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Isolde: Home. It has no roof, but the company is good.", "Eiran: I walked past here and would have seen nothing.")
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Meet the others"
+hint = ""
+target = &"company"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Plan the first mission with Brannoch"
+hint = ""
+target = &"brannoch_table"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: Here. The king's road in the south. A wagon comes through at sunset.", "Brannoch: It has a cover, and seven men guard it. Nobody puts seven men around a load of turnips.", "Eiran: What is inside?", "Brannoch: Three of us didn't come back last month. I think they are going to the castle. Nobody comes back from there.", "Eiran: Then they won't get there.", "Brannoch: First rule of the Northstar: come out of the sun, hit hard, leave nothing behind. Take Isolde, Tamsin and Corvin. Corvin holds the front, Tamsin shoots from the back.", "Isolde: And I do everything else.", "Brannoch: Bring them home, hunter.")
+dialogue_after = PackedStringArray("Corvin: The sun is low. They will look into the light.", "Tamsin: Finally.")
+rests_until = 17.5
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Go to the king's road in the south"
+hint = "Back to the crossroads, then south and east."
+target = &"kings_road"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Tamsin: Quiet. Down the road, there it is.", "Corvin: Four around the wagon. Where are the other three?", "Isolde: Late, I hope.", "Eiran: We don't wait for them. Now.")
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Beat the guards of the wagon"
+hint = "You are not alone. Your friends keep some of them busy."
+target = &"wagon_guards"
+count = 4
+prompt = ""
+dialogue = PackedStringArray("Isolde: That was all? I didn't even...", "Tamsin: The east! There come the others!")
+heals = true
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Hold the road"
+hint = ""
+target = &"riders"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Corvin: Nobody got past me.", "Eiran: Nobody got past any of us.")
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Open the wagon"
+hint = ""
+target = &"wagon"
+count = 1
+prompt = "Open the wagon"
+dialogue = PackedStringArray("Hale: If you are here to kill us, hurry up. It's cold in here.", "Isolde: Hale, you ugly old goat!", "Hale: Isolde? I was having such a nice dream, and now I have to look at you.")
+dialogue_after = PackedStringArray("Hale: The soldiers had a letter. I learned to read upside down for this.", "\"To all captains. The traitors of the Northstar hide in the meadows. General Morcant will take command there before the new moon. M.\"", "Corvin: Morcant. He held the door at the feast.", "Isolde: Burn the wagon. They should find nothing but smoke.", "Eiran: And Brannoch has to see this letter.")
+
+[sub_resource type="Resource" id="step_12"]
+script = ExtResource("step")
+objective = "Bring the letter to Brannoch"
+hint = ""
+target = &"brannoch_fire"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: Hale. All three of you. I had already... Never mind. Sit down. Eat.", "Eiran: There's a letter. A general is coming here. Morcant.", "Brannoch: Morcant taught me how to hold a sword. He also locked the door.", "Brannoch: We have hideouts all over this land, each with a handful of people. Alone, he will crush them one by one.", "Eiran: Then we visit them first.", "Brannoch: You talk like one of us. You should look like one, too.")
+dialogue_after = PackedStringArray("That night nobody keeps watch alone. Somebody sings, badly.", "Hale: To the thirty-one!", "Brannoch: Thirty-two.")
+rests_until = 21.0
+gives = Array[ExtResource("item")]([ExtResource("jacket")])
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 2, part 1"
+part_title = "The Northstar"
+level = ExtResource("level")
+hour = 9.0
+has_power = true
+wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
+opening = PackedStringArray("A week later, the forest ends, and there is nothing but grass and sky.", "Eiran: The Long Meadows. Aldric used to tell us about them. He said that you can see tomorrow's weather from here.", "Eiran: The castle is somewhere in the east. So that's where I go.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12")])
+ending_title = "TO BE CONTINUED"
+ending_text = "The Northstar has more hideouts to visit, and a general is on his way."

@@ -1,5 +1,32 @@
 # Development Log
 
+## Milestone 17: Chapter 2, part 1, the Northstar (2027-01-01)
+
+**Built:** the Long Meadows, the first large open map (2560 x 1472), and the blue guerrillas. They surround Eiran on the road,
+their leader stops both sides, and they fight the king together. First mission: free three prisoners from a wagon.
+
+**The open map**
+- Five places to discover: the Singing Stones, the Crooked Goose, a burned farm, the king's toll gate and the hidden camp. `Discovery` marks a place, `Explorer` remembers which ones he knows.
+- `MonsterSpawn.lives_here` puts enemies into the map who attack without a quest. Who is beaten stays away, also after saving.
+- `Interactable.gives` lets him find something once: goose-down boots at the inn, a singing stone at the stones. The blue coat is the reward of the mission.
+
+**Friends in the map**
+- `RoamingAlly` walks his own way and fights soldiers on it. Two guerrillas patrol the road.
+- `AidPlace`: when a fight begins at an important place, a horn sounds and two friends come with a chance of 40 %. Afterwards they leave.
+- Isolde, Tamsin and Corvin follow him on the mission, like the friends in the outpost.
+
+**The ambush**
+- `Interactable.happens_by_itself` changes the map when the quest gets to a place or an event. `Arrival` is a person who walks to his place in such a scene.
+- `SpectralPower.stays_in`: he presses E, and the voice of the leader stops him before the power is released (step target `power_held`).
+- When time passes on the black screen, night and day now change at once, not slowly afterwards. This also holds for the earlier parts.
+
+**The looks:** the developer wanted hooded guerrillas in long blue coats. They are in `tools/art/looks.py` (`rebel`), drawn by `draw_army.py northstar`. The map is `draw_art.py meadows_ground meadows`.
+
+**Tested** in Godot 4.8 stable on Linux: all fourteen automatic checks pass, `tests/meadows_test.gd` is new. Going on was tried
+from every step of the new part. The exported game was checked with `tests/export_check.gd`. Not tried on a real Windows PC.
+
+**Guesses:** all texts and names (the Northstar, Brannoch, Isolde, Tamsin, Corvin, Hale, General Morcant), the chance of 40 %, the gifts and their numbers.
+
 ## Milestone 16: Saving and a pause menu (2027-01-01)
 
 **Built:** the game saves by itself at every step of the story, and the start menu offers to continue. Esc opens a pause menu

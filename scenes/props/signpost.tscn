@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/signpost.tres" id="picture"]
+[ext_resource type="Material" path="res://art/props/standing.tres" id="material"]
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(6, 5)
+
+[node name="Signpost" type="Node2D"]
+
+[node name="Picture" type="Sprite2D" parent="." groups=["still_shadow"]]
+material = ExtResource("material")
+texture = ExtResource("picture")
+centered = false
+offset = Vector2(-20, -40)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Foot" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -2.5)
+shape = SubResource("foot")

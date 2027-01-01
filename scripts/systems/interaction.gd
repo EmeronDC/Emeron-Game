@@ -21,7 +21,7 @@ func _physics_process(_delta: float) -> void:
 	if player and player.state != Player.State.DEAD:
 		var best := reach
 		for thing: Interactable in get_tree().get_nodes_in_group(Interactable.GROUP):
-			if not thing.visible:
+			if thing.happens_by_itself or not thing.is_visible_in_tree():
 				continue
 			var distance := thing.global_position.distance_to(player.global_position)
 			if distance <= best and _offers_something(thing):

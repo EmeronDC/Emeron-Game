@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/quests/the_northstar.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -145,5 +146,4 @@ hour = 0.0
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
 opening = PackedStringArray("Behind the door, a stair leads down. At its end, everything is gold and green.", "Eiran: So this is where it all went. Every village between here and the sea.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13")])
-ending_title = "THE END OF CHAPTER 1"
-ending_text = "The road goes on in chapter 2."
+next_part = ExtResource("next")

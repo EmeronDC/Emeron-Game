@@ -464,7 +464,7 @@ def decals():
     for i in range(6): x,y=r.randint(50,61),r.randint(8,15); s.ramp(s.line(x,y,x+r.randint(-2,3),y-r.randint(3,6),1),DIRT,r.uniform(.6,.95),0)
     s.save("decals","ground")
 WATER=hx("12263a 1a3a52 24566c 3c7c88 74aca8 c4e0d4")
-def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.):
+def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.,more=1):
     lay=np.array(Image.open(f"{ROOT}/tools/art/{plan}.png").convert("RGB")).astype(int); H,W=lay.shape[0]*16,lay.shape[1]*16; s=S(W,H)
     kind=np.argmin(np.stack([np.abs(lay-np.array(c)).sum(2) for c in((80,140,70),(160,115,75),(70,62,62),(60,110,160),(150,150,165))]),0)
     if not burnt_earth: kind[kind==2]=0
@@ -474,7 +474,7 @@ def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.):
     road,ash=dist(kind==1),dist(kind==2)
     g=noise(H,W,46,11); f=noise(H,W,3,12,1); b=np.tile(BAY,(H//4,W//4))
     s.ramp(s.rect(0,0,W,H),GRASS,.40+(g-.5)*.5+(f-.5)*.13,.28); r=np.random.RandomState(8)
-    for i in range(13000):
+    for i in range(13000*more):
         x,y=r.randint(2,W-3),r.randint(3,H-2)
         if road[y,x]<2: continue
         q=.45+(g[y,x]-.5)*.7+r.uniform(0,.2); c=GRASS[int(np.clip(q*6,1,5))]; dk=GRASS[max(0,int(q*6)-2)]
@@ -485,7 +485,7 @@ def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.):
     near=(k+b*.3>.1)&(ash<8)&~burnt; s.c[near]=s.c[near]*.62+np.array((70,52,44))*.3
     p=road<0; s.ramp(p,DIRT,.52+(noise(H,W,20,5)-.5)*.35+(noise(H,W,2.5,6,1)-.5)*.16,.3)
     s.ramp((road>=0)&(road<1.6),GRASS,.16,0); s.ramp((road<0)&(road>-2),DIRT,.3,0); taken=np.zeros((H,W),bool)
-    for i in range(26000):
+    for i in range(26000*more):
         x,y=r.randint(8,W-9),r.randint(8,H-9); rr=r.uniform(2.2,4.6)
         if road[y,x]>-5 or taken[y-3:y+4,x-4:x+5].any() or r.rand()*np.clip((x-560)/260,.1,1)>.3 or (pebbles<1 and r.rand()>pebbles): continue
         taken[y-3:y+4,x-4:x+5]=True; yy,xx=np.mgrid[y-6:y+7,x-7:x+8]; q=np.hypot((xx-x)/1.25,yy-y)
@@ -502,7 +502,7 @@ def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.):
         st=nd.gaussian_filter(np.random.RandomState(74).rand(H,W),(9,1.6),mode="wrap"); st=(st-st.min())/np.ptp(st)
         s.ramp(m,WATER,.40-np.clip(-wa/40,0,.22)+(st-.5)*.5,.35); s.ramp((wa<0)&(wa>-2.2),WATER,.72+(f-.5)*.5,.4); s.n[m]=(0,0,1)
         Image.fromarray(np.dstack([np.full((H,W,3),255),m*255]).astype(np.uint8)).save(f"{ROOT}/art/ground/{name}_water.png")
-    for i in range(1500):
+    for i in range(1500*more*more):
         x,y=int(r.uniform(2,W-3)),int(r.uniform(2,H-2)); 
         if noise_at(x,y)>.5 and kind[y//16,x//16]!=3: s.c[y,x]=LEAF[r.randint(2,6)]; s.c[y,x+1]=LEAF[r.randint(2,5)]
     s.bump(.7); s.save(name,"ground")
@@ -829,6 +829,63 @@ def wilds_ground():
     a[23:26,0:28]=D; a[18:30,27:50]=D; a[20:28,49:54]=D
     for y in range(46): x=60+round(2.5*math.sin(y*.17)); a[y,x:x+7]=R
     Image.fromarray(a).save(f"{ROOT}/tools/art/wilds_ground.png"); ground("wilds",plan="wilds_ground",pebbles=.05)
+def meadows_ground():
+    """The Long Meadows: 160 x 92 tiles. A road from west to east, a crossroads, and paths to everything worth finding."""
+    G,D,R,P=(80,140,70),(160,115,75),(60,110,160),(150,150,165); a=np.zeros((92,160,3),np.uint8); a[:]=G
+    def path(pts,w=3):
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+            n=int(max(abs(x1-x0),abs(y1-y0)))*2+1
+            for i in range(n+1):
+                x,y=x0+(x1-x0)*i/n,y0+(y1-y0)*i/n; a[round(y-w/2):round(y+w/2),round(x-w/2):round(x+w/2)]=D
+    path([(0,46),(42,46),(52,40),(62,39),(72,43),(84,44),(100,42),(122,45),(160,45)]); path([(82,44),(81,30),(80,16)],2)          # to the stones
+    path([(82,45),(80,58),(84,74)]); path([(50,75),(66,76),(84,74),(110,76),(134,73),(160,74)])                                # the king's road in the south
+    path([(50,75),(46,68)],2); path([(104,42),(112,32),(120,24),(127,17)],2); path([(44,45),(44,30)],2)                        # farm, hidden camp, mill
+    Y,X=np.mgrid[0:92,0:160]
+    for y0,y1,x0,x1 in((9,23,119,141),(59,70,37,55),(8,20,72,90),(69,81,110,130),(39,51,137,153),(24,33,38,52)): a[np.abs((X-(x0+x1-1)/2)/((x1-x0)/2))**2.6+np.abs((Y-(y0+y1-1)/2)/((y1-y0)/2))**2.6<1]=D
+    for y in range(92): x=29+round(2.5*math.sin(y*.13)+1.2*math.sin(y*.31)); a[y,x:x+7]=R
+    Image.fromarray(a).save(f"{ROOT}/tools/art/meadows_ground.png"); ground("meadows",plan="meadows_ground",pebbles=.07,more=3)
+def blue(name,new):
+    """A picture of the king's army in the blue of the Northstar."""
+    for e in("","_n","_e"):
+        p=f"{OUT}/{name}{e}.png"
+        if not os.path.exists(p): continue
+        q=np.array(Image.open(p).convert("RGBA")).astype(float)
+        if e=="": m=(q[...,0]>q[...,1]*1.9)&(q[...,0]>q[...,2]*1.5)&(q[...,0]>70); r=q[...,0].copy(); q[m]=np.stack([r*.3,r*.58,np.minimum(r*1.08,255),q[...,3]],2)[m]
+        Image.fromarray(q.astype(np.uint8)).save(f"{OUT}/{new}{e}.png")
+def meadows():
+    """Things for the Long Meadows: standing stones, a signpost, the covered wagon, the table with the map, a barrier."""
+    for k,(w,h,lean) in enumerate(((26,58,.06),(24,46,-.08),(28,36,.03))):
+        s=S(w,h); u=(s.x-w/2+.5)-(s.y-h)*-lean; half=w*.3+np.sin(s.y*.35+k)*1.2-np.clip(9-s.y,0,9)*.7; m=(np.abs(u)<half)&(s.y>3)&(s.y<h-2); g=noise(h,w,7,k,2)
+        s.ramp(m,STONE,.62-u*.035+(g-.5)*.5,.3,np.dstack([u/half,s.x*0,s.x*0+.7])); s.ramp(m&(s.y>h-12)&(g>.5),GRASS,.45,.4)
+        for y,t in((16,0),(23,1),(30,2)):
+            if y<h-14: q=(s.rect(w//2-2,y,4,1)|s.rect(w//2-2+t,y,1,5)|s.rect(w//2+1-t,y+2,2,1))&m; s.ramp(q,SPECTRE,.75,0); s.glow(q,(70,225,130),210)
+        s.outline(); s.bump(.6); s.save(f"stone{k+1}")
+    s=S(40,42); s.beam(19,40,19,6,3.4)
+    for x,y,d in((21,9,1),(17,16,-1),(21,23,1)): q=s.rect(x if d>0 else x-15,y,15,5)|(s.rect(x+15 if d>0 else x-17,y+1,2,3)); s.ramp(q,WOOD,.78-((s.y-y)>3)*.25,.2); s.ramp(s.rect(x+3 if d>0 else x-12,y+2,8,1),WOOD,.1,0)
+    s.outline(); s.bump(); s.save("signpost")
+    s=S(84,62); CL=hx("4a4048 7c6c68 b09c88 dccdb0 f4ead0"); X,Y=s.x-41.5,s.y-25
+    s.ramp(s.rect(8,36,68,11),WOOD,.55-((s.y%4)==0)*.2,.3,SOUTH); m=(np.abs(X)<33)&(Y<12)&(Y>-22*np.sqrt(np.clip(1-(X/36)**2,0,1))); s.ramp(m,CL,.75-Y*.018-X*.004-((s.x%11)<1)*.25,.35,np.dstack([X/50,Y/22-.2,s.x*0+.7]))
+    s.ramp(s.rect(37,14,9,20)&m,hx("5a1824 9c2833 cc4a46"),.6,.2)
+    for cx in(20,64):
+        r=np.hypot(s.x-cx,s.y-48); s.ramp((r<10)&(r>7),WOOD,.5-(s.y-48)*.03,.2); s.ramp((r<7)&((np.abs(s.x-cx)<1)|(np.abs(s.y-48)<1)|(r<2.4)),WOOD,.7,0)
+    s.outline(); s.bump(.6); s.save("wagon")
+    s=S(56,36); s.ramp(s.rect(3,10,50,14),WOOD,.72-((s.y%5)==0)*.15,.3,(0,-.1,1)); s.ramp(s.rect(3,24,50,5),WOOD,.35,.3,SOUTH)
+    for x in(5,47): s.ramp(s.rect(x,29,4,6),WOOD,.35,0)
+    s.ramp(s.rect(10,8,32,13),PLAS,.78-((s.x+s.y)%9==0)*.1,.2)
+    for q,c in((s.line(12,17,24,12,1.5),DIRT),(s.line(24,12,40,15,1.5),DIRT),(s.rect(20,9,2,11),WATER),(s.rect(33,10,2,2),hx("c23a38 e25a50")),(s.rect(27,16,2,2),hx("2f5a9c 6fa4e0"))): s.ramp(q,c,.6,0)
+    s.ramp(s.rect(45,4,4,7),PLAS,.9,0); q=s.rect(46,1,2,3); s.ramp(q,hx("ffcf62 fff3b8"),.8,0); s.glow(q,(255,215,120)); s.outline(); s.bump(); s.save("map_table")
+    s=S(30,16); r=np.random.RandomState(3); m=((s.x-14.5)/12)**2+((s.y-8)/5.5)**2+(noise(16,30,4,2)-.5)*.9<1; s.ramp(m,CHAR,.55+(noise(16,30,3,5)-.5)*.9,.4)   # cold ashes of a fire
+    for i in range(5): x,y=r.uniform(6,20),r.uniform(5,11); s.ramp(s.line(x,y,x+r.uniform(3,7),y+r.uniform(-3,3),1.6),CHAR,.15,.2)
+    s.glow(s.rect(13,8,2,1)|s.rect(17,6,1,1),(255,120,50),170); s.save("ashes")
+    blue("banner","banner_blue"); p=f"{OUT}/banner_blue.png"; q=Image.open(p).convert("RGBA"); a=np.array(q); m=(a[...,0]>170)&(a[...,1]>140)&(np.mgrid[0:a.shape[0],0:a.shape[1]][0]>12)   # the star instead of the king's crown
+    ys,xs=np.nonzero(m); cx,cy=int(round(xs.mean())),int(round(ys.mean())); a[m]=a[cy+6,cx]
+    for dy in range(-4,5):
+        for dx in range(-4,5):
+            if abs(dx)+abs(dy)<2 or (dx==0 or dy==0): a[cy+dy,cx+dx]=(236,242,255,255)
+    Image.fromarray(a).save(p)
+    q=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([q[:20,60:80],q[:20,80:100],q[:20,20:40]],1).astype(float)   # goose-down boots, singing stone, blue jacket
+    for k,(r_,g_,b_) in enumerate(((1.25,1.1,.95),(.55,1.15,.85),(.5,.85,1.75))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*(r_,g_,b_),0,255)
+    Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_2.png"); blue("tent","tent_blue")
 def icons():
     """Small pictures for the gear screen, 20 x 20 each: hood, jacket, trousers, boots, amulet, sword, bow, ring."""
     sh=S(160,20); LE=hx("2b1b25 4b2b2e 6c4234 8f5c40 b37e4e d8a868"); CL=hx("16241f 234238 39664a 56885a 7fae68")
@@ -846,7 +903,7 @@ PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirro
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
- church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,meadows_ground=meadows_ground,meadows=meadows,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
  village_green=lambda:ground("village_green",False),greyford_ground=lambda:ground("greyford",plan="greyford_ground"))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

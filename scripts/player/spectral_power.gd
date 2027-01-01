@@ -9,6 +9,8 @@ signal filled
 signal released(weapon: WeaponData)
 ## The key was pressed too early.
 signal refused
+## He was about to release it, but a scene in the story stops him.
+signal held_back
 
 @export var maximum: float = 100.0
 
@@ -23,6 +25,8 @@ signal refused
 
 var value: float = 0.0
 var is_unlocked: bool = false
+## The next time he wants to release the full power, it stays in him.
+var stays_in: bool = false
 
 
 func unlock() -> void:
@@ -54,6 +58,10 @@ func try_release(weapon: WeaponData) -> bool:
 	if not is_full():
 		if is_unlocked:
 			refused.emit()
+		return false
+	if stays_in:
+		stays_in = false
+		held_back.emit()
 		return false
 	value = 0.0
 	changed.emit(value, maximum)

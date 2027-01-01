@@ -29,6 +29,9 @@ var _waiting_to_retry: bool = false
 var _retry_place: Vector2
 ## Things in this level that the quest already changed, in order, for the saved game.
 var _changed_things: Array[NodePath] = []
+## Enemies who live here without a quest, by the name of their spawn place, and who of them is beaten.
+var _locals: Dictionary[StringName, Enemy] = {}
+var _beaten_locals: Array[StringName] = []
 ## The quest is in the middle of a talk or a change, which can't be saved halfway.
 var _in_scene: bool = false
 
@@ -45,6 +48,7 @@ var _in_scene: bool = false
 @onready var _log: QuestLog = $QuestLog
 @onready var _glossary: Glossary = $Glossary
 @onready var _clock: DayClock = $DayClock
+@onready var _explorer: Explorer = $Explorer
 
 
 func _ready() -> void:
@@ -72,6 +76,9 @@ func _ready() -> void:
 	_player.health.changed.connect(_on_hopeless_health_changed)
 	_player.spectral.filled.connect(func() -> void: _log.report(&"power_full"))
 	_player.spectral.released.connect(_on_power_released)
+	_player.spectral.held_back.connect(func() -> void: _happen(&"power_held"))
+	_explorer.player = _player
+	_explorer.discovered.connect(_display.show_discovery)
 	# These come last, when the step is fully set up.
 	_log.step_started.connect(_save.unbind(1))
 	_log.progressed.connect(_save.unbind(1))
@@ -97,6 +104,7 @@ func _start() -> void:
 		_player.belongings.wear(item)
 	_player.show()
 	_hud.show()
+	_explorer.is_active = true
 	_begin_part(quest)
 
 
@@ -135,6 +143,8 @@ func _continue(saved: Dictionary) -> void:
 	_hud.watch(_player)
 	SaveGame.restore_hunter(_player, saved.get("hunter", {}))
 	SaveGame.restore_glossary(_glossary, saved.get("glossary", {}))
+	_explorer.found.assign(saved.get("discovered", []))
+	_explorer.is_active = true
 	_player.show()
 	_hud.show()
 	var step := int(saved.get("step", -1))
@@ -173,6 +183,8 @@ func _restore_level(saved: Dictionary, quest: QuestData, step: int) -> void:
 		if spawn.name in _onlookers and (spawn.id in beaten or spawn.name in _killed):
 			_onlookers[spawn.name].queue_free()
 			_onlookers.erase(spawn.name)
+	_beaten_locals.assign(saved.get("beaten_locals", []))
+	_place_locals()
 	_atmosphere.redo_shadows()
 	_player.global_position = _to_vector(saved.get("place"), _player.global_position)
 	_retry_place = _to_vector(saved.get("retry_place"), _retry_place)
@@ -205,6 +217,8 @@ func _write_save(quest: QuestData, finished: bool = false) -> void:
 		"retry_place": [_retry_place.x, _retry_place.y],
 		"killed": _killed.map(func(place: StringName) -> String: return place),
 		"changed": _changed_things.map(func(path: NodePath) -> String: return path),
+		"beaten_locals": _beaten_locals.map(func(place: StringName) -> String: return place),
+		"discovered": _explorer.found.map(func(place: StringName) -> String: return place),
 		"hunter": SaveGame.hunter_state(_player),
 		"glossary": SaveGame.glossary_state(_glossary),
 	})
@@ -213,6 +227,7 @@ func _write_save(quest: QuestData, finished: bool = false) -> void:
 ## Before leaving. In a fight or a scene, the last save stays as it is.
 func _save_before_leaving() -> void:
 	if (not _in_scene and not _finishing_step and _monsters.is_empty() and _hopeless_enemy == null
+			and not _is_fighting_locals()
 			and _player.state != Player.State.DEAD):
 		_save()
 
@@ -257,6 +272,8 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 	_monsters.clear()
 	_onlookers.clear()
 	_changed_things.clear()
+	_locals.clear()
+	_beaten_locals.clear()
 	_interaction.forget()
 	if _level:
 		remove_child(_level)
@@ -278,6 +295,9 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 			var monster := _make_monster(spawn)
 			monster.health.lowest = monster.health.maximum
 			_onlookers[spawn.name] = monster
+	_place_locals()
+	for aid: AidPlace in get_tree().get_nodes_in_group(AidPlace.GROUP):
+		aid.hunter = _player
 	if _log.current_step():
 		_set_goals(_log.current_step())
 		if not _log.is_waiting_for(_level.id):
@@ -297,8 +317,38 @@ func _on_used(thing: Interactable) -> void:
 		await _finish_with(thing)
 	elif thing is Doorway and _log.step_index >= (thing as Doorway).opens_at_step:
 		_enter_level(load((thing as Doorway).level), (thing as Doorway).arrive_at)
+	elif not thing.gives.is_empty():
+		_find_gift(thing)
 	else:
 		_dialogue.play(thing.lines)
+
+
+## Something lies here for whoever looks.
+func _find_gift(thing: Interactable) -> void:
+	var gifts := thing.gives.duplicate()
+	_in_scene = true
+	await _dialogue.play(thing.lines)
+	_in_scene = false
+	thing.change_surroundings()
+	_changed_things.append(_level.get_path_to(thing))
+	for item in gifts:
+		_player.belongings.add_item(item)
+	_display.show_received(gifts)
+	_save()
+
+
+## The quest got to this place or event. If the surroundings change, that is a scene of its own.
+func _happen(id: StringName) -> void:
+	if not _log.is_waiting_for(id):
+		return
+	for thing: Interactable in get_tree().get_nodes_in_group(Interactable.GROUP):
+		if thing.happens_by_itself and thing.id == id:
+			await _finish_with(thing)
+			return
+	_in_scene = true
+	await _dialogue.play(_log.current_step().dialogue)
+	_in_scene = false
+	_log.report(id)
 
 
 ## The quest needs this thing now: talk, change the surroundings, let time pass.
@@ -309,6 +359,8 @@ func _finish_with(thing: Interactable) -> void:
 	if step.lets_time_pass():
 		await _display.fade_out()
 		_clock.hour = step.hour_after(_clock.hour)
+		_atmosphere.set_night(_clock.is_night(), 0.0)
+		_hud.show_time(_clock.part())
 	if step.unlocks_power:
 		await _display.flash_in()
 		_player.spectral.unlock()
@@ -316,8 +368,10 @@ func _finish_with(thing: Interactable) -> void:
 	_changed_things.append(_level.get_path_to(thing))
 	if not thing.shows.is_empty() or not thing.hides.is_empty():
 		_atmosphere.redo_shadows()
+	_call_allies(true)
 	if step.lets_time_pass():
 		await _display.fade_in()
+	await _walk_in(thing)
 	if step.unlocks_power:
 		await _display.flash_out()
 	if not step.dialogue_after.is_empty():
@@ -327,6 +381,22 @@ func _finish_with(thing: Interactable) -> void:
 		thing.id = &"" # Each of them counts only once.
 	_in_scene = false
 	_log.report(id)
+
+
+## People who appear in a scene walk to their places. Everybody else holds still.
+func _walk_in(thing: Interactable) -> void:
+	var last: Tween
+	for path in thing.shows:
+		var person := thing.get_node(path) as Arrival
+		if person:
+			var walk := person.walk_in()
+			if last == null or person.seconds() > last.get_meta(&"seconds"):
+				last = walk
+				last.set_meta(&"seconds", person.seconds())
+	if last:
+		get_tree().paused = true
+		await last.finished
+		get_tree().paused = false
 
 
 func _on_progressed(step: QuestStep) -> void:
@@ -341,6 +411,9 @@ func _on_step_started(step: QuestStep) -> void:
 	if step.target == &"power_full" and _player.spectral.is_full():
 		_log.report(step.target)
 		return
+	_player.spectral.stays_in = step.target == &"power_held"
+	if _player.spectral.stays_in:
+		_player.spectral.fill()
 	if step.is_hopeless:
 		_hopeless_enemy = _nearest_monster()
 		_player.health.lowest = 1.0
@@ -356,17 +429,14 @@ func _on_power_released(weapon: WeaponData) -> void:
 
 ## A place is reached when the hunter comes close enough.
 func _check_places() -> void:
-	if get_tree().paused or _player.state == Player.State.DEAD or _log.current_step() == null:
+	if get_tree().paused or _in_scene or _player.state == Player.State.DEAD or _log.current_step() == null:
 		return
 	for place: QuestPlace in get_tree().get_nodes_in_group(QuestPlace.GROUP):
 		if (_log.is_waiting_for(place.id)
 				and place.global_position.distance_to(_player.global_position) <= place.radius):
 			if place.retry_here:
 				_retry_place = place.global_position
-			_in_scene = true
-			await _dialogue.play(_log.current_step().dialogue)
-			_in_scene = false
-			_log.report(place.id)
+			_happen(place.id)
 			return
 
 
@@ -407,6 +477,8 @@ func _on_step_completed(step: QuestStep) -> void:
 func _set_goals(step: QuestStep) -> void:
 	var goal: Node2D = null
 	for thing: Interactable in get_tree().get_nodes_in_group(Interactable.GROUP):
+		if thing.happens_by_itself:
+			continue
 		if thing.id == step.target:
 			if goal == null or goal is Doorway or _distance_to(thing) < _distance_to(goal):
 				goal = thing
@@ -448,12 +520,37 @@ func _on_halfway(value: float, maximum: float, monster: Enemy, step: QuestStep) 
 		_dialogue.play(step.halfway_dialogue)
 
 
-## The friends in this level come to the hunter.
-func _call_allies() -> void:
+## The friends in this level come to the hunter, or only those who just joined.
+func _call_allies(only_new: bool = false) -> void:
 	for ally: Ally in get_tree().get_nodes_in_group(Ally.GROUP):
-		if ally.is_visible_in_tree() and _level.is_ancestor_of(ally):
+		if ally.is_visible_in_tree() and _level.is_ancestor_of(ally) and not (only_new and ally.leader):
 			ally.leader = _player
 			ally.rejoin()
+
+
+## Enemies who live in this level. The ones who were beaten stay away.
+func _place_locals() -> void:
+	for monster: Enemy in _locals.values():
+		if is_instance_valid(monster):
+			monster.queue_free()
+	_locals.clear()
+	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
+		if spawn.lives_here and spawn.name not in _beaten_locals and _level.is_ancestor_of(spawn):
+			var monster := _make_monster(spawn)
+			monster.target = _player
+			_locals[spawn.name] = monster
+			monster.died.connect(_on_local_died.bind(spawn.name, monster.data))
+
+
+func _on_local_died(place: StringName, kind: EnemyData) -> void:
+	_locals.erase(place)
+	_beaten_locals.append(place)
+	_glossary.add_beaten(kind)
+	_save_before_leaving()
+
+
+func _is_fighting_locals() -> bool:
+	return _locals.values().any(func(monster: Enemy) -> bool: return monster.state != Enemy.State.WAIT)
 
 
 func _make_monster(spawn: MonsterSpawn) -> Enemy:
@@ -541,4 +638,5 @@ func _retry() -> void:
 	for monster: Enemy in _monsters.values():
 		monster.queue_free()
 	_monsters.clear()
+	_place_locals()
 	_set_goals(_log.current_step())

@@ -13,6 +13,9 @@ const GROUP := &"monster_spawn"
 ## It comes for the hunter at once, from any distance.
 @export var hunts: bool = false
 
+## It is there from the start and attacks whoever comes close, without any quest.
+@export var lives_here: bool = false
+
 
 func _ready() -> void:
 	add_to_group(GROUP)
