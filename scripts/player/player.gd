@@ -3,11 +3,12 @@ extends CharacterBody2D
 ## The hunter: walking, attacking, dodging, being hit and dying.
 ##
 ## Only one of the states below is active at a time. The details live in child nodes:
-## Health, Stamina, Melee (the sword swing), Reaction (being hit) and CombatInput.
+## Health, Stamina, Attacker (sword and bow), Guard (block and parry), Reaction (being hit) and CombatInput.
 
 signal died
+signal weapon_changed(weapon: WeaponData)
 
-enum State { FREE, ATTACK, DODGE, DEAD }
+enum State { FREE, ATTACK, DODGE, GUARD, DEAD }
 
 # Numbers of the physics layers, as named in the project settings.
 const PLAYER_LAYER := 2
@@ -15,7 +16,10 @@ const ENEMY_LAYER := 3
 
 ## Walking speed in pixels per second. One tile is 16 pixels.
 @export var move_speed: float = 90.0
-@export var weapon: WeaponData
+@export var melee_weapon: WeaponData
+@export var ranged_weapon: WeaponData
+## Walking speed while blocking. 1 is normal speed.
+@export_range(0.0, 1.0, 0.05) var guard_move_factor: float = 0.4
 
 @export_group("Dodge")
 @export var dodge_speed: float = 230.0
@@ -29,6 +33,8 @@ const ENEMY_LAYER := 3
 @export var safe_time_after_hit: float = 0.5
 
 var state: State = State.FREE
+## The weapon in hand.
+var weapon: WeaponData
 ## The last direction walked or attacked in.
 var facing: Vector2 = Vector2.DOWN
 
@@ -39,8 +45,9 @@ var _safe_left: float = 0.0
 
 @onready var health: Health = $Health
 @onready var stamina: Stamina = $Stamina
-@onready var melee: MeleeAttack = $Melee
+@onready var attacker: WeaponAttack = $Attacker
 @onready var hurtbox: Hurtbox = $Hurtbox
+@onready var guard: Guard = $Guard
 @onready var _reaction: HitReaction = $Reaction
 @onready var _input: CombatInput = $CombatInput
 @onready var _sprite: AnimatedSprite2D = $Sprite
@@ -48,16 +55,18 @@ var _safe_left: float = 0.0
 
 
 func _ready() -> void:
+	weapon = melee_weapon
 	hurtbox.struck.connect(_on_struck)
 	health.died.connect(_on_died)
-	melee.finished.connect(_on_attack_finished)
-	melee.hit_landed.connect(func(attack: AttackData) -> void: _reaction.freeze(attack.hit_stop))
+	attacker.finished.connect(_on_attack_finished)
+	attacker.hit_landed.connect(func(attack: AttackData) -> void: _reaction.freeze(attack.hit_stop))
 
 
 func _physics_process(delta: float) -> void:
 	if _reaction.advance(delta):
 		return # Frozen for a moment by a hit.
 	_safe_left -= delta
+	guard.advance(delta)
 
 	var direction := Vector2.ZERO
 	if state != State.DEAD and _reaction.flinch_left <= 0.0:
@@ -73,10 +82,17 @@ func _physics_process(delta: float) -> void:
 			if direction != Vector2.ZERO:
 				facing = direction
 		State.ATTACK:
-			walk_velocity = direction * move_speed * melee.attack.move_factor
-			if melee.phase == MeleeAttack.Phase.ACTIVE:
-				walk_velocity += melee.direction * melee.attack.lunge_speed
-			melee.advance(delta)
+			walk_velocity = direction * move_speed * attacker.attack.move_factor
+			if attacker.phase == WeaponAttack.Phase.ACTIVE:
+				walk_velocity += attacker.direction * attacker.attack.lunge_speed
+			_keep_aiming_bow(direction)
+			attacker.advance(delta)
+		State.GUARD:
+			walk_velocity = direction * move_speed * guard_move_factor
+			if direction != Vector2.ZERO:
+				facing = direction
+				attacker.direction = facing
+			_hold_guard(delta)
 		State.DODGE:
 			walk_velocity = _dodge_direction * dodge_speed
 			_dodge_elapsed += delta
@@ -86,7 +102,7 @@ func _physics_process(delta: float) -> void:
 	velocity = walk_velocity + _reaction.push
 	move_and_slide()
 
-	stamina.busy = state == State.ATTACK or state == State.DODGE
+	stamina.busy = state != State.FREE and state != State.DEAD
 	hurtbox.invincible = (state == State.DEAD or _safe_left > 0.0
 			or (state == State.DODGE and _dodge_elapsed < dodge_invincible_time))
 	_update_sprite(direction)
@@ -97,25 +113,73 @@ func _start_waiting_action(walking: Vector2) -> void:
 	var action := _input.waiting()
 	if action == &"":
 		return
-	# A dodge may cut short the pause after a swing, but not the swing itself.
-	var can_dodge := state == State.FREE or (
-			state == State.ATTACK and melee.phase == MeleeAttack.Phase.RECOVERY)
+	var ready_to_act := state == State.FREE or state == State.GUARD
+	# Dodging or guarding may cut short the pause after an attack, but not the attack.
+	var can_defend := ready_to_act or (
+			state == State.ATTACK and attacker.phase == WeaponAttack.Phase.RECOVERY)
 	if action == &"dodge":
-		if can_dodge:
+		if can_defend:
 			_input.clear()
 			if stamina.try_spend(dodge_stamina):
 				_start_dodge(walking if walking != Vector2.ZERO else facing)
-	elif state == State.FREE:
+	elif action == &"guard":
+		if can_defend and state != State.GUARD:
+			_input.clear()
+			_start_guard()
+	elif action == &"switch_weapon":
+		if ready_to_act:
+			_input.clear()
+			_switch_weapon()
+	elif ready_to_act:
 		_input.clear()
 		var attack := weapon.light_attack if action == &"attack_light" else weapon.heavy_attack
 		if stamina.try_spend(attack.stamina_cost):
-			facing = _input.aim_direction(melee, walking, facing)
+			facing = _input.aim_direction(attacker, walking, facing)
+			guard.lower()
 			state = State.ATTACK
-			melee.start(attack, facing, weapon.attack_speed)
+			attacker.start(attack, facing, weapon.attack_speed)
+
+
+func _switch_weapon() -> void:
+	_lower_guard()
+	weapon = ranged_weapon if weapon == melee_weapon else melee_weapon
+	weapon_changed.emit(weapon)
+
+
+## The bow can still be turned while it is being drawn.
+func _keep_aiming_bow(walking: Vector2) -> void:
+	if attacker.attack.is_ranged() and attacker.phase == WeaponAttack.Phase.WINDUP:
+		facing = _input.aim_direction(attacker, walking, facing)
+		attacker.direction = facing
+
+
+func _start_guard() -> void:
+	# Only melee weapons can block.
+	if not weapon.can_guard or not stamina.try_spend(guard.parry_stamina):
+		return
+	attacker.cancel()
+	attacker.direction = facing
+	state = State.GUARD
+	guard.raise()
+
+
+func _hold_guard(delta: float) -> void:
+	# A quick tap still gets the whole parry moment.
+	if guard.is_parrying():
+		return
+	if not Input.is_action_pressed("guard") or not stamina.drain(guard.hold_stamina * delta):
+		_lower_guard()
+
+
+func _lower_guard() -> void:
+	guard.lower()
+	if state == State.GUARD:
+		state = State.FREE
 
 
 func _start_dodge(direction: Vector2) -> void:
-	melee.cancel()
+	attacker.cancel()
+	guard.lower()
 	state = State.DODGE
 	_dodge_direction = direction.normalized()
 	_dodge_elapsed = 0.0
@@ -139,20 +203,37 @@ func _on_attack_finished() -> void:
 	state = State.FREE
 
 
-func _on_struck(attack: AttackData, direction: Vector2) -> void:
+func _on_struck(attack: AttackData, direction: Vector2, result: Hurtbox.Result) -> void:
+	if result != Hurtbox.Result.HIT:
+		_on_guarded(attack, direction, result == Hurtbox.Result.PARRIED)
+		return
 	_reaction.react(attack, direction)
 	_safe_left = safe_time_after_hit
 	hurtbox.invincible = true
 	if attack.flinch_time > 0.0:
-		melee.cancel()
+		attacker.cancel()
 		if state == State.DODGE:
 			_end_dodge()
 		state = State.FREE
 	health.take_damage(attack.damage)
 
 
+## A hit met the raised guard. Guarding works from every side, so turn to face it.
+func _on_guarded(attack: AttackData, direction: Vector2, parried: bool) -> void:
+	facing = -direction
+	attacker.direction = facing
+	_reaction.react_guarded(attack, direction, parried)
+	if parried:
+		_lower_guard() # Free to strike back at once.
+		return
+	health.take_damage(attack.damage * (1.0 - guard.block_reduction))
+	if not stamina.drain(guard.block_stamina):
+		_lower_guard()
+
+
 func _on_died() -> void:
-	melee.cancel()
+	attacker.cancel()
+	guard.lower()
 	state = State.DEAD
 	_sprite.rotation = PI / 2.0
 	died.emit()

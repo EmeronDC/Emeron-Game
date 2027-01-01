@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="2"]
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("1")
+damage = 11.0
+stamina_cost = 9.0
+stagger = 6.0
+knockback = 50.0
+hit_stop = 0.03
+windup = 0.3
+active = 0.05
+recovery = 0.25
+move_factor = 0.35
+arrow_speed = 320.0
+arrow_range = 200.0
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("1")
+damage = 28.0
+stamina_cost = 26.0
+stagger = 18.0
+knockback = 150.0
+flinch_time = 0.35
+hit_stop = 0.08
+windup = 0.75
+active = 0.05
+recovery = 0.4
+move_factor = 0.15
+arrow_speed = 420.0
+arrow_range = 240.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Bow"
+attack_speed = 1.0
+can_guard = false
+light_attack = SubResource("light")
+heavy_attack = SubResource("heavy")

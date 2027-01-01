@@ -7,9 +7,15 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder_warning.wav" id="warning_sound"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
-[ext_resource type="Script" path="res://scripts/combat/melee_attack.gd" id="melee"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_attack.gd" id="attacker"]
 [ext_resource type="Script" path="res://scripts/combat/swing_visual.gd" id="swing"]
 [ext_resource type="Script" path="res://scripts/combat/hit_reaction.gd" id="reaction"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_shot.wav" id="shot_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_block.wav" id="block_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_parry.wav" id="parry_sound"]
+[ext_resource type="Script" path="res://scripts/combat/stagger.gd" id="stagger"]
+[ext_resource type="Script" path="res://scripts/enemies/stun_visual.gd" id="stun_visual"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_stun.wav" id="stun_sound"]
 [ext_resource type="Shader" path="res://art/effects/flash.gdshader" id="flash"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_swing.wav" id="swing_sound"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_hit.wav" id="hit_sound"]
@@ -55,16 +61,16 @@ shape = SubResource("hurt_shape")
 [node name="Health" type="Node" parent="."]
 script = ExtResource("health")
 
-[node name="Melee" type="Node2D" parent="."]
+[node name="Attacker" type="Node2D" parent="."]
 position = Vector2(0, -9)
-script = ExtResource("melee")
+script = ExtResource("attacker")
 target_layers = 8
 
-[node name="Swing" type="Node2D" parent="Melee"]
+[node name="Swing" type="Node2D" parent="Attacker"]
 script = ExtResource("swing")
 show_warning = true
 
-[node name="SwingSound" type="AudioStreamPlayer" parent="Melee"]
+[node name="SwingSound" type="AudioStreamPlayer" parent="Attacker"]
 stream = ExtResource("swing_sound")
 volume_db = -8.0
 
@@ -106,3 +112,41 @@ script = ExtResource("bar")
 [node name="WarningSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("warning_sound")
 volume_db = -10.0
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("shot_sound")
+volume_db = -8.0
+
+[node name="BlockSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("block_sound")
+volume_db = -6.0
+
+[node name="ParrySound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("parry_sound")
+volume_db = -6.0
+
+[node name="Stagger" type="Node" parent="."]
+script = ExtResource("stagger")
+
+[node name="StaggerBar" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -25.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.95, 0.78, 0.25, 1)
+starts_empty = true
+
+[node name="StunVisual" type="Node2D" parent="."]
+visible = false
+z_index = 6
+position = Vector2(0, -23)
+script = ExtResource("stun_visual")
+
+[node name="StunSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("stun_sound")
+volume_db = -8.0

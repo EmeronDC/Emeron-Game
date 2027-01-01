@@ -1,0 +1,71 @@
+class_name Arrow
+extends Node2D
+## Flies straight until it hits something solid, hits a target or runs out of range.
+
+const WALLS := 1 # The "World" physics layer.
+const THICKNESS := 3.0
+## How far above the ground it flies. Walls are checked at ground level.
+const HEIGHT := 6.0
+const LONGEST_STEP := 5.0
+
+var _shooter: WeaponAttack
+var _attack: AttackData
+var _direction: Vector2
+var _distance_left: float
+var _position: Vector2 # The exact position. The picture sits on whole pixels.
+var _shape := CircleShape2D.new()
+
+
+func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction: Vector2) -> void:
+	_shooter = shooter
+	_attack = attack
+	_direction = direction
+	_distance_left = attack.arrow_range
+	_position = from
+	_shape.radius = THICKNESS
+	rotation = direction.angle()
+	global_position = from.round()
+
+
+func _physics_process(delta: float) -> void:
+	var travel := minf(_attack.arrow_speed * delta, _distance_left)
+	_distance_left -= travel
+	# Small steps, so that a fast arrow can't jump over a thin target.
+	while travel > 0.0:
+		var step := minf(travel, LONGEST_STEP)
+		travel -= step
+		_position += _direction * step
+		if _touches_wall() or _hits_target():
+			queue_free()
+			return
+	global_position = _position.round()
+	if _distance_left <= 0.0:
+		queue_free()
+
+
+func _touches_wall() -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = _position + Vector2(0, HEIGHT)
+	query.collision_mask = WALLS
+	return not get_world_2d().direct_space_state.intersect_point(query, 1).is_empty()
+
+
+func _hits_target() -> bool:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = _shape
+	query.transform = Transform2D(0.0, _position)
+	query.collision_mask = _shooter.target_layers
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	for found: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 4):
+		var target := found["collider"] as Hurtbox
+		if target and _shooter.report_hit(_attack, target, _direction):
+			return true
+	return false
+
+
+func _draw() -> void:
+	draw_line(Vector2(-9, 0), Vector2(3, 0), Color("2a2a33"), 3.0)
+	draw_line(Vector2(-8, 0), Vector2(0, 0), Color("c79a5b"), 1.0)
+	draw_line(Vector2(0, 0), Vector2(3, 0), Color("dfe6ee"), 1.0)
+	draw_rect(Rect2(-10, -1, 3, 3), Color("e8dcc0"))

@@ -17,6 +17,8 @@ var _flash_left: float = 0.0
 
 @onready var _sparks: CPUParticles2D = $Sparks
 @onready var _sound: AudioStreamPlayer = $HitSound
+@onready var _block_sound: AudioStreamPlayer = $BlockSound
+@onready var _parry_sound: AudioStreamPlayer = $ParrySound
 
 
 func react(attack: AttackData, direction: Vector2) -> void:
@@ -27,6 +29,19 @@ func react(attack: AttackData, direction: Vector2) -> void:
 	_sparks.direction = direction
 	_sparks.restart()
 	_sound.play()
+
+
+## A blocked hit: a dull sound and a small push. A parried one: a bright clang.
+func react_guarded(attack: AttackData, direction: Vector2, parried: bool) -> void:
+	_sparks.direction = -direction
+	_sparks.restart()
+	if parried:
+		freeze(0.14)
+		_parry_sound.play()
+	else:
+		push = direction * attack.knockback * 0.4
+		freeze(0.05)
+		_block_sound.play()
 
 
 ## Stop moving for a moment. Both sides of a hit do this.

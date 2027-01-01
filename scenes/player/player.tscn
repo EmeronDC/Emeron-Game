@@ -5,9 +5,14 @@
 [ext_resource type="Script" path="res://scripts/player/follow_camera.gd" id="3_p47bc"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
-[ext_resource type="Script" path="res://scripts/combat/melee_attack.gd" id="melee"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_attack.gd" id="attacker"]
 [ext_resource type="Script" path="res://scripts/combat/swing_visual.gd" id="swing"]
 [ext_resource type="Script" path="res://scripts/combat/hit_reaction.gd" id="reaction"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_shot.wav" id="shot_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_block.wav" id="block_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_parry.wav" id="parry_sound"]
+[ext_resource type="Script" path="res://scripts/combat/guard.gd" id="guard"]
+[ext_resource type="Resource" path="res://resources/weapons/bow.tres" id="bow"]
 [ext_resource type="Shader" path="res://art/effects/flash.gdshader" id="flash"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_swing.wav" id="swing_sound"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_hurt.wav" id="hit_sound"]
@@ -32,7 +37,8 @@ collision_layer = 2
 collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_gmlin")
-weapon = ExtResource("sword")
+melee_weapon = ExtResource("sword")
+ranged_weapon = ExtResource("bow")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1804456027]
 material = SubResource("flash_material")
@@ -48,11 +54,12 @@ shape = SubResource("RectangleShape2D_75vfm")
 process_callback = 0
 script = ExtResource("3_p47bc")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("guard")]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 script = ExtResource("hurtbox")
+guard = NodePath("../Guard")
 
 [node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -9)
@@ -61,15 +68,16 @@ shape = SubResource("hurt_shape")
 [node name="Health" type="Node" parent="."]
 script = ExtResource("health")
 
-[node name="Melee" type="Node2D" parent="."]
+[node name="Attacker" type="Node2D" parent="."]
 position = Vector2(0, -9)
-script = ExtResource("melee")
+script = ExtResource("attacker")
 target_layers = 16
 
-[node name="Swing" type="Node2D" parent="Melee"]
+[node name="Swing" type="Node2D" parent="Attacker" node_paths=PackedStringArray("guard")]
 script = ExtResource("swing")
+guard = NodePath("../../Guard")
 
-[node name="SwingSound" type="AudioStreamPlayer" parent="Melee"]
+[node name="SwingSound" type="AudioStreamPlayer" parent="Attacker"]
 stream = ExtResource("swing_sound")
 volume_db = -8.0
 
@@ -106,3 +114,18 @@ script = ExtResource("combat_input")
 [node name="DodgeSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("dodge_sound")
 volume_db = -8.0
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("shot_sound")
+volume_db = -8.0
+
+[node name="BlockSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("block_sound")
+volume_db = -6.0
+
+[node name="ParrySound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("parry_sound")
+volume_db = -6.0
+
+[node name="Guard" type="Node" parent="."]
+script = ExtResource("guard")

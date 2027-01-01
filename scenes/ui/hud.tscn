@@ -28,6 +28,18 @@ mouse_filter = 2
 script = ExtResource("bar")
 fill_color = Color(0.42, 0.72, 0.36, 1)
 
+[node name="Weapon" type="Label" parent="."]
+offset_left = 8.0
+offset_top = 26.0
+offset_right = 110.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Sword"
+
 [node name="Controls" type="Label" parent="."]
 offset_top = 250.0
 offset_right = 480.0
@@ -37,7 +49,7 @@ theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
-text = "Left click: light    Right click: heavy    Space: dodge"
+text = "Left click: light    Right click: heavy    Space: dodge    E: block or parry    Q: sword or bow"
 horizontal_alignment = 1
 
 [node name="Result" type="Control" parent="."]

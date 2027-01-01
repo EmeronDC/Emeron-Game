@@ -1,10 +1,10 @@
 class_name Enemy
 extends CharacterBody2D
-## A melee enemy: waits, chases, warns, strikes, then leaves an opening.
+## A close-range enemy: waits, chases, warns, strikes, then leaves an opening.
 
 signal died
 
-enum State { WAIT, CHASE, ATTACK, DEAD }
+enum State { WAIT, CHASE, ATTACK, STUNNED, DEAD }
 
 ## How long a sidestep around an obstacle lasts, in seconds.
 const SIDESTEP_TIME := 0.35
@@ -21,11 +21,15 @@ var _sidestep_left: float = 0.0
 var _sidestep_side: float = 1.0
 
 @onready var health: Health = $Health
-@onready var melee: MeleeAttack = $Melee
+@onready var attacker: WeaponAttack = $Attacker
+@onready var stagger: Stagger = $Stagger
 @onready var _reaction: HitReaction = $Reaction
 @onready var _hurtbox: Hurtbox = $Hurtbox
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _bar: StatBar = $HealthBar
+@onready var _stagger_bar: StatBar = $StaggerBar
+@onready var _stun_visual: StunVisual = $StunVisual
+@onready var _stun_sound: AudioStreamPlayer = $StunSound
 @onready var _warning_sound: AudioStreamPlayer = $WarningSound
 
 
@@ -34,9 +38,15 @@ func _ready() -> void:
 	health.value = data.max_health
 	health.changed.connect(_bar.show_value)
 	health.died.connect(_on_died)
+	stagger.maximum = data.stagger_limit
+	stagger.stun_time = data.stun_time
+	stagger.changed.connect(_stagger_bar.show_value)
+	stagger.stunned.connect(_on_stunned)
+	stagger.recovered.connect(_on_recovered)
 	_hurtbox.struck.connect(_on_struck)
-	melee.finished.connect(_on_attack_finished)
-	melee.hit_landed.connect(func(attack: AttackData) -> void: _reaction.freeze(attack.hit_stop))
+	attacker.defended.connect(_on_defended)
+	attacker.finished.connect(_on_attack_finished)
+	attacker.hit_landed.connect(func(attack: AttackData) -> void: _reaction.freeze(attack.hit_stop))
 
 
 func _physics_process(delta: float) -> void:
@@ -44,7 +54,9 @@ func _physics_process(delta: float) -> void:
 		return # Frozen for a moment by a hit.
 
 	var walk_velocity := Vector2.ZERO
-	if state != State.DEAD and _reaction.flinch_left <= 0.0:
+	if state != State.DEAD:
+		stagger.advance(delta)
+	if state != State.DEAD and state != State.STUNNED and _reaction.flinch_left <= 0.0:
 		_pause_left -= delta
 		walk_velocity = _think(delta)
 
@@ -57,9 +69,9 @@ func _physics_process(delta: float) -> void:
 ## Decides what to do and returns how to move this frame.
 func _think(delta: float) -> Vector2:
 	if state == State.ATTACK:
-		var lunging := melee.phase == MeleeAttack.Phase.ACTIVE
-		var forward := melee.direction * melee.attack.lunge_speed if lunging else Vector2.ZERO
-		melee.advance(delta)
+		var lunging := attacker.phase == WeaponAttack.Phase.ACTIVE
+		var forward := attacker.direction * attacker.attack.lunge_speed if lunging else Vector2.ZERO
+		attacker.advance(delta)
 		return forward
 
 	if target == null or target.health.is_dead():
@@ -104,7 +116,7 @@ func _check_if_stuck(wanted: Vector2) -> void:
 func _start_attack(attack: AttackData) -> void:
 	# The direction is fixed from here on. That is what makes sidestepping work.
 	state = State.ATTACK
-	melee.start(attack, facing)
+	attacker.start(attack, facing)
 	_warning_sound.play()
 
 
@@ -113,21 +125,58 @@ func _on_attack_finished() -> void:
 	_pause_left = data.attack_pause
 
 
-func _on_struck(attack: AttackData, direction: Vector2) -> void:
+## The hunter blocked or parried this enemy's attack.
+func _on_defended(result: Hurtbox.Result, guard: Guard) -> void:
+	if result == Hurtbox.Result.BLOCKED:
+		_reaction.freeze(0.05)
+		stagger.add(guard.block_stagger)
+		return
+	_interrupt()
+	_reaction.freeze(0.14)
+	_reaction.flinch_left = guard.parry_opening
+	# Only a small step back, so that he stays within reach of a counter-attack.
+	_reaction.push = -facing * 50.0
+	stagger.add(guard.parry_stagger)
+
+
+func _interrupt() -> void:
+	attacker.cancel()
+	if state == State.ATTACK:
+		state = State.CHASE
+
+
+func _on_stunned() -> void:
+	attacker.cancel()
+	state = State.STUNNED
+	_stun_visual.show()
+	_stun_sound.play()
+
+
+func _on_recovered() -> void:
+	state = State.CHASE
+	_pause_left = data.attack_pause
+	_stun_visual.hide()
+
+
+func _on_struck(attack: AttackData, direction: Vector2, _result: Hurtbox.Result) -> void:
 	_reaction.react(attack, direction)
 	if state == State.WAIT:
 		state = State.CHASE
-	if attack.flinch_time > 0.0 and state == State.ATTACK:
-		melee.cancel()
-		state = State.CHASE
-	health.take_damage(attack.damage)
+	if attack.flinch_time > 0.0:
+		_interrupt()
+	var extra := stagger.stun_damage if stagger.is_stunned() else 1.0
+	health.take_damage(attack.damage * extra)
+	if state != State.DEAD:
+		stagger.add(attack.stagger)
 
 
 func _on_died() -> void:
-	melee.cancel()
+	attacker.cancel()
 	state = State.DEAD
 	_hurtbox.invincible = true
 	_bar.hide()
+	_stagger_bar.hide()
+	_stun_visual.hide()
 	# Stop blocking the way. Walls still stop the body while it is pushed back.
 	collision_layer = 0
 	_sprite.rotation = PI / 2.0
@@ -137,6 +186,9 @@ func _on_died() -> void:
 
 func _update_sprite(walking: bool) -> void:
 	_sprite.global_position = global_position.round()
+	# A yellow tint means: open, strike now.
+	var is_open := state == State.STUNNED or _reaction.flinch_left > 0.0
+	_sprite.self_modulate = Color(1.0, 0.9, 0.45) if is_open and state != State.DEAD else Color.WHITE
 	var side := "down" if facing.y > 0.0 else "up"
 	if absf(facing.x) >= absf(facing.y) * 0.6:
 		side = "right" if facing.x > 0.0 else "left"
