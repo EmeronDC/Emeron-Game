@@ -16,3 +16,8 @@ extends Resource
 @export_multiline var dialogue: PackedStringArray = []
 ## What the hunter receives when the step is completed.
 @export var gives: Array[ItemData] = []
+## The hunter is at full health again when the step is completed.
+@export var heals: bool = false
+## A fight that the hunter can't win. It ends when he is almost dead, or when his enemy has
+## had enough. Then he is knocked out.
+@export var is_hopeless: bool = false

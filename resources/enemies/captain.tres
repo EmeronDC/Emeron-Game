@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/captain.png" id="picture"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="Resource" id="slash"]
+script = ExtResource("1")
+damage = 32.0
+knockback = 120.0
+flinch_time = 0.18
+hit_stop = 0.07
+windup = 0.4
+active = 0.12
+recovery = 0.35
+reach = 32.0
+arc_degrees = 120.0
+min_distance = 0.0
+max_distance = 28.0
+
+[sub_resource type="Resource" id="lunge"]
+script = ExtResource("1")
+damage = 45.0
+knockback = 190.0
+flinch_time = 0.28
+hit_stop = 0.1
+windup = 0.5
+active = 0.2
+recovery = 0.5
+reach = 24.0
+arc_degrees = 70.0
+lunge_speed = 250.0
+min_distance = 40.0
+max_distance = 74.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Captain Varrek"
+description = "He leads the king's vanguard. Few have seen him lose a fight."
+advice = "Nobody has beaten him yet."
+portrait = SubResource("portrait")
+max_health = 400.0
+move_speed = 84.0
+sight_distance = 400.0
+lose_distance = 2000.0
+attack_pause = 0.2
+stagger_limit = 160.0
+attacks = Array[ExtResource("1")]([SubResource("slash"), SubResource("lunge")])

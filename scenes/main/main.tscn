@@ -2,7 +2,12 @@
 
 [ext_resource type="Script" path="res://scripts/systems/main.gd" id="main"]
 [ext_resource type="Resource" path="res://resources/quests/a_hunters_morning.tres" id="quest"]
-[ext_resource type="PackedScene" path="res://scenes/world/home.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/quests/the_attack.tres" id="quest2"]
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest_data"]
+[ext_resource type="PackedScene" path="res://scenes/world/village.tscn" id="village"]
+[ext_resource type="PackedScene" path="res://scenes/ui/start_menu.tscn" id="menu"]
+[ext_resource type="Resource" path="res://resources/enemies/soldier.tres" id="soldier"]
+[ext_resource type="Resource" path="res://resources/enemies/captain.tres" id="captain"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/quest_display.tscn" id="display"]
@@ -22,8 +27,8 @@
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("main")
-quest = ExtResource("quest")
-first_level = ExtResource("level")
+parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2")])
+menu_level = ExtResource("village")
 
 [node name="Player" parent="." instance=ExtResource("player")]
 
@@ -37,6 +42,8 @@ first_level = ExtResource("level")
 
 [node name="WeaponChoice" parent="." instance=ExtResource("weapons")]
 
+[node name="StartMenu" parent="." instance=ExtResource("menu")]
+
 [node name="Interaction" type="Node" parent="."]
 script = ExtResource("interaction")
 
@@ -45,7 +52,7 @@ script = ExtResource("log")
 
 [node name="Glossary" type="Node" parent="."]
 script = ExtResource("glossary")
-kinds = Array[ExtResource("kind")]([ExtResource("deer"), ExtResource("grey_wolf"), ExtResource("wolf")])
+kinds = Array[ExtResource("kind")]([ExtResource("deer"), ExtResource("grey_wolf"), ExtResource("wolf"), ExtResource("soldier"), ExtResource("captain")])
 
 [node name="FullscreenKey" type="Node" parent="."]
 script = ExtResource("fullscreen")

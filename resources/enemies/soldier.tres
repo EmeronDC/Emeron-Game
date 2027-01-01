@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/soldier.png" id="picture"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(0, 0, 16, 24)
 
 [sub_resource type="Resource" id="slash"]
 script = ExtResource("1")
@@ -37,6 +42,7 @@ script = ExtResource("2")
 display_name = "King's soldier"
 description = "A soldier of the king, in steel and red cloth."
 advice = "A heavy attack interrupts him. Parry his slash and strike back."
+portrait = SubResource("portrait")
 max_health = 130.0
 move_speed = 62.0
 sight_distance = 120.0

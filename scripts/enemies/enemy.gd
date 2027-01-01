@@ -190,6 +190,21 @@ func _on_died() -> void:
 	create_tween().tween_property(_sprite, "modulate:a", 0.0, 0.8).set_delay(1.2)
 
 
+## Stops fighting, for a scene in the story.
+func stand_down() -> void:
+	attacker.cancel()
+	target = null
+	state = State.WAIT
+	_hurtbox.invincible = true
+	_bar.hide()
+	_stagger_bar.hide()
+	_stun_visual.hide()
+
+
+func face(place: Vector2) -> void:
+	facing = global_position.direction_to(place)
+
+
 func _update_sprite(walking: bool) -> void:
 	_sprite.global_position = global_position.round()
 	# A yellow tint means: open, strike now.

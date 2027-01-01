@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/village_attack.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Run back to the village"
+hint = "Follow the arrow along the road."
+target = &"forest_edge"
+count = 1
+dialogue = PackedStringArray("Mira: Eiran! Soldiers! Steel armour and red cloth, more than I could count!", "Mira: They set fire to the houses with people still inside!", "Eiran: Where is Aldric?", "Mira: At the well. He tried to talk to them. Please, hurry!", "Eiran: Hide in the forest, Mira. Don't come out until it's quiet.")
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Fight your way down the road"
+hint = "A heavy attack interrupts a soldier. Parry his slash, then strike back."
+target = &"soldier"
+count = 2
+dialogue = PackedStringArray("Eiran: The king's soldiers. Here, in our village.", "Tobin: Help! Somebody help me!", "Eiran: Tobin! He's at the pumpkin field.")
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Save Tobin next to the pumpkin field"
+hint = ""
+target = &"tobin_soldier"
+count = 1
+dialogue = PackedStringArray("Tobin: Eiran! I thought that was the end of me.", "Tobin: Here, drink this. Your arm is bleeding.", "Tobin: Their captain has Aldric at the well. Everyone who ran to help him... they're gone.", "Eiran: Get out of here, Tobin. Go to Mira, by the forest.")
+heals = true
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Reach Chief Aldric at the well"
+hint = ""
+target = &"well"
+count = 1
+dialogue = PackedStringArray("Aldric: Eiran, no! Run!", "Varrek: One more. I was told this village had no fighters.", "Eiran: Let him go.", "Varrek: Your chief was asked to kneel to King Malgrave. He said no. This is what no looks like.", "Eiran: Then you'll answer to me.")
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Fight Captain Varrek"
+hint = ""
+target = &"captain"
+count = 1
+dialogue = PackedStringArray("Varrek: Is that all? You hunt rabbits, boy. Not men.", "Soldier: Shall I finish him, Captain?", "Varrek: No. He is too weak to be worth killing.", "Varrek: Let him wake up and see what is left.", "The fire grows louder. Then everything goes dark.")
+is_hopeless = true
+
+[resource]
+script = ExtResource("quest")
+title = "Prologue, part 2"
+part_title = "The attack"
+level = ExtResource("level")
+hour = 19.0
+wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet")])
+opening = PackedStringArray("The sun is already low when Eiran reaches the forest road. The smoke is black now.", "Eiran: Please, let me be wrong.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])
+ending_title = "END OF PART TWO"
+ending_text = "The prologue continues in part three: the morning after."

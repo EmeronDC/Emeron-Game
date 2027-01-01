@@ -7,6 +7,8 @@ extends Node2D
 @export var night: LookData
 ## The area the mist covers, in pixels.
 @export var area: Rect2 = Rect2(0, 0, 1440, 720)
+## Strength of every fire here. Lower it where many fires burn close together.
+@export_range(0.0, 1.5, 0.05) var fire_factor: float = 1.0
 
 ## What is on the screen now, between two looks while changing.
 var _now: Dictionary[String, Variant] = {}
@@ -40,7 +42,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var fires := get_tree().get_nodes_in_group(FireLight.GROUP)
 	for fire: FireLight in fires:
-		fire.strength = _now.fire_light
+		fire.strength = _now.fire_light * fire_factor
 	var hunter := get_tree().get_first_node_in_group(&"hunter") as Node2D
 	if hunter == null:
 		return

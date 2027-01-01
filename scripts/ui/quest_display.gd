@@ -16,6 +16,10 @@ signal _again
 @onready var _ending: Control = $Ending
 @onready var _ending_title: Label = $Ending/Title
 @onready var _ending_text: Label = $Ending/Text
+@onready var _part: Control = $Part
+@onready var _part_number: Label = $Part/Number
+@onready var _part_title: Label = $Part/Title
+@onready var _white: ColorRect = $White
 @onready var _quest_sound: AudioStreamPlayer = $QuestSound
 @onready var _reward_sound: AudioStreamPlayer = $RewardSound
 
@@ -27,6 +31,33 @@ func show_task(title: String, objective: String, hint: String = "") -> void:
 	_hint.visible = hint != ""
 	_task.show()
 	_quest_sound.play()
+
+
+func hide_task() -> void:
+	_task.hide()
+	marker.goal = null
+
+
+## The name of a part on black. Then the picture fades in. The game holds still.
+func show_part(quest: QuestData) -> void:
+	get_tree().paused = true
+	_part_number.text = quest.title
+	_part_title.text = quest.part_title
+	_part.modulate.a = 1.0
+	_part.show()
+	var fade := create_tween()
+	fade.tween_interval(2.0)
+	fade.tween_property(_part, "modulate:a", 0.0, 1.0)
+	await fade.finished
+	_part.hide()
+	get_tree().paused = false
+
+
+## A white flash, for a blow that ends the fight.
+func knock_out() -> void:
+	_white.modulate.a = 1.0
+	_white.show()
+	create_tween().tween_property(_white, "modulate:a", 0.0, 1.2)
 
 
 func show_objective(objective: String) -> void:

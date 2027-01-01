@@ -7,6 +7,9 @@ signal died
 
 @export var maximum: float = 100.0
 
+## Damage never brings it below this. Above 0, for a fight that the story decides.
+var lowest: float = 0.0
+
 var value: float
 
 
@@ -17,7 +20,7 @@ func _ready() -> void:
 func take_damage(amount: float) -> void:
 	if is_dead():
 		return
-	value = clampf(value - amount, 0.0, maximum)
+	value = clampf(value - amount, minf(lowest, value), maximum)
 	changed.emit(value, maximum)
 	if is_dead():
 		died.emit()

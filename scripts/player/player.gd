@@ -254,6 +254,14 @@ func _on_died() -> void:
 	died.emit()
 
 
+## Knocked out by the story. He lies on the ground, but he is not dead.
+func collapse() -> void:
+	attacker.cancel()
+	guard.lower()
+	state = State.DEAD
+	_sprite.rotation = PI / 2.0
+
+
 ## Stand up again with full health, for example at the last safe place.
 func revive(at: Vector2) -> void:
 	global_position = at

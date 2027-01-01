@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="enemy"]
 [ext_resource type="Resource" path="res://resources/enemies/soldier.tres" id="data"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/placeholder_soldier.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://art/characters/soldier.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_warning.wav" id="warning_sound"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
@@ -38,7 +38,7 @@ motion_mode = 1
 script = ExtResource("enemy")
 data = ExtResource("data")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="."]
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["moving_shadow"]]
 material = SubResource("flash_material")
 sprite_frames = ExtResource("frames")
 animation = &"idle_down"

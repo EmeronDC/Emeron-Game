@@ -1,20 +1,15 @@
-extends "res://tests/fight_test_base.gd"
+extends "res://tests/story_test_base.gd"
 ## Automatic check of the first part of the prologue. It plays the real game from start to
 ## finish with simulated keys: dress, choose weapons, meet the chief, hunt, lose once, win.
 ## Run it from the project folder with:
 ##   godot --headless --fixed-fps 60 --path . -s res://tests/prologue_test.gd
 
-const TILE := 16.0
 ## Places to walk past, in tiles.
 const TO_CHIEF: Array[Vector2] = [Vector2(13, 23.5), Vector2(17.5, 23.5), Vector2(18.2, 24.2)]
 const TO_FOREST: Array[Vector2] = [Vector2(20, 23), Vector2(33, 23), Vector2(50, 24), Vector2(60, 25)]
 const DEER_TRAIL: Array[Vector2] = [Vector2(61, 29), Vector2(62, 33), Vector2(67, 33), Vector2(73, 33),
 		Vector2(79, 33), Vector2(79.5, 27), Vector2(80, 22)]
 const TO_DEN: Array[Vector2] = [Vector2(64, 20), Vector2(68, 15), Vector2(73, 13)]
-
-var _log: QuestLog
-var _box: DialogueBox
-var _gear: GearScreen
 
 
 func _run() -> void:
@@ -31,23 +26,6 @@ func _run() -> void:
 	await _test_great_wolf()
 	await _test_play_again()
 	await _test_day_and_night()
-
-
-func _new_game() -> void:
-	current_scene.queue_free()
-	await process_frame
-	var main: Node = load("res://scenes/main/main.tscn").instantiate()
-	root.add_child(main)
-	current_scene = main
-	_find_parts()
-	await _wait(3)
-
-
-func _find_parts() -> void:
-	_player = current_scene.get_node("Player")
-	_log = current_scene.get_node("QuestLog")
-	_box = current_scene.get_node("DialogueBox")
-	_gear = current_scene.get_node("GearScreen")
 
 
 func _test_opening() -> void:
@@ -99,7 +77,7 @@ func _test_chest_and_clothes() -> void:
 	await _tap(KEY_G)
 	await _wait(3)
 	_check((_gear.get_node("Panel/Glossary") as Control).visible and _gear.visible, "G turns to the glossary")
-	_check(_kind_names() == ["???", "???", "???"], "nothing has been seen yet")
+	_check(_kind_names() == ["???", "???", "???", "???", "???"], "nothing has been seen yet")
 	await _tap(KEY_G)
 	await _wait(3)
 	_check(not _gear.visible and not paused, "G closes it")
@@ -264,15 +242,15 @@ func _test_great_wolf() -> void:
 	_check(_box.visible, "Eiran sees the smoke")
 	await _read_all()
 	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible and paused and _log.is_finished(),
-			"part one ends")
+	_check((current_scene.get_node("QuestDisplay/Part") as Control).visible and paused, "the name of part two appears")
+	await _until_part_begins()
+	_check(_level() == "Village Attack" and _box.visible and _player.belongings.items.size() == 5
+			and _player.health.maximum == 140.0, "part two follows, and he keeps his gear")
 
 
 func _test_play_again() -> void:
-	await _tap(KEY_R)
-	await _wait(5)
-	_find_parts()
-	_check(_box.visible and _player.belongings.items.is_empty() and _level() == "Home", "R starts the story again")
+	await _new_game()
+	_check(_box.visible and _player.belongings.items.is_empty() and _level() == "Home", "a new game starts with nothing")
 	await _read_all()
 
 
@@ -294,69 +272,12 @@ func _test_every_target_exists() -> void:
 		_check(ids.count(step.target) >= step.count, "the world has the quest's \"%s\"" % step.target)
 
 
-## Presses a button on a screen with the real mouse.
-func _click_button(button: Control) -> void:
-	await _wait(2)
-	_click(MOUSE_BUTTON_LEFT, root.canvas_transform.affine_inverse() * button.get_global_rect().get_center())
-	await _wait(3)
-
-
-## Holds the left button long enough for a strong shot.
-func _strong_shot(at: Enemy) -> void:
-	for i in 120:
-		if _player.state == Player.State.FREE and _player.stamina.value > 30.0:
-			break
-		await physics_frame
-	_mouse(at.global_position + Vector2(0, -6), true)
-	await _wait(20)
-	_mouse(at.global_position + Vector2(0, -6), false)
-	for i in 90:
-		await physics_frame
-		if _player.state == Player.State.FREE:
-			break
-	await _wait(10)
-
-
-func _mouse(place: Vector2, pressed: bool) -> void:
-	var on_screen := root.get_screen_transform() * (root.canvas_transform * place)
-	var motion := InputEventMouseMotion.new()
-	motion.position = on_screen
-	motion.global_position = on_screen
-	Input.parse_input_event(motion)
-	var event := InputEventMouseButton.new()
-	event.button_index = MOUSE_BUTTON_LEFT
-	event.position = on_screen
-	event.global_position = on_screen
-	event.pressed = pressed
-	Input.parse_input_event(event)
-	Input.flush_buffered_events()
-
-
-func _level() -> String:
-	return String((current_scene.get_node("Level") as Level).id).capitalize()
-
-
 func _kind_names() -> Array:
 	return _gear.get_node("Panel/Glossary/Kinds").get_children().map(func(row: Button) -> String: return row.text)
 
 
-func _monsters() -> Array[Enemy]:
-	var found: Array[Enemy] = []
-	for monster: Enemy in get_nodes_in_group(Glossary.MONSTERS):
-		if not monster.health.is_dead() and not monster.is_queued_for_deletion():
-			found.append(monster)
-	return found
-
-
 func _wolves() -> int:
 	return _monsters().filter(func(monster: Enemy) -> bool: return monster.data.display_name == "Grey wolf").size()
-
-
-func _monster_named(title: String) -> Enemy:
-	for monster in _monsters():
-		if monster.data.display_name == title:
-			return monster
-	return null
 
 
 ## The nearest living animal. Leftover deer do not count once the wolves are hunted.
@@ -368,50 +289,6 @@ func _nearest(within: float) -> Enemy:
 			within = distance
 			best = monster
 	return best
-
-
-func _read_all() -> void:
-	for i in 30:
-		if not _box.visible:
-			break
-		await _wait(12)
-		await _tap(KEY_F)
-	await _wait(3)
-
-
-## Walks with the real keys. Returns false if something blocks the way.
-func _walk(places: Array[Vector2]) -> bool:
-	for place in places:
-		var goal := place * TILE
-		var held: Array[Key] = []
-		for i in 1500:
-			var way := goal - _player.global_position
-			var wanted: Array[Key] = []
-			if absf(way.x) > 3.0:
-				wanted.append(KEY_D if way.x > 0.0 else KEY_A)
-			if absf(way.y) > 3.0:
-				wanted.append(KEY_S if way.y > 0.0 else KEY_W)
-			for key in held:
-				if key not in wanted:
-					_press(key, false)
-			for key in wanted:
-				if key not in held:
-					_press(key, true)
-			held = wanted
-			if wanted.is_empty():
-				break
-			await physics_frame
-		for key in held:
-			_press(key, false)
-		if not held.is_empty():
-			print("      stuck at tile %s on the way to %s" % [_player.global_position / TILE, place])
-			return false
-	await _wait(3)
-	return true
-
-
-func _monster() -> Enemy:
-	return _monsters()[0] if not _monsters().is_empty() else null
 
 
 ## The clock alone decides the look. A talk stops the clock, and a quest step can't change the time.
@@ -438,19 +315,3 @@ func _test_day_and_night() -> void:
 	clock.hour = 11.99
 	await _wait(120)
 	_check(_look() == "day" and _time_word() == "Afternoon", "morning and afternoon share the day look")
-
-
-func _time_word() -> String:
-	return (current_scene.get_node("Hud/Time") as Label).text
-
-
-func _look() -> String:
-	return (current_scene.get_node("Level/Atmosphere") as Atmosphere).look.resource_path.get_file().get_basename()
-
-
-func _objective() -> String:
-	return (current_scene.get_node("QuestDisplay/Task/Objective") as Label).text
-
-
-func _spawn_point() -> Vector2:
-	return (current_scene.get_node("Level/PlayerSpawn") as Node2D).global_position
