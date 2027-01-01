@@ -6,7 +6,7 @@ extends Node
 ## hits are blocked for as long as the guard stays up.
 
 ## Seconds after raising the guard in which a hit is parried.
-@export var parry_window: float = 0.2
+@export var parry_window: float = 0.3
 ## Raising the guard again sooner than this only blocks. It stops lucky button mashing.
 @export var parry_cooldown: float = 0.45
 
