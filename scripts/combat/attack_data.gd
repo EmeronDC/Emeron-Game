@@ -1,0 +1,41 @@
+class_name AttackData
+extends Resource
+## The numbers that describe one attack. Edit them in the files under resources/.
+
+@export_group("Effect")
+@export var damage: float = 10.0
+@export var stamina_cost: float = 0.0
+## How hard the target is pushed back, in pixels per second.
+@export var knockback: float = 80.0
+## How long the target is interrupted, in seconds. 0 means it keeps doing what it was doing.
+@export var flinch_time: float = 0.0
+## Both fighters freeze for this long when the attack lands. It makes a hit feel solid.
+@export var hit_stop: float = 0.05
+
+@export_group("Timing in seconds")
+## Preparing the attack. For an enemy this is the warning the player can react to.
+@export var windup: float = 0.1
+## The time during which the blade can hit.
+@export var active: float = 0.1
+## The pause afterwards, when the attacker is open.
+@export var recovery: float = 0.2
+
+@export_group("Shape and movement")
+## How far the blade reaches, in pixels. One tile is 16 pixels.
+@export var reach: float = 28.0
+## How wide the swing is. Keep it at 180 or below.
+@export_range(10.0, 180.0, 5.0) var arc_degrees: float = 110.0
+## Walking speed while attacking. 1 is normal speed, 0 stands still.
+@export_range(0.0, 1.0, 0.05) var move_factor: float = 0.3
+## Forward speed while the blade is active, in pixels per second.
+@export var lunge_speed: float = 0.0
+
+@export_group("When an enemy uses it")
+## The enemy picks this attack when the player is between these distances, in pixels.
+@export var min_distance: float = 0.0
+@export var max_distance: float = 26.0
+
+
+## How far the attacker slides forward during the attack.
+func lunge_distance() -> float:
+	return lunge_speed * active

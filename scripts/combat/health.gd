@@ -1,0 +1,27 @@
+class_name Health
+extends Node
+## Hit points for anything that can be hurt.
+
+signal changed(value: float, maximum: float)
+signal died
+
+@export var maximum: float = 100.0
+
+var value: float
+
+
+func _ready() -> void:
+	value = maximum
+
+
+func take_damage(amount: float) -> void:
+	if is_dead():
+		return
+	value = clampf(value - amount, 0.0, maximum)
+	changed.emit(value, maximum)
+	if is_dead():
+		died.emit()
+
+
+func is_dead() -> bool:
+	return value <= 0.0

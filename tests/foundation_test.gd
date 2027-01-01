@@ -22,6 +22,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var main: Node = load("res://scenes/main/main.tscn").instantiate()
 	root.add_child(main)
+	main.get_node("Enemy").queue_free() # These checks are about walking only.
 	await physics_frame
 	_player = main.get_node("Player")
 	_camera = _player.get_node("Camera")
