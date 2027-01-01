@@ -33,6 +33,11 @@ func _physics_process(delta: float) -> void:
 		changed.emit(value, maximum)
 
 
+func restore() -> void:
+	value = maximum
+	changed.emit(value, maximum)
+
+
 ## Takes up to this amount. Returns false once nothing is left.
 func drain(amount: float) -> bool:
 	value = maxf(value - amount, 0.0)

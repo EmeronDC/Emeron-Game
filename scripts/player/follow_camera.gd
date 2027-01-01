@@ -39,6 +39,13 @@ func shake(strength: float) -> void:
 	_shake = maxf(_shake, strength)
 
 
+## Shake whenever this fighter lands a hit or is blocked. A stronger hit shakes more.
+func shake_with(fighter: WeaponAttack) -> void:
+	fighter.hit_landed.connect(func(attack: AttackData) -> void: shake(attack.hit_stop * 25.0))
+	fighter.defended.connect(func(result: Hurtbox.Result, _guard: Guard) -> void:
+		shake(3.0 if result == Hurtbox.Result.PARRIED else 1.0))
+
+
 func _update_shake(delta: float) -> void:
 	_shake = move_toward(_shake, 0.0, 14.0 * delta)
 	offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()

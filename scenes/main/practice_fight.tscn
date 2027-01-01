@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/practice_fight.gd" id="1_practice"]
+[ext_resource type="PackedScene" path="res://scenes/world/test_map.tscn" id="2_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldier.tscn" id="4_soldier"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+
+[node name="PracticeFight" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_practice")
+
+[node name="Level" parent="." instance=ExtResource("2_level")]
+
+[node name="Enemy" parent="." instance=ExtResource("4_soldier")]
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+
+[node name="Hud" parent="." instance=ExtResource("5_hud")]

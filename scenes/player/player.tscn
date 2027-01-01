@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://scripts/player/combat_input.gd" id="combat_input"]
 [ext_resource type="Resource" path="res://resources/weapons/sword.tres" id="sword"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_dodge.wav" id="dodge_sound"]
+[ext_resource type="Script" path="res://scripts/inventory/belongings.gd" id="belongings"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75vfm"]
 size = Vector2(10, 6)
@@ -129,3 +130,6 @@ volume_db = -6.0
 
 [node name="Guard" type="Node" parent="."]
 script = ExtResource("guard")
+
+[node name="Belongings" type="Node" parent="."]
+script = ExtResource("belongings")

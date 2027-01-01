@@ -1,7 +1,8 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it is a combat prototype with sword and bow: a hunter against one of the king's soldiers on a small test map.
+Right now it holds the first short quest: the hunter comes home to a village burned by the king's army,
+hunts a great wolf for the last survivor and earns a reward.
 All art is temporary placeholder art.
 
 ## Run the game
@@ -18,40 +19,51 @@ All art is temporary placeholder art.
 | Dodge | Space | B |
 | Block (hold) or parry (tap just in time) | E, or L | LB |
 | Switch between sword and bow | Q or mouse wheel | RB |
-| Fight again, after the fight | R or Enter | Start |
+| Talk, examine, next line | F (a click or Space also shows the next line) | A |
+| Try again after dying, or play again at the end | R or Enter | Start |
 
 Mouse clicks strike towards the pointer. J, K and the gamepad strike the way you are walking.
 
-**How to fight:** a red area on the ground shows where the soldier will strike, and he strikes
-when it has filled up. Step or dodge out of it, then hit him while he recovers. A heavy attack
-interrupts him, a light one does not. Attacks, dodges
+**The quest:** your task is in the top right corner, and a yellow arrow points to it. Dying costs no
+progress: you wake up in the village and the wolf has healed.
+
+**How to fight:** a red area on the ground shows where the enemy will strike, and the
+blow lands when it has filled up. Step or dodge out of it, then strike back during the pause. A heavy
+attack interrupts an enemy, a light one does not. Attacks, dodges
 and guarding use the green stamina bar.
 
 **Block and parry (sword only):** holding E blocks most of the damage but drains stamina. Pressing
-E just before the blow lands parries it: no damage, and the soldier turns yellow and is open for a
-moment. Blocks, parries and hits fill the yellow bar over his head. When it is full he is stunned
-and takes more damage.
+E just before the blow lands parries it: no damage, and the enemy turns yellow and is open for a
+moment. Blocks, parries and hits fill the yellow bar over its head. When it is full the enemy is
+stunned and takes more damage.
+
+**Practice fight:** to fight only the soldier, open `scenes/main/practice_fight.tscn` in Godot and press **F6**.
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
-| `scenes/main/` | The scene that opens first. It joins the map and the player. |
+| `scenes/main/` | The scene that opens first. It joins the village, the hunter and the quest. Also the practice fight. |
 | `scenes/world/` | Maps. |
 | `scenes/player/` | The hunter: body, picture, collision and camera. |
 | `scenes/enemies/` | Enemies. |
-| `scenes/ui/` | The bars and messages on the screen. |
+| `scenes/ui/` | The bars, the task, the talk box and messages. |
 | `scripts/` | The code, in matching folders. `scripts/combat/` is shared by the hunter and enemies. |
-| `resources/` | The numbers for weapons and enemies: damage, speed, reach, costs. |
+| `resources/` | The numbers for weapons and enemies, the quest's text and steps, and items. |
 | `art/`, `audio/` | Pictures, tiles and sounds. |
-| `tests/` | Automatic checks of walking and of the fight. |
+| `tests/` | Automatic checks of walking, fighting and the whole quest. |
 | `docs/` | The development log. |
 
 To change the feel, open `scenes/player/player.tscn`. Click **Player** to change
 **Move Speed**, or **Camera** to change **Follow Speed**.
 
-To change the fight, double-click `resources/weapons/sword.tres`, `bow.tres` or
-`resources/enemies/soldier.tres`. Inside `player.tscn`, dodge settings are on **Player**, and
+To change what people say, the tasks or the reward, double-click
+`resources/quests/the_great_wolf.tres`. Write each line as `Name: text`.
+
+To replace the art, save a new picture over a file in `art/` with the same size and layout.
+
+To change the fight, double-click `resources/weapons/sword.tres`, `bow.tres`,
+`resources/enemies/wolf.tres` or `soldier.tres`. Inside `player.tscn`, dodge settings are on **Player**, and
 blocking and stamina settings are on the **Guard** and **Stamina** nodes.
 
 ## Run the automatic checks
@@ -60,4 +72,5 @@ blocking and stamina settings are on the **Guard** and **Stamina** nodes.
 godot --headless --fixed-fps 60 --path . -s res://tests/foundation_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/combat_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/defence_and_bow_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/quest_test.gd
 ```

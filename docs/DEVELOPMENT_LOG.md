@@ -1,5 +1,40 @@
 # Development Log
 
+## Milestone 4: The first quest, "The Great Wolf" (2027-01-01)
+
+**Built:** a burned village, a forest and a wolf's den; one quest from start to finish (talk to the
+survivor, find the tracks, kill the great wolf, return); the wolf as a second enemy with a bite and a
+long pounce; talk box, task display and arrow; a reward of 30 coins and an amulet (+20 health).
+
+**How it fits together**
+- `resources/quests/the_great_wolf.tres` holds the whole quest as data: texts, steps and reward.
+  Each step names a `target`.
+- In `scenes/world/village.tscn`, an `Interactable` (person or thing) or `MonsterSpawn` has the same
+  name as its `id`. That is how a step finds its place.
+- `QuestLog` remembers the step, `Interaction` notices the talk key, `DialogueBox` shows the talk and
+  `QuestDisplay` shows the task. `main.gd` connects them.
+- `Belongings` on the hunter holds coins and items.
+- The soldier fight moved to `scenes/main/practice_fight.tscn`. Its rules did not change.
+
+**Tested** in Godot 4.8 stable on Linux: `tests/quest_test.gd` (new) plays the quest with simulated
+keys, including a death, a win and the reward. The three older checks also pass.
+
+**Not tested:** a real gamepad, the new sounds by ear, and this version on a real Windows PC.
+
+**Problems found and fixed**
+- The wolf first attacked so often that dodging left no time to strike back, while hammering one
+  attack won. It now pauses longer, but has more health and bites harder.
+
+**Temporary guesses, not final design**
+- The story texts, the unnamed survivor, and the great wolf as the first monster.
+- F (gamepad A) to talk. The game holds still during a talk.
+- All wolf numbers, the reward, and that the amulet works without being put on.
+- Dying sends the hunter back to the village without losing progress.
+- All new art and sounds are placeholders.
+
+**Not in this milestone:** saving, experience, shops, an inventory screen, choices in talks, and more
+quests. Coins can't be spent yet.
+
 ## Milestone 3: Bow, block, parry, stagger and stun (2027-01-01)
 
 **Built:** a bow with a quick and a strong shot, switching between sword and bow, blocking,
@@ -21,9 +56,9 @@ parrying, and a stagger bar that leads to a stun.
   It now checks the exact direction. The game itself was fine.
 
 **Temporary guesses, not final design**
-- Keys: E or L to block and parry, Q or the mouse wheel to switch weapons.
+- The keys and the parry timing were approved after playing on 2027-01-01.
 - Blocking works from every side. Blocking removes 80 percent of the damage, as the design asks.
-- All numbers for the bow, guarding, stagger and stun. Arrows are unlimited, as the design asks.
+- All other numbers for the bow, guarding, stagger and stun. Arrows are unlimited, as the design asks.
 - A heavy attack still interrupts the soldier, besides filling the stagger bar.
 - Water stops arrows, because it counts as solid ground.
 
@@ -84,7 +119,7 @@ sliding along walls, camera stays on the map, no camera jitter.
   rounds the camera and player separately and makes the player shake.
 
 **Temporary guesses, not final design**
-- Controls: WASD, arrow keys, gamepad stick and D-pad.
+- Controls: WASD, arrow keys, gamepad stick and D-pad (approved on 2027-01-01).
 - Walking speed: 90 pixels per second (approved after playing on 2027-01-01, as was the camera). At 60 frames per second this alternates between
   1 and 2 pixels per frame, which is normal for pixel art. 60 or 120 would be perfectly regular.
 - Hunter picture: 16 x 24 pixels, four drawings; diagonals use the side view.

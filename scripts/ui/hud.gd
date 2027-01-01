@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var _weapon: Label = $Weapon
 @onready var _result: Control = $Result
 @onready var _title: Label = $Result/Title
+@onready var _hint: Label = $Result/Again
 
 
 func watch(player: Player) -> void:
@@ -22,7 +23,12 @@ func _show_weapon(weapon: WeaponData) -> void:
 	_weapon.text = weapon.display_name
 
 
-func show_result(text: String, color: Color) -> void:
+func show_result(text: String, color: Color, hint: String = "Press R to fight again") -> void:
+	_hint.text = hint
 	_title.text = text
 	_title.add_theme_color_override("font_color", color)
 	_result.show()
+
+
+func hide_result() -> void:
+	_result.hide()
