@@ -11,9 +11,12 @@ const GROUP := &"interactable"
 ## Said when no quest step is about it right now. Leave empty to offer nothing then.
 ## Write each line as "Name: text".
 @export_multiline var lines: PackedStringArray = []
-## Said instead once the quest is finished. Leave empty to keep the lines above.
-@export_multiline var lines_after_quest: PackedStringArray = []
 
 
 func _ready() -> void:
 	add_to_group(GROUP)
+
+
+## Whether there is anything to do here when no quest step is about it.
+func offers_something() -> bool:
+	return not lines.is_empty()

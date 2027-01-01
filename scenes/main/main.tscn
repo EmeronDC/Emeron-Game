@@ -1,14 +1,21 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/systems/main.gd" id="main"]
-[ext_resource type="Resource" path="res://resources/quests/the_great_wolf.tres" id="quest"]
-[ext_resource type="PackedScene" path="res://scenes/world/village.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/quests/a_hunters_morning.tres" id="quest"]
+[ext_resource type="PackedScene" path="res://scenes/world/home.tscn" id="level"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/quest_display.tscn" id="display"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="dialogue"]
+[ext_resource type="PackedScene" path="res://scenes/ui/gear_screen.tscn" id="gear"]
+[ext_resource type="PackedScene" path="res://scenes/ui/weapon_choice.tscn" id="weapons"]
 [ext_resource type="Script" path="res://scripts/systems/interaction.gd" id="interaction"]
 [ext_resource type="Script" path="res://scripts/quests/quest_log.gd" id="log"]
+[ext_resource type="Script" path="res://scripts/progression/glossary.gd" id="glossary"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="kind"]
+[ext_resource type="Resource" path="res://resources/enemies/deer.tres" id="deer"]
+[ext_resource type="Resource" path="res://resources/enemies/grey_wolf.tres" id="grey_wolf"]
+[ext_resource type="Resource" path="res://resources/enemies/wolf.tres" id="wolf"]
 [ext_resource type="Script" path="res://scripts/systems/fullscreen_key.gd" id="fullscreen"]
 [ext_resource type="Script" path="res://scripts/world/day_clock.gd" id="clock"]
 
@@ -16,8 +23,7 @@
 y_sort_enabled = true
 script = ExtResource("main")
 quest = ExtResource("quest")
-
-[node name="Level" parent="." instance=ExtResource("level")]
+first_level = ExtResource("level")
 
 [node name="Player" parent="." instance=ExtResource("player")]
 
@@ -27,14 +33,23 @@ quest = ExtResource("quest")
 
 [node name="DialogueBox" parent="." instance=ExtResource("dialogue")]
 
+[node name="GearScreen" parent="." instance=ExtResource("gear")]
+
+[node name="WeaponChoice" parent="." instance=ExtResource("weapons")]
+
 [node name="Interaction" type="Node" parent="."]
 script = ExtResource("interaction")
 
 [node name="QuestLog" type="Node" parent="."]
 script = ExtResource("log")
 
+[node name="Glossary" type="Node" parent="."]
+script = ExtResource("glossary")
+kinds = Array[ExtResource("kind")]([ExtResource("deer"), ExtResource("grey_wolf"), ExtResource("wolf")])
+
 [node name="FullscreenKey" type="Node" parent="."]
 script = ExtResource("fullscreen")
 
 [node name="DayClock" type="Node" parent="."]
 script = ExtResource("clock")
+hour = 7.0

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/grey_wolf.png" id="picture"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(0, 48, 32, 24)
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("1")
+damage = 12.0
+knockback = 80.0
+flinch_time = 0.15
+hit_stop = 0.06
+windup = 0.5
+active = 0.1
+recovery = 0.7
+reach = 28.0
+arc_degrees = 90.0
+min_distance = 0.0
+max_distance = 26.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Grey wolf"
+description = "Thin and hungry. It hunts near the forest road."
+advice = "It only bites. Parry or step back, then strike while it recovers."
+portrait = SubResource("portrait")
+max_health = 60.0
+move_speed = 72.0
+sight_distance = 110.0
+lose_distance = 220.0
+attack_pause = 0.8
+stagger_limit = 55.0
+stun_time = 2.2
+attacks = Array[ExtResource("1")]([SubResource("bite")])

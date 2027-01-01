@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/wolf.png" id="picture"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(0, 48, 32, 24)
 
 [sub_resource type="Resource" id="bite"]
 script = ExtResource("1")
@@ -35,6 +40,9 @@ max_distance = 92.0
 [resource]
 script = ExtResource("2")
 display_name = "Great wolf"
+description = "The leader of a pack, twice as strong as the others. It bites up close and leaps from far away."
+advice = "Step sideways when it lowers its head to leap. It needs a moment to recover afterwards."
+portrait = SubResource("portrait")
 max_health = 145.0
 move_speed = 80.0
 sight_distance = 120.0

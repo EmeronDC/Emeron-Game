@@ -29,9 +29,10 @@ func restore() -> void:
 	changed.emit(value, maximum)
 
 
-func raise_maximum(amount: float) -> void:
-	maximum += amount
-	value += amount
+## Keeps the same share of health, so that changing clothes never heals or hurts.
+func set_maximum(amount: float) -> void:
+	value = value / maximum * amount
+	maximum = amount
 	changed.emit(value, maximum)
 
 

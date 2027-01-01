@@ -7,6 +7,7 @@
 
 [node name="QuestDisplay" type="CanvasLayer"]
 layer = 4
+process_mode = 3
 script = ExtResource("display")
 
 [node name="Marker" type="Control" parent="."]
@@ -17,17 +18,18 @@ offset_bottom = 270.0
 mouse_filter = 2
 script = ExtResource("marker")
 
-[node name="Task" type="Control" parent="."]
+[node name="Task" type="VBoxContainer" parent="."]
 visible = false
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="Title" type="Label" parent="Task"]
+layout_mode = 0
 offset_left = 250.0
 offset_top = 5.0
 offset_right = 472.0
-offset_bottom = 21.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_constants/separation = -3
+
+[node name="Title" type="Label" parent="Task"]
+layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.949, 0.816, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
@@ -37,15 +39,25 @@ text = ""
 horizontal_alignment = 2
 
 [node name="Objective" type="Label" parent="Task"]
-offset_left = 250.0
-offset_top = 18.0
-offset_right = 472.0
-offset_bottom = 50.0
+layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
+theme_override_constants/line_spacing = -2
+text = ""
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Task"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.74, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 9
+theme_override_constants/line_spacing = -2
 text = ""
 horizontal_alignment = 2
 autowrap_mode = 2
@@ -66,7 +78,7 @@ horizontal_alignment = 1
 
 [node name="Owned" type="Label" parent="."]
 offset_left = 8.0
-offset_top = 39.0
+offset_top = 52.0
 offset_right = 200.0
 offset_bottom = 80.0
 mouse_filter = 2
@@ -76,38 +88,79 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
 text = ""
 
-[node name="Reward" type="Control" parent="."]
+[node name="Received" type="Label" parent="."]
 visible = false
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="Heading" type="Label" parent="Reward"]
-offset_left = 0.0
+offset_left = 40.0
 offset_top = 62.0
-offset_right = 480.0
+offset_right = 440.0
 offset_bottom = 90.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.949, 0.816, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 22
-text = "QUEST COMPLETE"
+theme_override_font_sizes/font_size = 11
+theme_override_constants/line_spacing = -2
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Ending" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+
+[node name="Dark" type="ColorRect" parent="Ending"]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 900.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.05, 0.93)
+
+[node name="Title" type="Label" parent="Ending"]
+offset_left = 0.0
+offset_top = 84.0
+offset_right = 480.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.816, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = ""
 horizontal_alignment = 1
 
-[node name="Text" type="Label" parent="Reward"]
-offset_left = 60.0
-offset_top = 92.0
-offset_right = 420.0
-offset_bottom = 140.0
+[node name="Text" type="Label" parent="Ending"]
+offset_left = 70.0
+offset_top = 122.0
+offset_right = 410.0
+offset_bottom = 180.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 12
+theme_override_constants/line_spacing = -2
 text = ""
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="Again" type="Label" parent="Ending"]
+offset_left = 0.0
+offset_top = 206.0
+offset_right = 480.0
+offset_bottom = 222.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.74, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Press R to play again"
+horizontal_alignment = 1
 
 [node name="QuestSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("quest_sound")

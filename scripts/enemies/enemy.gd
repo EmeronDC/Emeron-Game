@@ -36,6 +36,7 @@ var _sidestep_side: float = 1.0
 
 
 func _ready() -> void:
+	add_to_group(Glossary.MONSTERS)
 	health.maximum = data.max_health
 	health.value = data.max_health
 	health.changed.connect(_bar.show_value)

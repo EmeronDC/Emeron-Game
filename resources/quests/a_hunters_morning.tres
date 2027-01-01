@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Open the chest at the foot of your bed"
+hint = "Walk with W, A, S and D. Press F to use what is next to you."
+target = &"chest"
+count = 1
+prompt = "Open"
+dialogue = PackedStringArray("Eiran: My hunting clothes, right where I left them.")
+gives = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots")])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Put on your hunting clothes"
+hint = "Press I to open your gear. Click each piece to put it on."
+target = &"wear_gear"
+count = 1
+prompt = ""
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Take your weapons from the wall"
+hint = ""
+target = &"rack"
+count = 1
+prompt = "Choose weapons"
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Go outside"
+hint = "The arrow shows the way."
+target = &"village"
+count = 1
+prompt = ""
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Talk to Chief Aldric by the well"
+hint = ""
+target = &"chief"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Aldric: There you are, Eiran. Did you sleep well?", "Eiran: Too well. What do you need, chief?", "Aldric: Winter is close and the stores are low. Bring us three deer from the eastern forest.", "Aldric: And take care out there. Two grey wolves have been seen near the forest road. I want them gone before someone gets hurt.", "Eiran: Consider it done.", "Aldric: You are the best hunter we have. Your parents would be proud.")
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Hunt deer in the forest"
+hint = "Deer run when you come close. Press Q for your bow, then hold left click for a strong shot."
+target = &"deer"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Eiran: That is enough meat for weeks. Now the wolves.")
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Hunt the grey wolves by the road"
+hint = "Press Q for your sword. Right click just before a bite lands to parry it. Space dodges."
+target = &"grey_wolf"
+count = 2
+prompt = ""
+dialogue = PackedStringArray("Eiran: That's both of them. But these tracks are far too big for a grey wolf.", "Eiran: They lead up to the old den. I will make an amulet from this tooth, for luck.")
+gives = Array[ExtResource("item")]([ExtResource("wolf_tooth_amulet")])
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Kill the great wolf at its den"
+hint = "Press I to put on the amulet. Step sideways when the wolf lowers its head to leap."
+target = &"great_wolf"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Eiran: It's over. The road is safe.", "Eiran: Wait. Is that smoke? That is far too much for a cooking fire.", "Eiran: It's coming from the village!")
+
+[resource]
+script = ExtResource("quest")
+title = "A Hunter's Morning"
+opening = PackedStringArray("Morning. Sunlight falls through the windows of your small house.", "Eiran: I slept late. Chief Aldric wanted to see me today.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8")])
+ending_title = "END OF PART ONE"
+ending_text = "The prologue continues in part two: the attack."
