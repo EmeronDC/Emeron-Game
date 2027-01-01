@@ -1,8 +1,8 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the first two parts of the prologue: the hunter Eiran hunts deer and wolves on a normal
-morning, and then runs back to his village while the king's soldiers burn it. The start menu lets you begin with either part.
+Right now it holds the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
+while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any of the three parts.
 The pictures are original and drawn by the two scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
 
@@ -51,7 +51,7 @@ stunned and takes more damage.
 | Folder | What it holds |
 | --- | --- |
 | `scenes/main/` | The scene that opens first. It joins the maps, the hunter and the quest. Also the practice fight. |
-| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, and the burned village for later. |
+| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, and the first version of the burned village. |
 | `scenes/player/` | The hunter: body, picture, collision and camera. |
 | `scenes/enemies/` | Enemies. |
 | `scenes/ui/` | The bars, the task, the talk box and messages. |
@@ -62,14 +62,14 @@ stunned and takes more damage.
 | `resources/looks/` | The two looks: day and night. Light, shadows, mist, blur and glow. |
 | `art/`, `audio/` | Pictures, tiles and sounds. |
 | `tools/art/` | The scripts that draw the pictures. The game does not need them to run. |
-| `tests/` | Automatic checks of walking, fighting and both parts of the prologue. |
+| `tests/` | Automatic checks of walking, fighting and all three parts of the prologue. |
 | `docs/` | The development log. |
 
 To change the feel, open `scenes/player/player.tscn`. Click **Player** to change
 **Move Speed**, or **Camera** to change **Follow Speed**.
 
 To change what people say, the tasks or the reward, double-click
-`resources/quests/a_hunters_morning.tres` (part 1) or `the_attack.tres` (part 2). Write each line as `Name: text`. What villagers say when the
+`resources/quests/a_hunters_morning.tres` (part 1) `the_attack.tres` (part 2) or `the_morning_after.tres` (part 3). Write each line as `Name: text`. What villagers say when the
 quest does not need them is in `scenes/world/village.tscn`. Items are in `resources/items/`.
 
 To replace the art, save a new picture over a file in `art/` with the same size and layout. The `_n.png`
@@ -93,6 +93,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/combat_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/defence_and_bow_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/prologue_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/attack_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/morning_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd
 ```

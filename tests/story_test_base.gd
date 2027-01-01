@@ -155,3 +155,25 @@ func _objective() -> String:
 
 func _spawn_point() -> Vector2:
 	return (current_scene.get_node("Level/PlayerSpawn") as Node2D).global_position
+
+
+## The nearest soldier who is still standing.
+func _next_soldier() -> Enemy:
+	var best: Enemy = null
+	for monster in _monsters():
+		if monster.data.display_name != "Captain Varrek" and (best == null or _distance(monster) < _distance(best)):
+			best = monster
+	return best
+
+
+func _distance(monster: Enemy) -> float:
+	return monster.global_position.distance_to(_player.global_position)
+
+
+## Walks along the road until the soldier has seen him.
+func _approach() -> void:
+	for i in 40:
+		if _distance(_enemy) < 100.0:
+			break
+		var way := _enemy.global_position - _player.global_position
+		await _walk([(_player.global_position + way.limit_length(40.0)) / TILE])

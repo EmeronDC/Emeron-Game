@@ -12,12 +12,14 @@ extends Resource
 @export var count: int = 1
 ## The word next to the key when the hunter is close, for example "Talk".
 @export var prompt: String = "Talk"
-## Said when the step is completed. Write each line as "Name: text".
+## When empty, the person or thing says its own lines. Said when the step is completed. Write each line as "Name: text".
 @export_multiline var dialogue: PackedStringArray = []
 ## What the hunter receives when the step is completed.
 @export var gives: Array[ItemData] = []
 ## The hunter is at full health again when the step is completed.
 @export var heals: bool = false
+## The screen goes black and this many hours pass when the step is completed.
+@export_range(0.0, 12.0, 0.25) var hours_pass: float = 0.0
 ## A fight that the hunter can't win. It ends when he is almost dead, or when his enemy has
 ## had enough. Then he is knocked out.
 @export var is_hopeless: bool = false

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/gear_icons.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2")
+region = Rect2(140, 0, 20, 20)
+
+[resource]
+script = ExtResource("1")
+display_name = "Aldric's ring"
+description = "The chiefs of the village have worn it for two hundred years."
+slot = 4
+icon = SubResource("icon")
+health_bonus = 10.0
+stamina_bonus = 10.0

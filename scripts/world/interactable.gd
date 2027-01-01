@@ -12,11 +12,34 @@ const GROUP := &"interactable"
 ## Write each line as "Name: text".
 @export_multiline var lines: PackedStringArray = []
 
+@export_group("Once the quest is done with it")
+## These appear. They are hidden until then.
+@export var shows: Array[NodePath] = []
+## These disappear.
+@export var hides: Array[NodePath] = []
+
 
 func _ready() -> void:
 	add_to_group(GROUP)
+	for path in shows:
+		_set_there(get_node(path), false)
 
 
 ## Whether there is anything to do here when no quest step is about it.
 func offers_something() -> bool:
 	return not lines.is_empty()
+
+
+## Call when a quest step about it is completed.
+func change_surroundings() -> void:
+	for path in shows:
+		_set_there(get_node(path), true)
+	for path in hides:
+		_set_there(get_node(path), false)
+
+
+## Something that is not there can't be seen, used or walked into.
+func _set_there(thing: Node2D, there: bool) -> void:
+	thing.visible = there
+	# Switching a body off also takes it out of the physics.
+	thing.process_mode = Node.PROCESS_MODE_INHERIT if there else Node.PROCESS_MODE_DISABLED

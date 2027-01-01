@@ -53,6 +53,27 @@ func show_part(quest: QuestData) -> void:
 	get_tree().paused = false
 
 
+## Black, while time passes. The game holds still until fade_in().
+func fade_out() -> void:
+	get_tree().paused = true
+	_part_number.text = ""
+	_part_title.text = ""
+	_part.modulate.a = 0.0
+	_part.show()
+	var fade := create_tween()
+	fade.tween_property(_part, "modulate:a", 1.0, 0.8)
+	fade.tween_interval(0.6)
+	await fade.finished
+
+
+func fade_in() -> void:
+	var fade := create_tween()
+	fade.tween_property(_part, "modulate:a", 0.0, 0.8)
+	await fade.finished
+	_part.hide()
+	get_tree().paused = false
+
+
 ## A white flash, for a blow that ends the fight.
 func knock_out() -> void:
 	_white.modulate.a = 1.0

@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/systems/main.gd" id="main"]
 [ext_resource type="Resource" path="res://resources/quests/a_hunters_morning.tres" id="quest"]
 [ext_resource type="Resource" path="res://resources/quests/the_attack.tres" id="quest2"]
+[ext_resource type="Resource" path="res://resources/quests/the_morning_after.tres" id="quest3"]
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest_data"]
 [ext_resource type="PackedScene" path="res://scenes/world/village.tscn" id="village"]
 [ext_resource type="PackedScene" path="res://scenes/ui/start_menu.tscn" id="menu"]
@@ -27,7 +28,7 @@
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("main")
-parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2")])
+parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2"), ExtResource("quest3")])
 menu_level = ExtResource("village")
 
 [node name="Player" parent="." instance=ExtResource("player")]

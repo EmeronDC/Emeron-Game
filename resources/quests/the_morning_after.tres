@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/village_morning.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/aldrics_ring.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Search the village for survivors"
+hint = "Go to each place and press F."
+target = &"search"
+count = 3
+prompt = "Look closer"
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Find out who is coughing near the church"
+hint = ""
+target = &"chief"
+count = 1
+prompt = "Kneel down"
+dialogue = PackedStringArray("Eiran: Aldric! Don't move. I'll get you out of here.", "Aldric: No, boy. Sit with me. There isn't much time.", "Eiran: Why? Why would anyone do this?", "Aldric: King Malgrave wants every village under his crown. His men came last month and told me to yield.", "Aldric: I said that we belong to no king. So he wiped us out, to show the others what it costs.", "Eiran: You should have told us.", "Aldric: I know. I thought he was only a man with a loud voice. Forgive me.", "Aldric: Take my ring. As long as someone wears it, this village is not gone.", "Eiran: Aldric? ... Aldric!")
+gives = Array[ExtResource("item")]([ExtResource("ring")])
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Stop the soldiers who came back"
+hint = "Press I to put on the ring. Your bow can hit them from far away."
+target = &"looters"
+count = 2
+prompt = ""
+dialogue = PackedStringArray("Eiran: They came back to rob the dead.", "Eiran: No more. Now I will take care of our own.")
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Bury the dead at the graveyard"
+hint = ""
+target = &"graveyard"
+count = 1
+prompt = "Bury the dead"
+dialogue = PackedStringArray("Eiran: Borin. Edda. Aldric. All of you. Rest now.")
+hours_pass = 4.0
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Say goodbye"
+hint = ""
+target = &"vow"
+count = 1
+prompt = "Kneel at the graves"
+dialogue = PackedStringArray("Eiran: I hunted wolves, and I thought that was enough to keep you safe.", "Eiran: The captain said that I am too weak to be worth killing. He will be sorry he let me live.", "Eiran: Varrek. Malgrave. Every one of them. I swear it on these graves.")
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Leave the village by the forest road"
+hint = ""
+target = &"forest_road"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Mira: Eiran! You're alive!", "Tobin: We hid in the forest all night, like you said. We saw them leave.", "Mira: They went north, to Greyford. That village gave in to the king last year.", "Eiran: Then someone there knows where I can find Varrek.", "Mira: Eiran, there are hundreds of them. You are one man.", "Eiran: I'm a hunter. I only need to find the trail.")
+
+[resource]
+script = ExtResource("quest")
+title = "Prologue, part 3"
+part_title = "The morning after"
+level = ExtResource("level")
+hour = 6.5
+starts_lying = true
+wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet")])
+opening = PackedStringArray("Cold ash falls like snow. It is quiet.", "Eiran: My head... I'm alive. Why am I alive?", "Eiran: Aldric? Tobin? Is anyone there?")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])
+ending_title = "END OF THE PROLOGUE"
+ending_text = "Eiran's journey begins in chapter 1."
