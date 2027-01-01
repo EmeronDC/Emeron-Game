@@ -187,31 +187,7 @@ func _test_losing_and_restart() -> void:
 ## Plays like a careful person: dodge the warning sideways, then strike back.
 func _test_winning() -> void:
 	await _new_fight(Vector2(110, 0), false)
-	var frames := 0
-	while not _enemy.health.is_dead() and not _player.health.is_dead() and frames < 3600:
-		frames += 1
-		await physics_frame
-		if _player.state != Player.State.FREE:
-			continue
-		var to_enemy := _enemy.global_position - _player.global_position
-		var attacker := _enemy.attacker
-		if attacker.phase == WeaponAttack.Phase.WINDUP:
-			if attacker.progress() > 0.8:
-				# Sideways means across the line of the attack.
-				var side := KEY_W if absf(to_enemy.x) > absf(to_enemy.y) else KEY_D
-				_press(side, true)
-				await _tap(KEY_SPACE)
-				_press(side, false)
-		elif to_enemy.length() < 34.0 and _player.stamina.value > 40.0:
-			_click(MOUSE_BUTTON_LEFT, _enemy.global_position + Vector2(0, -9))
-			await _wait(2)
-		elif to_enemy.length() >= 34.0 and attacker.phase == WeaponAttack.Phase.RECOVERY:
-			var key := KEY_D if to_enemy.x > 0.0 else KEY_A
-			if absf(to_enemy.y) > absf(to_enemy.x):
-				key = KEY_S if to_enemy.y > 0.0 else KEY_W
-			_press(key, true)
-			await _wait(3)
-			_press(key, false)
+	var frames := await _fight_carefully()
 	await _wait(30)
 	var title: Label = current_scene.get_node("Hud/Result/Title")
 	_check(_enemy.health.is_dead() and title.is_visible_in_tree() and title.text == "VICTORY",

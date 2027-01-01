@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="amulet"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Talk to the survivor by the fire"
+target = &"survivor"
+prompt = "Talk"
+dialogue = PackedStringArray("Survivor: You're alive! I thought the king's soldiers had taken everyone.", "Hunter: I was out hunting. I saw the smoke from the hills.", "Survivor: They burned every house and marched on. And now the smell of death has drawn a great wolf out of the forest.", "Survivor: There are children hiding in the cellars. They can't leave while that beast prowls the road.", "Hunter: Then I will hunt it. Where was it last seen?", "Survivor: At the forest's edge, east of here. Look for its tracks.")
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Find the tracks at the forest edge, to the east"
+target = &"tracks"
+prompt = "Examine tracks"
+dialogue = PackedStringArray("Hunter: Paw prints, as wide as my hand. And fresh.", "Hunter: It went north-east, deeper into the forest. It lowers its head before it leaps. I must watch for that.")
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Follow the tracks and kill the great wolf"
+target = &"great_wolf"
+prompt = ""
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Return to the survivor"
+target = &"survivor"
+prompt = "Talk"
+dialogue = PackedStringArray("Hunter: It's done. The road is safe.", "Survivor: Thank you. We can bring the children out at last.", "Survivor: Take these coins. And this amulet, my mother wore it. It kept her strong.", "Hunter: Keep everyone hidden for now. I will find the king who did this.")
+
+[resource]
+script = ExtResource("quest")
+title = "The Great Wolf"
+opening = PackedStringArray("You return from the hunt to find your village in ashes. The king's army has been here.", "Hunter: No... Is anyone still alive?")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])
+coins = 30
+item = ExtResource("amulet")

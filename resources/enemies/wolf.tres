@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("1")
+damage = 24.0
+knockback = 90.0
+flinch_time = 0.15
+hit_stop = 0.06
+windup = 0.4
+active = 0.1
+recovery = 0.75
+reach = 30.0
+arc_degrees = 90.0
+min_distance = 0.0
+max_distance = 28.0
+
+[sub_resource type="Resource" id="pounce"]
+script = ExtResource("1")
+damage = 32.0
+knockback = 200.0
+flinch_time = 0.3
+hit_stop = 0.1
+windup = 0.6
+active = 0.26
+recovery = 0.95
+reach = 20.0
+arc_degrees = 80.0
+lunge_speed = 270.0
+min_distance = 48.0
+max_distance = 92.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Great wolf"
+max_health = 145.0
+move_speed = 80.0
+sight_distance = 120.0
+lose_distance = 240.0
+attack_pause = 0.5
+stagger_limit = 85.0
+stun_time = 2.2
+attacks = Array[ExtResource("1")]([SubResource("bite"), SubResource("pounce")])

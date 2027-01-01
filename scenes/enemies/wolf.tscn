@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/wolf.tres" id="data"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/placeholder_wolf.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_growl.wav" id="warning_sound"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_attack.gd" id="attacker"]
+[ext_resource type="Script" path="res://scripts/combat/swing_visual.gd" id="swing"]
+[ext_resource type="Script" path="res://scripts/combat/hit_reaction.gd" id="reaction"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_shot.wav" id="shot_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_block.wav" id="block_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_parry.wav" id="parry_sound"]
+[ext_resource type="Script" path="res://scripts/combat/stagger.gd" id="stagger"]
+[ext_resource type="Script" path="res://scripts/enemies/stun_visual.gd" id="stun_visual"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_stun.wav" id="stun_sound"]
+[ext_resource type="Shader" path="res://art/effects/flash.gdshader" id="flash"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_swing.wav" id="swing_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_hit.wav" id="hit_sound"]
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(18, 15)
+
+[sub_resource type="ShaderMaterial" id="flash_material"]
+resource_local_to_scene = true
+shader = ExtResource("flash")
+shader_parameter/amount = 0.0
+
+[node name="Wolf" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("enemy")
+data = ExtResource("data")
+falls_on_back = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("flash_material")
+sprite_frames = ExtResource("frames")
+animation = &"idle_down"
+offset = Vector2(0, -12)
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("body_shape")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -9)
+shape = SubResource("hurt_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Attacker" type="Node2D" parent="."]
+position = Vector2(0, -9)
+script = ExtResource("attacker")
+target_layers = 8
+
+[node name="Swing" type="Node2D" parent="Attacker"]
+script = ExtResource("swing")
+shows_blade = false
+show_warning = true
+
+[node name="SwingSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("swing_sound")
+volume_db = -8.0
+
+[node name="Reaction" type="Node2D" parent="." node_paths=PackedStringArray("sprite")]
+position = Vector2(0, -10)
+script = ExtResource("reaction")
+sprite = NodePath("../Sprite")
+
+[node name="Sparks" type="CPUParticles2D" parent="Reaction"]
+z_index = 5
+emitting = false
+amount = 10
+lifetime = 0.28
+one_shot = true
+explosiveness = 1.0
+spread = 50.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 130.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+color = Color(1, 0.85, 0.5, 1)
+
+[node name="HitSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("hit_sound")
+volume_db = -4.0
+
+[node name="HealthBar" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -31.0
+offset_right = 12.0
+offset_bottom = -27.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="WarningSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("warning_sound")
+volume_db = -6.0
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("shot_sound")
+volume_db = -8.0
+
+[node name="BlockSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("block_sound")
+volume_db = -6.0
+
+[node name="ParrySound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("parry_sound")
+volume_db = -6.0
+
+[node name="Stagger" type="Node" parent="."]
+script = ExtResource("stagger")
+
+[node name="StaggerBar" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = -25.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.95, 0.78, 0.25, 1)
+starts_empty = true
+
+[node name="StunVisual" type="Node2D" parent="."]
+visible = false
+z_index = 6
+position = Vector2(0, -23)
+script = ExtResource("stun_visual")
+
+[node name="StunSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("stun_sound")
+volume_db = -8.0

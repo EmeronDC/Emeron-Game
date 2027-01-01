@@ -5,6 +5,8 @@ extends Node2D
 
 @export var blade_color: Color = Color("dfe6ee")
 @export var trail_color: Color = Color(1.0, 1.0, 1.0, 0.6)
+## Off for animals, which have no blade. They only show the trail.
+@export var shows_blade: bool = true
 ## Show the area that is about to be hit while the attack is being prepared.
 @export var show_warning: bool = false
 @export var warning_color: Color = Color(0.95, 0.2, 0.15, 0.3)
@@ -75,6 +77,8 @@ func _draw_bow() -> void:
 
 
 func _draw_blade(angle: float, length: float) -> void:
+	if not shows_blade:
+		return
 	var along := Vector2.from_angle(angle)
 	var tip := along * _attacker.attack.reach * length
 	draw_line(along * 5.0, tip, Color("2a2a33"), 4.0)

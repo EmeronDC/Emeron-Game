@@ -48,6 +48,7 @@ var _safe_left: float = 0.0
 @onready var attacker: WeaponAttack = $Attacker
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var guard: Guard = $Guard
+@onready var belongings: Belongings = $Belongings
 @onready var _reaction: HitReaction = $Reaction
 @onready var _input: CombatInput = $CombatInput
 @onready var _sprite: AnimatedSprite2D = $Sprite
@@ -237,6 +238,18 @@ func _on_died() -> void:
 	state = State.DEAD
 	_sprite.rotation = PI / 2.0
 	died.emit()
+
+
+## Stand up again with full health, for example at the last safe place.
+func revive(at: Vector2) -> void:
+	global_position = at
+	velocity = Vector2.ZERO
+	facing = Vector2.DOWN
+	state = State.FREE
+	_input.clear()
+	_sprite.rotation = 0.0
+	health.restore()
+	stamina.restore()
 
 
 ## Returns one of eight directions with length 1, or zero when standing still.

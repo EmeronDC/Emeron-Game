@@ -72,7 +72,7 @@ func _new_fight(enemy_offset: Vector2 = Vector2(22, 0), passive: bool = true) ->
 	if current_scene:
 		current_scene.queue_free()
 		await process_frame
-	var main: Node = load("res://scenes/main/main.tscn").instantiate()
+	var main: Node = load("res://scenes/main/practice_fight.tscn").instantiate()
 	root.add_child(main)
 	current_scene = main
 	_find_fighters()
@@ -87,3 +87,34 @@ func _new_fight(enemy_offset: Vector2 = Vector2(22, 0), passive: bool = true) ->
 func _find_fighters() -> void:
 	_player = current_scene.get_node("Player")
 	_enemy = current_scene.get_node("Enemy")
+
+
+## Plays like a careful person: dodge the warning sideways, then strike back.
+## Returns how many frames the fight took.
+func _fight_carefully() -> int:
+	var frames := 0
+	while not _enemy.health.is_dead() and not _player.health.is_dead() and frames < 3600:
+		frames += 1
+		await physics_frame
+		if _player.state != Player.State.FREE:
+			continue
+		var to_enemy := _enemy.global_position - _player.global_position
+		var attacker := _enemy.attacker
+		if attacker.phase == WeaponAttack.Phase.WINDUP:
+			if attacker.progress() > 0.8:
+				# Sideways means across the line of the attack.
+				var side := KEY_W if absf(to_enemy.x) > absf(to_enemy.y) else KEY_D
+				_press(side, true)
+				await _tap(KEY_SPACE)
+				_press(side, false)
+		elif to_enemy.length() < 34.0 and _player.stamina.value > 40.0:
+			_click(MOUSE_BUTTON_LEFT, _enemy.global_position + Vector2(0, -9))
+			await _wait(2)
+		elif to_enemy.length() >= 34.0 and attacker.phase == WeaponAttack.Phase.RECOVERY:
+			var key := KEY_D if to_enemy.x > 0.0 else KEY_A
+			if absf(to_enemy.y) > absf(to_enemy.x):
+				key = KEY_S if to_enemy.y > 0.0 else KEY_W
+			_press(key, true)
+			await _wait(3)
+			_press(key, false)
+	return frames

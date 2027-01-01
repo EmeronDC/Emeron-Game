@@ -1,19 +1,32 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/systems/main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://scenes/world/test_map.tscn" id="2_level"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://scenes/enemies/soldier.tscn" id="4_soldier"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/systems/main.gd" id="main"]
+[ext_resource type="Resource" path="res://resources/quests/the_great_wolf.tres" id="quest"]
+[ext_resource type="PackedScene" path="res://scenes/world/village.tscn" id="level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_display.tscn" id="display"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="dialogue"]
+[ext_resource type="Script" path="res://scripts/systems/interaction.gd" id="interaction"]
+[ext_resource type="Script" path="res://scripts/quests/quest_log.gd" id="log"]
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
-script = ExtResource("1_main")
+script = ExtResource("main")
+quest = ExtResource("quest")
 
-[node name="Level" parent="." instance=ExtResource("2_level")]
+[node name="Level" parent="." instance=ExtResource("level")]
 
-[node name="Enemy" parent="." instance=ExtResource("4_soldier")]
+[node name="Player" parent="." instance=ExtResource("player")]
 
-[node name="Player" parent="." instance=ExtResource("3_player")]
+[node name="Hud" parent="." instance=ExtResource("hud")]
 
-[node name="Hud" parent="." instance=ExtResource("5_hud")]
+[node name="QuestDisplay" parent="." instance=ExtResource("display")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("dialogue")]
+
+[node name="Interaction" type="Node" parent="."]
+script = ExtResource("interaction")
+
+[node name="QuestLog" type="Node" parent="."]
+script = ExtResource("log")

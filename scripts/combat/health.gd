@@ -23,5 +23,17 @@ func take_damage(amount: float) -> void:
 		died.emit()
 
 
+## Back to full health, also after dying.
+func restore() -> void:
+	value = maximum
+	changed.emit(value, maximum)
+
+
+func raise_maximum(amount: float) -> void:
+	maximum += amount
+	value += amount
+	changed.emit(value, maximum)
+
+
 func is_dead() -> bool:
 	return value <= 0.0

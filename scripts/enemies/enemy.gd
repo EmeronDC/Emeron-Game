@@ -10,6 +10,8 @@ enum State { WAIT, CHASE, ATTACK, STUNNED, DEAD }
 const SIDESTEP_TIME := 0.35
 
 @export var data: EnemyData
+## Animals roll onto their back when they die. People fall sideways.
+@export var falls_on_back: bool = false
 
 var state: State = State.WAIT
 ## Who to fight. The main scene sets this.
@@ -179,7 +181,10 @@ func _on_died() -> void:
 	_stun_visual.hide()
 	# Stop blocking the way. Walls still stop the body while it is pushed back.
 	collision_layer = 0
-	_sprite.rotation = PI / 2.0
+	if falls_on_back:
+		_sprite.flip_v = true
+	else:
+		_sprite.rotation = PI / 2.0
 	died.emit()
 	create_tween().tween_property(_sprite, "modulate:a", 0.0, 0.8).set_delay(1.2)
 
