@@ -5,6 +5,8 @@ extends CanvasLayer
 
 signal _again
 
+const SPECTRAL_LIGHT := Color("b8ffcc")
+
 @onready var marker: QuestMarker = $Marker
 @onready var _task: Control = $Task
 @onready var _title: Label = $Task/Title
@@ -79,6 +81,28 @@ func knock_out() -> void:
 	_white.modulate.a = 1.0
 	_white.show()
 	create_tween().tween_property(_white, "modulate:a", 0.0, 1.2)
+
+
+## The light of the crystal fills the screen. The game holds still until flash_out().
+func flash_in() -> void:
+	get_tree().paused = true
+	_white.color = SPECTRAL_LIGHT
+	_white.modulate.a = 0.0
+	_white.show()
+	var flash := create_tween()
+	flash.tween_property(_white, "modulate:a", 1.0, 0.25)
+	flash.tween_interval(0.5)
+	await flash.finished
+
+
+func flash_out() -> void:
+	get_tree().paused = false
+	var fade := create_tween()
+	fade.tween_property(_white, "modulate:a", 0.0, 1.5)
+	await fade.finished
+	_white.hide()
+	_white.modulate.a = 1.0
+	_white.color = Color.WHITE
 
 
 func show_objective(objective: String) -> void:

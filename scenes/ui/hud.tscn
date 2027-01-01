@@ -29,6 +29,32 @@ mouse_filter = 2
 script = ExtResource("bar")
 fill_color = Color(0.42, 0.72, 0.36, 1)
 
+[node name="SpectralBar" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 110.0
+offset_bottom = 35.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.25, 0.9, 0.55, 1)
+starts_empty = true
+
+[node name="PowerHint" type="Label" parent="."]
+visible = false
+offset_left = 114.0
+offset_top = 22.0
+offset_right = 180.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.56, 1, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.12, 0.08, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "E: power"
+
 [node name="Weapon" type="Label" parent="."]
 offset_left = 8.0
 offset_top = 26.0

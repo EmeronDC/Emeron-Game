@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://resources/quests/the_morning_after.tres" id="quest3"]
 [ext_resource type="Resource" path="res://resources/quests/the_road_to_greyford.tres" id="quest4"]
 [ext_resource type="Resource" path="res://resources/quests/the_outpost.tres" id="quest5"]
+[ext_resource type="Resource" path="res://resources/quests/the_crystal.tres" id="quest6"]
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest_data"]
 [ext_resource type="PackedScene" path="res://scenes/world/village.tscn" id="village"]
 [ext_resource type="PackedScene" path="res://scenes/ui/start_menu.tscn" id="menu"]
@@ -35,7 +36,7 @@
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("main")
-parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2"), ExtResource("quest3"), ExtResource("quest4"), ExtResource("quest5")])
+parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2"), ExtResource("quest3"), ExtResource("quest4"), ExtResource("quest5"), ExtResource("quest6")])
 menu_level = ExtResource("village")
 
 [node name="Player" parent="." instance=ExtResource("player")]

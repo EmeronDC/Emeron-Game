@@ -20,6 +20,8 @@ var _passed: Array[Hurtbox] = []
 
 @onready var _picture: Sprite2D = $Picture
 @onready var _shadow: Sprite2D = $Shadow
+## The green light around an arrow with the power of the crystal.
+@onready var _spectral: Node2D = $Spectral
 
 
 func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction: Vector2) -> void:
@@ -29,11 +31,9 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 	_distance_left = attack.arrow_range
 	_position = from
 	_shape.radius = THICKNESS
-	# One of 32 drawings, so that the arrow keeps clean pixels at every angle.
-	var picture := wrapi(roundi(direction.angle() / TAU * _picture.hframes), 0, _picture.hframes)
-	_picture.frame = picture
-	_shadow.frame = picture
+	_turn_picture()
 	global_position = from.round()
+	_spectral.visible = attack.is_spectral
 	hide()
 
 
@@ -57,6 +57,14 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
+## One of 32 drawings, so that the arrow keeps clean pixels at every angle.
+func _turn_picture() -> void:
+	var picture := wrapi(roundi(_direction.angle() / TAU * _picture.hframes), 0, _picture.hframes)
+	_picture.frame = picture
+	_shadow.frame = picture
+	_spectral.rotation = _direction.angle()
+
+
 func _touches_wall() -> bool:
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = _position + Vector2(0, HEIGHT)
@@ -78,6 +86,8 @@ func _hits_target() -> bool:
 		var result := _shooter.report_hit(_attack, target, _direction)
 		if result == Hurtbox.Result.EVADED:
 			_passed.append(target) # He stepped aside, and the arrow flies on.
+		elif _attack.pierces and result != Hurtbox.Result.MISSED:
+			_passed.append(target)
 		elif result != Hurtbox.Result.MISSED:
 			return true
 	return false

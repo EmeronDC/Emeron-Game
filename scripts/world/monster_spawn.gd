@@ -10,6 +10,9 @@ const GROUP := &"monster_spawn"
 ## It already stands there before the quest asks for it. Until then nothing can hurt it.
 @export var waits_in_sight: bool = false
 
+## It comes for the hunter at once, from any distance.
+@export var hunts: bool = false
+
 
 func _ready() -> void:
 	add_to_group(GROUP)

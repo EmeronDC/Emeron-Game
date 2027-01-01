@@ -24,6 +24,14 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder_dodge.wav" id="dodge_sound"]
 [ext_resource type="Script" path="res://scripts/inventory/belongings.gd" id="belongings"]
 [ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
+[ext_resource type="Script" path="res://scripts/player/spectral_power.gd" id="spectral"]
+[ext_resource type="Script" path="res://scripts/player/spectral_visual.gd" id="spectral_visual"]
+[ext_resource type="SpriteFrames" path="res://art/characters/hunter_eyes.tres" id="eyes"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_spectral.wav" id="spectral_sound"]
+
+[sub_resource type="Gradient" id="spectral_colors"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0.55, 1, 0.65, 0, 0.3, 0.95, 0.5, 1, 0.05, 0.35, 0.2, 1, 0.02, 0.05, 0.04, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75vfm"]
 size = Vector2(10, 6)
@@ -61,6 +69,13 @@ visible = false
 material = SubResource("bright")
 offset = Vector2(0, -12)
 region_enabled = true
+
+[node name="Eyes" type="AnimatedSprite2D" parent="Sprite"]
+visible = false
+material = SubResource("bright")
+sprite_frames = ExtResource("eyes")
+animation = &"idle_down"
+offset = Vector2(0, -12)
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=1649205209]
 position = Vector2(0, -3)
@@ -152,3 +167,57 @@ energy = 0.4
 texture = ExtResource("soft")
 texture_scale = 0.75
 height = 26.0
+
+[node name="Spectral" type="Node" parent="."]
+script = ExtResource("spectral")
+
+[node name="SpectralVisual" type="Node2D" parent="."]
+position = Vector2(0, -9)
+script = ExtResource("spectral_visual")
+
+[node name="Sparks" type="CPUParticles2D" parent="SpectralVisual"]
+z_index = 2
+material = SubResource("bright")
+position = Vector2(0, 4)
+emitting = false
+amount = 18
+lifetime = 0.9
+emission_shape = 3
+emission_rect_extents = Vector2(7, 5)
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -14)
+initial_velocity_min = 8.0
+initial_velocity_max = 24.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("spectral_colors")
+
+[node name="Burst" type="CPUParticles2D" parent="SpectralVisual"]
+z_index = 4
+material = SubResource("bright")
+emitting = false
+amount = 50
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+spread = 180.0
+gravity = Vector2(0, -20)
+initial_velocity_min = 30.0
+initial_velocity_max = 110.0
+damping_min = 60.0
+damping_max = 90.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color_ramp = SubResource("spectral_colors")
+
+[node name="Light" type="PointLight2D" parent="SpectralVisual"]
+visible = false
+color = Color(0.3, 1, 0.55, 1)
+texture = ExtResource("soft")
+texture_scale = 0.9
+height = 24.0
+
+[node name="Sound" type="AudioStreamPlayer" parent="SpectralVisual"]
+stream = ExtResource("spectral_sound")
+volume_db = -5.0

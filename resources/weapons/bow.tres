@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="2"]
 [ext_resource type="Resource" path="res://resources/drawings/bow_light.tres" id="light_drawings"]
 [ext_resource type="Resource" path="res://resources/drawings/bow_heavy.tres" id="heavy_drawings"]
+[ext_resource type="Resource" path="res://resources/drawings/bow_volley.tres" id="volley_drawings"]
 
 [sub_resource type="Resource" id="light"]
 script = ExtResource("1")
@@ -36,6 +37,24 @@ move_factor = 0.15
 arrow_speed = 420.0
 arrow_range = 240.0
 
+[sub_resource type="Resource" id="spectral"]
+script = ExtResource("1")
+drawings = ExtResource("volley_drawings")
+is_spectral = true
+breaks_shields = true
+damage = 18.0
+stagger = 15.0
+knockback = 60.0
+flinch_time = 0.25
+hit_stop = 0.0
+windup = 0.3
+active = 0.4
+recovery = 0.2
+move_factor = 0.3
+arrow_speed = 330.0
+arrow_range = 340.0
+volley = 6
+
 [resource]
 script = ExtResource("2")
 display_name = "Bow"
@@ -44,3 +63,4 @@ attack_speed = 1.0
 can_guard = false
 light_attack = SubResource("light")
 heavy_attack = SubResource("heavy")
+spectral_attack = SubResource("spectral")

@@ -63,6 +63,8 @@ func _ready() -> void:
 	_log.step_completed.connect(_on_step_completed)
 	_log.completed.connect(_on_quest_completed)
 	_player.health.changed.connect(_on_hopeless_health_changed)
+	_player.spectral.filled.connect(func() -> void: _log.report(&"power_full"))
+	_player.spectral.released.connect(_on_power_released)
 	_start()
 
 
@@ -88,6 +90,8 @@ func _begin_part(quest: QuestData) -> void:
 	_log.clear()
 	_player.health.lowest = 0.0
 	_player.health.restore()
+	if quest.has_power and not _player.spectral.is_unlocked:
+		_player.spectral.unlock()
 	_player.stamina.restore()
 	_display.hide_task()
 	_clock.hour = quest.hour
@@ -168,14 +172,21 @@ func _on_used(thing: Interactable) -> void:
 func _finish_with(thing: Interactable) -> void:
 	var step := _log.current_step()
 	await _dialogue.play(thing.lines if step.dialogue.is_empty() else step.dialogue)
-	if step.hours_pass > 0.0:
+	if step.lets_time_pass():
 		await _display.fade_out()
-		_clock.hour = fmod(_clock.hour + step.hours_pass, 24.0)
+		_clock.hour = step.hour_after(_clock.hour)
+	if step.unlocks_power:
+		await _display.flash_in()
+		_player.spectral.unlock()
 	thing.change_surroundings()
 	if not thing.shows.is_empty() or not thing.hides.is_empty():
 		_atmosphere.redo_shadows()
-	if step.hours_pass > 0.0:
+	if step.lets_time_pass():
 		await _display.fade_in()
+	if step.unlocks_power:
+		await _display.flash_out()
+	if not step.dialogue_after.is_empty():
+		await _dialogue.play(step.dialogue_after)
 	var id := thing.id
 	if step.count > 1:
 		thing.id = &"" # Each of them counts only once.
@@ -192,11 +203,20 @@ func _on_step_started(step: QuestStep) -> void:
 	_display.show_task(_log.quest.title, _log.objective_text(), step.hint)
 	_set_goals(step)
 	_check_clothes()
+	if step.target == &"power_full" and _player.spectral.is_full():
+		_log.report(step.target)
+		return
 	if step.is_hopeless:
 		_hopeless_enemy = _nearest_monster()
 		_player.health.lowest = 1.0
 		_hopeless_enemy.health.lowest = _hopeless_enemy.health.maximum * (1.0 - HOPELESS_LOSS)
 		_hopeless_enemy.health.changed.connect(_on_hopeless_health_changed)
+
+
+func _on_power_released(weapon: WeaponData) -> void:
+	# The wave or the arrow is seen first.
+	await get_tree().create_timer(1.1, false).timeout
+	_log.report(&"power_ranged" if weapon.spectral_attack.is_ranged() else &"power_melee")
 
 
 ## A place is reached when the hunter comes close enough.
@@ -301,6 +321,7 @@ func _call_allies() -> void:
 func _make_monster(spawn: MonsterSpawn) -> Enemy:
 	var monster: Enemy = spawn.monster.instantiate()
 	monster.position = spawn.global_position
+	monster.hunts = spawn.hunts
 	_level.add_child(monster)
 	_camera.shake_with(monster.attacker)
 	return monster

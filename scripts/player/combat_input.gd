@@ -7,7 +7,7 @@ extends Node
 ## The light one therefore starts when the button is let go.
 
 const ACTIONS: Array[StringName] = [
-	&"attack_light", &"attack_heavy", &"dodge", &"guard", &"switch_weapon"]
+	&"attack_light", &"attack_heavy", &"dodge", &"guard", &"switch_weapon", &"spectral"]
 
 ## How long a press is remembered, in seconds.
 @export var remember_time: float = 0.2
@@ -33,7 +33,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	for action in ACTIONS:
 		if event.is_action_pressed(action):
-			_remember(action, event is InputEventMouseButton)
+			# The power key aims at the pointer, unless the hunter is played with a gamepad.
+			_remember(action, event is InputEventMouseButton or (action == &"spectral" and event is InputEventKey))
 
 
 func _physics_process(delta: float) -> void:

@@ -12,3 +12,5 @@ extends Resource
 @export var can_guard: bool = true
 @export var light_attack: AttackData
 @export var heavy_attack: AttackData
+## Released with a full green bar.
+@export var spectral_attack: AttackData

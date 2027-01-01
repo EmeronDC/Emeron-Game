@@ -1,0 +1,268 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_0pfh8"]
+[ext_resource type="Texture2D" path="res://art/ground/hall.tres" id="2_cg2tk"]
+[ext_resource type="Texture2D" path="res://art/ground/hall_e.png" id="3_efkx2"]
+[ext_resource type="PackedScene" path="res://scenes/props/pedestal.tscn" id="4_0sm44"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="5_jqha2"]
+[ext_resource type="PackedScene" path="res://scenes/props/crystal.tscn" id="6_r864o"]
+[ext_resource type="PackedScene" path="res://scenes/props/book_table.tscn" id="7_nmlwi"]
+[ext_resource type="PackedScene" path="res://scenes/props/bell.tscn" id="8_e8xa6"]
+[ext_resource type="PackedScene" path="res://scenes/props/blue_shield.tscn" id="9_hn7c3"]
+[ext_resource type="PackedScene" path="res://scenes/props/toy_box.tscn" id="10_ivn8q"]
+[ext_resource type="PackedScene" path="res://scenes/props/loot.tscn" id="11_ou360"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="12_qan3q"]
+[ext_resource type="PackedScene" path="res://scenes/props/statue.tscn" id="13_82c1l"]
+[ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="14_oxftd"]
+[ext_resource type="PackedScene" path="res://scenes/props/lantern.tscn" id="15_3a3ft"]
+[ext_resource type="SpriteFrames" path="res://art/characters/rowan.tres" id="16_jy6sg"]
+[ext_resource type="Script" path="res://scripts/world/doorway.gd" id="17_kvsw4"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="18_8ksgb"]
+[ext_resource type="Resource" path="res://resources/looks/indoors.tres" id="19_81vhn"]
+[ext_resource type="Resource" path="res://resources/looks/indoors_night.tres" id="20_3cvtx"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="21_1v7b4"]
+[ext_resource type="Script" path="res://scripts/atmosphere/fire_light.gd" id="22_uarrp"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ssimg"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kq8cj"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81l6t"]
+size = Vector2(532, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xiso2"]
+size = Vector2(16, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwol0"]
+size = Vector2(16, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbwd1"]
+size = Vector2(532, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xkfo"]
+size = Vector2(82, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxtsk"]
+size = Vector2(78, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_juprk"]
+size = Vector2(56, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3j1j3"]
+size = Vector2(50, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bcouy"]
+size = Vector2(52, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8uhbj"]
+size = Vector2(56, 14)
+
+[node name="Hall" type="Node2D" unique_id=196584378]
+y_sort_enabled = true
+script = ExtResource("1_0pfh8")
+id = &"hall"
+camera_area = Rect2i(0, 0, 640, 368)
+
+[node name="Room" type="Sprite2D" parent="." unique_id=576459214]
+z_index = -5
+texture = ExtResource("2_cg2tk")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Room" unique_id=289208956]
+material = SubResource("CanvasItemMaterial_ssimg")
+texture = ExtResource("3_efkx2")
+centered = false
+
+[node name="Objects" type="Node2D" parent="." unique_id=190146866]
+y_sort_enabled = true
+
+[node name="Pedestal" type="Node2D" parent="Objects" unique_id=392972731 instance=ExtResource("4_0sm44")]
+position = Vector2(320, 166)
+
+[node name="Crystal" type="Node2D" parent="Objects" unique_id=595814708]
+position = Vector2(320, 178)
+script = ExtResource("5_jqha2")
+id = &"crystal"
+prompt = "Look closer"
+lines = PackedStringArray("Eiran: It\'s so bright. Let me look at the rest first.")
+hides = Array[NodePath]([NodePath("."), NodePath("../CrystalPicture")])
+
+[node name="CrystalPicture" type="Node2D" parent="Objects" unique_id=1880463337 instance=ExtResource("6_r864o")]
+position = Vector2(320, 166.5)
+
+[node name="Table" type="Node2D" parent="Objects" unique_id=955008271 instance=ExtResource("7_nmlwi")]
+position = Vector2(450, 212)
+
+[node name="Book" type="Node2D" parent="Objects" unique_id=1795940123]
+position = Vector2(450, 216)
+script = ExtResource("5_jqha2")
+id = &"book"
+prompt = "Read"
+lines = PackedStringArray("Eiran: An old book. It\'s open at a picture of the green stone.")
+shows = Array[NodePath]([NodePath("../Rowan")])
+
+[node name="BellProp" type="Node2D" parent="Objects" unique_id=472280770 instance=ExtResource("8_e8xa6")]
+position = Vector2(176, 164)
+
+[node name="Bell" type="Node2D" parent="Objects" unique_id=1789812691]
+position = Vector2(176, 168)
+script = ExtResource("5_jqha2")
+id = &"stolen"
+prompt = "Look closer"
+lines = PackedStringArray("Eiran: A church bell. Somebody scratched the name of a village into it. I have never heard of it.", "Eiran: I don\'t think anybody will, any more.")
+
+[node name="ShieldProp" type="Node2D" parent="Objects" unique_id=2069658811 instance=ExtResource("9_hn7c3")]
+position = Vector2(240, 120)
+
+[node name="Shield" type="Node2D" parent="Objects" unique_id=673313989]
+position = Vector2(240, 124)
+script = ExtResource("5_jqha2")
+id = &"stolen"
+prompt = "Look closer"
+lines = PackedStringArray("Eiran: A shield with a blue sign. That\'s no village, and it\'s not the king\'s army.", "Eiran: Somebody else is fighting them. Or was.")
+
+[node name="ToysProp" type="Node2D" parent="Objects" unique_id=1463725344 instance=ExtResource("10_ivn8q")]
+position = Vector2(520, 246)
+
+[node name="Toys" type="Node2D" parent="Objects" unique_id=1573343382]
+position = Vector2(520, 250)
+script = ExtResource("5_jqha2")
+id = &"stolen"
+prompt = "Look closer"
+lines = PackedStringArray("Eiran: A wooden horse. A doll. A silver comb.", "Eiran: Why would a king steal a wooden horse?")
+
+[node name="Loot1" type="Node2D" parent="Objects" unique_id=617383564 instance=ExtResource("11_ou360")]
+position = Vector2(130, 226)
+
+[node name="Loot2" type="Node2D" parent="Objects" unique_id=2015107648 instance=ExtResource("11_ou360")]
+position = Vector2(108, 240)
+
+[node name="Crate1" type="Node2D" parent="Objects" unique_id=401874366 instance=ExtResource("12_qan3q")]
+position = Vector2(84, 212)
+
+[node name="Crate2" type="Node2D" parent="Objects" unique_id=624203622 instance=ExtResource("12_qan3q")]
+position = Vector2(98, 204)
+
+[node name="Statue1" type="Node2D" parent="Objects" unique_id=895103845 instance=ExtResource("13_82c1l")]
+position = Vector2(270, 128)
+
+[node name="Statue2" type="Node2D" parent="Objects" unique_id=470383024 instance=ExtResource("13_82c1l")]
+position = Vector2(372, 128)
+
+[node name="Barrel1" type="Node2D" parent="Objects" unique_id=2070842668 instance=ExtResource("14_oxftd")]
+position = Vector2(556, 200)
+
+[node name="Barrel2" type="Node2D" parent="Objects" unique_id=135095919 instance=ExtResource("14_oxftd")]
+position = Vector2(546, 210)
+
+[node name="Loot3" type="Node2D" parent="Objects" unique_id=1958685557 instance=ExtResource("11_ou360")]
+position = Vector2(190, 300)
+
+[node name="Lantern1" type="Node2D" parent="Objects" unique_id=1071829865 instance=ExtResource("15_3a3ft")]
+position = Vector2(258, 292)
+
+[node name="Lantern2" type="Node2D" parent="Objects" unique_id=1340785827 instance=ExtResource("15_3a3ft")]
+position = Vector2(372, 292)
+
+[node name="Crate3" type="Node2D" parent="Objects" unique_id=950108224 instance=ExtResource("12_qan3q")]
+position = Vector2(480, 304)
+
+[node name="Rowan" type="Node2D" parent="Objects" unique_id=1504219974]
+position = Vector2(346, 300)
+script = ExtResource("5_jqha2")
+id = &"rowan"
+prompt = "Talk"
+lines = PackedStringArray("Rowan: Go. I\'ll look after them.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Rowan" unique_id=1186122386 groups=["moving_shadow"]]
+sprite_frames = ExtResource("16_jy6sg")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Rowan" unique_id=182118120]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Rowan/Body" unique_id=1936268663]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_kq8cj")
+
+[node name="Door" type="Node2D" parent="Objects" unique_id=2044022745]
+position = Vector2(320, 336)
+script = ExtResource("17_kvsw4")
+level = "res://scenes/world/wilds.tscn"
+opens_at_step = 4
+prompt = "Go outside"
+lines = PackedStringArray("Eiran: Not yet.")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1950148304]
+position = Vector2(320, 318)
+
+[node name="Atmosphere" parent="." unique_id=862411391 instance=ExtResource("18_8ksgb")]
+day = ExtResource("19_81vhn")
+night = ExtResource("20_3cvtx")
+area = Rect2(64, 62, 512, 274)
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=509505742]
+collision_mask = 0
+
+[node name="Back" type="CollisionShape2D" parent="Solid" unique_id=1810201738]
+position = Vector2(320, 65)
+shape = SubResource("RectangleShape2D_81l6t")
+
+[node name="Left" type="CollisionShape2D" parent="Solid" unique_id=1961520591]
+position = Vector2(56, 190)
+shape = SubResource("RectangleShape2D_xiso2")
+
+[node name="Right" type="CollisionShape2D" parent="Solid" unique_id=1195564490]
+position = Vector2(584, 190)
+shape = SubResource("RectangleShape2D_lwol0")
+
+[node name="FrontA" type="CollisionShape2D" parent="Solid" unique_id=832468141]
+position = Vector2(320, 346)
+shape = SubResource("RectangleShape2D_mbwd1")
+
+[node name="Gold1" type="CollisionShape2D" parent="Solid" unique_id=537633168]
+position = Vector2(111, 128)
+shape = SubResource("RectangleShape2D_2xkfo")
+
+[node name="Gold2" type="CollisionShape2D" parent="Solid" unique_id=1301676931]
+position = Vector2(529, 125)
+shape = SubResource("RectangleShape2D_lxtsk")
+
+[node name="Gold3" type="CollisionShape2D" parent="Solid" unique_id=2124385688]
+position = Vector2(100, 287)
+shape = SubResource("RectangleShape2D_juprk")
+
+[node name="Gold4" type="CollisionShape2D" parent="Solid" unique_id=2118889611]
+position = Vector2(545, 301)
+shape = SubResource("RectangleShape2D_3j1j3")
+
+[node name="Gold5" type="CollisionShape2D" parent="Solid" unique_id=1385883160]
+position = Vector2(190, 113)
+shape = SubResource("RectangleShape2D_bcouy")
+
+[node name="Gold6" type="CollisionShape2D" parent="Solid" unique_id=1077032097]
+position = Vector2(452, 113)
+shape = SubResource("RectangleShape2D_8uhbj")
+
+[node name="Torch92" type="PointLight2D" parent="." unique_id=1028255490]
+position = Vector2(92, 76)
+color = Color(1, 0.68, 0.36, 1)
+texture = ExtResource("21_1v7b4")
+texture_scale = 1.9
+height = 30.0
+script = ExtResource("22_uarrp")
+power = 0.7
+height_above_ground = 40.0
+
+[node name="Torch548" type="PointLight2D" parent="." unique_id=532602282]
+position = Vector2(548, 76)
+color = Color(1, 0.68, 0.36, 1)
+texture = ExtResource("21_1v7b4")
+texture_scale = 1.9
+height = 30.0
+script = ExtResource("22_uarrp")
+power = 0.7
+height_above_ground = 40.0

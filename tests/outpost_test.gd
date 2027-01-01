@@ -133,11 +133,8 @@ func _test_hall() -> void:
 	await _wait(3)
 	_check(_box.visible, "the door opens")
 	await _read_all()
-	await _wait(5)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible and paused, "this part ends")
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
+	await _until_part_begins()
+	_check(_level() == "Hall", "the next part follows at once")
 
 
 ## Fights the nearest soldier, and tries again when he loses.
