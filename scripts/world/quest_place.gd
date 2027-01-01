@@ -8,6 +8,8 @@ const GROUP := &"quest_place"
 @export var id: StringName = &""
 ## How close he must come, in pixels.
 @export var radius: float = 48.0
+## After dying, the hunter wakes up here instead of at the beginning of the map.
+@export var retry_here: bool = false
 
 
 func _ready() -> void:

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/fire.tscn" id="fire"]
+
+[node name="Campfire" instance=ExtResource("fire")]
+
+[node name="Light" parent="." index="3"]
+texture_scale = 1.2
+power = 0.5

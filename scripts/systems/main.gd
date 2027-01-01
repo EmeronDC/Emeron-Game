@@ -22,7 +22,11 @@ var _finishing_step: bool = false
 var _hopeless_enemy: Enemy
 ## Monsters that already stand in the level but do nothing yet, by the name of their spawn place.
 var _onlookers: Dictionary[StringName, Enemy] = {}
+## Steps whose words in the middle of the fight were already said.
+var _said_halfway: Array[QuestStep] = []
 var _waiting_to_retry: bool = false
+## Where the hunter wakes up after dying.
+var _retry_place: Vector2
 
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Player/Camera
@@ -130,6 +134,8 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 	_atmosphere.set_night(_clock.is_night(), 0.0)
 
 	_player.global_position = (_level.get_node(arrive_at) as Marker2D).global_position
+	_retry_place = (_level.get_node("PlayerSpawn") as Marker2D).global_position
+	_call_allies()
 	_camera.set_limits(_level.camera_area)
 	_camera.jump_to_target()
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
@@ -200,6 +206,8 @@ func _check_places() -> void:
 	for place: QuestPlace in get_tree().get_nodes_in_group(QuestPlace.GROUP):
 		if (_log.is_waiting_for(place.id)
 				and place.global_position.distance_to(_player.global_position) <= place.radius):
+			if place.retry_here:
+				_retry_place = place.global_position
 			await _dialogue.play(_log.current_step().dialogue)
 			_log.report(place.id)
 			return
@@ -267,6 +275,27 @@ func _place_monster(spawn: MonsterSpawn) -> void:
 	monster.target = _player
 	_monsters[spawn.name] = monster
 	monster.died.connect(_on_monster_died.bind(spawn.name, spawn.id, monster.data))
+	if not _log.current_step().halfway_dialogue.is_empty():
+		monster.health.changed.connect(_on_halfway.bind(monster, _log.current_step()))
+
+
+## Something is said in the middle of the fight, once.
+func _on_halfway(value: float, maximum: float, monster: Enemy, step: QuestStep) -> void:
+	if value > maximum / 2.0 or value <= 0.0 or step in _said_halfway:
+		return
+	_said_halfway.append(step)
+	# After this hit is over, so that it still lands like any other.
+	await get_tree().create_timer(0.25, false).timeout
+	if is_instance_valid(monster) and not monster.health.is_dead() and not _player.health.is_dead():
+		_dialogue.play(step.halfway_dialogue)
+
+
+## The friends in this level come to the hunter.
+func _call_allies() -> void:
+	for ally: Ally in get_tree().get_nodes_in_group(Ally.GROUP):
+		if ally.is_visible_in_tree() and _level.is_ancestor_of(ally):
+			ally.leader = _player
+			ally.rejoin()
 
 
 func _make_monster(spawn: MonsterSpawn) -> Enemy:
@@ -346,7 +375,8 @@ func _on_player_died() -> void:
 func _retry() -> void:
 	_waiting_to_retry = false
 	_hud.hide_result()
-	_player.revive((_level.get_node("PlayerSpawn") as Marker2D).global_position)
+	_player.revive(_retry_place)
+	_call_allies()
 	_camera.jump_to_target()
 	for monster: Enemy in _monsters.values():
 		monster.queue_free()

@@ -1,7 +1,7 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the first part of chapter 1, where Eiran stops an execution in the village of Greyford, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
+Right now it holds two parts of chapter 1, where Eiran stops an execution in the village of Greyford and then takes an outpost of the king's army together with the people he saved, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
 while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any of the three parts.
 The pictures are original and drawn by the scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
@@ -51,7 +51,8 @@ stunned and takes more damage.
 | Folder | What it holds |
 | --- | --- |
 | `scenes/main/` | The scene that opens first. It joins the maps, the hunter and the quest. Also the practice fight. |
-| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, Greyford, and the first version of the burned village. |
+| `scenes/allies/` | The friends who fight beside Eiran. |
+| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, Greyford, the outpost, and the first version of the burned village. |
 | `scenes/player/` | The hunter: body, picture, collision and camera. |
 | `scenes/enemies/` | Enemies. |
 | `scenes/ui/` | The bars, the task, the story box with the speaker's face and messages. |
@@ -96,6 +97,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/prologue_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/attack_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/morning_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/greyford_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/outpost_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/army_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd

@@ -11,6 +11,9 @@ extends Resource
 ## The picture in the glossary.
 @export var portrait: Texture2D
 
+## Somebody the hunter meets again with other numbers. Both share the page of this one.
+@export var same_as: EnemyData
+
 @export_group("Numbers")
 @export var max_health: float = 100.0
 @export var move_speed: float = 60.0
