@@ -21,8 +21,25 @@ func _new_game(part: int = 0) -> void:
 
 func _choose_part(part: int) -> void:
 	_find_parts()
-	await _click_button(current_scene.get_node("StartMenu/List").get_child(part))
+	var quest: QuestData = current_scene.parts[part]
+	await _click_row("Choose a part")
+	await _click_row(quest.title.get_slice(",", 0))
+	await _click_row(quest.title)
+	if _row("Yes"):
+		await _click_row("Yes")
 	await _until_part_begins()
+
+
+## The button on a menu whose text begins like this, or null.
+func _row(text: String, menu: String = "StartMenu") -> Button:
+	for row in current_scene.get_node(menu + "/List").get_children():
+		if row is Button and (row as Button).text.begins_with(text):
+			return row
+	return null
+
+
+func _click_row(text: String, menu: String = "StartMenu") -> void:
+	await _click_button(_row(text, menu))
 
 
 func _until_part_begins() -> void:

@@ -34,9 +34,9 @@ func _test_menu() -> void:
 	await _tap(KEY_I)
 	await _wait(3)
 	_check(not _gear.visible, "the gear screen stays closed on the start menu")
-	await _tap(KEY_DOWN)
-	await _wait(2)
-	await _tap(KEY_ENTER)
+	for key: Key in [KEY_DOWN, KEY_ENTER, KEY_ENTER, KEY_DOWN, KEY_ENTER]: # Choose a part, prologue, part two.
+		await _tap(key)
+		await _wait(3)
 	await _until_part_begins()
 	_check(not menu.visible and _level() == "Village Attack" and _player.visible, "the keyboard can choose part two")
 	_check(_player.armed and _player.belongings.worn.size() == 5 and _player.health.value == 140.0,

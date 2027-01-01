@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest_data"]
 [ext_resource type="PackedScene" path="res://scenes/world/village.tscn" id="village"]
 [ext_resource type="PackedScene" path="res://scenes/ui/start_menu.tscn" id="menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
 [ext_resource type="Resource" path="res://resources/enemies/soldier.tres" id="soldier"]
 [ext_resource type="Resource" path="res://resources/enemies/captain.tres" id="captain"]
 [ext_resource type="Resource" path="res://resources/enemies/pikeman.tres" id="pikeman"]
@@ -50,6 +51,8 @@ menu_level = ExtResource("village")
 [node name="GearScreen" parent="." instance=ExtResource("gear")]
 
 [node name="WeaponChoice" parent="." instance=ExtResource("weapons")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pause")]
 
 [node name="StartMenu" parent="." instance=ExtResource("menu")]
 

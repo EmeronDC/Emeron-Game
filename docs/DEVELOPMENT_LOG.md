@@ -1,5 +1,23 @@
 # Development Log
 
+## Milestone 16: Saving and a pause menu (2027-01-01)
+
+**Built:** the game saves by itself at every step of the story, and the start menu offers to continue. Esc opens a pause menu
+with settings for the volume and the full screen. The start menu now has pages for chapters and parts, so there is room for chapter 2.
+
+**How it fits together**
+- `SaveGame` writes and reads one small text file, `save.json`: part, step, time, place, gear, power, glossary and what has changed in the level. It holds names and numbers only, so a broken or foreign file can do no harm and is ignored.
+- `main.gd` saves when a step starts, when a part of it is done, when the map changes and when the player leaves. It never saves in the middle of a talk or a fight. `_restore_level` puts the map back to how it was.
+- If a step was changed or moved in a newer version of the game, the part begins again with all gear. New kinds of progress, such as experience, have to be added to `hunter_state` and `restore_hunter`.
+- `GameSettings` keeps the volume and the full screen in `settings.cfg`, apart from the saved game.
+- `MenuScreen` is the shared base of `StartMenu` and `PauseMenu`.
+- The automatic checks save in their own folder and never touch a real saved game.
+
+**Tested** in Godot 4.8 stable on Linux: all thirteen automatic checks pass, `tests/save_test.gd` is new. Going on was also
+tried once from every step of all six parts. The exported game was checked with `tests/export_check.gd`. Not tried on a real Windows PC.
+
+**Guesses:** one saved game instead of several, enemies come back to their places when he leaves in the middle of a fight, and full health after continuing.
+
 ## Milestone 15: Chapter 1, part 3, the crystal (2027-01-01)
 
 **Built:** the treasure room under the outpost, the green crystal, the book that explains it, and three days in the

@@ -9,6 +9,7 @@ var _enemy: Enemy
 
 
 func _initialize() -> void:
+	SaveGame.folder = "user://check_%d/" % OS.get_process_id()
 	_run_and_quit()
 
 
@@ -17,6 +18,9 @@ func _run_and_quit() -> void:
 	await _run()
 	current_scene.queue_free()
 	await _wait(2)
+	for file in DirAccess.get_files_at(SaveGame.folder):
+		DirAccess.remove_absolute(SaveGame.folder + file)
+	DirAccess.remove_absolute(SaveGame.folder)
 	print("ALL CHECKS PASSED" if _failures == 0 else "%d CHECK(S) FAILED" % _failures)
 	quit(mini(_failures, 1))
 
