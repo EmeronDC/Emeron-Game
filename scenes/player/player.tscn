@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_gmlin"]
+[ext_resource type="SpriteFrames" path="res://art/sprites/placeholder_hunter.tres" id="2_lvxji"]
+[ext_resource type="Script" path="res://scripts/player/follow_camera.gd" id="3_p47bc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75vfm"]
+size = Vector2(10, 6)
+
+[node name="Player" type="CharacterBody2D" unique_id=1683638741]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_gmlin")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1804456027]
+sprite_frames = ExtResource("2_lvxji")
+animation = &"idle_down"
+offset = Vector2(0, -12)
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1649205209]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_75vfm")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1825205298]
+process_callback = 0
+script = ExtResource("3_p47bc")
