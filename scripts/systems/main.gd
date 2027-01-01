@@ -8,6 +8,7 @@ var _monster: Enemy
 var _waiting_to_retry: bool = false
 
 @onready var _level: Level = $Level
+@onready var _atmosphere: Atmosphere = $Level/Atmosphere
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Player/Camera
 @onready var _hud: Hud = $Hud
@@ -59,6 +60,7 @@ func _on_used(thing: Interactable) -> void:
 
 func _on_step_started(step: QuestStep) -> void:
 	_display.show_task(quest.title, step.objective)
+	_atmosphere.change_look(step.look)
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
 		if spawn.id == step.target:
 			_place_monster(spawn)

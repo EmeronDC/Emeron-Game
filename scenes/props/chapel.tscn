@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/chapel.tres" id="picture"]
+[ext_resource type="Material" path="res://art/props/standing.tres" id="material"]
+[ext_resource type="Shader" path="res://art/effects/light_beam.gdshader" id="beam"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/noise.png" id="noise"]
+
+[sub_resource type="ShaderMaterial" id="beam"]
+shader = ExtResource("beam")
+shader_parameter/strength = 0.8
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(140, 20)
+
+[node name="Chapel" type="Node2D"]
+
+[node name="Picture" type="Sprite2D" parent="." groups=["still_shadow"]]
+material = ExtResource("material")
+texture = ExtResource("picture")
+centered = false
+offset = Vector2(-75, -130)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Foot" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -10.0)
+shape = SubResource("foot")
+
+[node name="Beam1" type="Polygon2D" parent="."]
+z_index = 5
+material = SubResource("beam")
+color = Color(1, 0.82, 0.55, 1)
+texture = ExtResource("noise")
+polygon = PackedVector2Array(-42.5, -70, -31.5, -70, 36, 54, 14, 54)
+uv = PackedVector2Array(0, 0, 256, 0, 256, 256, 0, 256)
+
+[node name="Beam2" type="Polygon2D" parent="."]
+z_index = 5
+material = SubResource("beam")
+color = Color(1, 0.82, 0.55, 1)
+texture = ExtResource("noise")
+polygon = PackedVector2Array(-12.0, -90, 14.0, -90, 89, 34, 37, 34)
+uv = PackedVector2Array(0, 0, 256, 0, 256, 256, 0, 256)
+
+[node name="Beam3" type="Polygon2D" parent="."]
+z_index = 5
+material = SubResource("beam")
+color = Color(1, 0.82, 0.55, 1)
+texture = ExtResource("noise")
+polygon = PackedVector2Array(33.0, -62, 45.0, -62, 113, 62, 89, 62)
+uv = PackedVector2Array(0, 0, 256, 0, 256, 256, 0, 256)

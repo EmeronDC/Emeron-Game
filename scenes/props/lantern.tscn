@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/lantern.tres" id="picture"]
+[ext_resource type="Material" path="res://art/props/standing.tres" id="material"]
+[ext_resource type="Texture2D" path="res://art/props/lantern_e.png" id="glow"]
+[ext_resource type="Script" path="res://scripts/atmosphere/fire_light.gd" id="light"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
+
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(6, 4)
+
+[node name="Lantern" type="Node2D"]
+
+[node name="Picture" type="Sprite2D" parent="." groups=["still_shadow"]]
+material = ExtResource("material")
+texture = ExtResource("picture")
+centered = false
+offset = Vector2(-11, -38)
+
+[node name="Glow" type="Sprite2D" parent="Picture"]
+material = SubResource("bright")
+texture = ExtResource("glow")
+centered = false
+offset = Vector2(-11, -38)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Foot" type="CollisionShape2D" parent="Body"]
+position = Vector2(-4, -2.0)
+shape = SubResource("foot")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(5, -23)
+color = Color(1, 0.68, 0.34, 1)
+texture = ExtResource("soft")
+texture_scale = 0.7
+height = 26.0
+script = ExtResource("light")
+power = 0.35
+height_above_ground = 23.0

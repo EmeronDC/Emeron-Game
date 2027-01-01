@@ -1,5 +1,34 @@
 # Development Log
 
+## Milestone 5: The art style (2027-01-01)
+
+**Built:** the look the developer chose: clear top-down pixel art with warm evening light, long
+shadows, mist, glow and a camera lens that blurs what is far from the hunter. Night falls when the
+wolf hunt begins, and the evening light comes back on the way home. New pictures for the hunter,
+survivor, wolf, houses, forest and ground. The chapel ruin, garden and carts are new in the village.
+
+**How it fits together**
+- `scenes/world/atmosphere.tscn` holds the light, shadows, mist and lens. It never affects the game.
+- A mood is a file in `resources/looks/`. A quest step can name one, and `main.gd` then fades to it.
+- Every picture has a second one (`_n.png`) that tells the light which way each pixel faces.
+- Pictures in the group `still_shadow` or `moving_shadow` get a shadow from `ShadowLayer`.
+- Trees and houses turn see-through where they would hide the hunter (`standing.gdshader`).
+- Houses are now solid things in `scenes/props/` instead of rooms built from wall tiles.
+- The window now draws at full sharpness (`canvas_items`), so light is smooth over sharp pixels.
+- `tools/art/draw_art.py` draws all the pictures.
+
+**Tested** in Godot 4.8 stable on Linux: all four automatic checks pass.
+
+**Not tested:** a real Windows PC, and speed on a real graphics card.
+
+**Temporary guesses, not final design**
+- Night during the wolf hunt, and evening again afterwards.
+- The amount of blur, mist and darkness. All of it can be changed in `resources/looks/`.
+- The soldier and the practice map still have placeholder art. Sword and bow are still drawn as simple
+  lines, and there are no attack drawings yet.
+- The village ground is one painted picture. To change a road, edit `tools/art/village_ground.png`
+  (one pixel is one tile) and draw it again.
+
 ## Milestone 4: The first quest, "The Great Wolf" (2027-01-01)
 
 **Built:** a burned village, a forest and a wolf's den; one quest from start to finish (talk to the

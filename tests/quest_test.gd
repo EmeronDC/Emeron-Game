@@ -92,6 +92,7 @@ func _test_tracks() -> void:
 	await _wait(3)
 	await _read_all()
 	_check(_log.step_index == 2 and _monster() != null, "the tracks lead to the wolf")
+	_check(_look() == "night", "night falls for the hunt")
 
 
 func _test_dying_keeps_progress() -> void:
@@ -124,6 +125,7 @@ func _test_hunt() -> void:
 			"dodging and striking back kills the wolf (%.1f seconds, %d health left)" % [frames / 60.0, _player.health.value])
 	await _wait(5)
 	_check(_log.step_index == 3, "the next task is to return")
+	_check(_look() == "evening", "the evening light is back after the hunt")
 
 
 func _test_reward() -> void:
@@ -210,6 +212,10 @@ func _monster() -> Enemy:
 		if not node.is_queued_for_deletion():
 			return node
 	return null
+
+
+func _look() -> String:
+	return (current_scene.get_node("Level/Atmosphere") as Atmosphere).look.resource_path.get_file().get_basename()
 
 
 func _objective() -> String:

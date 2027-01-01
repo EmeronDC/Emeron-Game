@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="LookData" format=3]
+
+[ext_resource type="Script" path="res://scripts/atmosphere/look_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+ambient = Color(0.42, 0.47, 0.72, 1)
+sun = Color(0.55, 0.68, 1, 1)
+sun_strength = 0.85
+shadows = 0.6
+fire_light = 1.25
+mist = 0.4
+sun_rays = 0.0
+blur = 2.6
+glow = 0.8
+dark_corners = 0.55
+contrast = 1.12
+dark_tint = Color(0.48, 0.49, 0.54, 1)
+bright_tint = Color(0.54, 0.505, 0.47, 1)

@@ -3,7 +3,8 @@
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
 Right now it holds the first short quest: the hunter comes home to a village burned by the king's army,
 hunts a great wolf for the last survivor and earns a reward.
-All art is temporary placeholder art.
+The pictures are original and drawn by `tools/art/draw_art.py`. The soldier, the practice map and the
+sounds are still placeholders.
 
 ## Run the game
 
@@ -20,6 +21,7 @@ All art is temporary placeholder art.
 | Block (hold) or parry (tap just in time) | E, or L | LB |
 | Switch between sword and bow | Q or mouse wheel | RB |
 | Talk, examine, next line | F (a click or Space also shows the next line) | A |
+| Full screen on or off | F11 | |
 | Try again after dying, or play again at the end | R or Enter | Start |
 
 Mouse clicks strike towards the pointer. J, K and the gamepad strike the way you are walking.
@@ -50,7 +52,10 @@ stunned and takes more damage.
 | `scenes/ui/` | The bars, the task, the talk box and messages. |
 | `scripts/` | The code, in matching folders. `scripts/combat/` is shared by the hunter and enemies. |
 | `resources/` | The numbers for weapons and enemies, the quest's text and steps, and items. |
+| `scenes/props/` | Houses, fires, fences and other things to place in a map. |
+| `resources/looks/` | The moods: evening and night. Light, shadows, mist, blur and glow. |
 | `art/`, `audio/` | Pictures, tiles and sounds. |
+| `tools/art/` | The script that draws the pictures. The game does not need it to run. |
 | `tests/` | Automatic checks of walking, fighting and the whole quest. |
 | `docs/` | The development log. |
 
@@ -60,7 +65,8 @@ To change the feel, open `scenes/player/player.tscn`. Click **Player** to change
 To change what people say, the tasks or the reward, double-click
 `resources/quests/the_great_wolf.tres`. Write each line as `Name: text`.
 
-To replace the art, save a new picture over a file in `art/` with the same size and layout.
+To replace the art, save a new picture over a file in `art/` with the same size and layout. The `_n.png`
+picture next to it tells the light which way each pixel faces, so it should match the new shape.
 
 To change the fight, double-click `resources/weapons/sword.tres`, `bow.tres`,
 `resources/enemies/wolf.tres` or `soldier.tres`. Inside `player.tscn`, dodge settings are on **Player**, and

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_gmlin"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/placeholder_hunter.tres" id="2_lvxji"]
+[ext_resource type="SpriteFrames" path="res://art/characters/hunter.tres" id="2_lvxji"]
 [ext_resource type="Script" path="res://scripts/player/follow_camera.gd" id="3_p47bc"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
@@ -21,6 +21,7 @@
 [ext_resource type="Resource" path="res://resources/weapons/sword.tres" id="sword"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_dodge.wav" id="dodge_sound"]
 [ext_resource type="Script" path="res://scripts/inventory/belongings.gd" id="belongings"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75vfm"]
 size = Vector2(10, 6)
@@ -33,7 +34,10 @@ resource_local_to_scene = true
 shader = ExtResource("flash")
 shader_parameter/amount = 0.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1683638741]
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[node name="Player" type="CharacterBody2D" unique_id=1683638741 groups=["hunter"]]
 collision_layer = 2
 collision_mask = 5
 motion_mode = 1
@@ -41,7 +45,7 @@ script = ExtResource("1_gmlin")
 melee_weapon = ExtResource("sword")
 ranged_weapon = ExtResource("bow")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1804456027]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1804456027 groups=["moving_shadow"]]
 material = SubResource("flash_material")
 sprite_frames = ExtResource("2_lvxji")
 animation = &"idle_down"
@@ -75,6 +79,7 @@ script = ExtResource("attacker")
 target_layers = 16
 
 [node name="Swing" type="Node2D" parent="Attacker" node_paths=PackedStringArray("guard")]
+material = SubResource("bright")
 script = ExtResource("swing")
 guard = NodePath("../../Guard")
 
@@ -133,3 +138,11 @@ script = ExtResource("guard")
 
 [node name="Belongings" type="Node" parent="."]
 script = ExtResource("belongings")
+
+[node name="OwnLight" type="PointLight2D" parent="."]
+position = Vector2(-6, -22)
+color = Color(1, 0.86, 0.7, 1)
+energy = 0.4
+texture = ExtResource("soft")
+texture_scale = 0.75
+height = 26.0

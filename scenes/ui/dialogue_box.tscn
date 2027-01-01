@@ -5,7 +5,7 @@
 
 [node name="DialogueBox" type="CanvasLayer"]
 process_mode = 3
-layer = 2
+layer = 5
 script = ExtResource("box")
 
 [node name="Panel" type="Control" parent="."]
