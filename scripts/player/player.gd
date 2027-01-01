@@ -183,11 +183,11 @@ func _on_passed_through() -> void:
 
 
 ## Arms the hunter with one melee and one ranged weapon.
-func take_weapons(melee: WeaponData, ranged: WeaponData) -> void:
+func take_weapons(melee: WeaponData, ranged: WeaponData, uses_ranged: bool = false) -> void:
 	melee_weapon = melee
 	ranged_weapon = ranged
 	armed = true
-	weapon = melee
+	weapon = ranged if uses_ranged else melee
 	weapon_changed.emit(weapon)
 
 

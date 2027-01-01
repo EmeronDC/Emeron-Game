@@ -10,6 +10,8 @@ var _box: DialogueBox
 
 
 func _initialize() -> void:
+	SaveGame.folder = "user://check_export/"
+	DirAccess.remove_absolute(SaveGame.folder + SaveGame.FILE)
 	_run()
 
 

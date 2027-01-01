@@ -21,6 +21,7 @@ sounds are still placeholders.
 | Power of the crystal, when the green bar is full | E | Right trigger |
 | Block (hold) or parry (tap just in time) | Right click or L | LB |
 | Switch between sword and bow | Q or mouse wheel | RB |
+| Pause menu, settings, save and leave | Esc | Start |
 | Talk, examine, next line | F (a click or Space also shows the next line) | A |
 | Gear: what you wear and own | I | Back |
 | Glossary of animals and enemies | G | (second tab of the gear screen) |
@@ -34,6 +35,10 @@ progress: you wake up where you came into the map, and the enemies that are left
 
 **Gear:** clothes and amulets only help while you wear them. Click something in your bag to put it on, and click
 it again on the left to take it off.
+
+**Saving:** the game saves by itself at every step of the story, and "Continue" on the start menu goes on from there.
+There is one saved game. Leaving in the middle of a fight keeps who was already beaten. On Windows the files are in
+`%APPDATA%\Godot\app_userdata\Vendetta`.
 
 **How to fight:** a red area on the ground shows where the enemy will strike, and the
 blow lands when it has filled up. Step or dodge out of it, then strike back during the pause. A heavy
@@ -100,6 +105,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/morning_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/greyford_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/outpost_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/crystal_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/save_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/army_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd

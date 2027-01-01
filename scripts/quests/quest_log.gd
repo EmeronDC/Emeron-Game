@@ -22,6 +22,14 @@ func begin(new_quest: QuestData) -> void:
 	step_started.emit(quest.steps[0])
 
 
+## Goes on with a saved game in the middle of a quest.
+func resume(saved_quest: QuestData, at_step: int, already_done: int) -> void:
+	quest = saved_quest
+	step_index = at_step
+	done = already_done
+	step_started.emit(quest.steps[step_index])
+
+
 ## Between two parts there is no quest.
 func clear() -> void:
 	quest = null

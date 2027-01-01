@@ -8,5 +8,5 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("fullscreen"):
-		var is_full := get_window().mode == Window.MODE_FULLSCREEN
-		get_window().mode = Window.MODE_WINDOWED if is_full else Window.MODE_FULLSCREEN
+		GameSettings.set_fullscreen(not GameSettings.is_fullscreen())
+		GameSettings.store()
