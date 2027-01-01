@@ -16,6 +16,8 @@ extends Resource
 @export var armed: bool = true
 ## He lies on the ground and gets up after the opening.
 @export var starts_lying: bool = false
+## He already has the power of the crystal.
+@export var has_power: bool = false
 ## What he wears when this part is chosen on the start menu. Coming from the part before, he keeps what he has.
 @export var wears: Array[ItemData] = []
 

@@ -20,6 +20,8 @@ var _passed: Array[Hurtbox] = []
 
 @onready var _picture: Sprite2D = $Picture
 @onready var _shadow: Sprite2D = $Shadow
+## The green light around an arrow with the power of the crystal.
+@onready var _spectral: Node2D = $Spectral
 
 
 func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction: Vector2) -> void:
@@ -34,6 +36,8 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 	_picture.frame = picture
 	_shadow.frame = picture
 	global_position = from.round()
+	_spectral.visible = attack.is_spectral
+	_spectral.rotation = direction.angle()
 	hide()
 
 
@@ -78,6 +82,8 @@ func _hits_target() -> bool:
 		var result := _shooter.report_hit(_attack, target, _direction)
 		if result == Hurtbox.Result.EVADED:
 			_passed.append(target) # He stepped aside, and the arrow flies on.
+		elif _attack.pierces and result != Hurtbox.Result.MISSED:
+			_passed.append(target)
 		elif result != Hurtbox.Result.MISSED:
 			return true
 	return false

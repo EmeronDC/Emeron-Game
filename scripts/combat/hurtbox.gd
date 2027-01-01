@@ -7,6 +7,8 @@ enum Result { MISSED, HIT, BLOCKED, PARRIED, EVADED }
 signal struck(attack: AttackData, direction: Vector2, result: Result)
 ## The owner stepped aside in time.
 signal evaded(direction: Vector2)
+## An attack passed through, because the owner is invincible right now.
+signal passed_through
 
 ## Optional. Lets the owner block and parry.
 @export var guard: Guard
@@ -20,6 +22,7 @@ var invincible: bool = false
 
 func receive(attack: AttackData, direction: Vector2) -> Result:
 	if invincible:
+		passed_through.emit()
 		return Result.MISSED
 	var result := Result.HIT
 	if judge.is_valid():

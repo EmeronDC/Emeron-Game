@@ -22,6 +22,20 @@ extends Resource
 @export var heals: bool = false
 ## The screen goes black and this many hours pass when the step is completed.
 @export_range(0.0, 12.0, 0.25) var hours_pass: float = 0.0
+## The same, but until this hour of the day, for example 7 for the morning. Below zero: not used.
+@export_range(-1.0, 23.75, 0.25) var rests_until: float = -1.0
+## Green light floods the screen, and the hunter gets the power of the crystal.
+@export var unlocks_power: bool = false
+## Said afterwards, when the surroundings have changed or the night is over.
+@export_multiline var dialogue_after: PackedStringArray = []
 ## A fight that the hunter can't win. It ends when he is almost dead, or when his enemy has
 ## had enough. Then he is knocked out.
 @export var is_hopeless: bool = false
+
+
+func lets_time_pass() -> bool:
+	return hours_pass > 0.0 or rests_until >= 0.0
+
+
+func hour_after(hour: float) -> float:
+	return rests_until if rests_until >= 0.0 else fmod(hour + hours_pass, 24.0)

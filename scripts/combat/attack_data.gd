@@ -40,6 +40,14 @@ extends Resource
 ## How far the arrow flies, in pixels.
 @export var arrow_range: float = 200.0
 
+@export_group("Spectral power")
+## Comes from the crystal. It can't be dodged by an assassin, and it doesn't fill the green bar.
+@export var is_spectral: bool = false
+## Hits in a full circle instead of a slice.
+@export var all_around: bool = false
+## The arrow flies on through everybody it hits.
+@export var pierces: bool = false
+
 @export_group("Pictures")
 ## How it looks. The pictures stretch to fit the timing above, never the other way round.
 @export var drawings: ActionDrawings

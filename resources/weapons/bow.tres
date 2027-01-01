@@ -36,6 +36,24 @@ move_factor = 0.15
 arrow_speed = 420.0
 arrow_range = 240.0
 
+[sub_resource type="Resource" id="spectral"]
+script = ExtResource("1")
+drawings = ExtResource("heavy_drawings")
+is_spectral = true
+breaks_shields = true
+damage = 75.0
+stagger = 60.0
+knockback = 180.0
+flinch_time = 0.6
+hit_stop = 0.04
+windup = 0.55
+active = 0.05
+recovery = 0.35
+move_factor = 0.1
+arrow_speed = 480.0
+arrow_range = 420.0
+pierces = true
+
 [resource]
 script = ExtResource("2")
 display_name = "Bow"
@@ -44,3 +62,4 @@ attack_speed = 1.0
 can_guard = false
 light_attack = SubResource("light")
 heavy_attack = SubResource("heavy")
+spectral_attack = SubResource("spectral")

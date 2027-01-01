@@ -3,6 +3,14 @@
 [ext_resource type="Script" path="res://scripts/combat/arrow.gd" id="arrow"]
 [ext_resource type="Texture2D" path="res://art/effects/arrow.png" id="colour"]
 [ext_resource type="Texture2D" path="res://art/effects/arrow_n.png" id="shape"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
+
+[sub_resource type="CanvasItemMaterial" id="added"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="green"]
+colors = PackedColorArray(0.6, 1, 0.7, 1, 0.05, 0.4, 0.2, 0)
 
 [sub_resource type="CanvasTexture" id="lit"]
 diffuse_texture = ExtResource("colour")
@@ -21,3 +29,35 @@ hframes = 32
 [node name="Picture" type="Sprite2D" parent="."]
 texture = SubResource("lit")
 hframes = 32
+
+[node name="Spectral" type="Node2D" parent="."]
+visible = false
+
+[node name="Glow" type="Sprite2D" parent="Spectral"]
+texture_filter = 2
+modulate = Color(0.3, 1, 0.55, 0.9)
+material = SubResource("added")
+scale = Vector2(0.3, 0.13)
+texture = ExtResource("soft")
+
+[node name="Trail" type="CPUParticles2D" parent="Spectral"]
+material = SubResource("added")
+amount = 40
+lifetime = 0.5
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(6, 3)
+direction = Vector2(-1, 0)
+spread = 25.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 30.0
+scale_amount_min = 1.0
+scale_amount_max = 3.0
+color_ramp = SubResource("green")
+
+[node name="Light" type="PointLight2D" parent="Spectral"]
+color = Color(0.3, 1, 0.55, 1)
+texture = ExtResource("soft")
+texture_scale = 0.5
+height = 20.0

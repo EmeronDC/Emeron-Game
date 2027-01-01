@@ -23,6 +23,8 @@ const HUNTER_PULL := 0.7
 var state: State = State.WAIT
 ## The hunter it is after. The main scene sets this. Null means that it leaves everybody alone.
 var target: Player
+## It knows where the hunter is from the start, and it never gives up.
+var hunts: bool = false
 ## Whom it fights right now: the hunter, or one of his friends.
 var foe: CharacterBody2D
 var facing: Vector2 = Vector2.DOWN
@@ -102,10 +104,10 @@ func _think(delta: float) -> Vector2:
 	var to_target := foe.global_position - global_position
 	var distance := to_target.length()
 	if state == State.WAIT:
-		if distance <= data.sight_distance:
+		if hunts or distance <= data.sight_distance:
 			state = State.CHASE
 		return Vector2.ZERO
-	if distance > data.lose_distance:
+	if distance > data.lose_distance and not hunts:
 		state = State.WAIT
 		return Vector2.ZERO
 

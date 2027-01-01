@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/quests/the_crystal.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -113,5 +114,4 @@ hour = 21.0
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
 opening = PackedStringArray("They walk until the sun goes down. Nobody talks much.", "Garrick: I made this hammer for ploughs. I never thought I would carry it up a hill at night.", "Wenna: My brother's name is Finn. In case I... in case you find him first.", "Eiran: You'll find him yourself.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10")])
-ending_title = "THE OUTPOST IS FREE"
-ending_text = "What whispers behind the door comes next, in chapter 1, part 3."
+next_part = ExtResource("next")

@@ -40,6 +40,23 @@ arc_degrees = 150.0
 move_factor = 0.15
 lunge_speed = 70.0
 
+[sub_resource type="Resource" id="spectral"]
+script = ExtResource("1")
+drawings = ExtResource("heavy_drawings")
+is_spectral = true
+breaks_shields = true
+damage = 60.0
+stagger = 70.0
+knockback = 230.0
+flinch_time = 0.6
+hit_stop = 0.08
+windup = 0.3
+active = 0.14
+recovery = 0.34
+reach = 66.0
+all_around = true
+move_factor = 0.0
+
 [resource]
 script = ExtResource("2")
 display_name = "Sword"
@@ -47,3 +64,4 @@ description = "Balanced and reliable. It can block and parry."
 attack_speed = 1.0
 light_attack = SubResource("light")
 heavy_attack = SubResource("heavy")
+spectral_attack = SubResource("spectral")

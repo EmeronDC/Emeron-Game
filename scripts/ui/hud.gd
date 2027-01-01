@@ -3,8 +3,13 @@ extends CanvasLayer
 ## The hunter's bars, the controls reminder and the message at the end of a fight.
 ## It only listens and never changes the fight.
 
+## How far the words under the bars move down for the green bar, in pixels.
+const POWER_ROOM := 9.0
+
 @onready var _health_bar: StatBar = $HealthBar
 @onready var _stamina_bar: StatBar = $StaminaBar
+@onready var _spectral_bar: StatBar = $SpectralBar
+@onready var _power_hint: Label = $PowerHint
 @onready var _weapon: Label = $Weapon
 @onready var _time: Label = $Time
 @onready var _controls: Label = $Controls
@@ -18,12 +23,29 @@ func watch(player: Player) -> void:
 	player.stamina.changed.connect(_stamina_bar.show_value)
 	player.stamina.refused.connect(_stamina_bar.alert)
 	player.weapon_changed.connect(_show_weapon)
+	player.spectral.unlocked.connect(_make_room_for_power)
+	player.spectral.changed.connect(_show_power)
+	player.spectral.refused.connect(_spectral_bar.alert)
 	_show_weapon(player.weapon if player.armed else null)
 
 
 func _show_weapon(weapon: WeaponData) -> void:
 	_weapon.text = weapon.display_name if weapon else "No weapon"
 	_controls.visible = weapon != null
+
+
+## The green bar appears once the hunter has the power of the crystal.
+func _make_room_for_power() -> void:
+	if _spectral_bar.visible:
+		return
+	_spectral_bar.show()
+	_weapon.position.y += POWER_ROOM
+	_time.position.y += POWER_ROOM
+
+
+func _show_power(value: float, maximum: float) -> void:
+	_spectral_bar.show_value(value, maximum)
+	_power_hint.visible = value >= maximum
 
 
 ## Morning, afternoon or night.

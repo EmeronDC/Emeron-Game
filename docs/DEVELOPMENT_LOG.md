@@ -1,5 +1,27 @@
 # Development Log
 
+## Milestone 15: Chapter 1, part 3, the crystal (2027-01-01)
+
+**Built:** the treasure room under the outpost, the green crystal, the book that explains it, and three days in the
+wilderness where Eiran practises. This is the end of chapter 1. It brings the spectral powers, a new core part of fighting.
+
+**The spectral powers**
+- A green bar fills by hitting, parrying, blocking, dodging through an attack and being hit. When it is full, E releases the power of the weapon in his hand, and the bar is empty again. It costs no stamina, and nothing can hurt him meanwhile.
+- Sword: a wave all around him. Bow: one arrow that flies through everybody. Shields and assassins can't stop either.
+- `SpectralPower` holds the bar and what fills it. `SpectralVisual` shows the eyes, sparks and wave. The power of a weapon is its `spectral_attack`, so a new weapon only needs a new one there (`resources/weapons/`).
+
+**How it fits together**
+- `QuestStep.unlocks_power` gives him the power with a green flash. `dialogue_after` is said after a night or a change. `rests_until` lets time pass until an hour. `QuestData.has_power` is for later parts that start with the power.
+- Steps can wait for `power_full`, `power_melee` and `power_ranged`.
+- `StrawMan` takes every hit and never falls. `MonsterSpawn.hunts` makes an enemy come from any distance.
+- After a defeat the bar is full, if he has the power.
+- `draw_art.py hall crystal spectral hunter_eyes wilds_ground` draws the new pictures.
+
+**Tested** in Godot 4.8 stable on Linux: all twelve automatic checks pass, and the exported game was checked with
+`tests/export_check.gd`. `tests/crystal_test.gd` is new and plays this part to the end. Not tried on a real Windows PC.
+
+**Guesses:** all texts, the key E, what the two powers do, how fast the bar fills, all numbers, and the fights at the end.
+
 ## Milestone 14: Chapter 1, part 2, the outpost (2027-01-01)
 
 **Built:** the outpost in the hills at night. Rowan, Wenna and Garrick fight beside Eiran. They take the gate and the camp,

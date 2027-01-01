@@ -44,6 +44,8 @@ var _last_direction: Vector2 = Vector2.ZERO
 var _dodge_direction: Vector2 = Vector2.ZERO
 var _dodge_elapsed: float = 0.0
 var _safe_left: float = 0.0
+## One dodge fills the green bar only once.
+var _dodge_counted: bool = false
 
 @onready var health: Health = $Health
 @onready var stamina: Stamina = $Stamina
@@ -51,6 +53,7 @@ var _safe_left: float = 0.0
 @onready var hurtbox: Hurtbox = $Hurtbox
 @onready var guard: Guard = $Guard
 @onready var belongings: Belongings = $Belongings
+@onready var spectral: SpectralPower = $Spectral
 @onready var _reaction: HitReaction = $Reaction
 @onready var _input: CombatInput = $CombatInput
 @onready var _sprite: HunterSprite = $Sprite
@@ -64,6 +67,8 @@ func _ready() -> void:
 	attacker.finished.connect(_on_attack_finished)
 	attacker.hit_landed.connect(func(attack: AttackData) -> void: _reaction.freeze(attack.hit_stop))
 	attacker.defended.connect(_on_attack_blocked)
+	attacker.hit_landed.connect(_on_hit_landed)
+	hurtbox.passed_through.connect(_on_passed_through)
 
 
 func _physics_process(delta: float) -> void:
@@ -107,7 +112,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	stamina.busy = state != State.FREE and state != State.DEAD
-	hurtbox.invincible = (state == State.DEAD or _safe_left > 0.0
+	hurtbox.invincible = (state == State.DEAD or _safe_left > 0.0 or _is_releasing()
 			or (state == State.DODGE and _dodge_elapsed < dodge_invincible_time))
 	_update_sprite(direction)
 
@@ -137,6 +142,10 @@ func _start_waiting_action(walking: Vector2) -> void:
 		if ready_to_act:
 			_input.clear()
 			_switch_weapon()
+	elif action == &"spectral":
+		if ready_to_act:
+			_input.clear()
+			_release_power(walking)
 	elif ready_to_act:
 		_input.clear()
 		var attack := weapon.light_attack if action == &"attack_light" else weapon.heavy_attack
@@ -145,6 +154,32 @@ func _start_waiting_action(walking: Vector2) -> void:
 			guard.lower()
 			state = State.ATTACK
 			attacker.start(attack, facing, weapon.attack_speed)
+
+
+## The power of the crystal, in the way of the weapon in his hand. It costs no stamina.
+func _release_power(walking: Vector2) -> void:
+	if not spectral.try_release(weapon):
+		return
+	facing = _input.aim_direction(attacker, walking, facing)
+	guard.lower()
+	state = State.ATTACK
+	attacker.start(weapon.spectral_attack, facing)
+
+
+## Nothing can hurt or interrupt him meanwhile.
+func _is_releasing() -> bool:
+	return state == State.ATTACK and attacker.attack.is_spectral
+
+
+func _on_hit_landed(attack: AttackData) -> void:
+	if not attack.is_spectral:
+		spectral.gain(attack.damage * spectral.per_damage)
+
+
+func _on_passed_through() -> void:
+	if state == State.DODGE and not _dodge_counted:
+		_dodge_counted = true
+		spectral.gain(spectral.dodge)
 
 
 ## Arms the hunter with one melee and one ranged weapon.
@@ -199,6 +234,7 @@ func _start_dodge(direction: Vector2) -> void:
 	state = State.DODGE
 	_dodge_direction = direction.normalized()
 	_dodge_elapsed = 0.0
+	_dodge_counted = false
 	facing = _dodge_direction
 	_set_solid_for_enemies(false)
 	_dodge_sound.play()
@@ -240,6 +276,7 @@ func _on_struck(attack: AttackData, direction: Vector2, result: Hurtbox.Result) 
 			_end_dodge()
 		state = State.FREE
 	health.take_damage(attack.damage)
+	spectral.gain(spectral.being_hit)
 
 
 ## A hit met the raised guard. Guarding works from every side, so turn to face it.
@@ -247,6 +284,7 @@ func _on_guarded(attack: AttackData, direction: Vector2, parried: bool) -> void:
 	facing = -direction
 	attacker.direction = facing
 	_reaction.react_guarded(attack, direction, parried)
+	spectral.gain(spectral.parry if parried else spectral.block)
 	if parried:
 		_lower_guard() # Free to strike back at once.
 		return
@@ -281,6 +319,7 @@ func revive(at: Vector2) -> void:
 	_sprite.rotation = 0.0
 	health.restore()
 	stamina.restore()
+	spectral.fill() # A helping hand for the next try.
 
 
 ## Returns one of eight directions with length 1, or zero when standing still.

@@ -78,6 +78,11 @@ func progress() -> float:
 
 ## The area the blade covers, as a slice of a circle around this node.
 func swing_shape() -> PackedVector2Array:
+	if attack.all_around:
+		var circle := PackedVector2Array()
+		for i in 16:
+			circle.append(Vector2.from_angle(TAU * i / 16.0) * attack.reach)
+		return circle
 	var points := PackedVector2Array([Vector2.ZERO])
 	var half := deg_to_rad(attack.arc_degrees) / 2.0
 	for i in 9:
@@ -100,7 +105,10 @@ func _hit_targets() -> void:
 		# One swing hits each target only once.
 		if target == null or target in _already_hit or _wall_between(target):
 			continue
-		if report_hit(attack, target, direction) != Hurtbox.Result.MISSED:
+		var towards := direction
+		if attack.all_around:
+			towards = global_position.direction_to(target.global_position)
+		if report_hit(attack, target, towards) != Hurtbox.Result.MISSED:
 			_already_hit.append(target)
 		if phase == Phase.NONE:
 			return # Parried: the swing is over.

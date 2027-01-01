@@ -18,8 +18,8 @@ func _ready() -> void:
 	_hurtbox.evaded.connect(_on_evaded)
 
 
-func _judge(_attack: AttackData, _direction: Vector2) -> Hurtbox.Result:
-	if _is_open() or randf() >= data.evasion:
+func _judge(attack: AttackData, _direction: Vector2) -> Hurtbox.Result:
+	if attack.is_spectral or _is_open() or randf() >= data.evasion:
 		return Hurtbox.Result.HIT
 	return Hurtbox.Result.EVADED
 

@@ -464,7 +464,7 @@ def decals():
     for i in range(6): x,y=r.randint(50,61),r.randint(8,15); s.ramp(s.line(x,y,x+r.randint(-2,3),y-r.randint(3,6),1),DIRT,r.uniform(.6,.95),0)
     s.save("decals","ground")
 WATER=hx("12263a 1a3a52 24566c 3c7c88 74aca8 c4e0d4")
-def ground(name="village",burnt_earth=True,plan="village_ground"):
+def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.):
     lay=np.array(Image.open(f"{ROOT}/tools/art/{plan}.png").convert("RGB")).astype(int); H,W=lay.shape[0]*16,lay.shape[1]*16; s=S(W,H)
     kind=np.argmin(np.stack([np.abs(lay-np.array(c)).sum(2) for c in((80,140,70),(160,115,75),(70,62,62),(60,110,160),(150,150,165))]),0)
     if not burnt_earth: kind[kind==2]=0
@@ -487,7 +487,7 @@ def ground(name="village",burnt_earth=True,plan="village_ground"):
     s.ramp((road>=0)&(road<1.6),GRASS,.16,0); s.ramp((road<0)&(road>-2),DIRT,.3,0); taken=np.zeros((H,W),bool)
     for i in range(26000):
         x,y=r.randint(8,W-9),r.randint(8,H-9); rr=r.uniform(2.2,4.6)
-        if road[y,x]>-5 or taken[y-3:y+4,x-4:x+5].any() or r.rand()*np.clip((x-560)/260,.1,1)>.3: continue
+        if road[y,x]>-5 or taken[y-3:y+4,x-4:x+5].any() or r.rand()*np.clip((x-560)/260,.1,1)>.3 or (pebbles<1 and r.rand()>pebbles): continue
         taken[y-3:y+4,x-4:x+5]=True; yy,xx=np.mgrid[y-6:y+7,x-7:x+8]; q=np.hypot((xx-x)/1.25,yy-y)
         t=q<rr; s.c[yy[t],xx[t]]=DIRT[1]; t=q<rr-1; v=r.uniform(.5,.72); vv=np.clip((v-(xx-x)*.02-(yy-y)*.055)*6,0,5).astype(int); s.c[yy[t],xx[t]]=(np.array(STONE)*.72+np.array(DIRT)*.28)[vv[t]]
         s.n[yy[t],xx[t],0]+=(xx[t]-x)/rr*.5; s.n[yy[t],xx[t],1]+=(yy[t]-y)/rr*.5
@@ -758,6 +758,87 @@ def outpost_ground():
     G,D,P=(80,140,70),(160,115,75),(150,150,165); a=np.zeros((46,100,3),np.uint8); a[:]=G
     a[23:27,0:36]=D; a[24:28,8:14]=D; a[15:41,36:68]=D; a[23:27,66:72]=D; a[19:38,71:91]=P; a[13:16,40:60]=D
     Image.fromarray(a).save(f"{ROOT}/tools/art/outpost_ground.png"); ground("outpost",plan="outpost_ground")
+SPECTRE=hx("06100e 0c3024 167048 2cc070 90f0a0 e8ffd8")
+def hall():
+    """Inside the hall of the outpost, one picture of 640 x 368. The room is the part from 64,96 to 576,336."""
+    W,H=640,368; s=S(W,H); s.ramp(s.rect(0,0,W,H),CHAR,.02,0); fl=s.rect(64,96,512,240)
+    t=S(128,96); stones(t,t.rect(0,0,128,96),31,22,16,.42,(0,0,1.)); rep=lambda q:np.tile(q,(H//96+1,W//128+1,1))[:H,:W]; s.c[fl]=rep(t.c)[fl]; s.n[fl]=rep(t.n)[fl]; s.a|=fl
+    wl=s.rect(64,34,512,62); stones(s,wl,32,15,10,.5); s.ramp(s.rect(64,90,512,6),STONE,.3,.3,SOUTH); s.ramp(s.rect(60,30,520,5),STONE,.9,.2)
+    for x in(54,576): stones(s,s.rect(x,30,10,312),x,9,12,.32)
+    stones(s,s.rect(54,336,532,10)&~s.rect(302,336,36,10),34,14,9,.4); s.ramp(s.rect(302,336,36,11),STONE,.55-(s.y-336)*.03,.4)
+    for x in(140,244,396,500):   # half pillars
+        stones(s,s.rect(x-9,34,18,64),x,10,9,.66); s.ramp(s.rect(x-12,34,24,5)|s.rect(x-12,94,24,5),STONE,.92,.2)
+    RUG=hx("2a0c18 4c1420 7c1f2a a8323a d8a050")
+    c=s.rect(300,170,40,166); s.ramp(c,RUG,.5+(noise(H,W,3,8,1)-.5)*.25,.3); s.ramp(c&((s.x<303)|(s.x>336)),RUG,.95,0); s.ramp(c&((s.x==304)|(s.x==335)),RUG,.05,0)
+    for k,(a,b) in enumerate(((52,26),(40,20))):   # round steps
+        d=((s.x-320)/a)**2+((s.y-164+k*4)/b)**2; s.ramp(((s.x-320)/a)**2+((s.y-168+k*4)/b)**2<1,STONE,.22,.3); s.ramp(d<1,STONE,.55+k*.12+(noise(H,W,6,9)-.5)*.25,.3); s.ramp((d<1)&(d>.9),STONE,.9,0)
+    for a in range(12): x,y=320+math.cos(a*.5236)*34,160+math.sin(a*.5236)*16; q=s.rect(int(x),int(y),2,2); s.ramp(q,SPECTRE,.7,0); s.glow(q,(60,210,120))
+    gold=hx("4a2a24 8a5228 c48a34 f0c452 fff0a0"); nz=noise(H,W,2.2,5,1)
+    for cx,cy,a,b in((112,128,44,22),(528,124,42,20),(100,286,32,22),(545,300,30,24),(190,112,30,12),(452,112,32,12)):   # heaps of coins
+        d=((s.x-cx)/a)**2+((s.y-cy)/b)**2+(nz-.5)*.3; m=(d<1)&fl; s.c[(((s.x-cx)/a)**2+((s.y-cy-4)/b)**2<1)&fl]*=.45
+        s.ramp(m,gold,.72-d*.3-(s.y-cy)/b*.22+(nz-.5)*.7,.3,np.dstack([(s.x-cx)/a*.7,(s.y-cy)/b*.5,s.x*0+.7]))
+        r=np.random.RandomState(cx)
+        for i in range(7): x,y=int(r.normal(cx,a*.45)),int(r.normal(cy,b*.4)); q=s.rect(x,y,2,2)&m; s.ramp(q,[gold,hx("2a4a8a 5a8ad0 b0d8f8"),hx("7a1c2c c83a48 f08c8c"),PLAS][r.randint(4)],.9,0)
+    for x,C in((192,("2a3a6a 4a6aa8 8ab0d8")),(448,("6a4a2a a87a42 e0b878")),(320,("3a1026 7c1f2a b83a38"))):   # pictures and cloth from the villages
+        q=s.rect(x-17,44,34,30); s.ramp(q,STRAW,.8,.2); q=s.rect(x-14,47,28,24); s.ramp(q,hx(C),.3+noise(H,W,7,x)*.6,.5)
+    for wx in(92,548): s.ramp(s.rect(wx-2,50,5,12),WOOD,.5,0); q=s.rect(wx-1,45,3,5); s.ramp(q,hx("e8642a ffcf62 fff3b8"),.8,0); s.glow(q,(255,190,100))
+    s.c[s.rect(64,96,512,5)]*=.6; s.bump(1.2); s.save("hall","ground")
+def crystal():
+    """Eight moments of the hovering crystal with its green and black aura, the block it hovers over, and the table with the book."""
+    n,w,h=8,48,64; sh=S(w*n,h); nz=noise(h*2,w,5,3); nz=np.vstack([nz[:h]*.5+nz[h:][::-1]*.5]*2)
+    for t in range(n):
+        s=S(w,h); cy=27+round(math.sin(t/n*6.283)*1.6); X,Y=s.x-23.5,s.y-cy
+        for k in range(26):   # shreds of aura that rise around it
+            r=np.random.RandomState(k); a=r.uniform(0,6.28)+t/n*6.283*(1 if k%2 else -1)*.5; f=(r.uniform()+t/n)%1; x=23.5+math.cos(a)*(8+r.uniform(0,7)); y=cy+16-f*36
+            m=np.hypot(s.x-x,(s.y-y)*.6)<(1-f)*2.6+.3; dark=k%3==0; s.ramp(m,SPECTRE,.05 if dark else .45+.3*(1-f),0)
+            if not dark: s.glow(m,(40,190,105),int(200*(1-f)))
+            else: s.e[m]=0
+        d=np.abs(X)/8.5+np.abs(Y)/16; m=d<1; v=.62-X*.045-Y*.012+((X>-2)&(X<1))*.2-((X>=1)&(Y>0))*.2; s.ramp(m,SPECTRE[1:],v,.15,np.dstack([np.sign(X)*.6,np.sign(Y)*.3,s.x*0+.7]))
+        e=np.dstack([s.c.astype(np.uint8),np.full((h,w),235,np.uint8)]); s.e[m]=e[m]; o=nd.binary_dilation(m)&~m; s.c[o]=(6,16,14); s.a|=o; s.e[o]=0
+        for a_ in("c","a","n","e"): getattr(sh,a_)[:,t*w:t*w+w]=getattr(s,a_)
+    sh.save("crystal","props")
+    s=S(36,26); stones(s,s.rect(6,8,24,15),61,8,6,.55); s.ramp(s.rect(3,4,30,6),STONE,.85-((s.x+s.y)%7==0)*.2,.3,(0,-.3,.9)); s.ramp(s.rect(4,21,28,4),STONE,.6,.3); q=s.rect(8,14,20,1); s.ramp(q,SPECTRE,.6,0); s.glow(q,(50,200,110)); s.outline(); s.bump(); s.save("pedestal")
+    s=S(56,40); s.ramp(s.rect(3,12,50,14),WOOD,.72-((s.y%5)==0)*.15,.3,(0,-.1,1)); s.ramp(s.rect(3,26,50,5),WOOD,.35,.3,SOUTH)
+    for x in(5,47): s.ramp(s.rect(x,31,4,7),WOOD,.35,0)
+    s.ramp(s.rect(17,10,22,12),hx("2a1820 5a2a30 8a4038"),.5,0); s.ramp(s.rect(18,9,20,11),PLAS,.85-((s.y%3)==0)*.2-np.abs(s.x-27.5)*.008,0); s.ramp(s.rect(27,9,1,11),PLAS,.1,0)
+    s.ramp(s.rect(44,7,4,8),PLAS,.9,0); q=s.rect(45,3,2,4); s.ramp(q,hx("ffcf62 fff3b8"),.8,0); s.glow(q,(255,215,120)); s.ramp(s.rect(7,14,6,7),PLAS,.7,.3); s.outline(); s.bump(); s.save("book_table")
+    s=S(30,34)   # a bell from a village church
+    u=np.abs(s.x-14.5); m=(s.y>=5)&(s.y<29)&(u<5+np.clip(s.y-5,0,8)*.5+np.clip(s.y-22,0,7)*.6); s.ramp(m,hx("3a2420 6e4a2c a87a3c dcb25c fbe8a0"),.72-(s.x-14)*.045-((s.y==9)|(s.y==23))*.3,.3,np.dstack([(s.x-14.5)/11,s.x*0+.2,s.x*0+.7])); s.ramp(s.rect(12,1,6,5),WOOD,.6,.3); s.ramp(s.rect(12,29,5,3),CHAR,.6,0); s.outline(); s.save("bell")
+    s=S(28,36)   # a shield with a blue sign
+    X,Y=s.x-13.5,s.y-14; m=(Y>-12)&(np.abs(X)<11*np.sqrt(np.clip(1-(np.clip(Y,0,18)/18)**2,0,1))); s.ramp(m,hx("16203c 24407c 3c6cb8 7cb0e8"),.6-X*.03,.3); e=m&~nd.binary_erosion(m,iterations=2); s.ramp(e,STONE,.85-X*.03,.2)
+    s.ramp(m&((np.abs(X)+np.abs(Y+1)<6)&(np.abs(X)+np.abs(Y+1)>3)|(np.abs(X)<1)&(np.abs(Y)<9)),STONE,.97,0); s.outline(); s.bulge(5); s.save("blue_shield")
+    s=S(32,24)   # a box with toys and a silver comb
+    s.ramp(s.rect(3,10,26,11),WOOD,.55-((s.y%4)==0)*.2,.3,SOUTH); s.ramp(s.rect(3,8,26,3),WOOD,.85,0); s.ramp(s.rect(7,3,9,5)|s.rect(6,1,3,4)|s.rect(7,7,2,3)|s.rect(14,7,2,3),STRAW,.75,.2); s.ramp(s.rect(20,4,4,6),hx("7a2c34 c86860"),.6,0); s.ramp(s.rect(20,2,4,3),PLAS,.7,0); s.outline(); s.save("toy_box")
+    s=S(26,42)   # straw man
+    s.beam(12.5,40,12.5,14,3); s.beam(2,19,23,19,2.4); ST=hx("5a3e26 8e6a34 c09a48 e2c26c f6e29a"); m=((s.x-12.5)/6)**2+((s.y-23)/8.5)**2<1; s.ramp(m,ST,.6-(s.x-12)*.05+(noise(42,26,2,4,1)-.5)*.5,.3,np.dstack([(s.x-12.5)/6,s.x*0,s.x*0+.7]))
+    m=np.hypot(s.x-12.5,s.y-9)<5.6; s.ramp(m,ST,.72-(s.x-12)*.05+(noise(42,26,2,6,1)-.5)*.4,.3,np.dstack([(s.x-12.5)/6,(s.y-9)/6,s.x*0+.7])); s.ramp(s.rect(7,26,12,2)|s.rect(9,14,8,2),WOOD,.4,0); s.ramp(s.rect(10,8,1,2)|s.rect(14,8,1,2),CHAR,0,0)
+    for x in(2,22): s.ramp(s.rect(x,17,3,5),ST,.9,.3)
+    s.outline(); s.save("straw_man","characters")
+def spectral():
+    """The wave of the sword's power: a ring of green and black that grows, in eight moments."""
+    n,w=8,160; sh=S(w*n,w)
+    for t in range(n):
+        s=S(w,w); X,Y=s.x-79.5,(s.y-79.5); r=np.hypot(X,Y); R=20+52*(1-(1-(t+1)/n)**2); an=np.arctan2(Y,X); g=noise(w,w,5,40+t)
+        wob=np.sin(an*7+t)*2.5+np.sin(an*13-t*1.7)*1.5; th=(15-t*1.3); v=1-np.abs(r-R+wob+th*.3)/th; v=v*(1-t/n*.35)+(g-.5)*.9
+        m=(v>.2)&(r<78); i=np.clip(v*6,0,5).astype(int); al=np.array([0,150,190,225,245,255])[i]; c=np.array(SPECTRE)[i]; s.e[m]=np.dstack([c,al]).astype(np.uint8)[m]
+        sp=(np.random.RandomState(t).rand(w,w)>.985)&(r<R)&(r>R*.35); s.e[sp]=(144,240,160,200-t*16)
+        sh.e[:,t*w:t*w+w]=s.e
+    Image.fromarray(sh.e).save(f"{ROOT}/art/effects/spectral_wave.png")
+def hunter_eyes():
+    """Only the eyes of the walking pictures. They glow once he has the power."""
+    from looks import EIRAN_FULL as E
+    sh=Image.new("RGBA",(64,96)); walk=(0,1,0,1); side=(0,1,0,1)
+    for row,(k,bobs) in enumerate((("down",walk),("up",walk),("side",side),("side",side))):
+        for c,b in enumerate(bobs):
+            for y,l in enumerate(E[k].split("\n")):
+                for x,q in enumerate(l[:16]):
+                    if q=="e" and y<11: sh.putpixel((c*16+(15-x if row==3 else x),row*24+y+b),(128,255,170,255))
+    sh.save(f"{ROOT}/art/characters/hunter_eyes.png")
+def wilds_ground():
+    G,D,R=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((46,80,3),np.uint8); a[:]=G
+    a[23:26,0:28]=D; a[18:30,27:50]=D; a[20:28,49:54]=D
+    for y in range(46): x=60+round(2.5*math.sin(y*.17)); a[y,x:x+7]=R
+    Image.fromarray(a).save(f"{ROOT}/tools/art/wilds_ground.png"); ground("wilds",plan="wilds_ground",pebbles=.05)
 def icons():
     """Small pictures for the gear screen, 20 x 20 each: hood, jacket, trousers, boots, amulet, sword, bow, ring."""
     sh=S(160,20); LE=hx("2b1b25 4b2b2e 6c4234 8f5c40 b37e4e d8a868"); CL=hx("16241f 234238 39664a 56885a 7fae68")
@@ -775,7 +856,7 @@ PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirro
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
- church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,spectral=spectral,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
  village_green=lambda:ground("village_green",False),greyford_ground=lambda:ground("greyford",plan="greyford_ground"))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()
