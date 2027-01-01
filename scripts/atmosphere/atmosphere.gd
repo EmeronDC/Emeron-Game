@@ -50,7 +50,7 @@ func _process(_delta: float) -> void:
 
 
 ## Called when the night begins or ends. Dusk and dawn take this many real seconds.
-func set_night(is_night: bool, seconds: float = 30.0) -> void:
+func set_night(is_night: bool, seconds: float = 60.0) -> void:
 	change_look(night if is_night else day, seconds)
 
 

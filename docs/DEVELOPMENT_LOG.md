@@ -11,11 +11,13 @@ night begins or ends. It stands still during talks.
 
 **Tested** in Godot 4.8 stable on Linux: all four automatic checks pass, with new ones for the clock.
 
+**Decided by the developer:** a whole day takes 24 real minutes, so one minute is one game hour.
+
 **Approved by the developer after playing milestone 5:** the look and the speed on their PC.
 
 **Temporary guesses, not final design**
-- A whole day takes 16 real minutes. A new game starts at 15:00, sunrise is at 6:00, sunset at 19:00.
-- Dusk and dawn fade over 30 seconds.
+- Morning is 6:00 to 12:00, afternoon 12:00 to 20:00, night 20:00 to 6:00. A new game starts at 15:00.
+- Dusk and dawn fade over one game hour.
 - Time changes only the look so far, not monsters or people.
 
 ## Milestone 5: The art style (2027-01-01)

@@ -217,6 +217,9 @@ func _monster() -> Enemy:
 func _test_day_and_night() -> void:
 	var clock: DayClock = current_scene.get_node("DayClock")
 	_check(_look() == "day" and _time_word() == "Afternoon", "a new game starts in the afternoon with the day look")
+	var start := clock.hour
+	await _wait(600)
+	_check(absf((clock.hour - start) * 60.0 - 10.0) < 0.2, "ten real seconds are ten minutes in the game")
 	clock.hour = clock.sunset - 0.01
 	await _wait(120)
 	_check(_look() == "night" and _time_word() == "Night", "night falls at sunset")
