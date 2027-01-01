@@ -11,6 +11,9 @@ extends Node2D
 @export var show_warning: bool = false
 @export var warning_color: Color = Color(0.95, 0.2, 0.15, 0.3)
 
+## For attacks that can only be dodged.
+@export var dodge_color: Color = Color(1.0, 0.62, 0.1, 0.42)
+
 @onready var _attacker: WeaponAttack = get_parent()
 
 
@@ -87,7 +90,7 @@ func _draw_warning(progress: float) -> void:
 			# Stretch the slice forward along the path of the lunge.
 			for i in range(1, shape.size()):
 				shape[i] += lunge * size
-		draw_colored_polygon(shape, warning_color)
+		draw_colored_polygon(shape, dodge_color if _attacker.attack.must_be_dodged else warning_color)
 
 
 ## Where an arrow will fly. The line gets stronger until he lets go.

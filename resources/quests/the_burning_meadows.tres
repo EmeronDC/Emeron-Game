@@ -1,0 +1,149 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadows.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/aldrics_ring.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+
+[ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
+[ext_resource type="Resource" path="res://resources/items/general_seal.tres" id="seal"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Go back to the hidden camp"
+hint = ""
+target = &"burn_edge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Isolde: No. No, no, no.", "Tamsin: The whole meadow. He burned the whole meadow, to find one camp.", "Eiran: Listen. Do you hear a horn?", "Tamsin: I hear nothing.", "Isolde: That's what worries me.")
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Beat the soldiers with the torches"
+hint = ""
+target = &"torches"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Isolde: They were laughing. Did you hear that? They were laughing.", "Eiran: There are still people out there. Look at the smoke: the inn, the farm, and the king's road.", "Isolde: Then we get them out first. Brannoch would say the same.", "Tamsin: Brannoch would say it louder.")
+heals = true
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Find the people who are left"
+hint = "At the Crooked Goose, at the burned farm and on the king's road."
+target = &"survivors"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+experience = 60
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Go to the hidden camp"
+hint = ""
+target = &"camp_burned"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Isolde: The tents...", "A voice: Behind my shield! All of you, behind my shield!", "Eiran: That's Corvin!")
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Help Corvin"
+hint = ""
+target = &"raiders"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Corvin: Took you long enough.", "Isolde: You're bleeding.", "Corvin: I know. I'm the one who's doing it.")
+heals = true
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Talk to Corvin"
+hint = ""
+target = &"corvin_burn"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Corvin: They came without a sound. Cloth around the hooves. Our own trick.", "Corvin: Hale had the watch. They told him: drop the horn, and you live.", "Corvin: He blew it. Twice. He was in the middle of the third one.", "Isolde: Forty people got out because of two notes.", "Corvin: Forty-three. I counted them. Somebody has to tell Brannoch.", "Eiran: Where is he?", "Corvin: At the Singing Stones. He wanted Morcant to follow him instead of us. And Morcant did.")
+dialogue_after = PackedStringArray("Corvin: Hale is over there. I put him where he can see the fire. He liked that fire.")
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Say goodbye to Hale"
+hint = ""
+target = &"hale"
+count = 1
+prompt = "Kneel down"
+dialogue = PackedStringArray("Eiran: You were eating for three.", "Eiran: You had earned it.", "Eiran takes the horn. There is a crack in it, and it's still warm.")
+dialogue_after = PackedStringArray("Isolde: We do this right, when it's over. All of us, together.", "Eiran: Yes. When it's over.")
+gives = Array[ExtResource("item")]([ExtResource("horn")])
+experience = 40
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Go to the Singing Stones"
+hint = "North of the crossroads."
+target = &"stones_south"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Morcant: Thirty-one. I had the doors locked myself, and still somebody counted thirty-one.", "Brannoch: You... always were bad... with numbers.", "Morcant: I don't like unfinished work, Brannoch.", "Isolde: He's alive! Eiran, he's still alive!", "Morcant: Ah. And here is the boy with the lamps in his face. Come closer. I have been waiting for you, not for him.")
+heals = true
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Go to General Morcant"
+hint = "Be ready. He is much stronger than any captain."
+target = &"into_ring"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Morcant: Varrek wrote about you. \"Too weak to be worth a blow.\" Varrek is dead. I read letters carefully.", "Morcant: No friends this time.")
+dialogue_after = PackedStringArray("The general draws his sword through the grass, and a ring of fire closes behind Eiran.", "Isolde: Eiran! We can't get through!", "Morcant: Your village, the one with the stubborn old man. I signed that order. I don't remember the name.", "Eiran: You will.")
+heals = true
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Beat General Morcant"
+hint = "Parry red. Dodge orange. Keep moving when the ground glows."
+target = &"morcant"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Morcant: Ha. So that... is what it feels like.", "Eiran: The village was called Reedwick.", "Morcant: The king doesn't sleep, boy. Every night he stands in front of an empty pedestal and asks it the same question.", "Morcant: \"Why him?\"", "The general doesn't say anything else. Behind Eiran, the ring of fire goes out.")
+halfway_dialogue = PackedStringArray("Morcant: Good. Good! At last somebody who doesn't fall down at once.", "Morcant: Burn with me, then!")
+last_phase_dialogue = PackedStringArray("Morcant: I have burned eleven cities. ELEVEN! And you are one man with a hunting knife!", "Eiran: It's a sword.")
+gives = Array[ExtResource("item")]([ExtResource("seal")])
+experience = 150
+heals = true
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Talk to Brannoch"
+hint = ""
+target = &"brannoch_end"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: Did I... miss it?", "Isolde: You were lying right next to it.", "Brannoch: Typical.", "Marek: Lie still, you old goat. I'm sewing.", "Brannoch: How many?", "Corvin's forty-three are coming up the hill, one after the other. Some of them carry others.", "Brannoch: And Hale?", "Nobody answers. That is an answer, too.")
+dialogue_after = PackedStringArray("They bury Hale beside the Singing Stones, where the grass didn't burn. Everybody who was in that wagon says one sentence.", "Eiran: He said that a fire where nobody shouts is the best thing there is. So let's not shout tonight.", "Yrsa: A general is dead. By tomorrow, the whole land knows that they can die.", "Brannoch: Yes. And four others know it, too. They won't come alone any more.", "Brannoch: We were hiding, Eiran. That's over now. From now on, people will come to us, and the king will make them pay for it.", "In the ashes between the stones, something green begins to glow, and a whisper says a name. It isn't Eiran's.")
+rests_until = 6.5
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 2, part 3"
+part_title = "The Torch"
+level = ExtResource("level")
+arrive_at = "FromFenwood"
+hour = 20.5
+has_power = true
+has_skills = true
+experience = 1300
+already_happened = PackedStringArray("meadows/Objects/Ambush", "meadows/Objects/HeldBack", "meadows/Objects/Brannoch", "meadows/Objects/CampArrival", "meadows/Objects/Camp/Brannoch", "meadows/Objects/Wagon", "meadows/Objects/Camp/BrannochFire", "meadows/Objects/NewDay", "meadows/Objects/Camp/BrannochDay", "meadows/Objects/Burn", "fenwood/Objects/MillFree", "fenwood/Objects/Marek", "fenwood/Objects/Supplies1", "fenwood/Objects/Supplies2", "fenwood/Objects/Supplies3", "fenwood/Objects/Cage")
+wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
+opening = PackedStringArray("They walk the whole day, with the wounded on two carts. In the evening they don't need lanterns any more.", "Isolde: The gate is open. Nobody guards it.", "Eiran: They don't need it any more. Everything behind it is on fire.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11")])
+ending_title = "END OF CHAPTER 2"
+ending_text = "The first general has fallen. Four are left, and now they know Eiran's name."

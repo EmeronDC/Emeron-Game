@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ActionDrawings" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/action_drawings.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/characters/morcant_spin_lit.tres" id="lit"]
+[ext_resource type="Texture2D" path="res://art/characters/morcant_spin_e.png" id="shine"]
+
+[resource]
+script = ExtResource("1")
+picture = ExtResource("lit")
+shine = ExtResource("shine")
+size = 160
+prepare = 4
+strike = 7
+recover = 2

@@ -852,6 +852,14 @@ def fenwood_icons():
     q=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([q[:20,140:160],q[:20,0:20],q[:20,40:60]],1).astype(float)
     for k,c in enumerate(((.75,.8,1.)  ,(1.5,1.2,1.35),(.7,1.15,1.05))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*c,0,255)
     Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_3.png")
+def burning():
+    """Burned grass with embers, a horn and the general's seal."""
+    for k,(w,h) in enumerate(((112,64),(76,46))):
+        s=S(w,h); q=((s.x-w/2)/(w*.44))**2+((s.y-h/2)/(h*.42))**2+(noise(h,w,9,21+k,2)-.5)*1.1; m=(q<.85)|((q<1.15)&((s.x+s.y)%2==0))
+        s.ramp(m,CHAR,.5+(noise(h,w,4,8+k)-.5)*.8,.25); e=(np.random.RandomState(k+2).rand(h,w)>.985)&(q<.8); s.ramp(e,hx("c23a18 ff8a3a ffd890"),.6,0); s.glow(e,(255,130,50),200); s.save(f"scorch{k+1}")
+    q=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([q[:20,80:100],q[:20,140:160]],1).astype(float)
+    for k,c in enumerate(((1.1,.85,.55),(1.35,.6,.45))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*c,0,255)
+    Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_4.png")
 def fenwood_ground():
     """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""
     G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,128,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:128]
@@ -920,7 +928,7 @@ def icons():
     t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
     t=np.hypot(X(7)-9.5,(sh.y-11.5)*1.05); sh.ramp((np.abs(t-5)<1.3)&(X(7)>=0),STRAW,.85-(sh.y-6)*.04,.3); sh.ramp(q(7,7,3,6,5),hx("16241f 234238 39664a 56885a 7fae68 c8e8a0"),.9-(sh.y-3)*.13,.3)
     sh.outline(); sh.save("gear_icons","ui")
-PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
+PARTS=dict(burning=burning,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),

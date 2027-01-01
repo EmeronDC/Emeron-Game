@@ -237,12 +237,10 @@ func _test_end() -> void:
 	_check(_look() != "night", "the sun comes up")
 	await _read_all()
 	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "part 2 of chapter 2 ends")
+	await _until_talk()
+	_check(SaveGame.read()["part"].contains("the_burning_meadows"), "part 2 of chapter 2 ends, and part 3 begins")
 	print("      level %d at the end, %d experience, fell %d times" % [_player.progress.level(), _player.progress.experience, _fell])
 	_check(_player.progress.level() >= 6, "he has learned a lot")
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
 
 
 ## Saves, closes the game and continues.

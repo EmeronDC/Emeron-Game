@@ -16,6 +16,8 @@ extends Resource
 @export_multiline var dialogue: PackedStringArray = []
 ## Said when the enemy of this step has lost half of his health.
 @export_multiline var halfway_dialogue: PackedStringArray = []
+## Said when a general begins his last phase. His second phase begins with halfway_dialogue.
+@export_multiline var last_phase_dialogue: PackedStringArray = []
 ## What the hunter receives when the step is completed.
 @export var gives: Array[ItemData] = []
 ## What he learns from it.

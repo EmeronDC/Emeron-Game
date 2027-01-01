@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://art/characters/morcant.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/morcant_slash.tres" id="slash"]
+[ext_resource type="Resource" path="res://resources/drawings/morcant_back.tres" id="back"]
+[ext_resource type="Resource" path="res://resources/drawings/morcant_slam.tres" id="slam"]
+[ext_resource type="Resource" path="res://resources/drawings/morcant_spin.tres" id="spin"]
+[ext_resource type="Resource" path="res://resources/drawings/morcant_charge.tres" id="charge"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(28, 22, 40, 40)
+
+[sub_resource type="Resource" id="slash"]
+script = ExtResource("attack")
+drawings = ExtResource("slash")
+damage = 26.0
+knockback = 70.0
+windup = 0.58
+active = 0.14
+recovery = 0.12
+reach = 48.0
+arc_degrees = 130.0
+lunge_speed = 90.0
+flinch_time = 0.2
+hit_stop = 0.08
+min_distance = 0.0
+max_distance = 46.0
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+drawings = ExtResource("charge")
+damage = 30.0
+knockback = 200.0
+windup = 0.65
+active = 0.36
+recovery = 0.3
+reach = 44.0
+arc_degrees = 40.0
+lunge_speed = 290.0
+min_distance = 70.0
+max_distance = 165.0
+flinch_time = 0.2
+hit_stop = 0.08
+
+[sub_resource type="Resource" id="call"]
+script = ExtResource("attack")
+drawings = ExtResource("slam")
+damage = 42.0
+knockback = 220.0
+windup = 0.7
+active = 0.12
+recovery = 0.3
+reach = 56.0
+arc_degrees = 60.0
+must_be_dodged = true
+fires = 2
+min_distance = 130.0
+max_distance = 600.0
+flinch_time = 0.2
+hit_stop = 0.08
+
+[resource]
+script = ExtResource("data")
+display_name = "General Morcant"
+description = "The first of the king's five generals. They call him the Torch. Where he rides, nothing grows for a year."
+advice = "Red can be parried, orange has to be dodged. One parry does not stop him: hold on until the last strike of the row. Keep moving when the ground glows."
+portrait = SubResource("portrait")
+experience = 600
+max_health = 1000.0
+move_speed = 74.0
+sight_distance = 600.0
+lose_distance = 3000.0
+stop_distance = 34.0
+attack_pause = 0.45
+stagger_limit = 300.0
+stun_time = 2.5
+attacks = Array[ExtResource("attack")]([SubResource("slash"), SubResource("charge"), SubResource("call")])
