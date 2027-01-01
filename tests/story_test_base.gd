@@ -83,7 +83,7 @@ func _monster_named(title: String) -> Enemy:
 
 
 func _read_all() -> void:
-	for i in 30:
+	for i in 80: # Each line takes two presses: the whole line, then the next one.
 		if not _box.visible:
 			break
 		await _wait(12)

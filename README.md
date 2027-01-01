@@ -54,7 +54,7 @@ stunned and takes more damage.
 | `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, Greyford, and the first version of the burned village. |
 | `scenes/player/` | The hunter: body, picture, collision and camera. |
 | `scenes/enemies/` | Enemies. |
-| `scenes/ui/` | The bars, the task, the talk box and messages. |
+| `scenes/ui/` | The bars, the task, the story box with the speaker's face and messages. |
 | `scripts/` | The code, in matching folders. `scripts/combat/` is shared by the hunter and enemies. |
 | `resources/` | The numbers for weapons and enemies, the quest's text and steps, and items. |
 | `resources/drawings/` | The pictures of each attack, the guard and the roll, and how many moments each has. |

@@ -1,5 +1,21 @@
 # Development Log
 
+## Milestone 13: The story box, and words in the finished game (2027-01-01)
+
+**Problem:** the developer played the Windows game and nobody said a word. Exporting had dropped every line of story text.
+Godot 4.8 turned the text scenes and resources into binary files and lost some of their values on the way: the talk, the quest
+openings and some positions. The project itself was fine, so the automatic checks did not see it.
+
+**Fixed:** `editor/export/convert_text_resources_to_binary` is off in `project.godot`. Leave it off. All 4858 stored values
+in the exported game are now the same as in the project.
+
+**Built:** a story box across the bottom of the screen with the name and face of the speaker. The words appear letter by letter.
+A click or F shows the whole line, the next one goes on. The faces are cut from the walking pictures. A new speaker needs one entry in `faces` in
+`scenes/ui/dialogue_box.tscn`.
+
+**Tested:** all ten automatic checks pass on Linux. `tests/export_check.gd` is new: it plays the exported game and talks to
+the people in the levels. Run it after every export. Not tried on a real Windows PC.
+
 ## Milestone 12: The king's army (2027-01-01)
 
 **Built:** four new enemies and new looks for Eiran and King Malgrave, all from the developer's own designs. Each enemy
