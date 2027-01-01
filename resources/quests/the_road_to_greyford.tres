@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/greyford.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/aldrics_ring.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Follow the road to Greyford"
+hint = ""
+target = &"bridge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Soldier: Stop there! This bridge belongs to King Malgrave. Nobody crosses without his mark.", "Eiran: I'm only passing through.", "Soldier: With a sword? You smell of smoke, hunter. Where are you from?", "Eiran: You know where I'm from.")
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Get past the guard at the bridge"
+hint = "His spear is long. Dodge past the point and stay close to him."
+target = &"bridge_guard"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Eiran: One less. I have to be quick, before somebody misses him.", "Eiran: Someone in this village knows where Varrek is.")
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Ask people about the king"
+hint = "They are afraid. Look for them near the mill, the inn and the field."
+target = &"villagers"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Find out why the drum is beating"
+hint = "The sound comes from the village square."
+target = &"square"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Soldier: People of Greyford! These three said no to your king.", "Soldier: You were asked to kneel once. There is no second time.", "Rowan: Then look at us when you do it!", "Eiran: Not again. Not while I'm standing here.")
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Stop the execution"
+hint = "Only a heavy attack knocks the shield aside. Arrows bounce off it."
+target = &"executioners"
+count = 2
+prompt = ""
+dialogue = PackedStringArray("Hanne: Hunter! Catch! It's my strongest brew!", "Eiran: That burns... but it helps.", "Assassin: Get back, all of you. I will finish this myself.")
+heals = true
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Stop the assassin"
+hint = "He steps aside from almost everything. Parry him, then strike."
+target = &"last_soldier"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Eiran: It's over. Nobody dies here today.")
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Free the three prisoners"
+hint = ""
+target = &"captives"
+count = 3
+prompt = "Cut the rope"
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Talk to Rowan"
+hint = ""
+target = &"rowan"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Rowan: You fought three of them alone. Who are you?", "Eiran: Eiran. A hunter. They burned my village because we did not kneel.", "Garrick: Then the smoke in the south was you... I'm sorry, lad.", "Eiran: I'm looking for Captain Varrek.", "Rowan: Then we are going the same way. There is an outpost in the hills to the east. Varrek commands it.", "Wenna: They keep people there. Everyone who said no. My brother is one of them.", "Garrick: And everything they stole. Wagons go in full and come out empty.", "Eiran: How many soldiers?", "Rowan: Too many for one man. But we know the way in, and we are done with kneeling.", "Eiran: Then eat something and find weapons. Meet me on the east road.")
+hours_pass = 2.0
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Meet them on the east road"
+hint = ""
+target = &"east_road"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Rowan: There you are. All of Greyford is watching us from the windows. They want to know how this ends.", "Wenna: So do I.", "Eiran: We go quietly. We get your people out first. And Varrek is mine.", "Garrick: Lead on, hunter.")
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 1, part 1"
+part_title = "The road to Greyford"
+level = ExtResource("level")
+hour = 8.0
+wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
+opening = PackedStringArray("Eiran follows the tracks of the army for two days.", "Eiran: Hundreds of boots, and heavy wagons. They didn't even try to hide their trail.", "Eiran: Greyford must be behind the river.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9")])
+ending_title = "GREYFORD IS FREE"
+ending_text = "The outpost comes next, in chapter 1, part 2."

@@ -3,13 +3,16 @@
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
 [ext_resource type="Texture2D" path="res://art/characters/captain.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/captain_slash.tres" id="slash_drawings"]
+[ext_resource type="Resource" path="res://resources/drawings/captain_lunge.tres" id="lunge_drawings"]
 
 [sub_resource type="AtlasTexture" id="portrait"]
 atlas = ExtResource("picture")
-region = Rect2(0, 0, 16, 24)
+region = Rect2(16, 14, 32, 32)
 
 [sub_resource type="Resource" id="slash"]
 script = ExtResource("1")
+drawings = ExtResource("slash_drawings")
 damage = 32.0
 knockback = 120.0
 flinch_time = 0.18
@@ -24,6 +27,7 @@ max_distance = 28.0
 
 [sub_resource type="Resource" id="lunge"]
 script = ExtResource("1")
+drawings = ExtResource("lunge_drawings")
 damage = 45.0
 knockback = 190.0
 flinch_time = 0.28

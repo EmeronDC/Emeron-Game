@@ -1,7 +1,7 @@
 class_name SwingVisual
 extends Node2D
-## Draws an enemy's blade, the trail and the warning area on the ground. It never affects damage.
-## The blade is a placeholder for enemies without attack pictures. The hunter has real ones (HunterSprite).
+## Draws the warning area on the ground when an enemy is about to strike. It never affects damage.
+## For attacks without pictures, such as a bite, it also draws the trail.
 
 @export var blade_color: Color = Color("dfe6ee")
 @export var trail_color: Color = Color(1.0, 1.0, 1.0, 0.6)
@@ -25,16 +25,18 @@ func _draw() -> void:
 	var middle := _attacker.direction.angle()
 	var start := middle - half
 	var progress := _attacker.progress()
+	var has_pictures := _attacker.attack.drawings != null
 	match _attacker.phase:
 		WeaponAttack.Phase.WINDUP:
 			if show_warning:
 				_draw_warning(progress)
-			_draw_blade(start - 0.5 * progress, 0.75)
-		WeaponAttack.Phase.ACTIVE:
+			if not has_pictures:
+				_draw_blade(start - 0.5 * progress, 0.75)
+		WeaponAttack.Phase.ACTIVE when not has_pictures:
 			var now := lerpf(start, middle + half, progress)
 			_draw_trail(start, now, trail_color)
 			_draw_blade(now, 1.0)
-		WeaponAttack.Phase.RECOVERY:
+		WeaponAttack.Phase.RECOVERY when not has_pictures:
 			var faded := trail_color
 			faded.a *= maxf(0.0, 1.0 - progress * 3.0)
 			_draw_trail(start, middle + half, faded)
@@ -73,6 +75,9 @@ func _draw_trail(from: float, to: float, color: Color) -> void:
 ## The faint area is where the attack will land. The stronger area grows, and the
 ## attack strikes when the two are the same size.
 func _draw_warning(progress: float) -> void:
+	if _attacker.attack.is_ranged():
+		_draw_aim(progress)
+		return
 	for size: float in [1.0, maxf(progress, 0.05)]:
 		var shape := _attacker.swing_shape()
 		var lunge := _attacker.direction * _attacker.attack.lunge_distance()
@@ -83,3 +88,11 @@ func _draw_warning(progress: float) -> void:
 			for i in range(1, shape.size()):
 				shape[i] += lunge * size
 		draw_colored_polygon(shape, warning_color)
+
+
+## Where an arrow will fly. The line gets stronger until he lets go.
+func _draw_aim(progress: float) -> void:
+	var along := _attacker.direction
+	var color := warning_color
+	color.a *= 0.35 + 0.65 * progress
+	draw_line(along * 16.0, along * _attacker.attack.arrow_range, color, 1.0 + 2.0 * progress)

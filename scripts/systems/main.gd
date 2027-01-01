@@ -83,6 +83,8 @@ func _start() -> void:
 func _begin_part(quest: QuestData) -> void:
 	_log.clear()
 	_player.health.lowest = 0.0
+	_player.health.restore()
+	_player.stamina.restore()
 	_display.hide_task()
 	_clock.hour = quest.hour
 	_enter_level(quest.level, quest.arrive_at)
@@ -141,6 +143,8 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 
 
 func _on_used(thing: Interactable) -> void:
+	if thing.tells_about:
+		_glossary.add_seen(thing.tells_about)
 	if thing is WeaponRack and _log.is_waiting_for(thing.id):
 		var rack := thing as WeaponRack
 		await _weapon_choice.choose(rack.melee, rack.ranged)

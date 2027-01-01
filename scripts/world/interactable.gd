@@ -12,6 +12,9 @@ const GROUP := &"interactable"
 ## Write each line as "Name: text".
 @export_multiline var lines: PackedStringArray = []
 
+## Whom the hunter knows after this. It opens a page in the glossary.
+@export var tells_about: EnemyData
+
 @export_group("Once the quest is done with it")
 ## These appear. They are hidden until then.
 @export var shows: Array[NodePath] = []

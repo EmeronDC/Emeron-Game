@@ -18,6 +18,10 @@ extends Resource
 @export var sight_distance: float = 120.0
 ## It gives up at this distance.
 @export var lose_distance: float = 220.0
+## It comes this close and then waits for its chance, in pixels.
+@export var stop_distance: float = 20.0
+## It steps back when the hunter is closer than this. 0 means never.
+@export var retreat_distance: float = 0.0
 ## Seconds between the end of one attack and the start of the next.
 @export var attack_pause: float = 0.5
 ## How much stagger it takes to stun this enemy.
@@ -25,3 +29,9 @@ extends Resource
 @export var stun_time: float = 2.5
 ## The first attack whose distances fit is used.
 @export var attacks: Array[AttackData] = []
+
+@export_group("Special skills")
+## The share of hits it steps aside from, while it is not parried or stunned. 0.85 is 85 percent.
+@export_range(0.0, 1.0, 0.05) var evasion: float = 0.0
+## How long a shield stays down after a heavy attack, in seconds.
+@export var shield_down_time: float = 4.0

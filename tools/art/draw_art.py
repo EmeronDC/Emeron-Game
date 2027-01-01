@@ -8,6 +8,7 @@ faces, so that light falls on it as if it had volume) and name_e.png (the parts 
 The ground of the village is painted from village_ground.png, where one pixel is one tile:
 green is grass, brown is road, grey is ash.
 village_green.png is the same village before the attack, without the ash.
+The ground of Greyford comes from greyford_ground.png in the same way. Blue is water, light grey is paving.
 The hunter's attacks, guard and roll are in draw_actions.py.
 """
 import numpy as np, math, os, sys
@@ -440,9 +441,10 @@ def person(body,legs,bob,pal=PAL):
             if c!="." and y<24: f.c[y,x]=hx(p[c] if isinstance(p[c],str) else p[c][y>10])[0]; f.a[y,x]=True
     f.bulge(4,.9); return f
 def hunter():
-    def row(body,legs,order): return [person(body,legs[i],b) for i,b in order]
+    from looks import EIRAN, EIRAN_FULL as E
+    def row(body,legs,order): return [person(body,legs[i],b,EIRAN["pal"]) for i,b in order]
     walk=((0,0),(1,1),(0,0),(2,1)); side=((0,0),(1,1),(2,0),(1,1))
-    sheet("hunter",[row(FRONT,L_F,walk),row(BACK,L_F,walk),row(SIDE,L_S,side),[flip(f) for f in row(SIDE,L_S,side)]],16,24)
+    sheet("hunter",[row(E["down"],L_F,walk),row(E["up"],L_F,walk),row(E["side"],L_S,side),[flip(f) for f in row(E["side"],L_S,side)]],16,24)
 def survivor():
     p=dict(PAL,h=("7c7a86","3c2850"),H=("a9a7ad","5c3d74"),i=("d6d2cc","7d5796"),b=("a9a7ad","a9a7ad"),l="3a2a48",L="54406a",m="73598a",s="2a1d36",G="c79a52",g="c79a52")
     sk="""...kllLLLLllk...
@@ -461,9 +463,10 @@ def decals():
     for i in range(7): x,y=r.randint(33,46),r.randint(1,14); q=s.rect(x,y,1,1); s.ramp(q,LEAF,r.uniform(.5,.9),0); s.glow(q,(255,130,50))
     for i in range(6): x,y=r.randint(50,61),r.randint(8,15); s.ramp(s.line(x,y,x+r.randint(-2,3),y-r.randint(3,6),1),DIRT,r.uniform(.6,.95),0)
     s.save("decals","ground")
-def ground(name="village",burnt_earth=True):
-    lay=np.array(Image.open(ROOT+"/tools/art/village_ground.png").convert("RGB")).astype(int); H,W=lay.shape[0]*16,lay.shape[1]*16; s=S(W,H)
-    kind=np.argmin(np.stack([np.abs(lay-np.array(c)).sum(2) for c in((80,140,70),(160,115,75),(70,62,62))]),0)
+WATER=hx("12263a 1a3a52 24566c 3c7c88 74aca8 c4e0d4")
+def ground(name="village",burnt_earth=True,plan="village_ground"):
+    lay=np.array(Image.open(f"{ROOT}/tools/art/{plan}.png").convert("RGB")).astype(int); H,W=lay.shape[0]*16,lay.shape[1]*16; s=S(W,H)
+    kind=np.argmin(np.stack([np.abs(lay-np.array(c)).sum(2) for c in((80,140,70),(160,115,75),(70,62,62),(60,110,160),(150,150,165))]),0)
     if not burnt_earth: kind[kind==2]=0
     def dist(m):   # distance to the edge of an area, below zero inside it, with an uneven rim
         m=np.kron(m,np.ones((16,16)))>0; d=nd.distance_transform_edt(~m)-nd.distance_transform_edt(m); d=nd.gaussian_filter(d,7)
@@ -488,9 +491,20 @@ def ground(name="village",burnt_earth=True):
         taken[y-3:y+4,x-4:x+5]=True; yy,xx=np.mgrid[y-6:y+7,x-7:x+8]; q=np.hypot((xx-x)/1.25,yy-y)
         t=q<rr; s.c[yy[t],xx[t]]=DIRT[1]; t=q<rr-1; v=r.uniform(.5,.72); vv=np.clip((v-(xx-x)*.02-(yy-y)*.055)*6,0,5).astype(int); s.c[yy[t],xx[t]]=(np.array(STONE)*.72+np.array(DIRT)*.28)[vv[t]]
         s.n[yy[t],xx[t],0]+=(xx[t]-x)/rr*.5; s.n[yy[t],xx[t],1]+=(yy[t]-y)/rr*.5
+    if (kind==4).any():   # a paved square
+        sq=dist(kind==4)
+        # Laid on a small picture first, because stone by stone on the whole map is slow.
+        t=S(192,132); stones(t,t.rect(0,0,192,132),71,15,11,.5,(0,0,1.)); rep=lambda q:np.tile(q,(H//132+1,W//192+1,1))[:H,:W]
+        s.c[sq<0]=rep(t.c)[sq<0]; s.n[sq<0]=rep(t.n)[sq<0]; s.c[(sq>=0)&(sq<1.6)]=np.array(DIRT[1])
+        moss=(sq<0)&(noise(H,W,20,72)>.62)&(noise(H,W,2.5,73,1)>.5); s.ramp(moss,GRASS,.45,.4)
+    if (kind==3).any():   # a river that flows down the picture
+        wa=dist(kind==3); m=wa<0; bank=(wa>=0)&(wa<7); s.ramp(bank,DIRT,.28+wa*.05+(f-.5)*.3,.4); s.ramp((wa>=7)&(wa<8.5),GRASS,.12,0)
+        st=nd.gaussian_filter(np.random.RandomState(74).rand(H,W),(9,1.6),mode="wrap"); st=(st-st.min())/np.ptp(st)
+        s.ramp(m,WATER,.40-np.clip(-wa/40,0,.22)+(st-.5)*.5,.35); s.ramp((wa<0)&(wa>-2.2),WATER,.72+(f-.5)*.5,.4); s.n[m]=(0,0,1)
+        Image.fromarray(np.dstack([np.full((H,W,3),255),m*255]).astype(np.uint8)).save(f"{ROOT}/art/ground/{name}_water.png")
     for i in range(1500):
         x,y=int(r.uniform(2,W-3)),int(r.uniform(2,H-2)); 
-        if noise_at(x,y)>.5: s.c[y,x]=LEAF[r.randint(2,6)]; s.c[y,x+1]=LEAF[r.randint(2,5)]
+        if noise_at(x,y)>.5 and kind[y//16,x//16]!=3: s.c[y,x]=LEAF[r.randint(2,6)]; s.c[y,x+1]=LEAF[r.randint(2,5)]
     s.bump(.7); s.save(name,"ground")
 def noise_at(x,y): return .5+.5*math.sin(x*.021+1)*math.cos(y*.027)
 # ---- The village before the attack
@@ -620,75 +634,54 @@ def villagers():
     two("smith",FRONT,L_F[0],dict(PAL,h=("3a2622","5a2c26"),H=("5b3a2c","7c3d30"),i=("7a5038","a05a40"),b="5b3a2c",l="2e2a34",L="4a4450",m="6a6470"))
     two("villager",face,sk,dict(PAL,h=("6b3a22","2c4c40"),H=("94552e","3c6c56"),i=("c07c40","5c9070"),b="94552e",l="6a5040",L="a08060",m="c8a880",s="3c2c2a",G="c79a52",g="c79a52"))
     two("farmer",FRONT,L_F[0],dict(PAL,h=("8a6a30","4a5a70"),H=("c09a48","64788e"),i=("e6c870","88a0b0"),b="a07840",l="4c3a2c",L="745840",m="94744e"))
-def soldiers():
-    """The king's soldiers: a closed steel helmet, steel arms and a red coat. The captain has dark steel, gold and a cloak."""
-    front="""................
-.....kkkkkk.....
-....kSWWSSSk....
-...kSWWSSSSak...
-...kSWWSSSSak...
-...kvvvvvvvvk...
-...kSkekkekak...
-...kSSakkaSak...
-...kSWSkkSSak...
-....kSSkkSak....
-...kkRRRRRRkk...
-..kSSRRqRRrSSk..
-.kSWSRRqRRrSWSk.
-.kSWaRyYYyraSak.
-.kSakRRYYRrkaSk.
-.kSakRRyyRrkaSk.
-.kaakRRqRRrkaak.
-..kkvvvYYvvvkk..
-...kRRRqRRrrk..."""
-    back="""................
-.....kkkkkk.....
-....kSWWSSSk....
-...kSWWSSSSak...
-...kSWSSSSSak...
-...kvvvvvvvvk...
-...kSSSSSSSak...
-...kSWSSSSSak...
-...kSSSSSSaak...
-....kaSSSaak....
-...kkCCCCCCkk...
-..kSSCCcCCcSSk..
-.kSWCCCcCCcCWSk.
-.kSaCCCcCCccaSk.
-.kSaCCcCCCccaSk.
-.kSaCCcCCCccaSk.
-.kakCCcCCCcckak.
-..kkCCcCCCcckk..
-...kCCcCCCcck..."""
-    side="""................
-.....kkkkkk.....
-....kSWWSSSk....
-...kSWWSSSSSk...
-...kSWSSSSSSk...
-...kvvvvvvvvk...
-...kSSSSakekk...
-...kSWSSSakkk...
-...kSSSSSaSSk...
-....kaSSSaSk....
-...kCCRRRRk.....
-...kCCSSRRRk....
-..kCCSWSSRRk....
-..kCcSWSaRRk....
-..kCcSSSaRRk....
-..kCckSSaRrk....
-..kCckaaaRrk....
-..kCckvvvYvk....
-..kcckRRqRRk...."""
-    P=dict(k="1a1422",a="4c5266",S="7f8899",W="c6ced8",v="59607a",e="e6ae7e",R="a3303a",r="6c1f32",q="c9504a",y="c79a52",Y="f2d078",C="a3303a",c="6c1f32",
-        l="6c1f32",L="a3303a",m="c9504a",t="4c5266",T="8a93a4",o="2c2c3c",O="565c70",s="2c1d2a")
-    plume=lambda b: "\n".join({0:".....kRqqRk.....",1:".....kRRRRk.....",5:"...kyyyyyyyyk..."}.get(i,l) for i,l in enumerate(b.split("\n")))
-    def cloak(b): return "\n".join(l if i<10 else l.replace("kSW","kYC",1).replace("WSk","CYk",1) for i,l in enumerate(b.split("\n")))
-    D=dict(P,a="2b2d40",S="4a4e66",W="8a90a8",v="c79a52",y="f2d078",t="2b2d40",T="5a5f78",R="b02a34",C="8a1f30",c="561528",q="de5a4c")
-    def four(name,f,b,sd,p):
-        row=lambda body,legs,order:[person(body,legs[i],y,p) for i,y in order]
-        walk=((0,0),(1,1),(0,0),(2,1)); sid=((0,0),(1,1),(2,0),(1,1))
-        sheet(name,[row(f,L_F,walk),row(b,L_F,walk),row(sd,L_S,sid),[flip(x) for x in row(sd,L_S,sid)]],16,24)
-    four("soldier",front,back,side,P); four("captain",plume(cloak(front)),plume(back),plume(side),D)
+def greyford():
+    """What only the village at the river has: houses with slate roofs, the inn, the mill wheel, the bridge and the scaffold."""
+    SLATE=hx("1e2030 343a50 505a70 6f7b8c 94a0a8 c0c8c4")
+    cottage("house_slate",SLATE,52); cottage("inn",hx("2a1626 4a2034 742c3c 9c4444 c06a54 e0a070"),63,180)
+    s=S(40,56)   # water wheel, seen from the side of the house
+    d=np.hypot((s.x-19.5)/.62,s.y-28); s.ramp(np.abs(d-23)<2.4,WOOD,.55-(s.y-28)*.012,.3); s.ramp(np.abs(d-16)<1.2,WOOD,.45,.3)
+    for a in range(10): s.beam(19.5,28,19.5+math.cos(a*.628)*26*.62,28+math.sin(a*.628)*26,1.8,base=.55); s.beam(19.5+math.cos(a*.628)*20*.62-3,28+math.sin(a*.628)*20,19.5+math.cos(a*.628)*26*.62+3,28+math.sin(a*.628)*26,3,base=.7)
+    s.ramp(d<4,STONE,.6,.3); s.outline(); s.bump(); s.save("water_wheel")
+    s=S(144,76)  # bridge, lying on the ground
+    for k,x in enumerate(range(4,140,7)):
+        v=.55+(noise(1,40,1,5,1)[0,k]-.5)*.3; m=s.rect(x,12,7,54); s.ramp(m,WOOD,v+(noise(76,144,6,k)-.5)*.25,.3); s.ramp(s.rect(x,12,1,54),WOOD,.12,0); s.ramp(s.rect(x+3,16,1,1)|s.rect(x+3,61,1,1),STONE,.7,0)
+    for y in(8,64):
+        s.beam(2,y,141,y,4,base=.68)
+        for x in(6,38,70,102,136): s.beam(x,y+5,x,y-6,5,base=.55); s.ramp(s.rect(x-2,y-8,5,2),WOOD,.95,0)
+    s.ramp(s.rect(4,13,136,3),CHAR,.35,0); s.outline(); s.bump(); s.save("bridge")
+    s=S(112,62)  # scaffold: a wooden stage with a block
+    s.ramp(s.rect(4,14,104,26),WOOD,.62-((s.y%6)==0)*.25+(noise(62,112,9,3)-.5)*.25,.3,(0,-.1,1)); s.ramp(s.rect(4,40,104,18),WOOD,.34-((s.x%9)==0)*.2+(noise(62,112,5,4)-.5)*.2,.3,SOUTH)
+    s.ramp(s.rect(4,39,104,2),WOOD,.85,0)
+    for x in(6,54,102): s.beam(x,58,x,38,5,base=.5)
+    for k in range(3): s.ramp(s.rect(20,44+k*5,20,5),WOOD,.75-k*.12,.2); s.ramp(s.rect(20,48+k*5,20,1),CHAR,.2,0)
+    s.ramp(((s.x-70)/9)**2+((s.y-28)/5)**2<1,WOOD,.4,.3); s.ramp(s.rect(61,18,19,10),WOOD,.5-(s.x-61)*.015,.3,SOUTH); s.ramp(((s.x-70)/9.5)**2+((s.y-18)/4)**2<1,WOOD,.82,.3)
+    for x in(8,100): s.beam(x,38,x,4,3,base=.55)
+    s.beam(8,6,26,6,2,base=.5); s.ramp((s.x>12)&(s.x<24)&(s.y>7)&(s.y<24-np.abs((s.x%4)-2)),hx("3a1026 64162c 961f30 c83a38"),.55+np.sin(s.x*.8)*.2,.3)
+    s.outline(); s.bump(); s.save("scaffold")
+def captives():
+    """People on their knees with a rope around them, and the same people on their feet. Also the people of Greyford."""
+    face="\n".join(l if i<7 else l.replace("b","f") for i,l in enumerate(FRONT.split("\n")))
+    sk="""...kllLLLLllk...
+..kllLLmLLLllk..
+..kllLLmLLLllk..
+..kllLmLLLLllk..
+..kkkkkkkkkkkk.."""
+    knees="""..ktTTTTTTTTtk..
+..ktTTtkktTTtk..
+..kkkkkkkkkkkk.."""
+    def two(name,body,legs,p): sheet(name,[[person(body,legs,0,p),person(body,legs,1,p)]],16,24)
+    def both(name,body,legs,p):
+        two(name,body,legs,p); b=body.split("\n"); b[13]=".krrrrrrrrrrrrk."; b[15]=".krrrrrrrrrrrrk."; f=[]
+        for bob in(3,3):
+            g=S(16,24); q=person("\n".join(b[:18]),knees,bob,dict(p,r="c9a468")); low=person("\n".join(["."*16]*2),knees,0,p)
+            g.c,g.a,g.n=q.c,q.a,q.n; g.c[21:24]=low.c[19:22]; g.a[21:24]=low.a[19:22]; g.n[21:24]=low.n[19:22]; f.append(g)
+        sheet(name+"_captive",[f],16,24)
+    both("rowan",FRONT,L_F[0],dict(PAL,h=("4a2c20","2f4a5a"),H=("6e4028","44687a"),i=("985c34","6890a0"),b="6e4028",l="3a3040",L="5a4c5c",m="7c6c78"))
+    both("wenna",face,sk,dict(PAL,h=("2a2230","6a3a4a"),H=("3e3244","8c5060"),i=("5c4a60","b07080"),b="3e3244",l="54344a",L="7a4c64",m="a07088",s="3c2c2a",G="c79a52",g="c79a52"))
+    both("garrick",FRONT,L_F[0],dict(PAL,h=("77747c","5a4a30"),H=("a09ca2","7c6844"),i=("ccc8c8","a08c60"),b="a09ca2",l="4a4030",L="6c5e48",m="8c7c60"))
+    two("miller",FRONT,L_F[0],dict(PAL,h=("b8b0a4","8a8478"),H=("dcd4c4","b4ac9c"),i=("f4ecdc","d8d0c0"),b="6e4a30",l="6a6258",L="948a7c",m="b8ae9c"))
+    two("innkeeper",face,sk,dict(PAL,h=("8a3a20","7a2c34"),H=("b85428","a04048"),i=("e07c3c","c86860"),b="b85428",l="c8bca8",L="e4dac4",m="f4eedc",s="3c2c2a",G="c79a52",g="c79a52"))
+    two("reed",FRONT,L_F[0],dict(PAL,h=("2c2420","4c5a34"),H=("443830","68783e"),i=("64544a","8c9c58"),b="443830",l="4c3a2c",L="745840",m="94744e"))
 def icons():
     """Small pictures for the gear screen, 20 x 20 each: hood, jacket, trousers, boots, amulet, sword, bow, ring."""
     sh=S(160,20); LE=hx("2b1b25 4b2b2e 6c4234 8f5c40 b37e4e d8a868"); CL=hx("16241f 234238 39664a 56885a 7fae68")
@@ -706,7 +699,7 @@ PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirro
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
- church=church,home=home,deer=deer,villagers=villagers,soldiers=soldiers,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
- village_green=lambda:ground("village_green",False))
+ church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ village_green=lambda:ground("village_green",False),greyford_ground=lambda:ground("greyford",plan="greyford_ground"))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

@@ -100,20 +100,20 @@ func _hit_targets() -> void:
 		# One swing hits each target only once.
 		if target == null or target in _already_hit or _wall_between(target):
 			continue
-		if report_hit(attack, target, direction):
+		if report_hit(attack, target, direction) != Hurtbox.Result.MISSED:
 			_already_hit.append(target)
 		if phase == Phase.NONE:
 			return # Parried: the swing is over.
 
 
-## Hits the target and tells the owner how it went. Returns false if it missed.
-func report_hit(used_attack: AttackData, target: Hurtbox, towards: Vector2) -> bool:
+## Hits the target and tells the owner how it went.
+func report_hit(used_attack: AttackData, target: Hurtbox, towards: Vector2) -> Hurtbox.Result:
 	var result := target.receive(used_attack, towards)
 	if result == Hurtbox.Result.HIT:
 		hit_landed.emit(used_attack)
-	elif result != Hurtbox.Result.MISSED:
+	elif result == Hurtbox.Result.BLOCKED or result == Hurtbox.Result.PARRIED:
 		defended.emit(result, target.guard)
-	return result != Hurtbox.Result.MISSED
+	return result
 
 
 func _shoot() -> void:

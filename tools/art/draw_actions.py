@@ -10,52 +10,14 @@ The _e.png picture holds what shines by itself: the trail of the blade and the g
 """
 import sys, math, numpy as np
 from scipy import ndimage as nd
-from draw_art import S, hx, PAL, FRONT, BACK, SIDE, L_F, L_S, BAY, flip, noise
+from draw_art import S, hx, L_F, L_S, BAY, flip, noise
+from looks import EIRAN
 DIRS=16
-def col(c): return hx(PAL[c])[0]
+LOOK=[EIRAN]   # who is drawn now
+def col(c,body=True,arm=False):
+    v=LOOK[0]["arm"].get(c) if arm else None
+    v=v or LOOK[0]["pal"][c]; return hx(v if isinstance(v,str) else v[body])[0]
 def rows(text): return text.split("\n")
-# The body without arms, because the arms follow the weapon. The hunter of draw_art.py has the same head.
-FRONT_BODY=rows(FRONT)[:11]+rows("""..kHHhhbbhhHHk..
-..kHiHhhhhHiHk..
-..kkHHHhhHHHkk..
-...kLLsLLmLLk...
-...kLLLsLmLLk...
-...kLLLmsLLLk...
-...kkssGgsskk...
-...klLLLLLLlk...""")
-BACK_BODY=rows(BACK)[:11]+rows("""..kHHHhhhkgGyYk.
-..kHiHHHkrGgykk.
-..kHHHHkrrgkyYk.
-..khHHkYykHkyYk.
-..khHkYykHHhkyk.
-..khkYykHHHhkk..
-..kkhkkHHHHhk...
-...khhHHHHHhk...""")
-SIDE_BODY=rows(SIDE)[:11]+rows(""".kYkHHHhhhk.....
-.kykHiHHhLLk....
-.kykHHHHLmLk....
-.kykhHHLLmLk....
-.kYkhHHLLLLk....
-.kYkhhHLLLLk....
-.kyykksssGsk....
-.kkykhlLLLLk....""")
-# The same with the bow in the hands instead of on the back.
-BACK_BARE=rows(BACK)[:6]+rows("""...khHHHHHHhk...
-...khhHHHHhhk...
-...khhhHHhhhk...
-....khhhhhhkkk..
-...kkkhhhhkggk..
-..kHHHhhhkgGgk..
-..kHiHHHkrGgHk..
-..kHHHHkrrgkHk..
-..khHHkYykHHhk..
-..khHkYykHHHhk..
-..khkYykHHHhk...
-..kkhkkHHHHhk...
-...khhHHHHHhk...""")
-SIDE_BARE=["...."+l[4:] if i in(9,10) else "...k"+l[4:] if 3<i<17 else l for i,l in enumerate(SIDE_BODY)]
-SIDE_BARE[17]="....kksssGsk...."; SIDE_BARE[18]="....khlLLLLk...."
-BODY=dict(down=(FRONT_BODY,FRONT_BODY),up=(BACK_BODY,BACK_BARE),side=(SIDE_BODY,SIDE_BARE))
 WIDE_FRONT=rows("""..kllLkkkkLllk..
 ..ktTtk..ktTtk..
 .ktTtk....ktTtk.
@@ -87,21 +49,22 @@ class Pose:
         p.bob=max(0,bob+(round(lean*.5) if p.view=="down" else 0))
         body=S(size,size)
         for y,l in enumerate(legs): p.row(body,l,19+y,0)
-        for y,l in enumerate(BODY[p.view][bare]): p.row(body,l,y+p.bob,p.lean if y<11 else round(p.lean/2))
+        for y,l in enumerate(LOOK[0][p.view][bare]):
+            y-=LOOK[0]["top"]; p.row(body,l,y+p.bob,p.lean if y<11 else round(p.lean/2))
         body.bulge(4,.9); p.body=body
     def row(p,s,l,y,dx):
         if y>23: return
         for x,c in enumerate(l[:16]):
-            if c!=".": s.c[p.y0+y,p.x0+x+dx]=col(c); s.a[p.y0+y,p.x0+x+dx]=True
+            if c!=".": s.c[p.y0+y,p.x0+x+dx]=col(c,y>10); s.a[p.y0+y,p.x0+x+dx]=True
     def shoulder(p,side):
         """side is -1 for the one on the left of the picture, 1 for the right, 0 in the side view."""
         return p.ox+(side*4.5 if p.view!="side" else -.5+p.lean/2), p.oy-2.5+p.bob
     def arm(p,side,hx_,hy_):
         x,y=p.shoulder(side); s=S(p.size,p.size); ex,ey=(x+hx_)/2,(y+hy_)/2+1
         for q in((x,y,ex,ey),(ex,ey,hx_,hy_)):
-            m=s.line(*q,2.6); s.c[m]=col("L"); s.a|=m
-        s.c[s.a&(s.y<(y+hy_)/2-.5)]=col("m"); s.c[s.line(x,y,x,y,3.4)]=col("H"); s.a|=s.line(x,y,x,y,3.4)
-        hand=s.line(hx_,hy_,hx_,hy_,2.6); s.c[hand]=col("f"); s.a|=hand
+            m=s.line(*q,2.6); s.c[m]=col("L",arm=True); s.a|=m
+        s.c[s.a&(s.y<(y+hy_)/2-.5)]=col("m",arm=True); s.c[s.line(x,y,x,y,3.4)]=col("H",arm=True); s.a|=s.line(x,y,x,y,3.4)
+        hand=s.line(hx_,hy_,hx_,hy_,2.6); s.c[hand]=col("f",arm=True); s.a|=hand
         s.outline(); s.bulge(2,.7); p.parts.append(s)
     def sword(p,hx_,hy_,a,tip,shine=None):
         """tip is the distance from the hand to the point of the blade."""
@@ -228,9 +191,9 @@ def guard():
     sheet("hunter_guard",48,draw,8)
 def roll():
     """A rolled up hunter as a bundle of balls: back, hood, knees and boots, turned in the direction of the dodge."""
-    n=6; k=math.sqrt(.5); GREEN=hx("1b2b33 234238 39664a 689653")
+    n=6; k=math.sqrt(.5); GREEN=hx("1b2b33 25443a 3f6e54 6c9c6c"); HAIR=hx("2e1c1c 573628 8a6040")
     # forward, up, sideways, size, colours
-    balls=[(-.6,.4,0,5.2,GREEN),(2.4,2.9,0,4.3,GREEN),(3.0,-1.6,1.7,2.9,hx("2c1d2a 353046 534d66")),(3.0,-1.6,-1.7,2.9,hx("2c1d2a 353046 534d66")),
+    balls=[(-.6,.4,0,5.2,GREEN),(2.4,2.9,0,4.3,HAIR),(3.0,-1.6,1.7,2.9,hx("2c1d2a 353046 534d66")),(3.0,-1.6,-1.7,2.9,hx("2c1d2a 353046 534d66")),
         (1.0,-4.4,1.7,2.2,hx("30202a 5e3e38 80503a")),(1.0,-4.4,-1.7,2.2,hx("30202a 5e3e38 80503a")),
         (1.6,-.2,4.2,2.1,hx("543230 80503a b37e4e")),(1.6,-.2,-4.2,2.1,hx("543230 80503a b37e4e")),(4.9,1.9,0,2.3,hx("b8765c e6ae7e"))]
     for i in range(5): balls.append((-5.0+abs(i-2)*.5,-2.6+i*1.5,-2+i,1.3,hx("6e4430 b97d42 d9a35e") if i<4 else hx("8e2f38 eef0ee")))

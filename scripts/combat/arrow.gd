@@ -16,6 +16,7 @@ var _direction: Vector2
 var _distance_left: float
 var _position: Vector2 # The exact position. The picture sits on whole pixels.
 var _shape := CircleShape2D.new()
+var _passed: Array[Hurtbox] = []
 
 @onready var _picture: Sprite2D = $Picture
 @onready var _shadow: Sprite2D = $Shadow
@@ -37,6 +38,9 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 
 
 func _physics_process(delta: float) -> void:
+	if not is_instance_valid(_shooter):
+		queue_free() # The shooter was removed, for example after a retry.
+		return
 	var travel := minf(_attack.arrow_speed * delta, _distance_left)
 	_distance_left -= travel
 	# Small steps, so that a fast arrow can't jump over a thin target.
@@ -69,6 +73,11 @@ func _hits_target() -> bool:
 	query.collide_with_bodies = false
 	for found: Dictionary in get_world_2d().direct_space_state.intersect_shape(query, 4):
 		var target := found["collider"] as Hurtbox
-		if target and _shooter.report_hit(_attack, target, _direction):
+		if target == null or target in _passed:
+			continue
+		var result := _shooter.report_hit(_attack, target, _direction)
+		if result == Hurtbox.Result.EVADED:
+			_passed.append(target) # He stepped aside, and the arrow flies on.
+		elif result != Hurtbox.Result.MISSED:
 			return true
 	return false

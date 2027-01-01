@@ -77,7 +77,7 @@ func _test_chest_and_clothes() -> void:
 	await _tap(KEY_G)
 	await _wait(3)
 	_check((_gear.get_node("Panel/Glossary") as Control).visible and _gear.visible, "G turns to the glossary")
-	_check(_kind_names() == ["???", "???", "???", "???", "???"], "nothing has been seen yet")
+	_check(_kind_names().all(func(name: String) -> bool: return name == "???"), "nothing has been seen yet")
 	await _tap(KEY_G)
 	await _wait(3)
 	_check(not _gear.visible and not paused, "G closes it")
@@ -273,7 +273,7 @@ func _test_every_target_exists() -> void:
 
 
 func _kind_names() -> Array:
-	return _gear.get_node("Panel/Glossary/Kinds").get_children().map(func(row: Button) -> String: return row.text)
+	return _gear.get_node("Panel/Glossary/Scroll/Kinds").get_children().map(func(row: Button) -> String: return row.text)
 
 
 func _wolves() -> int:

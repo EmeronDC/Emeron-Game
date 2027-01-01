@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/archer.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/archer_bow.tres" id="d0"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(16, 14, 32, 32)
+
+[sub_resource type="Resource" id="shot"]
+script = ExtResource("1")
+drawings = ExtResource("d0")
+damage = 15.0
+knockback = 70.0
+flinch_time = 0.12
+hit_stop = 0.05
+windup = 0.95
+active = 0.05
+recovery = 0.5
+arrow_speed = 260.0
+arrow_range = 250.0
+min_distance = 0.0
+max_distance = 185.0
+
+[resource]
+script = ExtResource("2")
+display_name = "King's archer"
+description = "He shoots from far away and steps back when you come close. He wears no steel."
+advice = "Watch the red line and step aside when it stays still. Close in between two shots."
+portrait = SubResource("portrait")
+max_health = 60.0
+move_speed = 54.0
+sight_distance = 190.0
+lose_distance = 320.0
+stop_distance = 130.0
+retreat_distance = 70.0
+attack_pause = 1.3
+attacks = Array[ExtResource("1")]([SubResource("shot")])

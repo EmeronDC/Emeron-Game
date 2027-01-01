@@ -63,6 +63,7 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	attacker.finished.connect(_on_attack_finished)
 	attacker.hit_landed.connect(func(attack: AttackData) -> void: _reaction.freeze(attack.hit_stop))
+	attacker.defended.connect(_on_attack_blocked)
 
 
 func _physics_process(delta: float) -> void:
@@ -216,6 +217,14 @@ func _set_solid_for_enemies(solid: bool) -> void:
 
 func _on_attack_finished() -> void:
 	state = State.FREE
+
+
+## The blade bounced off a shield.
+func _on_attack_blocked(_result: Hurtbox.Result, _guard: Guard) -> void:
+	# An arrow is already far away from him.
+	if state == State.ATTACK and not attacker.attack.is_ranged():
+		_reaction.freeze(0.06)
+		_reaction.push = -attacker.direction * 70.0
 
 
 func _on_struck(attack: AttackData, direction: Vector2, result: Hurtbox.Result) -> void:

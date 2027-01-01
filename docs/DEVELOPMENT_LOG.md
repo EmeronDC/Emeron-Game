@@ -1,5 +1,75 @@
 # Development Log
 
+## Milestone 13: The story box, and words in the finished game (2027-01-01)
+
+**Problem:** the developer played the Windows game and nobody said a word. Exporting had dropped every line of story text.
+Godot 4.8 turned the text scenes and resources into binary files and lost some of their values on the way: the talk, the quest
+openings and some positions. The project itself was fine, so the automatic checks did not see it.
+
+**Fixed:** `editor/export/convert_text_resources_to_binary` is off in `project.godot`. Leave it off. All 4858 stored values
+in the exported game are now the same as in the project.
+
+**Built:** a story box across the bottom of the screen with the name and face of the speaker. The words appear letter by letter.
+A click or F shows the whole line, the next one goes on. The faces are cut from the walking pictures. A new speaker needs one entry in `faces` in
+`scenes/ui/dialogue_box.tscn`.
+
+**Tested:** all ten automatic checks pass on Linux. `tests/export_check.gd` is new: it plays the exported game and talks to
+the people in the levels. Run it after every export. Not tried on a real Windows PC.
+
+## Milestone 12: The king's army (2027-01-01)
+
+**Built:** four new enemies and new looks for Eiran and King Malgrave, all from the developer's own designs. Each enemy
+asks for another way of fighting. Greyford uses all four.
+
+| Enemy | Health | What he does | What beats him |
+| --- | --- | --- | --- |
+| Pikeman | 130 | Hits from three tiles away, pushes you back when you are close | Dodge past the point |
+| Archer | 60 | Shoots, and steps back | Leave the red line, then close in |
+| Shieldbearer | 190 | Stops arrows and light attacks | A heavy attack knocks the shield aside for 4 seconds |
+| Assassin | 65 | Steps aside from 85 percent of all hits | A parry, then every hit lands |
+
+**How it fits together**
+- `Enemy` can now shoot, keep a distance and step back. The numbers are in `EnemyData`. `Shieldbearer` and `Assassin` add their own skill to it.
+- `Hurtbox.judge` lets an enemy decide what happens to a hit. `AttackData.breaks_shields` marks attacks that knock a shield aside.
+- `FighterSprite` shows attack pictures for the hunter and for enemies.
+- `tools/art/looks.py` holds what everybody wears, `tools/art/draw_army.py` draws the army.
+- `Interactable.tells_about` opens a page in the glossary. That is how the hunter learns about the king.
+
+**Tested** in Godot 4.8 stable on Linux: all ten automatic checks pass. `tests/army_test.gd` is new. It checks each skill and wins
+three fights against each enemy. Every picture was also looked at in the game.
+
+**Not tested:** how hard the fights feel to a person, a real gamepad and a real Windows PC.
+
+**Temporary guesses, not final design**
+- All numbers except the 85 percent.
+- The soldier with the sword from the prologue stays, and wears the new armour. So does Captain Varrek, with gold.
+- Eiran's eyes do not glow yet. They glow in the design, and that fits the moment when he gets the spectral powers.
+- A statue of King Malgrave in Greyford.
+
+## Milestone 11: Chapter 1, part 1: the road to Greyford (2027-01-01)
+
+**Built:** chapter 1 begins. Eiran follows the army to a bridge with a guard, asks three frightened villagers about the king,
+stops an execution in the village square, frees three prisoners and hears about the outpost. Four soldiers, in three fights.
+
+**How it fits together**
+- The map is `greyford.tscn`. Its ground is painted from `tools/art/greyford_ground.png`, where blue is a river and light grey is paving.
+- `river.gdshader` lets light drift down the water. The river is closed with collision boxes, except at the bridge.
+- Each prisoner is two things in the level: the kneeling one **Hides** itself and **Shows** the standing one.
+- Every part now begins with full health and stamina.
+- The prologue no longer stops with its own end screen. It leads into chapter 1.
+
+**After playing part 3,** the developer found everything good so far.
+
+**Tested** in Godot 4.8 stable on Linux: all nine automatic checks pass. `tests/greyford_test.gd` is new and plays this part to the end.
+Every scene was also looked at.
+
+**Not tested:** a real gamepad and a real Windows PC.
+
+**Temporary guesses, not final design**
+- All texts and names: Oswin, Hanne, Jory, Rowan, Wenna, Garrick.
+- The king's past: raiders killed his family, he found iron in his mountains, and red stands for his family's blood.
+- The covered wagon with a green light, as a first hint at the crystal.
+
 ## Milestone 10: Prologue, part 3: the morning after (2027-01-01)
 
 **Built:** the prologue is complete. Eiran wakes up in the ruins, searches the village, hears from the dying chief why the king

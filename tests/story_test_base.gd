@@ -63,21 +63,6 @@ func _strong_shot(at: Enemy) -> void:
 	await _wait(10)
 
 
-func _mouse(place: Vector2, pressed: bool) -> void:
-	var on_screen := root.get_screen_transform() * (root.canvas_transform * place)
-	var motion := InputEventMouseMotion.new()
-	motion.position = on_screen
-	motion.global_position = on_screen
-	Input.parse_input_event(motion)
-	var event := InputEventMouseButton.new()
-	event.button_index = MOUSE_BUTTON_LEFT
-	event.position = on_screen
-	event.global_position = on_screen
-	event.pressed = pressed
-	Input.parse_input_event(event)
-	Input.flush_buffered_events()
-
-
 func _level() -> String:
 	return String((current_scene.get_node("Level") as Level).id).capitalize()
 
@@ -98,7 +83,7 @@ func _monster_named(title: String) -> Enemy:
 
 
 func _read_all() -> void:
-	for i in 30:
+	for i in 80: # Each line takes two presses: the whole line, then the next one.
 		if not _box.visible:
 			break
 		await _wait(12)
@@ -173,7 +158,7 @@ func _distance(monster: Enemy) -> float:
 ## Walks along the road until the soldier has seen him.
 func _approach() -> void:
 	for i in 40:
-		if _distance(_enemy) < 100.0:
+		if _distance(_enemy) < 100.0 or _player.health.is_dead():
 			break
 		var way := _enemy.global_position - _player.global_position
 		await _walk([(_player.global_position + way.limit_length(40.0)) / TILE])

@@ -2,54 +2,113 @@
 
 [ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="box"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_talk.wav" id="talk_sound"]
+[ext_resource type="SpriteFrames" path="res://art/characters/hunter.tres" id="hunter"]
+[ext_resource type="SpriteFrames" path="res://art/characters/chief.tres" id="chief"]
+[ext_resource type="SpriteFrames" path="res://art/characters/villager.tres" id="villager"]
+[ext_resource type="SpriteFrames" path="res://art/characters/smith.tres" id="smith"]
+[ext_resource type="SpriteFrames" path="res://art/characters/farmer.tres" id="farmer"]
+[ext_resource type="SpriteFrames" path="res://art/characters/survivor.tres" id="survivor"]
+[ext_resource type="SpriteFrames" path="res://art/characters/miller.tres" id="miller"]
+[ext_resource type="SpriteFrames" path="res://art/characters/innkeeper.tres" id="innkeeper"]
+[ext_resource type="SpriteFrames" path="res://art/characters/reed.tres" id="reed"]
+[ext_resource type="SpriteFrames" path="res://art/characters/rowan.tres" id="rowan"]
+[ext_resource type="SpriteFrames" path="res://art/characters/wenna.tres" id="wenna"]
+[ext_resource type="SpriteFrames" path="res://art/characters/garrick.tres" id="garrick"]
+[ext_resource type="SpriteFrames" path="res://art/characters/soldier.tres" id="soldier"]
+[ext_resource type="SpriteFrames" path="res://art/characters/assassin.tres" id="assassin"]
+[ext_resource type="SpriteFrames" path="res://art/characters/captain.tres" id="captain"]
 
 [node name="DialogueBox" type="CanvasLayer"]
 process_mode = 3
 layer = 5
 script = ExtResource("box")
+faces = Dictionary[String, SpriteFrames]({
+"Eiran": ExtResource("hunter"),
+"Aldric": ExtResource("chief"),
+"Mira": ExtResource("villager"),
+"Borin": ExtResource("smith"),
+"Tobin": ExtResource("farmer"),
+"Edda": ExtResource("survivor"),
+"Oswin": ExtResource("miller"),
+"Hanne": ExtResource("innkeeper"),
+"Jory": ExtResource("reed"),
+"Rowan": ExtResource("rowan"),
+"Wenna": ExtResource("wenna"),
+"Garrick": ExtResource("garrick"),
+"Soldier": ExtResource("soldier"),
+"Assassin": ExtResource("assassin"),
+"Varrek": ExtResource("captain")
+})
 
 [node name="Panel" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 20.0
-offset_top = 188.0
-offset_right = 460.0
-offset_bottom = 268.0
+offset_top = 172.0
+offset_right = 480.0
+offset_bottom = 270.0
 mouse_filter = 2
 
+[node name="Back" type="ColorRect" parent="Panel"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 98.0
+mouse_filter = 2
+color = Color(0.06, 0.07, 0.1, 1)
+
 [node name="Edge" type="ColorRect" parent="Panel"]
-offset_right = 440.0
-offset_bottom = 80.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.78, 0.6, 0.32, 1)
+
+[node name="Frame" type="ColorRect" parent="Panel"]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 86.0
+offset_bottom = 87.0
 mouse_filter = 2
 color = Color(0.478, 0.345, 0.212, 1)
 
-[node name="Back" type="ColorRect" parent="Panel"]
+[node name="Inside" type="ColorRect" parent="Panel/Frame"]
 offset_left = 2.0
 offset_top = 2.0
-offset_right = 438.0
-offset_bottom = 78.0
+offset_right = 74.0
+offset_bottom = 74.0
 mouse_filter = 2
-color = Color(0.08, 0.09, 0.11, 1)
+color = Color(0.2, 0.25, 0.24, 1)
+
+[node name="Face" type="TextureRect" parent="Panel"]
+offset_left = 12.0
+offset_top = 13.0
+offset_right = 84.0
+offset_bottom = 85.0
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Name" type="Label" parent="Panel"]
-offset_left = 10.0
-offset_top = 5.0
-offset_right = 430.0
-offset_bottom = 21.0
+offset_left = 98.0
+offset_top = 8.0
+offset_right = 470.0
+offset_bottom = 26.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.949, 0.816, 0.42, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 13
 text = ""
 
 [node name="Text" type="Label" parent="Panel"]
-offset_left = 10.0
-offset_top = 21.0
-offset_right = 430.0
-offset_bottom = 62.0
+offset_left = 98.0
+offset_top = 27.0
+offset_right = 464.0
+offset_bottom = 80.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
+theme_override_colors/font_color = Color(0.93, 0.93, 0.89, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 12
@@ -57,16 +116,16 @@ text = ""
 autowrap_mode = 2
 
 [node name="Next" type="Label" parent="Panel"]
-offset_left = 200.0
-offset_top = 60.0
-offset_right = 432.0
-offset_bottom = 74.0
+offset_left = 240.0
+offset_top = 80.0
+offset_right = 470.0
+offset_bottom = 94.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.6, 0.6, 0.58, 1)
+theme_override_colors/font_color = Color(0.78, 0.6, 0.32, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
-text = "F or click: next"
+text = "Click or F: next"
 horizontal_alignment = 2
 
 [node name="TalkSound" type="AudioStreamPlayer" parent="."]

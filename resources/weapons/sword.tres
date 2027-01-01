@@ -30,6 +30,7 @@ stamina_cost = 28.0
 stagger = 22.0
 knockback = 170.0
 flinch_time = 0.4
+breaks_shields = true
 hit_stop = 0.11
 windup = 0.34
 active = 0.13

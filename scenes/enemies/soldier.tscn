@@ -4,6 +4,7 @@
 [ext_resource type="Resource" path="res://resources/enemies/soldier.tres" id="data"]
 [ext_resource type="SpriteFrames" path="res://art/characters/soldier.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
+[ext_resource type="Script" path="res://scripts/combat/fighter_sprite.gd" id="sprite"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_warning.wav" id="warning_sound"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
 [ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
@@ -31,6 +32,9 @@ resource_local_to_scene = true
 shader = ExtResource("flash")
 shader_parameter/amount = 0.0
 
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
 [node name="Soldier" type="CharacterBody2D"]
 collision_layer = 4
 collision_mask = 3
@@ -43,6 +47,13 @@ material = SubResource("flash_material")
 sprite_frames = ExtResource("frames")
 animation = &"idle_down"
 offset = Vector2(0, -12)
+script = ExtResource("sprite")
+
+[node name="Shine" type="Sprite2D" parent="Sprite"]
+visible = false
+material = SubResource("bright")
+offset = Vector2(0, -12)
+region_enabled = true
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -3)
