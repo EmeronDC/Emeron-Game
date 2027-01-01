@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/quests/the_morning_after.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -61,5 +62,4 @@ hour = 19.0
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet")])
 opening = PackedStringArray("The sun is already low when Eiran reaches the forest road. The smoke is black now.", "Eiran: Please, let me be wrong.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])
-ending_title = "END OF PART TWO"
-ending_text = "The prologue continues in part three: the morning after."
+next_part = ExtResource("next")

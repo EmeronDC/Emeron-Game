@@ -51,6 +51,11 @@ func _process(_delta: float) -> void:
 	_lens.set_shader_parameter("focus", clampf(on_screen.y / get_viewport_rect().size.y, 0.35, 0.65))
 
 
+## Call when something in the level appeared or disappeared.
+func redo_shadows() -> void:
+	_shadows.build(get_parent())
+
+
 ## Called when the night begins or ends. Dusk and dawn take this many real seconds.
 func set_night(is_night: bool, seconds: float = 60.0) -> void:
 	change_look(night if is_night else day, seconds)

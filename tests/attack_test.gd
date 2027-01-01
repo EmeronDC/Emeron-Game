@@ -15,7 +15,7 @@ func _run() -> void:
 	await _test_road()
 	await _test_tobin()
 	await _test_captain(false)
-	await _test_ending()
+	await _test_next_part()
 	# Again with a hunter who fights well.
 	await _skip_to_captain()
 	await _test_captain(true)
@@ -142,17 +142,19 @@ func _test_captain(fights: bool) -> void:
 	_check(_box.visible, "the captain spares him")
 	await _read_all()
 	await _wait(5)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible and paused, "part two ends")
+	_check((current_scene.get_node("QuestDisplay/Part") as Control).visible and paused, "the name of part three appears")
 
 
-func _test_ending() -> void:
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
+func _test_next_part() -> void:
+	await _until_part_begins()
+	_check(_level() == "Village Morning" and _player.state == Player.State.DEAD, "he lies on the ground the next morning")
+	await _read_all()
+	_check(_player.state == Player.State.FREE and _player.health.value == _player.health.maximum
+			and _player.health.lowest == 0.0, "then he gets up")
 
 
 func _skip_to_captain() -> void:
-	await _choose_part(1)
+	await _new_game(1)
 	await _read_all()
 	_log.report(_log.current_step().target)
 	while _log.step_index < 3:
@@ -161,25 +163,3 @@ func _skip_to_captain() -> void:
 		await _read_all()
 	_player.global_position = TO_WELL[0] * TILE
 	await _wait(3)
-
-
-## The nearest soldier who is still standing.
-func _next_soldier() -> Enemy:
-	var best: Enemy = null
-	for monster in _monsters():
-		if monster.data.display_name != "Captain Varrek" and (best == null or _distance(monster) < _distance(best)):
-			best = monster
-	return best
-
-
-func _distance(monster: Enemy) -> float:
-	return monster.global_position.distance_to(_player.global_position)
-
-
-## Walks along the road until the soldier has seen him.
-func _approach() -> void:
-	for i in 40:
-		if _distance(_enemy) < 100.0:
-			break
-		var way := _enemy.global_position - _player.global_position
-		await _walk([(_player.global_position + way.limit_length(40.0)) / TILE])

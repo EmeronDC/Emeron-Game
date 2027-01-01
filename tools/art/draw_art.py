@@ -690,8 +690,8 @@ def soldiers():
         sheet(name,[row(f,L_F,walk),row(b,L_F,walk),row(sd,L_S,sid),[flip(x) for x in row(sd,L_S,sid)]],16,24)
     four("soldier",front,back,side,P); four("captain",plume(cloak(front)),plume(back),plume(side),D)
 def icons():
-    """Small pictures for the gear screen, 20 x 20 each: hood, jacket, trousers, boots, amulet, sword, bow."""
-    sh=S(140,20); LE=hx("2b1b25 4b2b2e 6c4234 8f5c40 b37e4e d8a868"); CL=hx("16241f 234238 39664a 56885a 7fae68")
+    """Small pictures for the gear screen, 20 x 20 each: hood, jacket, trousers, boots, amulet, sword, bow, ring."""
+    sh=S(160,20); LE=hx("2b1b25 4b2b2e 6c4234 8f5c40 b37e4e d8a868"); CL=hx("16241f 234238 39664a 56885a 7fae68")
     q=lambda k,x,y,w,h: sh.rect(k*20+x,y,w,h); X=lambda k: sh.x-k*20
     m=(np.hypot(X(0)-9.5,sh.y-9)<7.5)&(sh.y<18)&(X(0)>=0)&(X(0)<20); sh.ramp(m,CL,.75-(sh.y-3)*.04-(X(0)-9)*.03,.4); sh.ramp(np.hypot((X(0)-9.5)/4,(sh.y-11)/5)<1,CL,0,0)
     sh.ramp(q(1,5,4,10,13)|q(1,2,4,3,9)|q(1,15,4,3,9),LE,.7-(sh.y-4)*.03-(X(1)-9)*.02,.4); sh.ramp(q(1,9,4,2,13),LE,.15,0); sh.ramp(q(1,5,12,10,2),LE,.95,0)
@@ -700,6 +700,7 @@ def icons():
     t=np.hypot(X(4)-9.5,sh.y-7); sh.ramp((np.abs(t-6)<1)&(X(4)>=0),LE,.85,0); sh.ramp((sh.y>=11)&(sh.y<18)&(np.abs(X(4)-9.5)<(18-sh.y)*.5),PLAS,.9-(X(4)-9)*.08,.2)
     sh.ramp(sh.line(106,13,116,3,2.4),STONE,.9,.3); sh.ramp(sh.line(103,10,109,16,2),LEAF,.8,0); sh.ramp(sh.line(103,16,106,13,2.4),LE,.5,0)
     t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
+    t=np.hypot(X(7)-9.5,(sh.y-11.5)*1.05); sh.ramp((np.abs(t-5)<1.3)&(X(7)>=0),STRAW,.85-(sh.y-6)*.04,.3); sh.ramp(q(7,7,3,6,5),hx("16241f 234238 39664a 56885a 7fae68 c8e8a0"),.9-(sh.y-3)*.13,.3)
     sh.outline(); sh.save("gear_icons","ui")
 PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,

@@ -13,25 +13,32 @@ const FIRE_REACH := 130.0
 
 @export var silhouette: Material
 
+## The shadows of things that stand still.
+var _still: Array[Sprite2D] = []
 var _followed: Dictionary[AnimatedSprite2D, Array] = {}
 
 
-## Call once, when the level is in place.
+## Call when the level is in place, and again when something in it appeared or disappeared.
 func build(level: Node) -> void:
+	for shadow in _still:
+		shadow.queue_free()
+	_still.clear()
 	for picture: Sprite2D in get_tree().get_nodes_in_group(STILL):
+		if not picture.is_visible_in_tree():
+			continue
 		var foot := picture.global_position
-		_lay_flat(_new_shadow(picture.texture, picture.offset), foot, SUN_LEAN)
+		_lay_flat(_still_shadow(picture.texture, picture.offset), foot, SUN_LEAN)
 		for fire: FireLight in get_tree().get_nodes_in_group(FireLight.GROUP):
 			var away := foot - fire.foot()
 			if picture.texture.get_width() < 60 and away.length() > 8.0 and away.length() < 95.0:
-				var second := _new_shadow(picture.texture, picture.offset)
+				var second := _still_shadow(picture.texture, picture.offset)
 				second.modulate.a = 0.6 * (1.0 - away.length() / 95.0)
 				_lay_flat(second, foot, away.normalized() * 0.8)
 	for trees: TileMapLayer in level.find_children("Trees*", "TileMapLayer"):
 		for cell in trees.get_used_cells():
 			var source := trees.tile_set.get_source(trees.get_cell_source_id(cell)) as TileSetAtlasSource
 			var size := source.texture.get_size()
-			_lay_flat(_new_shadow(source.texture, Vector2(-size.x / 2.0, -size.y + 2.0)),
+			_lay_flat(_still_shadow(source.texture, Vector2(-size.x / 2.0, -size.y + 2.0)),
 					trees.to_global(trees.map_to_local(cell)) + Vector2(0, 7), SUN_LEAN * 0.8)
 
 
@@ -68,6 +75,12 @@ func _forget(picture: AnimatedSprite2D) -> void:
 	for shadow: Sprite2D in _followed[picture]:
 		shadow.queue_free()
 	_followed.erase(picture)
+
+
+func _still_shadow(texture: Texture2D, offset: Vector2) -> Sprite2D:
+	var shadow := _new_shadow(texture, offset)
+	_still.append(shadow)
+	return shadow
 
 
 func _new_shadow(texture: Texture2D, offset: Vector2) -> Sprite2D:

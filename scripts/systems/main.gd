@@ -55,7 +55,7 @@ func _ready() -> void:
 	_interaction.used.connect(_on_used)
 
 	_log.step_started.connect(_on_step_started)
-	_log.progressed.connect(func(_step: QuestStep) -> void: _display.show_objective(_log.objective_text()))
+	_log.progressed.connect(_on_progressed)
 	_log.step_completed.connect(_on_step_completed)
 	_log.completed.connect(_on_quest_completed)
 	_player.health.changed.connect(_on_hopeless_health_changed)
@@ -86,8 +86,12 @@ func _begin_part(quest: QuestData) -> void:
 	_display.hide_task()
 	_clock.hour = quest.hour
 	_enter_level(quest.level, quest.arrive_at)
+	if quest.starts_lying:
+		_player.collapse()
 	await _display.show_part(quest)
 	await _dialogue.play(quest.opening)
+	if quest.starts_lying:
+		_player.revive(_player.global_position)
 	_log.begin(quest)
 
 
@@ -143,12 +147,34 @@ func _on_used(thing: Interactable) -> void:
 		_player.take_weapons(_weapon_choice.melee, _weapon_choice.ranged)
 		_log.report(thing.id)
 	elif _log.is_waiting_for(thing.id):
-		await _dialogue.play(_log.current_step().dialogue)
-		_log.report(thing.id)
+		await _finish_with(thing)
 	elif thing is Doorway and _log.step_index >= (thing as Doorway).opens_at_step:
 		_enter_level(load((thing as Doorway).level), (thing as Doorway).arrive_at)
 	else:
 		_dialogue.play(thing.lines)
+
+
+## The quest needs this thing now: talk, change the surroundings, let time pass.
+func _finish_with(thing: Interactable) -> void:
+	var step := _log.current_step()
+	await _dialogue.play(thing.lines if step.dialogue.is_empty() else step.dialogue)
+	if step.hours_pass > 0.0:
+		await _display.fade_out()
+		_clock.hour = fmod(_clock.hour + step.hours_pass, 24.0)
+	thing.change_surroundings()
+	if not thing.shows.is_empty() or not thing.hides.is_empty():
+		_atmosphere.redo_shadows()
+	if step.hours_pass > 0.0:
+		await _display.fade_in()
+	var id := thing.id
+	if step.count > 1:
+		thing.id = &"" # Each of them counts only once.
+	_log.report(id)
+
+
+func _on_progressed(step: QuestStep) -> void:
+	_display.show_objective(_log.objective_text())
+	_set_goals(step)
 
 
 func _on_step_started(step: QuestStep) -> void:
@@ -212,14 +238,15 @@ func _set_goals(step: QuestStep) -> void:
 	var goal: Node2D = null
 	for thing: Interactable in get_tree().get_nodes_in_group(Interactable.GROUP):
 		if thing.id == step.target:
-			goal = thing
+			if goal == null or goal is Doorway or _distance_to(thing) < _distance_to(goal):
+				goal = thing
 		elif goal == null and thing is Doorway:
 			goal = thing
 	for place: QuestPlace in get_tree().get_nodes_in_group(QuestPlace.GROUP):
 		if place.id == step.target:
 			goal = place
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
-		if spawn.id == step.target and spawn.name not in _killed:
+		if spawn.id == step.target and spawn.name not in _killed and spawn.name not in _monsters:
 			_place_monster(spawn)
 	if step.target == &"wear_gear":
 		goal = null # That happens on the gear screen.
@@ -270,10 +297,13 @@ func _on_monster_died(place: StringName, id: StringName, kind: EnemyData) -> voi
 func _nearest_monster() -> Enemy:
 	var nearest: Enemy = null
 	for monster: Enemy in _monsters.values():
-		if nearest == null or (monster.global_position.distance_to(_player.global_position)
-				< nearest.global_position.distance_to(_player.global_position)):
+		if nearest == null or _distance_to(monster) < _distance_to(nearest):
 			nearest = monster
 	return nearest
+
+
+func _distance_to(thing: Node2D) -> float:
+	return thing.global_position.distance_to(_player.global_position)
 
 
 func _on_belongings_changed() -> void:

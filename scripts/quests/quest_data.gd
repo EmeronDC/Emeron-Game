@@ -14,6 +14,8 @@ extends Resource
 @export_range(0.0, 24.0, 0.25) var hour: float = 7.0
 ## Off for a story that begins before the hunter has his weapons.
 @export var armed: bool = true
+## He lies on the ground and gets up after the opening.
+@export var starts_lying: bool = false
 ## What he wears when this part is chosen on the start menu. Coming from the part before, he keeps what he has.
 @export var wears: Array[ItemData] = []
 

@@ -1,5 +1,29 @@
 # Development Log
 
+## Milestone 10: Prologue, part 3: the morning after (2027-01-01)
+
+**Built:** the prologue is complete. Eiran wakes up in the ruins, searches the village, hears from the dying chief why the king
+did this, and gets his ring. He stops two soldiers who came back, buries the dead, makes his vow and leaves by the forest road.
+
+**How it fits together**
+- `QuestData`: **Starts Lying** lets the hunter wake up on the ground.
+- `QuestStep`: with a **Count** above 1, each thing counts once. Without dialogue, each thing says its own lines.
+  **Hours Pass** turns the screen black and moves the clock.
+- `Interactable`: **Shows** and **Hides** change the level when a step is done, for example new graves.
+
+**After playing part 2,** the developer found it good and saw no slow movement near the fires.
+
+**Tested** in Godot 4.8 stable on Linux: all eight automatic checks pass. `tests/morning_test.gd` is new and plays part 3 to the end.
+Every scene was also looked at.
+
+**Not tested:** a real gamepad.
+
+**Temporary guesses, not final design**
+- All texts. Mira and Tobin survive and point to the next village, Greyford.
+- The ring: +10 health and +10 stamina.
+- The two soldiers who come back, so that this part also has a fight.
+- The fallen villagers are the same pictures as the living ones, lying down. There is no blood.
+
 ## Milestone 9: Prologue, part 2: the attack (2027-01-01)
 
 **Built:** part 1 now leads straight into part 2. Eiran runs back at sunset, meets Mira at the edge of the forest, fights two
