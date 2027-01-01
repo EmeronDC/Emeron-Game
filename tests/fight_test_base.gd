@@ -119,3 +119,64 @@ func _fight_carefully() -> int:
 			await _wait(3)
 			_press(key, false)
 	return frames
+
+
+func _mouse(place: Vector2, pressed: bool) -> void:
+	var on_screen := root.get_screen_transform() * (root.canvas_transform * place)
+	var motion := InputEventMouseMotion.new()
+	motion.position = on_screen
+	motion.global_position = on_screen
+	Input.parse_input_event(motion)
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.position = on_screen
+	event.global_position = on_screen
+	event.pressed = pressed
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+## Plays like somebody who knows the enemy: a parry for the assassin, heavy attacks against a shield,
+## and a dodge past everything else.
+func _fight_with_tactics() -> int:
+	var frames := 0
+	while not _enemy.health.is_dead() and not _player.health.is_dead() and frames < 5400:
+		frames += 1
+		await physics_frame
+		if _player.state != Player.State.FREE:
+			continue
+		var to_enemy := _enemy.global_position - _player.global_position
+		var attacker := _enemy.attacker
+		var left := attacker.attack.windup * (1.0 - attacker.progress()) if attacker.phase == WeaponAttack.Phase.WINDUP else 10.0
+		var shielded := _enemy is Shieldbearer and (_enemy as Shieldbearer).has_shield_up()
+		if _enemy is Assassin and not _enemy._is_open():
+			if left < 0.12:
+				await _tap(KEY_L)
+		elif left < 0.12:
+			var side := KEY_W if absf(to_enemy.x) > absf(to_enemy.y) else KEY_D
+			_press(side, true)
+			await _tap(KEY_SPACE)
+			_press(side, false)
+		elif to_enemy.length() > 30.0:
+			await _step_towards(to_enemy)
+		elif shielded and _player.stamina.value > 45.0 and left > 0.55:
+			_mouse(_enemy.global_position + Vector2(0, -9), true)
+			await _wait(16)
+			_mouse(_enemy.global_position + Vector2(0, -9), false)
+		elif not shielded and _player.stamina.value > 35.0:
+			_click(MOUSE_BUTTON_LEFT, _enemy.global_position + Vector2(0, -9))
+			await _wait(2)
+	return frames
+
+
+func _step_towards(way: Vector2) -> void:
+	var keys: Array[Key] = []
+	if absf(way.x) > 4.0:
+		keys.append(KEY_D if way.x > 0.0 else KEY_A)
+	if absf(way.y) > 4.0:
+		keys.append(KEY_S if way.y > 0.0 else KEY_W)
+	for key in keys:
+		_press(key, true)
+	await _wait(3)
+	for key in keys:
+		_press(key, false)

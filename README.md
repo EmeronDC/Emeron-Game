@@ -3,7 +3,7 @@
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
 Right now it holds the first part of chapter 1, where Eiran stops an execution in the village of Greyford, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
 while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any of the three parts.
-The pictures are original and drawn by the two scripts in `tools/art/`. The practice map and the
+The pictures are original and drawn by the scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
 
 ## Run the game
@@ -77,7 +77,8 @@ picture next to it tells the light which way each pixel faces, so it should matc
 
 The attack pictures follow the timing in the weapon files, so you can change a timing without redrawing
 anything. If you change how far or wide a sword attack reaches, redraw it with the new numbers in
-`tools/art/draw_actions.py`, or the trail will not match what it hits.
+`tools/art/draw_actions.py` (the hunter) or `tools/art/draw_army.py` (the king's army), or the trail will not match what it hits.
+What everybody wears is written down in `tools/art/looks.py`. The numbers of each enemy are in `resources/enemies/`.
 
 To change how long a day takes or when night falls, open `scenes/main/main.tscn` and click **DayClock**.
 
@@ -95,6 +96,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/prologue_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/attack_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/morning_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/greyford_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/army_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd
 ```

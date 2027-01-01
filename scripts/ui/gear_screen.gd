@@ -18,7 +18,7 @@ var _chosen: EnemyData
 @onready var _bag: VBoxContainer = $Panel/Gear/Scroll/Bag
 @onready var _about: Label = $Panel/Gear/About
 @onready var _totals: Label = $Panel/Gear/Totals
-@onready var _kinds: VBoxContainer = $Panel/Glossary/Kinds
+@onready var _kinds: VBoxContainer = $Panel/Glossary/Scroll/Kinds
 @onready var _picture: TextureRect = $Panel/Glossary/Picture
 @onready var _name: Label = $Panel/Glossary/Name
 @onready var _text: Label = $Panel/Glossary/Text
@@ -141,6 +141,9 @@ func _show_kind(kind: EnemyData) -> void:
 		_text.text = "Animals and enemies appear here once you have seen them."
 		return
 	var beaten: int = _glossary.beaten.get(kind, 0)
+	if kind.max_health <= 0.0: # Somebody he only heard about.
+		_text.text = "%s\n\n%s" % [kind.description, kind.advice]
+		return
 	_text.text = "%s\n\nHealth %d    Beaten %d\n\n%s" % [kind.description, kind.max_health, beaten,
 			kind.advice if beaten > 0 else "Beat one to learn more."]
 

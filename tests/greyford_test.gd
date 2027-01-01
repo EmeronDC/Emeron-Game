@@ -63,11 +63,11 @@ func _test_execution() -> void:
 	await _walk(TO_SQUARE)
 	_check(_box.visible, "the soldiers speak when he comes to the square")
 	await _read_all()
-	await _win(SQUARE, "soldier 1")
+	await _win(SQUARE, "the first soldier")
 	_check(_log.done == 1, "one is left: %s" % _objective())
-	await _win(SQUARE, "soldier 2")
+	await _win(SQUARE, "the second soldier")
 	_check(_log.step_index == 5 and _player.health.value == _player.health.maximum, "Hanne's drink gives back his health")
-	await _win(SQUARE, "the last soldier")
+	await _win(SQUARE, "the assassin")
 	_check(_log.step_index == 6 and _monsters().is_empty(), "the execution is stopped")
 
 
@@ -116,7 +116,7 @@ func _win(from: Vector2, title: String) -> void:
 		if attempt > 0 or from == SQUARE:
 			_player.global_position = from * TILE
 		await _approach()
-		await _fight_carefully()
+		await _fight_with_tactics()
 		if not _player.health.is_dead():
 			break
 		print("      lost against %s" % title)

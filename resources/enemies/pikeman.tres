@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/pikeman.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/pikeman_thrust.tres" id="d0"]
+[ext_resource type="Resource" path="res://resources/drawings/pikeman_shove.tres" id="d1"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(24, 22, 32, 32)
+
+[sub_resource type="Resource" id="thrust"]
+script = ExtResource("1")
+drawings = ExtResource("d0")
+damage = 26.0
+knockback = 130.0
+flinch_time = 0.2
+hit_stop = 0.08
+windup = 0.55
+active = 0.16
+recovery = 0.7
+reach = 50.0
+arc_degrees = 20.0
+lunge_speed = 60.0
+min_distance = 24.0
+max_distance = 56.0
+
+[sub_resource type="Resource" id="shove"]
+script = ExtResource("1")
+drawings = ExtResource("d1")
+damage = 10.0
+knockback = 260.0
+flinch_time = 0.25
+hit_stop = 0.06
+windup = 0.45
+active = 0.1
+recovery = 0.6
+reach = 27.0
+arc_degrees = 120.0
+min_distance = 0.0
+max_distance = 24.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Pikeman"
+description = "A soldier with a long spear. He strikes from further away than any sword can reach."
+advice = "Dodge past the point of the spear and stay close to him. Watch out when he pushes you away."
+portrait = SubResource("portrait")
+max_health = 130.0
+move_speed = 58.0
+sight_distance = 130.0
+lose_distance = 240.0
+stop_distance = 40.0
+retreat_distance = 26.0
+attack_pause = 0.6
+attacks = Array[ExtResource("1")]([SubResource("thrust"), SubResource("shove")])

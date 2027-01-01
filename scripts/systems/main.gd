@@ -143,6 +143,8 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 
 
 func _on_used(thing: Interactable) -> void:
+	if thing.tells_about:
+		_glossary.add_seen(thing.tells_about)
 	if thing is WeaponRack and _log.is_waiting_for(thing.id):
 		var rack := thing as WeaponRack
 		await _weapon_choice.choose(rack.melee, rack.ranged)

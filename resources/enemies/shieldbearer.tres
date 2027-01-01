@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/shieldbearer.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/shieldbearer_mace.tres" id="d0"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(16, 14, 32, 32)
+
+[sub_resource type="Resource" id="mace"]
+script = ExtResource("1")
+drawings = ExtResource("d0")
+damage = 25.0
+knockback = 170.0
+flinch_time = 0.25
+hit_stop = 0.1
+windup = 0.6
+active = 0.14
+recovery = 0.8
+reach = 31.0
+arc_degrees = 120.0
+min_distance = 0.0
+max_distance = 28.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Shieldbearer"
+description = "A heavy soldier behind a tall shield. Arrows and light attacks do nothing to him."
+advice = "Hit the shield with a heavy attack to knock it aside. Then strike before he lifts it again."
+portrait = SubResource("portrait")
+max_health = 190.0
+move_speed = 44.0
+sight_distance = 120.0
+lose_distance = 240.0
+stop_distance = 22.0
+attack_pause = 0.7
+stagger_limit = 130.0
+shield_down_time = 4.0
+attacks = Array[ExtResource("1")]([SubResource("mace")])

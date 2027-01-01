@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/assassin.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/assassin_stab.tres" id="d0"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(16, 14, 32, 32)
+
+[sub_resource type="Resource" id="stab"]
+script = ExtResource("1")
+drawings = ExtResource("d0")
+damage = 26.0
+knockback = 110.0
+flinch_time = 0.2
+hit_stop = 0.07
+windup = 0.5
+active = 0.16
+recovery = 0.5
+reach = 22.0
+arc_degrees = 80.0
+lunge_speed = 260.0
+min_distance = 0.0
+max_distance = 58.0
+
+[resource]
+script = ExtResource("2")
+display_name = "King's assassin"
+description = "A quick killer with two curved blades. He steps aside from almost every sword and arrow."
+advice = "Do not chase him. Wait for the glint of his blades, parry, and strike while he stands still."
+portrait = SubResource("portrait")
+max_health = 65.0
+move_speed = 100.0
+sight_distance = 170.0
+lose_distance = 320.0
+stop_distance = 52.0
+retreat_distance = 34.0
+attack_pause = 0.9
+stagger_limit = 50.0
+stun_time = 2.0
+evasion = 0.85
+attacks = Array[ExtResource("1")]([SubResource("stab")])

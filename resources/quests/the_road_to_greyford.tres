@@ -23,7 +23,7 @@ dialogue = PackedStringArray("Soldier: Stop there! This bridge belongs to King M
 [sub_resource type="Resource" id="step_2"]
 script = ExtResource("step")
 objective = "Get past the guard at the bridge"
-hint = ""
+hint = "His spear is long. Dodge past the point and stay close to him."
 target = &"bridge_guard"
 count = 1
 prompt = ""
@@ -50,17 +50,17 @@ dialogue = PackedStringArray("Soldier: People of Greyford! These three said no t
 [sub_resource type="Resource" id="step_5"]
 script = ExtResource("step")
 objective = "Stop the execution"
-hint = "Lure them away one at a time, or use your bow."
+hint = "Only a heavy attack knocks the shield aside. Arrows bounce off it."
 target = &"executioners"
 count = 2
 prompt = ""
-dialogue = PackedStringArray("Hanne: Hunter! Catch! It's my strongest brew!", "Eiran: That burns... but it helps.", "Soldier: Get back, all of you! I will finish this myself!")
+dialogue = PackedStringArray("Hanne: Hunter! Catch! It's my strongest brew!", "Eiran: That burns... but it helps.", "Assassin: Get back, all of you. I will finish this myself.")
 heals = true
 
 [sub_resource type="Resource" id="step_6"]
 script = ExtResource("step")
-objective = "Stop the last soldier"
-hint = ""
+objective = "Stop the assassin"
+hint = "He steps aside from almost everything. Parry him, then strike."
 target = &"last_soldier"
 count = 1
 prompt = ""

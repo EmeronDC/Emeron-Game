@@ -1,5 +1,35 @@
 # Development Log
 
+## Milestone 12: The king's army (2027-01-01)
+
+**Built:** four new enemies and new looks for Eiran and King Malgrave, all from the developer's own designs. Each enemy
+asks for another way of fighting. Greyford uses all four.
+
+| Enemy | Health | What he does | What beats him |
+| --- | --- | --- | --- |
+| Pikeman | 130 | Hits from three tiles away, pushes you back when you are close | Dodge past the point |
+| Archer | 60 | Shoots, and steps back | Leave the red line, then close in |
+| Shieldbearer | 190 | Stops arrows and light attacks | A heavy attack knocks the shield aside for 4 seconds |
+| Assassin | 65 | Steps aside from 85 percent of all hits | A parry, then every hit lands |
+
+**How it fits together**
+- `Enemy` can now shoot, keep a distance and step back. The numbers are in `EnemyData`. `Shieldbearer` and `Assassin` add their own skill to it.
+- `Hurtbox.judge` lets an enemy decide what happens to a hit. `AttackData.breaks_shields` marks attacks that knock a shield aside.
+- `FighterSprite` shows attack pictures for the hunter and for enemies.
+- `tools/art/looks.py` holds what everybody wears, `tools/art/draw_army.py` draws the army.
+- `Interactable.tells_about` opens a page in the glossary. That is how the hunter learns about the king.
+
+**Tested** in Godot 4.8 stable on Linux: all ten automatic checks pass. `tests/army_test.gd` is new. It checks each skill and wins
+three fights against each enemy. Every picture was also looked at in the game.
+
+**Not tested:** how hard the fights feel to a person, a real gamepad and a real Windows PC.
+
+**Temporary guesses, not final design**
+- All numbers except the 85 percent.
+- The soldier with the sword from the prologue stays, and wears the new armour. So does Captain Varrek, with gold.
+- Eiran's eyes do not glow yet. They glow in the design, and that fits the moment when he gets the spectral powers.
+- A statue of King Malgrave in Greyford.
+
 ## Milestone 11: Chapter 1, part 1: the road to Greyford (2027-01-01)
 
 **Built:** chapter 1 begins. Eiran follows the army to a bridge with a guard, asks three frightened villagers about the king,
@@ -23,7 +53,6 @@ Every scene was also looked at.
 - All texts and names: Oswin, Hanne, Jory, Rowan, Wenna, Garrick.
 - The king's past: raiders killed his family, he found iron in his mountains, and red stands for his family's blood.
 - The covered wagon with a green light, as a first hint at the crystal.
-- The soldiers still look the same. The developer is preparing ideas for the army.
 
 ## Milestone 10: Prologue, part 3: the morning after (2027-01-01)
 

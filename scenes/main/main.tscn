@@ -10,6 +10,11 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/start_menu.tscn" id="menu"]
 [ext_resource type="Resource" path="res://resources/enemies/soldier.tres" id="soldier"]
 [ext_resource type="Resource" path="res://resources/enemies/captain.tres" id="captain"]
+[ext_resource type="Resource" path="res://resources/enemies/pikeman.tres" id="pikeman"]
+[ext_resource type="Resource" path="res://resources/enemies/archer.tres" id="archer"]
+[ext_resource type="Resource" path="res://resources/enemies/shieldbearer.tres" id="shieldbearer"]
+[ext_resource type="Resource" path="res://resources/enemies/assassin.tres" id="assassin"]
+[ext_resource type="Resource" path="res://resources/enemies/malgrave.tres" id="malgrave"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/quest_display.tscn" id="display"]
@@ -54,7 +59,7 @@ script = ExtResource("log")
 
 [node name="Glossary" type="Node" parent="."]
 script = ExtResource("glossary")
-kinds = Array[ExtResource("kind")]([ExtResource("deer"), ExtResource("grey_wolf"), ExtResource("wolf"), ExtResource("soldier"), ExtResource("captain")])
+kinds = Array[ExtResource("kind")]([ExtResource("deer"), ExtResource("grey_wolf"), ExtResource("wolf"), ExtResource("soldier"), ExtResource("captain"), ExtResource("pikeman"), ExtResource("archer"), ExtResource("shieldbearer"), ExtResource("assassin"), ExtResource("malgrave")])
 
 [node name="FullscreenKey" type="Node" parent="."]
 script = ExtResource("fullscreen")

@@ -1,0 +1,254 @@
+"""Draws the king's army: how everyone walks, and every attack. It uses draw_actions.py, so that an enemy
+is put together like the hunter: a body, arms that follow the weapon, and the weapon.
+
+    python3 tools/art/draw_army.py           # everyone
+    python3 tools/art/draw_army.py pikeman   # only this one
+
+It also writes the .tres files that Godot needs for the pictures. The number of moments for each part of an
+attack (prepare, strike, recover) is in the calls of attack() below.
+"""
+import sys, math, numpy as np
+import draw_actions as A, looks
+from draw_art import S, hx, flip, ROOT, sheet as walk_sheet
+from draw_actions import Pose, STEEL, GOLD, SHINE, EMBER
+WOODEN=hx("2e1e24 543830 7c5740 a87a50"); IRON=hx("1e202c 3a3f52 646b80 aeb6c4 eef0f4"); RED=hx("5a1824 9c2833 cc4a46")
+
+# ---- Weapons
+def spear(p,x,y,a,front,back):
+    """x, y is the front hand. front is the distance from there to the point."""
+    s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux
+    s.ramp((u>=-back)&(u<=front-8)&(np.abs(v)<=.75),WOODEN,.62+.2*(v<0),0)
+    s.ramp((u>front-11)&(u<front-8)&(np.abs(v)<=1.6),RED,.5-.2*v,0)
+    s.ramp((np.abs(u-front+7.5)<.8)&(np.abs(v)<3),IRON,.55,0)
+    s.ramp((u>front-8)&(u<=front)&(np.abs(v)<=np.minimum((front-u)*.42+.25,2.1)),IRON,.66+.3*(v<0),0)
+    s.outline(); p.parts.append(s)
+def mace(p,x,y,a,tip):
+    s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux; n=tip-4
+    s.ramp((u>=-3)&(u<=n)&(np.abs(v)<.9),WOODEN,.6,0); X,Y=s.x-x-ux*n,s.y-y-uy*n; r=np.hypot(X,Y)
+    for k in range(8):
+        b=a+k*math.pi/4; s.ramp(s.line(x+ux*n,y+uy*n,x+ux*n+math.cos(b)*4.4,y+uy*n+math.sin(b)*4.4,1.2),IRON,.85,0)
+    s.ramp(r<=2.9,IRON,.5-X*.06-Y*.11,.3); s.outline(); p.parts.append(s)
+def shield(p,x,y,wide=1.0,tilt=0.0,behind=False):
+    """A tall pointed shield: dark, red and dark, with the king's crown."""
+    s=S(p.size,p.size); X,Y=s.x-x,s.y-y; X,Y=X*math.cos(tilt)+Y*math.sin(tilt),Y*math.cos(tilt)-X*math.sin(tilt)
+    half=np.where(Y<1,6.2,6.2*np.sqrt(np.clip(1-((Y-1)/10.5)**2,0,1)))*wide; m=(Y>=-8+np.abs(X)*.12)&(Y<=11)&(np.abs(X)<=half)
+    s.ramp(m,hx("201b28 342c3a 4a4250"),.6-X*.05-Y*.02,.2); s.ramp(m&(np.abs(X)<half*.45),RED,.62-X*.07-Y*.03,.3)
+    s.ramp(m&~np.roll(m,1,0)|m&~np.roll(m,1,1),IRON,.82,0); s.ramp(m&~np.roll(m,-1,0)|m&~np.roll(m,-1,1),IRON,.45,0)
+    if wide>.6:
+        gold=m&((np.abs(X)<.6)&(Y>-5)&(Y<8)|(np.abs(Y+1.2)<.6)&(np.abs(X)<2.6)|(np.abs(Y+2.6)<1)&((np.abs(np.abs(X)-2.2)<.6)))
+        s.ramp(gold,GOLD,.75-Y*.03,0)
+    s.n[m,0]+=(X/7)[m]*.6; s.outline(); (p.far if behind else p.parts).append(s)
+def dagger(p,x,y,a,bend=1,long=9.0):
+    """A short blade that curves."""
+    s=S(p.size,p.size); q=(x,y); b=a-.35*bend
+    s.ramp(s.line(x-math.cos(a)*2,y-math.sin(a)*2,x,y,1.8),WOODEN,.5,0)
+    for k in range(5):
+        r=(q[0]+math.cos(b)*long/5,q[1]+math.sin(b)*long/5); m=s.line(*q,*r,2.1-.28*k); s.ramp(m,IRON,.9-.25*(s.y>q[1]+.3),0); q=r; b+=.24*bend
+    s.outline(); p.parts.append(s)
+def scarf(p,step=0):
+    """Two red tails that fly behind him."""
+    s=S(p.size,p.size); d=-1 if p.view=="side" else 0; x0,y0=p.ox-(3 if d else -1),p.oy-3+p.bob
+    for k,l in((0,9),(3,6)):
+        for i in range(l):
+            t=i+step*1.5; x=x0+(d*i if d else 2.5*math.sin(t*.5)+k); y=y0+(math.sin(t*.8+k)*1.3+k*.7 if d else i*.9*(-1 if p.view=="down" else 1)*(0 if p.view=="down" else 1)+i*.2)
+            m=s.rect(round(x),round(y),1,2 if i<l-2 else 1); s.ramp(m,RED,.75-i*.06,0)
+    if p.view!="down": s.outline(); (p.parts if p.view=="up" else p.far).append(s)
+
+def done(p):
+    """Like Pose.done, but from behind some things are in front of the body."""
+    near=getattr(p,"near",[])
+    f=p.done()
+    for s in near: f.c[s.a]=s.c[s.a]; f.n[s.a]=s.n[s.a]; f.a|=s.a; f.e[s.a]=0
+    return f
+def thrust_point(p,a,far): return p.ox+math.cos(a)*far,p.oy+math.sin(a)*far*.9+p.bob*.5
+
+# ---- Files for Godot
+def canvas(name):
+    open(f"{ROOT}/art/characters/{name}_lit.tres","w").write(f'''[gd_resource type="CanvasTexture" format=3]
+
+[ext_resource type="Texture2D" path="res://art/characters/{name}.png" id="colour"]
+[ext_resource type="Texture2D" path="res://art/characters/{name}_n.png" id="shape"]
+
+[resource]
+diffuse_texture = ExtResource("colour")
+normal_texture = ExtResource("shape")
+''')
+def frames(name,size,speed=8.0):
+    """Rows: down, up, right, left. The first picture of a row is also the one for standing."""
+    sub=""; anim=[]
+    for r,view in enumerate(("down","up","right","left")):
+        for c in range(4): sub+=f'[sub_resource type="AtlasTexture" id="f{r}{c}"]\natlas = ExtResource("1")\nregion = Rect2({c*size}, {r*size}, {size}, {size})\n\n'
+        for kind,cs in(("idle",[0]),("walk",[1,2,3,0])):
+            anim.append('{\n"frames": ['+", ".join(f'{{\n"duration": 1.0,\n"texture": SubResource("f{r}{c}")\n}}' for c in cs)+f'],\n"loop": true,\n"name": &"{kind}_{view}",\n"speed": {speed}\n}}')
+    open(f"{ROOT}/art/characters/{name}.tres","w").write(f'[gd_resource type="SpriteFrames" format=3]\n\n[ext_resource type="Texture2D" path="res://art/characters/{name}_lit.tres" id="1"]\n\n{sub}[resource]\nanimations = [{", ".join(anim)}]\n')
+def walk(name,size,draw,speed=8.0):
+    """draw(pose, angle, step) adds the arms and the weapon."""
+    def one(a,step):
+        p=Pose(size,a,walk=step); draw(p,a,step); return done(p)
+    d,u,r=([one(a,i) for i in range(4)] for a in(math.pi/2,-math.pi/2,0)); l=[flip(one(0,i)) for i in range(4)]
+    walk_sheet(name,[d,u,r,l],size,size); canvas(name); frames(name,size,speed)
+def attack(name,size,draw,prepare,strike,recover,steps=1,shines=True):
+    """draw(angle, column) returns the picture. Left is the mirror image of right."""
+    if draw: A.sheet(name,size,draw,(prepare+strike+recover)*steps)
+    e=f'[ext_resource type="Texture2D" path="res://art/characters/{name}_e.png" id="shine"]\n' if shines else ""
+    w=f"walk_steps = {steps}\n" if steps>1 else ""
+    open(f"{ROOT}/resources/drawings/{name}.tres","w").write(f'''[gd_resource type="Resource" script_class="ActionDrawings" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/action_drawings.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/characters/{name}_lit.tres" id="lit"]
+{e}
+[resource]
+script = ExtResource("1")
+picture = ExtResource("lit")
+{'shine = ExtResource("shine")' if shines else ''}
+size = {size}
+prepare = {prepare}
+strike = {strike}
+recover = {recover}
+{w}'''); canvas(name)
+
+# ---- Movements
+def swing(name,weapon,reach,arc,moments,parts,size=96,extra=None,hand=7.5):
+    """moments: how far the swing is (0 start, 1 end), degrees more, lean, bob, trail, glint."""
+    half=math.radians(arc)/2
+    def draw(a,c):
+        where,more,lean,bob,trail,glint=moments[c]; p=Pose(size,a,bob=bob,lean=lean); turn=1 if p.view=="side" else -1
+        start=a-half*turn; now=start+(2*half*where+math.radians(more))*turn; main=-1 if p.view=="down" else 1
+        x,y=p.ox+math.cos(now)*hand+p.lean/2,p.oy+math.sin(now)*hand*.85+p.bob*.5-.5
+        if extra: extra(p,a,-main)
+        elif p.view!="side": p.arm(-main,p.ox-main*6.5,p.oy+3+p.bob)
+        weapon(p,x,y,now,reach-hand-1.5); p.arm(main,x,y)
+        if trail: p.sweep(start,now if where<1 else start+2*half*turn,reach,trail,False,.5 if trail==1 else .3)
+        if glint: p.star(x+math.cos(now)*(reach-hand-3),y+math.sin(now)*(reach-hand-3),glint)
+        return done(p)
+    attack(name,size,draw,*parts)
+def streak(p,a,near,far,wide,strength):
+    """The bright trail of a thrust."""
+    f=p.f; X,Y=f.x-p.ox+.5,f.y-p.oy+.5; u=X*math.cos(a)+Y*math.sin(a); v=-X*math.sin(a)+Y*math.cos(a); t=(u-near)/max(far-near,1)
+    m=(t>=0)&(t<=1)&(np.abs(v)<=wide*np.clip(1.15-t,0,1)*np.clip(t*3,0,1))&~p.body.a; al=(np.clip(.35+t*.65,0,1)*230*strength).astype(int)
+    p.glow[m]=np.dstack([np.broadcast_to(np.array((222,232,240)),(*al.shape,3)),al]).astype(np.uint8)[m]
+
+def soldier(name="soldier",look=looks.SOLDIER):
+    A.LOOK[0]=look; blade=lambda p,x,y,a,tip: p.sword(x,y,a,tip)
+    def carry(p,a,step):
+        sw=[0,1,0,-1][step]
+        if p.view=="side": p.sword(p.ox+1+sw,p.oy+5+p.bob,.55,16); p.arm(0,p.ox+1+sw,p.oy+5+p.bob)
+        else:
+            m=-1 if p.view=="down" else 1; p.arm(-m,p.ox-m*6.5,p.oy+4+p.bob+sw*.5); p.sword(p.ox+m*7,p.oy+4+p.bob,math.pi/2+m*-.45,15); p.arm(m,p.ox+m*7,p.oy+4+p.bob)
+    walk(name,64,carry)
+    swing(name+"_slash",blade,32,120,[(0,10,0,0,0,0),(0,-20,-1,1,0,0),(0,-45,-2,1,0,0),(0,-50,-2,1,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,2,1,1,0),(1,8,2,1,.6,0),(1,12,1,1,0,0),(1,30,0,0,0,0)],(4,3,3))
+    def lunge(a,c):
+        far,lean,bob,tr,gl=[(3,0,0,0,0),(0,-1,1,0,0),(-2,-2,1,0,0),(-2,-2,2,0,2),(9,3,1,1,0),(11,3,1,1,0),(11,3,1,.5,0),(8,2,1,0,0),(5,0,0,0,0)][c]
+        p=Pose(96,a,bob=bob,lean=lean); m=-1 if p.view=="down" else 1; x,y=thrust_point(p,a,far)
+        x-=math.sin(a)*3*m*(p.view!="side"); 
+        if p.view!="side": p.arm(-m,p.ox-m*6.5,p.oy+3+p.bob)
+        p.sword(x,y,a,21); p.arm(m if p.view!="side" else 0,x,y)
+        if tr: streak(p,a,10,far+21,4,tr)
+        if gl: p.star(x+math.cos(a)*19,y+math.sin(a)*19,gl)
+        return done(p)
+    attack(name+"_lunge",96,lunge,4,3,2)
+def captain(): soldier("captain",looks.CAPTAIN)
+
+def pikeman():
+    A.LOOK[0]=looks.PIKEMAN
+    def carry(p,a,step):
+        b=p.bob
+        if p.view=="side": p.arm(0,p.ox+6,p.oy+b); p.parts=[]; spear(p,p.ox+6.5,p.oy+b,-math.pi/2+.06,26,19); p.arm(0,p.ox+6.5,p.oy+b)
+        else:
+            m=-1 if p.view=="down" else 1; p.arm(-m,p.ox-m*6.5,p.oy+4+b); spear(p,p.ox+m*8.5,p.oy+b,-math.pi/2+m*.04,26,19); p.arm(m,p.ox+m*8.5,p.oy+b)
+    walk("pikeman",80,carry)
+    def hold(p,a,far,front=36):
+        m=-1 if p.view=="down" else 1; side=0 if p.view=="side" else 3*m; x,y=thrust_point(p,a,far); x-=math.sin(a)*side; y+=math.cos(a)*side*.6
+        back=(x-math.cos(a)*9,y-math.sin(a)*9); 
+        if p.view!="side": p.arm(-m,x-math.cos(a)*1,y-math.sin(a)*1)
+        spear(p,x,y,a,front,18); p.arm(m if p.view!="side" else 0,*back)
+        if p.view=="side": p.arm(0,x,y)
+        return x+math.cos(a)*front,y+math.sin(a)*front
+    def thrust(a,c):
+        far,lean,bob,tr,gl=[(8,0,0,0,0),(6,-1,1,0,0),(3,-2,1,0,0),(2,-2,2,0,3),(11,2,1,1,0),(14,3,1,1,0),(15,3,1,1,0),(14,3,1,.5,0),(11,2,1,0,0),(8,0,0,0,0)][c]
+        p=Pose(128,a,bob=bob,lean=lean); tip=hold(p,a,far)
+        if tr: streak(p,a,24,far+36,4.5,tr)
+        if gl: p.star(tip[0]-math.cos(a)*3,tip[1]-math.sin(a)*3,gl)
+        return done(p)
+    attack("pikeman_thrust",128,thrust,4,3,3)
+    def shove(a,c):
+        far,lean,bob,tr=[(6,0,0,0),(3,-2,1,0),(3,-2,1,0),(9,2,1,1),(13,3,1,1),(11,2,1,.4),(7,0,0,0)][c]
+        p=Pose(96,a,bob=bob,lean=lean); x,y=thrust_point(p,a,far); b=a+math.pi/2 if p.view!="side" else a-math.pi/2+.25
+        spear(p,x+math.cos(b)*6,y+math.sin(b)*6,b,22,26)
+        p.arm(-1 if p.view!="side" else 0,x-6*(p.view!="side"),y+(4 if p.view=="side" else 0)); p.arm(1 if p.view!="side" else 0,x+6*(p.view!="side"),y-(5 if p.view=="side" else 0))
+        if tr: p.sweep(a-.7,a+.7,24,tr*.8,False,.3)
+        return done(p)
+    attack("pikeman_shove",96,shove,3,2,2)
+
+def shieldbearer():
+    A.LOOK[0]=looks.SHIELDBEARER
+    def cover(up):
+        def put(p,a,off):
+            if not up:   # the shield hangs down beside him
+                x,y=(p.ox-5,p.oy+6+p.bob) if p.view=="side" else (p.ox+off*8.5,p.oy+6+p.bob)
+                if p.view=="side": shield(p,x,y,.5,.5,True)
+                else: p.arm(off,x,y-4); shield(p,x,y,.55,-off*.35)
+                return
+            r=dict(side=7,down=4,up=6)[p.view]; x,y=p.ox+math.cos(a)*r+p.lean/2,p.oy+math.sin(a)*r+1.5+p.bob*.5
+            if p.view!="side": x+=off*2.5
+            shield(p,x,y,.55+.45*abs(math.sin(a)))
+        return put
+    for name,up in(("shieldbearer",True),("shieldbearer_open",False)):
+        put=cover(up)
+        def carry(p,a,step):
+            m=-1 if p.view=="down" else 1; sw=[0,1,0,-1][step]
+            if p.view=="side": x,y,w=p.ox-3+sw,p.oy+5+p.bob,2.2; q=p.parts; mace(p,x,y,w,14); p.arm(0,x,y); p.far+=p.parts if up else []; p.parts=[] if up else p.parts; put(p,a,-m)
+            else: put(p,a,-m); mace(p,p.ox+m*8,p.oy+4+p.bob,math.pi/2-m*.5,14); p.arm(m,p.ox+m*8,p.oy+4+p.bob)
+        walk(name,64,carry,6.0)
+        swing(name+"_mace",mace,31,120,[(0,10,0,0,0,0),(0,-20,-1,0,0,0),(0,-45,-2,1,0,0),(0,-60,-2,1,0,0),(0,-60,-2,2,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,3,2,1,0),(1,5,3,2,.6,0),(1,8,3,2,0,0),(1,12,2,1,0,0),(1,30,0,0,0,0)],(5,3,4),extra=put)
+
+def archer():
+    A.LOOK[0]=looks.ARCHER
+    def carry(p,a,step):
+        m=-1 if p.view=="down" else 1; s=S(64,64); b=p.bob; gx,gy=(p.ox+5,p.oy+4+b) if p.view=="side" else (p.ox+m*8,p.oy+2+b); turn=-1 if p.view=="up" else 1
+        pts=[(gx+(3.5*(1-(i/10-1)**2))*(m if p.view!="side" else 1)-1,gy+(i/10-1)*12) for i in range(21)]
+        for q,r in zip(pts,pts[1:]): s.ramp(s.line(*q,*r,1.9),hx("4a3026 7c5436 a87a4c"),.6,0)
+        s.ramp(s.line(*pts[0],*pts[-1],1),hx("d8ccb0"),.5,0); s.outline()
+        if p.view!="side": p.arm(-m,p.ox-m*6.5,p.oy+4+b)
+        p.parts.append(s); p.arm(m if p.view!="side" else 0,gx,gy)
+    A.LOOK[0]=dict(looks.ARCHER,up=(looks.ARCHER["up"][1],)*2,side=(looks.ARCHER["side"][1],)*2); walk("archer",64,carry); A.LOOK[0]=looks.ARCHER
+    A.shoot("archer_bow",[(0,1,1,0,0),(.3,1,0,0,0),(.6,1,0,0,0),(.85,1,0,1,0),(1,1,0,1,1),(1,1,0,1,3),(0,0,0,0,0),(0,0,0,1,0),(0,0,1,0,0)])
+    attack("archer_bow",48,None,6,1,2,4)
+
+def assassin():
+    A.LOOK[0]=looks.ASSASSIN
+    def carry(p,a,step):
+        b=p.bob; scarf(p,step)
+        if p.view=="side":
+            q=p.parts; p.parts=[]; dagger(p,p.ox-5,p.oy+4+b,2.4,-1); p.far+=p.parts; p.parts=q; p.arm(0,p.ox+6,p.oy+3+b); dagger(p,p.ox+7,p.oy+3+b,.5,1)
+        else:
+            for m in(-1,1): p.arm(m,p.ox+m*7.5,p.oy+3+b); dagger(p,p.ox+m*8,p.oy+4+b,math.pi/2-m*.6,m)
+    walk("assassin",64,carry,12.0)
+    def stab(a,c):
+        far,lean,bob,tr,gl=[(2,-1,1,0,0),(-2,-2,2,0,0),(-3,-2,2,0,3),(10,3,1,1,0),(13,3,1,1,0),(13,3,1,1,0),(11,3,1,.5,0),(8,2,1,0,0),(5,0,0,0,0)][c]
+        p=Pose(80,a,bob=bob,lean=lean); scarf(p,c)
+        for m in(-1,1):
+            x,y=thrust_point(p,a,far-(2 if m<0 else 0)); w=4.5 if p.view!="side" else 2.5; x-=math.sin(a)*w*m; y+=math.cos(a)*w*m*.8
+            p.arm(m if p.view!="side" else 0,x,y); dagger(p,x,y,a+.25*m,-m)
+            if gl and m>0: p.star(x+math.cos(a)*8,y+math.sin(a)*8,gl)
+        if tr: streak(p,a,6,far+10,7,tr)
+        return done(p)
+    attack("assassin_stab",80,stab,3,3,3)
+
+def king():
+    """He only stands. The statue in Greyford is the same picture in stone."""
+    n=28; h=len(looks.KING); pal=looks.KING_PAL; stone=dict(k="28283e",a="4a4d66",S="6d7288",W="b4b6b4",R="7d8292",r="5b5f78",q="a5a7a8",y="a5a7a8",G="a5a7a8",e="28283e")
+    def paint(s,x0,y0,pal):
+        for y,l in enumerate(looks.KING):
+            for x,c in enumerate(l+l[::-1]):
+                if c==".": continue
+                q=(y0+y,x0+x); v=np.array(hx(pal[c])[0],float); s.c[q]=v*(1 if x<14 else .82) if c not in "ke" else v; s.a[q]=True
+                if c=="e" and pal is looks.KING_PAL: s.e[q]=(255,74,56,255)
+    s=S(n,h+1); paint(s,0,1,pal); s.bulge(4,.9); s.save("malgrave","characters"); canvas("malgrave")
+    from draw_art import stones, STONE
+    s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
+    paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
+
+PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin)
+if __name__=="__main__":
+    for name in (sys.argv[1:] or PARTS): PARTS[name]()

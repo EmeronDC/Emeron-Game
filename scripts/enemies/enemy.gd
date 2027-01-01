@@ -1,6 +1,7 @@
 class_name Enemy
 extends CharacterBody2D
-## A close-range enemy: waits, chases, warns, strikes, then leaves an opening.
+## An enemy: waits, chases, warns, strikes or shoots, then leaves an opening.
+## Shieldbearer and Assassin add their own skills to this.
 
 signal died
 
@@ -8,6 +9,8 @@ enum State { WAIT, CHASE, ATTACK, STUNNED, DEAD }
 
 ## How long a sidestep around an obstacle lasts, in seconds.
 const SIDESTEP_TIME := 0.35
+## An archer follows the hunter with his bow for this share of the warning. Then the line stays.
+const AIM_SHARE := 0.75
 
 @export var data: EnemyData
 ## Animals roll onto their back when they die. People fall sideways.
@@ -74,6 +77,10 @@ func _think(delta: float) -> Vector2:
 	if state == State.ATTACK:
 		var lunging := attacker.phase == WeaponAttack.Phase.ACTIVE
 		var forward := attacker.direction * attacker.attack.lunge_speed if lunging else Vector2.ZERO
+		if attacker.attack.is_ranged() and target and attacker.phase == WeaponAttack.Phase.WINDUP \
+				and attacker.progress() < AIM_SHARE:
+			facing = global_position.direction_to(target.global_position)
+			attacker.direction = facing
 		attacker.advance(delta)
 		return forward
 
@@ -94,16 +101,31 @@ func _think(delta: float) -> Vector2:
 	facing = to_target.normalized()
 	if _pause_left <= 0.0:
 		for attack in data.attacks:
-			if distance >= attack.min_distance and distance <= attack.max_distance:
+			if (distance >= attack.min_distance and distance <= attack.max_distance
+					and (not attack.is_ranged() or _has_clear_shot())):
 				_start_attack(attack)
 				return Vector2.ZERO
-	# Close enough to touch: stand still instead of pushing against the hunter.
-	if distance <= 20.0:
-		return Vector2.ZERO
+	return _walk(distance, delta)
+
+
+## How to move between two attacks.
+func _walk(distance: float, delta: float) -> Vector2:
+	var way := facing
+	if distance < data.retreat_distance:
+		way = -facing
+	elif distance <= data.stop_distance and (data.stop_distance < 60.0 or _has_clear_shot()):
+		return Vector2.ZERO # Close enough. It does not push against the hunter.
 	if _sidestep_left > 0.0:
 		_sidestep_left -= delta
-		return facing.rotated(PI / 2.0 * _sidestep_side) * data.move_speed
-	return facing * data.move_speed
+		way = way.rotated(PI / 2.0 * _sidestep_side)
+	return way * data.move_speed
+
+
+## Nothing solid stands between it and the hunter.
+func _has_clear_shot() -> bool:
+	var up := Vector2(0, -3)
+	var ray := PhysicsRayQueryParameters2D.create(global_position + up, target.global_position + up, WeaponAttack.WALLS)
+	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 
 ## Walks around small things like a tree trunk. If one side does not work, the next
@@ -130,6 +152,8 @@ func _on_attack_finished() -> void:
 
 ## The hunter blocked or parried this enemy's attack.
 func _on_defended(result: Hurtbox.Result, guard: Guard) -> void:
+	if attacker.attack.is_ranged():
+		return # He stands too far away to feel it.
 	if result == Hurtbox.Result.BLOCKED:
 		_reaction.freeze(0.05)
 		stagger.add(guard.block_stagger)
@@ -161,7 +185,12 @@ func _on_recovered() -> void:
 	_stun_visual.hide()
 
 
-func _on_struck(attack: AttackData, direction: Vector2, _result: Hurtbox.Result) -> void:
+func _on_struck(attack: AttackData, direction: Vector2, result: Hurtbox.Result) -> void:
+	if result == Hurtbox.Result.BLOCKED:
+		_reaction.react_guarded(attack, direction, false)
+		if state == State.WAIT:
+			state = State.CHASE
+		return
 	_reaction.react(attack, direction)
 	if state == State.WAIT:
 		state = State.CHASE
@@ -208,9 +237,24 @@ func face(place: Vector2) -> void:
 func _update_sprite(walking: bool) -> void:
 	_sprite.global_position = global_position.round()
 	# A yellow tint means: open, strike now.
-	var is_open := state == State.STUNNED or _reaction.flinch_left > 0.0
-	_sprite.self_modulate = Color(1.0, 0.9, 0.45) if is_open and state != State.DEAD else Color.WHITE
+	_sprite.self_modulate = Color(1.0, 0.9, 0.45) if _is_open() and state != State.DEAD else Color.WHITE
+	if state == State.ATTACK and attacker.attack.drawings and _sprite is FighterSprite:
+		(_sprite as FighterSprite).show_attack(attacker, false, _attack_drawings())
+		return
 	var side := "down" if facing.y > 0.0 else "up"
 	if absf(facing.x) >= absf(facing.y) * 0.6:
 		side = "right" if facing.x > 0.0 else "left"
-	_sprite.play("%s_%s" % ["walk" if walking else "idle", side])
+	var title := "%s_%s" % ["walk" if walking else "idle", side]
+	if _sprite is FighterSprite:
+		(_sprite as FighterSprite).show_plain(title)
+	else:
+		_sprite.play(title)
+
+
+func _attack_drawings() -> ActionDrawings:
+	return attacker.attack.drawings
+
+
+## Whether it can't defend itself right now.
+func _is_open() -> bool:
+	return state == State.STUNNED or _reaction.flinch_left > 0.0

@@ -25,6 +25,13 @@ func _physics_process(_delta: float) -> void:
 			changed.emit()
 
 
+## The hunter learned about somebody without meeting him.
+func add_seen(kind: EnemyData) -> void:
+	if kind not in seen:
+		seen.append(kind)
+		changed.emit()
+
+
 func add_beaten(kind: EnemyData) -> void:
 	if kind not in seen:
 		seen.append(kind)
