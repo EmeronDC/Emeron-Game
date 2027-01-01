@@ -180,8 +180,8 @@ def pikeman(name="pikeman",look=looks.PIKEMAN):
         return done(p)
     attack(name+"_shove",96,shove,3,2,2)
 
-def shieldbearer():
-    A.LOOK[0]=looks.SHIELDBEARER
+def shieldbearer(name_="shieldbearer",look=looks.SHIELDBEARER):
+    A.LOOK[0]=look
     def cover(up):
         def put(p,a,off):
             if not up:   # the shield hangs down beside him
@@ -193,7 +193,7 @@ def shieldbearer():
             if p.view!="side": x+=off*2.5
             shield(p,x,y,.55+.45*abs(math.sin(a)))
         return put
-    for name,up in(("shieldbearer",True),("shieldbearer_open",False)):
+    for name,up in((name_,True),(name_+"_open",False)):
         put=cover(up)
         def carry(p,a,step):
             m=-1 if p.view=="down" else 1; sw=[0,1,0,-1][step]
@@ -230,6 +230,15 @@ def garrick():
 def rowan(): pikeman("rowan_ally",looks.ROWAN)
 def wenna(): archer("wenna_ally",looks.WENNA)
 
+def in_blue(draw):
+    """The same weapons, with the blue of the Northstar instead of the king's red."""
+    global RED
+    red,RED=RED,hx("1c3564 2f5a9c 6fa4e0")
+    draw(); RED=red
+def northstar():
+    for name,who in(("brannoch",looks.BRANNOCH),("isolde",looks.ISOLDE)): soldier(name,who)
+    archer("tamsin",looks.TAMSIN); in_blue(lambda:shieldbearer("corvin",looks.CORVIN)); in_blue(lambda:pikeman("guerrilla",looks.GUERRILLA))
+
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
     def carry(p,a,step):
@@ -264,6 +273,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick)
+PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

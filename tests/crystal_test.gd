@@ -185,10 +185,8 @@ func _test_party() -> void:
 		if paused:
 			break
 		await _read_all()
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible and paused, "chapter 1 ends")
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
+	await _until_part_begins()
+	_check(_level() == "Meadows" and _spectral.is_unlocked, "chapter 2 begins, and he keeps the power")
 
 
 ## Fights everybody, and uses the power whenever the bar is full and somebody is close.

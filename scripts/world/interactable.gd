@@ -12,6 +12,12 @@ const GROUP := &"interactable"
 ## Write each line as "Name: text".
 @export_multiline var lines: PackedStringArray = []
 
+## Nobody uses this by hand. It only changes the surroundings when the quest gets to a place or an
+## event with the same id.
+@export var happens_by_itself: bool = false
+## What the hunter finds here, once, without any quest.
+@export var gives: Array[ItemData] = []
+
 ## Whom the hunter knows after this. It opens a page in the glossary.
 @export var tells_about: EnemyData
 
@@ -30,11 +36,12 @@ func _ready() -> void:
 
 ## Whether there is anything to do here when no quest step is about it.
 func offers_something() -> bool:
-	return not lines.is_empty()
+	return not lines.is_empty() and not happens_by_itself
 
 
 ## Call when a quest step about it is completed.
 func change_surroundings() -> void:
+	gives = []
 	for path in shows:
 		_set_there(get_node(path), true)
 	for path in hides:

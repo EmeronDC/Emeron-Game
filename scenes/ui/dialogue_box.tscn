@@ -20,6 +20,11 @@
 [ext_resource type="SpriteFrames" path="res://art/characters/finn.tres" id="finn"]
 [ext_resource type="SpriteFrames" path="res://art/characters/maud.tres" id="maud"]
 [ext_resource type="SpriteFrames" path="res://art/characters/bram.tres" id="bram"]
+[ext_resource type="SpriteFrames" path="res://art/characters/isolde.tres" id="isolde"]
+[ext_resource type="SpriteFrames" path="res://art/characters/brannoch.tres" id="brannoch"]
+[ext_resource type="SpriteFrames" path="res://art/characters/tamsin.tres" id="tamsin"]
+[ext_resource type="SpriteFrames" path="res://art/characters/corvin.tres" id="corvin"]
+[ext_resource type="SpriteFrames" path="res://art/characters/guerrilla.tres" id="guerrilla"]
 
 [node name="DialogueBox" type="CanvasLayer"]
 process_mode = 3
@@ -43,7 +48,13 @@ faces = Dictionary[String, SpriteFrames]({
 "Finn": ExtResource("finn"),
 "Maud": ExtResource("maud"),
 "Bram": ExtResource("bram"),
-"Varrek": ExtResource("captain")
+"Varrek": ExtResource("captain"),
+"Isolde": ExtResource("isolde"),
+"Brannoch": ExtResource("brannoch"),
+"Tamsin": ExtResource("tamsin"),
+"Corvin": ExtResource("corvin"),
+"Guerrilla": ExtResource("guerrilla"),
+"Hale": ExtResource("guerrilla")
 })
 
 [node name="Panel" type="Control" parent="."]

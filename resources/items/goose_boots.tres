@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/gear_icons_2.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 20, 20)
+
+[resource]
+script = ExtResource("1")
+display_name = "Goose-down boots"
+description = "Warm and light. The innkeeper of the Crooked Goose made them for long roads."
+slot = 3
+icon = SubResource("icon")
+health_bonus = 5.0
+stamina_bonus = 15.0

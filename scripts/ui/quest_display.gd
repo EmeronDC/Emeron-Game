@@ -25,6 +25,8 @@ const SPECTRAL_LIGHT := Color("b8ffcc")
 @onready var _quest_sound: AudioStreamPlayer = $QuestSound
 @onready var _reward_sound: AudioStreamPlayer = $RewardSound
 
+var _received_fade: Tween
+
 
 func show_task(title: String, objective: String, hint: String = "") -> void:
 	_title.text = title
@@ -124,12 +126,24 @@ func show_received(items: Array[ItemData]) -> void:
 	for item in items:
 		names.append(item.display_name)
 	_received.text = "Received: %s" % ", ".join(names)
+	_fade_received()
+
+
+func _fade_received() -> void:
+	if _received_fade:
+		_received_fade.kill()
 	_received.modulate.a = 1.0
 	_received.show()
 	_reward_sound.play()
-	var fade := create_tween()
-	fade.tween_interval(4.0)
-	fade.tween_property(_received, "modulate:a", 0.0, 1.0)
+	_received_fade = create_tween()
+	_received_fade.tween_interval(4.0)
+	_received_fade.tween_property(_received, "modulate:a", 0.0, 1.0)
+
+
+## The name of a place that he sees for the first time.
+func show_discovery(title: String, found: int, of: int) -> void:
+	_received.text = "%s\nDiscovered, %d of %d places" % [title, found, of]
+	_fade_received()
 
 
 ## Darkens the screen and waits until the player wants to play again.
