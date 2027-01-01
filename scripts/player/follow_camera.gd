@@ -10,6 +10,7 @@ extends Camera2D
 @export_range(0.0, 30.0, 0.5) var follow_speed: float = 8.0
 
 var _smooth_position: Vector2
+var _shake: float = 0.0
 var _pixel_lag: Vector2 # How far the camera trails behind, in whole pixels.
 
 @onready var _target: Node2D = get_parent()
@@ -30,6 +31,17 @@ func _physics_process(delta: float) -> void:
 	_pixel_lag.x = _steady_round(lag.x, _pixel_lag.x)
 	_pixel_lag.y = _steady_round(lag.y, _pixel_lag.y)
 	global_position = goal.round() - _pixel_lag
+	_update_shake(delta)
+
+
+## Shake the picture, for example when a hit lands. Strength is in pixels.
+func shake(strength: float) -> void:
+	_shake = maxf(_shake, strength)
+
+
+func _update_shake(delta: float) -> void:
+	_shake = move_toward(_shake, 0.0, 14.0 * delta)
+	offset = Vector2(randf_range(-_shake, _shake), randf_range(-_shake, _shake)).round()
 
 
 ## Rounds to a whole pixel, but keeps the current one until the value has clearly

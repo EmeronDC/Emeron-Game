@@ -1,5 +1,37 @@
 # Development Log
 
+## Milestone 2: First sword fight (2027-01-01)
+
+**Built:** light and heavy sword attacks, dodge with a safe moment, health, stamina, and one
+soldier who chases, warns, and uses a slash up close and a lunge from further away. The fight can
+be won or lost and then restarted. Hit feedback: white flash, short freeze, push back, sparks,
+camera shake and sound.
+
+**How it fits together**
+- `scripts/combat/` holds small parts used by both the hunter and the soldier: `Health`,
+  `MeleeAttack` (windup, active, recovery), `Hurtbox` (what can be hit) and `HitReaction`.
+- `AttackData`, `WeaponData` and `EnemyData` hold only numbers, saved under `resources/`.
+- `player.gd` and `enemy.gd` decide what to do. `main.gd` connects them to the screen display.
+
+**Tested** in Godot 4.8 stable on Linux: `tests/combat_test.gd` and `tests/foundation_test.gd`
+pass. The combat check includes a full win and a full loss with simulated key presses and clicks.
+
+**Not tested:** a real gamepad, the sound by ear, and the exported program on a real Windows PC.
+
+**Problems found and fixed**
+- Rolling past the soldier dragged him along. Their bodies now ignore each other during a roll.
+- The soldier got stuck behind a tree trunk. He now sidesteps it.
+- Mashing one attack won too safely, so the soldier got more health and damage.
+
+**Temporary guesses, not final design**
+- Attack controls and aiming (see the README), and the 16 x 24 character size.
+- All combat numbers, and the soldier as the first enemy.
+- A heavy attack always interrupts the soldier. This stands in for the real stagger system.
+- The soldier, the drawn sword, all sounds and the screen display are placeholders.
+
+**Not in this milestone:** bow, blocking, parrying, stagger build-up, stun and spectral powers.
+The soldier sidesteps small things like trees, but does not find a way around long walls.
+
 ## Milestone 1: Project foundation (2027-01-01)
 
 **Built:** project settings (480 x 270, 16 x 16 tiles, nearest-neighbour, whole-number
@@ -24,7 +56,7 @@ sliding along walls, camera stays on the map, no camera jitter.
 
 **Temporary guesses, not final design**
 - Controls: WASD, arrow keys, gamepad stick and D-pad.
-- Walking speed: 90 pixels per second. At 60 frames per second this alternates between
+- Walking speed: 90 pixels per second (approved after playing on 2027-01-01, as was the camera). At 60 frames per second this alternates between
   1 and 2 pixels per frame, which is normal for pixel art. 60 or 120 would be perfectly regular.
 - Hunter picture: 16 x 24 pixels, four drawings; diagonals use the side view.
 - Everything in `art/` is placeholder art.

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="2"]
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("1")
+damage = 14.0
+stamina_cost = 12.0
+knockback = 70.0
+flinch_time = 0.0
+hit_stop = 0.05
+windup = 0.07
+active = 0.1
+recovery = 0.18
+reach = 30.0
+arc_degrees = 110.0
+move_factor = 0.4
+lunge_speed = 40.0
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("1")
+damage = 32.0
+stamina_cost = 28.0
+knockback = 170.0
+flinch_time = 0.4
+hit_stop = 0.11
+windup = 0.34
+active = 0.13
+recovery = 0.36
+reach = 36.0
+arc_degrees = 150.0
+move_factor = 0.15
+lunge_speed = 70.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Sword"
+attack_speed = 1.0
+light_attack = SubResource("light")
+heavy_attack = SubResource("heavy")

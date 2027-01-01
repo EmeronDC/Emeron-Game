@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("hud")
+
+[node name="HealthBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 110.0
+offset_bottom = 17.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.784, 0.251, 0.227, 1)
+
+[node name="StaminaBar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 19.0
+offset_right = 110.0
+offset_bottom = 26.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.42, 0.72, 0.36, 1)
+
+[node name="Controls" type="Label" parent="."]
+offset_top = 250.0
+offset_right = 480.0
+offset_bottom = 266.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = "Left click: light    Right click: heavy    Space: dodge"
+horizontal_alignment = 1
+
+[node name="Result" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Result"]
+offset_top = 40.0
+offset_right = 480.0
+offset_bottom = 76.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "VICTORY"
+horizontal_alignment = 1
+
+[node name="Again" type="Label" parent="Result"]
+offset_top = 80.0
+offset_right = 480.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 12
+text = "Press R to fight again"
+horizontal_alignment = 1
+
