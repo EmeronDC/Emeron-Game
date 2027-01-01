@@ -30,6 +30,7 @@ WIDE_SIDE=rows("""...kklLLLLlkk...
 .kkkk....kkkkk..""")
 WALK=dict(down=((0,0),(1,1),(0,0),(2,1)),side=((0,0),(1,1),(2,0),(1,1))); WALK["up"]=WALK["down"]
 STEEL=hx("3b4058 6d7690 a9b2c2 dfe6ee ffffff"); GOLD=hx("7a4a2c c99a4a ffe08a")
+GREENS=[(18,92,58),(38,170,96),(110,235,140),(205,255,215)]   # the light of the crystal
 SHINE=(255,244,214); AMBER=(255,214,120); EMBER=(255,186,128)
 
 def view_of(a):
@@ -138,16 +139,54 @@ def sword_heavy():
         (.25,0,1,0,1,0),(.55,0,2,1,1,0),(.85,0,3,2,1,0),(1,0,3,2,1,0),
         (1,6,3,2,.66,0),(1,8,3,2,.42,0),(1,8,2,2,0,0),(1,20,0,1,0,0)],True,True)
 
+def sword_spin():
+    """The power of the sword: two full turns. He turns with the blade, and green light makes it longer.
+    Only four rows, for the direction in which he begins. Three moments to prepare, sixteen turning, four to end."""
+    size,reach=144,66; rows_=4; spin=16; total=3+spin+4; out=S(size*total,size*rows_)
+    def draw(a,c,sg):
+        # sg: which way round he turns in this picture. The left side is a mirror image.
+        turning=3<=c<3+spin; p=Pose(size,a,bob=(1 if turning else [1,2,2][c] if c<3 else [2,2,1,0][c-3-spin]),lean=2 if turning else 0)
+        r=7.; x=p.ox+math.cos(a)*r+p.lean/2; y=p.oy+math.sin(a)*r*.85+p.bob*.5-.5; main=-1 if p.view=="down" else 1
+        grip=(x-math.cos(a)*2.5,y-math.sin(a)*2.5)
+        p.arm(-main if p.view!="side" else 0,*grip); p.sword(x,y,a,28); p.arm(main,x,y)
+        f=p.f; X,Y=f.x-p.ox+.5,f.y-p.oy+.5; rr=np.hypot(X,Y); b=np.tile(BAY,(size//4,size//4)); g=noise(size,size,5,c)
+        grow=[.3,.6,.9][c] if c<3 else 1. if turning else [.75,.5,.25,0][c-3-spin]
+        behind=((a-np.arctan2(Y,X))*sg)%(2*math.pi)            # how long ago the blade passed here
+        if turning or c<3+spin+3:
+            length=min((c-2)*math.pi/4,1.5*math.pi) if turning else 1.5*math.pi; fade=1. if turning else [.7,.45,.22][c-3-spin] if c>=3 else 0.
+            t=1-behind/length; inner=reach*(.95-.62*np.clip(t,0,1)**1.2); m=(t>0)&(rr<=reach)&(rr>=inner)
+            edge=np.clip((rr-inner)/np.maximum(reach-inner,1),0,1); v=(t*.62+edge*.42+(g-.5)*.5)*fade
+            k=np.clip((v+b*.26)*4,0,3.99).astype(int); al=np.array([0,95,165,235])[k]; m&=(al>0)&~p.body.a
+            p.glow[m]=np.dstack([np.array(GREENS)[k],al]).astype(np.uint8)[m]
+        # the long blade of light around the steel one
+        ux,uy=math.cos(a),math.sin(a); u=(f.x-x)*ux+(f.y-y)*uy; v=np.abs(-(f.x-x)*uy+(f.y-y)*ux); tip=26+(reach-r-27)*grow
+        if grow>0:
+            w=np.where(u>tip-9,3.4*(tip-u)/9,3.4)
+            for lim,q,al in((1.,1,200),(.62,2,235),(.3,3,255)):
+                m=(u>3)&(u<=tip)&(v<=w*lim)&~p.body.a&~((v<1.3)&(u<28)); p.glow[m]=(*GREENS[q],al)
+        return p.done()
+    for row in range(rows_):
+        for c in range(total):
+            turn=(c-3)*math.pi/4 if 3<=c<3+spin else -math.radians([20,45,60][c]) if c<3 else spin*math.pi/4-math.pi/4+math.radians([14,20,22,22][c-3-spin])
+            a=row*math.pi/2+turn; a=(a+math.pi)%(2*math.pi)-math.pi; mirror=view_of(a)=="side" and math.cos(a)<0
+            f=draw(math.pi-a if mirror else a,c,-1 if mirror else 1)
+            if mirror: f=flip(f)
+            q=(slice(row*size,(row+1)*size),slice(c*size,(c+1)*size))
+            for k in("c","a","n","e"): getattr(out,k)[q]=getattr(f,k)
+    out.save("hunter_sword_spin","characters")
+
 def draw_arrow(s,x,y,a,length=14):
     ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux
     s.ramp((u>=0)&(u<=length)&(np.abs(v)<=.6),hx("80503a c79a5b"),.8,0)
     s.ramp((u>=-1)&(u<3.5)&(np.abs(v)<=1.5),hx("8e2f38 eef0ee"),.2+.6*(v<0),0)
     s.ramp((u>length-3)&(u<=length+1)&(np.abs(v)<=(length+1-u)*.45+.3),STEEL,.75,0)
-def shoot(name,moments):
-    """moments: how far the string is pulled, arrow on the string, bow lowered, bob, glint."""
+def shoot(name,moments,high=False):
+    """moments: how far the string is pulled, arrow on the string, bow lowered, bob, glint.
+    high: he aims into the air, and the arrow is made of green light."""
     def draw(a,c):
         pull,arrow,low,bob,glint=moments[c//4]; p=Pose(48,a,walk=c%4,bob=bob,bare=True); s=S(48,48)
         aim=max(a,min(a+.6,1.0)) if low and p.view=="side" else a
+        if high and p.view=="side": aim=-.75+a*.25
         ux,uy=math.cos(aim),math.sin(aim); reach=dict(side=10.5,down=7,up=9)[p.view]; gx,gy=p.ox+ux*reach,p.oy+uy*reach-.5+low*2
         bend=3+3.5*pull; half=9.5-1.2*pull; pts=[]
         for i in range(21):
@@ -161,16 +200,20 @@ def shoot(name,moments):
         for q in(pts[0],pts[-1]): s.ramp(s.line(*q,*mid,1.15),hx("e8dcc0"),.5,0)
         main=-1 if p.view=="down" else 1; free=(nx,ny) if arrow or pull else (p.ox-ux*3-main*(0 if p.view=="side" else 5),p.oy+2)
         p.arm(-main,gx,gy); p.parts+=[s,wood]
-        if arrow: q=S(48,48); draw_arrow(q,nx,ny,aim); q.outline(); p.parts.append(q)
+        if arrow: q=S(48,48); draw_arrow(q,nx,ny,aim); m=q.a.copy(); q.outline(); p.parts.append(q)
+        if arrow and high: p.glow[m]=(*GREENS[3],255)
         fist=S(48,48); fist.c[grip]=col("f"); fist.a|=grip; p.parts.append(fist); p.arm(main,*free)
         if p.view=="side" and math.sin(aim)<-.3: p.far=p.parts[:-1]; p.parts=p.parts[-1:]   # keeps the face free
-        if glint: p.star(nx+ux*14,ny+uy*14,glint)
+        if glint: p.star(nx+ux*14,ny+uy*14,glint,GREENS[3] if high else SHINE)
         return p.done()
     sheet(name,48,draw,len(moments)*4)
 def bow_light():
     shoot("hunter_bow_light",[(0,1,1,0,0),(.35,1,0,0,0),(.75,1,0,0,0),(1,1,0,0,0),(0,0,0,0,0),(0,0,0,0,0),(0,0,1,0,0)])
 def bow_heavy():
     shoot("hunter_bow_heavy",[(0,1,1,0,0),(.3,1,0,1,0),(.6,1,0,1,0),(.85,1,0,1,0),(1,1,0,1,1),(1,1,0,1,3),(0,0,0,0,0),(0,0,0,1,0),(0,0,1,0,0)])
+def bow_volley():
+    """The power of the bow: one arrow after the other into the air."""
+    shoot("hunter_bow_volley",[(0,1,0,0,0),(.5,1,0,1,0),(1,1,0,1,2),(0,0,0,0,0),(1,1,0,1,1),(0,0,0,0,0),(1,1,0,1,1),(0,0,0,0,0),(1,1,0,1,1),(0,0,0,0,0),(0,0,1,0,0)],high=True)
 
 def guard():
     """Four steps with the moment that parries, then four steps of plain blocking."""
@@ -214,6 +257,6 @@ def arrow():
         a=d*2*math.pi/n; s=S(w,w); draw_arrow(s,w/2-.5-math.cos(a)*10,w/2-.5-math.sin(a)*10,a,13); s.outline()
         for k in("c","a","n"): getattr(out,k)[:,d*w:d*w+w]=getattr(s,k)
     out.save("arrow","effects")
-PARTS=dict(sword_light=sword_light,sword_heavy=sword_heavy,bow_light=bow_light,bow_heavy=bow_heavy,guard=guard,roll=roll,arrow=arrow)
+PARTS=dict(sword_light=sword_light,sword_heavy=sword_heavy,bow_light=bow_light,bow_heavy=bow_heavy,sword_spin=sword_spin,bow_volley=bow_volley,guard=guard,roll=roll,arrow=arrow)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

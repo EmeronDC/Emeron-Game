@@ -91,28 +91,20 @@ func _test_rules() -> void:
 		around.append(_soldier("shieldbearer", _player.global_position + offset))
 	await _wait(3)
 	_spectral.gain(1000.0)
+	var outside := _soldier("shieldbearer", _player.global_position + Vector2(90, 0))
+	await _wait(2)
 	await _tap(KEY_E)
+	await _wait(18)
+	_check(around.any(_is_hurt) and not around.all(_is_hurt), "the blade goes round, and reaches one after the other")
 	await _wait(50)
-	_check(around.all(func(enemy: Enemy) -> bool: return enemy.health.value <= enemy.health.maximum - 60.0), "the sword's power hits everybody around him, through their shields")
-	for enemy in around:
+	_check(around.all(func(enemy: Enemy) -> bool: return enemy.health.value == enemy.health.maximum - 60.0), "the spinning sword hits everybody around him once, through their shields")
+	_check(not _is_hurt(outside), "but nobody further away")
+	for enemy: Enemy in around + [outside]:
 		enemy.free()
-	var row: Array[Enemy] = []
-	_player.global_position = Vector2(500, 392)
-	await _wait(60) # The camera follows him.
-	for x: float in [60.0, 110.0, 160.0]:
-		row.append(_soldier("assassin", _player.global_position + Vector2(x, 0)))
-	_node("StrawMan3").global_position.y = 340.0
-	_node("StrawMan2").global_position.y = 340.0
-	await _wait(3)
+	await _test_volley()
+	await _test_piercing()
 	await _tap(KEY_Q)
-	_spectral.gain(1000.0)
-	_aim(_player.global_position + Vector2(100, -9))
-	await _tap(KEY_E)
-	await _wait(80)
-	_check(row.all(func(enemy: Enemy) -> bool: return enemy.health.is_dead()), "the bow's power flies through three assassins")
-	for enemy in row:
-		enemy.free()
-	await _tap(KEY_Q)
+	_player.ranged_weapon = load("res://resources/weapons/bow.tres")
 	var hit := AttackData.new()
 	_player.hurtbox.receive(hit, Vector2.RIGHT)
 	_check(_spectral.value == _spectral.being_hit, "being hit fills the bar a little")
@@ -124,6 +116,56 @@ func _test_rules() -> void:
 	_player.hurtbox.receive(hit, Vector2.RIGHT)
 	_check(_spectral.value == _spectral.being_hit + _spectral.dodge, "dodging an attack fills it once")
 	_player._end_dodge()
+
+
+## The bow's arrows find everybody, wherever he looks.
+func _test_volley() -> void:
+	_player.global_position = Vector2(500, 392)
+	await _wait(60) # The camera follows him.
+	var enemies: Array[Enemy] = []
+	for offset: Vector2 in [Vector2(120, 0), Vector2(-110, -6), Vector2(60, 90), Vector2(150, -90)]:
+		enemies.append(_soldier("assassin", _player.global_position + offset))
+	await _wait(3)
+	await _tap(KEY_Q)
+	_spectral.gain(1000.0)
+	_aim(_player.global_position + Vector2(0, -100))
+	await _tap(KEY_E)
+	await _wait(200)
+	_check(enemies.all(func(enemy: Enemy) -> bool: return enemy.health.value <= enemy.health.maximum - 36.0), "the bow's arrows find all four enemies, two for each, and leave the straw men alone")
+	_check(not _arrows_left(), "no arrow is left in the air")
+	for enemy in enemies:
+		enemy.free()
+	_spectral.gain(1000.0)
+	await _tap(KEY_E)
+	await _wait(150)
+	_check(_player.state == Player.State.FREE and not _arrows_left(), "afterwards he is ready again")
+
+
+## The crossbow can't be chosen yet, but its power is ready.
+func _test_piercing() -> void:
+	await _tap(KEY_Q)
+	_player.ranged_weapon = load("res://resources/weapons/crossbow.tres")
+	await _tap(KEY_Q)
+	var row: Array[Enemy] = []
+	for x: float in [60.0, 110.0, 160.0]:
+		row.append(_soldier("shieldbearer", _player.global_position + Vector2(x, 0)))
+	await _wait(3)
+	_spectral.gain(1000.0)
+	_aim(_player.global_position + Vector2(100, -9))
+	await _tap(KEY_E)
+	await _wait(80)
+	_check(row.all(func(enemy: Enemy) -> bool: return enemy.health.value <= enemy.health.maximum - 110.0), "the crossbow's arrow flies through three shieldbearers")
+	for enemy in row:
+		enemy.free()
+
+
+func _is_hurt(enemy: Enemy) -> bool:
+	return enemy.health.value < enemy.health.maximum
+
+
+func _arrows_left() -> bool:
+	return current_scene.get_node("Level").get_children().any(func(thing: Node) -> bool: return thing is Arrow) \
+			or current_scene.get_children().any(func(thing: Node) -> bool: return thing is Arrow)
 
 
 func _test_wolves() -> void:

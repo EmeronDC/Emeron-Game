@@ -7,20 +7,25 @@ wilderness where Eiran practises. This is the end of chapter 1. It brings the sp
 
 **The spectral powers**
 - A green bar fills by hitting, parrying, blocking, dodging through an attack and being hit. When it is full, E releases the power of the weapon in his hand, and the bar is empty again. It costs no stamina, and nothing can hurt him meanwhile.
-- Sword: a wave all around him. Bow: one arrow that flies through everybody. Shields and assassins can't stop either.
-- `SpectralPower` holds the bar and what fills it. `SpectralVisual` shows the eyes, sparks and wave. The power of a weapon is its `spectral_attack`, so a new weapon only needs a new one there (`resources/weapons/`).
+- Sword: he spins around two times and hits everybody within reach once, when the blade comes round to them (`AttackData.turns`).
+- Bow: at least six arrows rise into the air and find the enemies by themselves, two or more for each (`AttackData.volley`, `HomingArrow`). Straw men only count when nobody else is there.
+- Crossbow: one strong arrow flies through everybody in a line (`AttackData.pierces`). The crossbow itself can't be chosen yet, but its power is ready and tested.
+- Shields and assassins can't stop any of them. The developer decided on these three powers after playing the first version.
+- `SpectralPower` holds the bar and what fills it. `SpectralVisual` shows the eyes, sparks and light. The power of a weapon is its `spectral_attack`, so a new weapon only needs a new one there (`resources/weapons/`).
 
 **How it fits together**
 - `QuestStep.unlocks_power` gives him the power with a green flash. `dialogue_after` is said after a night or a change. `rests_until` lets time pass until an hour. `QuestData.has_power` is for later parts that start with the power.
 - Steps can wait for `power_full`, `power_melee` and `power_ranged`.
 - `StrawMan` takes every hit and never falls. `MonsterSpawn.hunts` makes an enemy come from any distance.
 - After a defeat the bar is full, if he has the power.
-- `draw_art.py hall crystal spectral hunter_eyes wilds_ground` draws the new pictures.
+- `draw_art.py hall crystal hunter_eyes wilds_ground` and `draw_actions.py sword_spin bow_volley` draw the new pictures.
 
 **Tested** in Godot 4.8 stable on Linux: all twelve automatic checks pass, and the exported game was checked with
 `tests/export_check.gd`. `tests/crystal_test.gd` is new and plays this part to the end. Not tried on a real Windows PC.
 
-**Guesses:** all texts, the key E, what the two powers do, how fast the bar fills, all numbers, and the fights at the end.
+**Decided by the developer:** the three powers, the same reach for the sword as before (66 pixels), the book as a rhyme, and that the last fight stays as hard as it is.
+
+**Guesses:** the words of the rhyme, the button E, the damage of the powers, how fast the bar fills, and that he can walk slowly while he spins.
 
 ## Milestone 14: Chapter 1, part 2, the outpost (2027-01-01)
 

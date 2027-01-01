@@ -1,6 +1,26 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/drawings/bow_heavy.tres" id="heavy_drawings"]
+
+[sub_resource type="Resource" id="spectral"]
+script = ExtResource("2")
+drawings = ExtResource("heavy_drawings")
+is_spectral = true
+breaks_shields = true
+damage = 110.0
+stagger = 60.0
+knockback = 180.0
+flinch_time = 0.6
+hit_stop = 0.04
+windup = 0.55
+active = 0.05
+recovery = 0.35
+move_factor = 0.1
+arrow_speed = 480.0
+arrow_range = 420.0
+pierces = true
 
 [resource]
 script = ExtResource("1")
@@ -8,3 +28,4 @@ display_name = "Crossbow"
 description = "Strong shots, slow to load."
 available = false
 can_guard = false
+spectral_attack = SubResource("spectral")

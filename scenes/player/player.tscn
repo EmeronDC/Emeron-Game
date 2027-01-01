@@ -26,7 +26,6 @@
 [ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
 [ext_resource type="Script" path="res://scripts/player/spectral_power.gd" id="spectral"]
 [ext_resource type="Script" path="res://scripts/player/spectral_visual.gd" id="spectral_visual"]
-[ext_resource type="Texture2D" path="res://art/effects/spectral_wave.png" id="wave"]
 [ext_resource type="SpriteFrames" path="res://art/characters/hunter_eyes.tres" id="eyes"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_spectral.wav" id="spectral_sound"]
 
@@ -175,13 +174,6 @@ script = ExtResource("spectral")
 [node name="SpectralVisual" type="Node2D" parent="."]
 position = Vector2(0, -9)
 script = ExtResource("spectral_visual")
-
-[node name="Wave" type="Sprite2D" parent="SpectralVisual"]
-visible = false
-z_index = 3
-material = SubResource("bright")
-texture = ExtResource("wave")
-hframes = 8
 
 [node name="Sparks" type="CPUParticles2D" parent="SpectralVisual"]
 z_index = 2

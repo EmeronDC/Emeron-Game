@@ -814,16 +814,6 @@ def crystal():
     m=np.hypot(s.x-12.5,s.y-9)<5.6; s.ramp(m,ST,.72-(s.x-12)*.05+(noise(42,26,2,6,1)-.5)*.4,.3,np.dstack([(s.x-12.5)/6,(s.y-9)/6,s.x*0+.7])); s.ramp(s.rect(7,26,12,2)|s.rect(9,14,8,2),WOOD,.4,0); s.ramp(s.rect(10,8,1,2)|s.rect(14,8,1,2),CHAR,0,0)
     for x in(2,22): s.ramp(s.rect(x,17,3,5),ST,.9,.3)
     s.outline(); s.save("straw_man","characters")
-def spectral():
-    """The wave of the sword's power: a ring of green and black that grows, in eight moments."""
-    n,w=8,160; sh=S(w*n,w)
-    for t in range(n):
-        s=S(w,w); X,Y=s.x-79.5,(s.y-79.5); r=np.hypot(X,Y); R=20+52*(1-(1-(t+1)/n)**2); an=np.arctan2(Y,X); g=noise(w,w,5,40+t)
-        wob=np.sin(an*7+t)*2.5+np.sin(an*13-t*1.7)*1.5; th=(15-t*1.3); v=1-np.abs(r-R+wob+th*.3)/th; v=v*(1-t/n*.35)+(g-.5)*.9
-        m=(v>.2)&(r<78); i=np.clip(v*6,0,5).astype(int); al=np.array([0,150,190,225,245,255])[i]; c=np.array(SPECTRE)[i]; s.e[m]=np.dstack([c,al]).astype(np.uint8)[m]
-        sp=(np.random.RandomState(t).rand(w,w)>.985)&(r<R)&(r>R*.35); s.e[sp]=(144,240,160,200-t*16)
-        sh.e[:,t*w:t*w+w]=s.e
-    Image.fromarray(sh.e).save(f"{ROOT}/art/effects/spectral_wave.png")
 def hunter_eyes():
     """Only the eyes of the walking pictures. They glow once he has the power."""
     from looks import EIRAN_FULL as E
@@ -856,7 +846,7 @@ PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirro
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
- church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,spectral=spectral,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
  village_green=lambda:ground("village_green",False),greyford_ground=lambda:ground("greyford",plan="greyford_ground"))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

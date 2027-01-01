@@ -43,10 +43,15 @@ extends Resource
 @export_group("Spectral power")
 ## Comes from the crystal. It can't be dodged by an assassin, and it doesn't fill the green bar.
 @export var is_spectral: bool = false
-## Hits in a full circle instead of a slice.
-@export var all_around: bool = false
+## The blade goes round in full circles this many times. 0 is a normal swing. It hits everybody once.
+@export var turns: int = 0
 ## The arrow flies on through everybody it hits.
 @export var pierces: bool = false
+## Above 0, this many arrows fly into the air one after the other, and each finds an enemy by itself.
+## They look for enemies within the range of the arrow.
+@export var volley: int = 0
+## With many enemies there are more arrows, so that each enemy gets at least this many.
+@export var volley_each: int = 2
 
 @export_group("Pictures")
 ## How it looks. The pictures stretch to fit the timing above, never the other way round.
@@ -61,6 +66,10 @@ extends Resource
 ## How far the attacker slides forward during the attack.
 func lunge_distance() -> float:
 	return lunge_speed * active
+
+
+func spins() -> bool:
+	return turns > 0
 
 
 func is_ranged() -> bool:

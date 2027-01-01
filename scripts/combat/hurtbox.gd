@@ -18,6 +18,8 @@ var judge: Callable
 
 ## While true, attacks pass through. Used by the dodge.
 var invincible: bool = false
+## Only for practising. Homing arrows leave it alone while real enemies are there.
+var is_practice: bool = false
 
 
 func receive(attack: AttackData, direction: Vector2) -> Result:

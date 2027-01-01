@@ -31,13 +31,9 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 	_distance_left = attack.arrow_range
 	_position = from
 	_shape.radius = THICKNESS
-	# One of 32 drawings, so that the arrow keeps clean pixels at every angle.
-	var picture := wrapi(roundi(direction.angle() / TAU * _picture.hframes), 0, _picture.hframes)
-	_picture.frame = picture
-	_shadow.frame = picture
+	_turn_picture()
 	global_position = from.round()
 	_spectral.visible = attack.is_spectral
-	_spectral.rotation = direction.angle()
 	hide()
 
 
@@ -59,6 +55,14 @@ func _physics_process(delta: float) -> void:
 	visible = _distance_left < _attack.arrow_range - HIDDEN_AT_FIRST
 	if _distance_left <= 0.0:
 		queue_free()
+
+
+## One of 32 drawings, so that the arrow keeps clean pixels at every angle.
+func _turn_picture() -> void:
+	var picture := wrapi(roundi(_direction.angle() / TAU * _picture.hframes), 0, _picture.hframes)
+	_picture.frame = picture
+	_shadow.frame = picture
+	_spectral.rotation = _direction.angle()
 
 
 func _touches_wall() -> bool:

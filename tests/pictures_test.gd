@@ -21,7 +21,7 @@ func _test_attack(weapon: WeaponData, attack: AttackData) -> void:
 	var title := drawings.resource_path.get_file().get_basename()
 	var moments := drawings.prepare + drawings.strike + drawings.recover
 	_check(drawings.columns() == moments * drawings.walk_steps, "%s: the sheet has all %d moments" % [title, moments])
-	_check(drawings.picture.get_height() == drawings.size * ActionDrawings.DIRECTIONS, "%s: the sheet has all directions" % title)
+	_check(drawings.picture.get_height() == drawings.size * drawings.directions, "%s: the sheet has all directions" % title)
 
 	var problems := 0
 	var ticks := 0

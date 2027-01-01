@@ -4,13 +4,13 @@ extends Resource
 ## tools/art/draw_actions.py. Each row is a direction, starting to the right and going
 ## clockwise. Each column is a moment.
 
-const DIRECTIONS := 16
-
 @export var picture: CanvasTexture
 ## What shines by itself, such as the trail of the blade. It has the same layout. Can be empty.
 @export var shine: Texture2D
 ## Width and height of one picture, in pixels.
 @export var size: int = 48
+## How many rows the sheet has.
+@export var directions: int = 16
 
 @export_group("Number of moments")
 @export var prepare: int = 1
@@ -35,7 +35,7 @@ func moment(attacker: WeaponAttack) -> int:
 
 
 func row(direction: Vector2) -> int:
-	return wrapi(roundi(direction.angle() / TAU * DIRECTIONS), 0, DIRECTIONS)
+	return wrapi(roundi(direction.angle() / TAU * directions), 0, directions)
 
 
 func region(at_row: int, column: int) -> Rect2:

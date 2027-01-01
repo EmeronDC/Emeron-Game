@@ -7,6 +7,7 @@ func _ready() -> void:
 	super()
 	remove_from_group(Glossary.MONSTERS)
 	health.lowest = 1.0
+	_hurtbox.is_practice = true
 	_bar.hide()
 	_stagger_bar.hide()
 

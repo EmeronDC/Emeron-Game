@@ -38,7 +38,7 @@ hint = ""
 target = &"book"
 count = 1
 prompt = "Read"
-dialogue = PackedStringArray("\"The green stone is older than every kingdom. It sleeps for a hundred years, and then it calls.\"", "\"It gives its power to one person, whom it finds worthy. All others it only whispers to.\"", "\"The power grows in a fight. It feeds on courage, on pain, and on every blow that is given or taken.\"", "Eiran: There's a letter between the pages. It has the king's seal.", "\"Captain Varrek. Bring the stone to my castle. None of my five generals could wake it. I will.\"", "\"With it no village will ever burn in winter again, because none will dare to light the fire. M.\"", "Eiran: Five generals. And a king who thinks that he is saving the world.", "Rowan: Eiran? Are you in there? We saw the light!")
+dialogue = PackedStringArray("\"Before the first of kings was crowned, a green star fell and split the ground.\"", "\"The souls who died there, all alone, now live and whisper in the stone.\"", "\"It calls to everyone who'll pass, but leaves them empty, cold as glass.\"", "\"One heart it finds, both true and torn, and in that heart its light is born.\"", "\"With every wound and every blow, the fire inside will start to grow.\"", "\"And when it burns from head to heel, it wakes the soul in wood and steel.\"", "\"The sword becomes a wheel of light. The arrows hunt with their own sight.\"", "Eiran: There's a letter between the pages. It has the king's seal.", "\"Captain Varrek. Bring the stone to my castle. None of my five generals could wake it. I will.\"", "\"With it no village will ever burn in winter again, because none will dare to light the fire. M.\"", "Eiran: Five generals. And a king who thinks that he is saving the world.", "Rowan: Eiran? Are you in there? We saw the light!")
 
 [sub_resource type="Resource" id="step_4"]
 script = ExtResource("step")
@@ -81,7 +81,7 @@ dialogue = PackedStringArray()
 [sub_resource type="Resource" id="step_8"]
 script = ExtResource("step")
 objective = "Release the power with the sword"
-hint = "Press E. It hits everybody around you, and no shield stops it."
+hint = "Press E. You spin with the sword and hit everybody around you. No shield stops it."
 target = &"power_melee"
 count = 1
 prompt = ""
@@ -90,7 +90,7 @@ dialogue = PackedStringArray()
 [sub_resource type="Resource" id="step_9"]
 script = ExtResource("step")
 objective = "Release the power with the bow"
-hint = "Q takes the bow. Fill the bar again, then press E. The arrow flies through everybody."
+hint = "Q takes the bow. Fill the bar again, then press E. The arrows find every enemy by themselves."
 target = &"power_ranged"
 count = 1
 prompt = ""
@@ -103,7 +103,7 @@ hint = ""
 target = &"fire"
 count = 1
 prompt = "Rest"
-dialogue = PackedStringArray("Eiran: The blade makes a circle. The arrow goes through everything.", "Eiran: It doesn't feel like a weapon. It feels like somebody breathing next to me.")
+dialogue = PackedStringArray("Eiran: The blade makes a circle. The arrows know where to go.", "Eiran: It doesn't feel like a weapon. It feels like somebody breathing next to me.")
 rests_until = 22.0
 dialogue_after = PackedStringArray("Eiran: The birds are quiet. Something is out there.", "Eiran: Wolves. They can smell it.")
 
