@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ActionDrawings" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/action_drawings.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/characters/hunter_bow_heavy.png" id="picture"]
+[ext_resource type="Texture2D" path="res://art/characters/hunter_bow_heavy_n.png" id="shape"]
+[ext_resource type="Texture2D" path="res://art/characters/hunter_bow_heavy_e.png" id="shine"]
+
+[sub_resource type="CanvasTexture" id="lit"]
+diffuse_texture = ExtResource("picture")
+normal_texture = ExtResource("shape")
+
+[resource]
+script = ExtResource("1")
+picture = SubResource("lit")
+shine = ExtResource("shine")
+size = 48
+prepare = 6
+strike = 1
+recover = 2
+walk_steps = 4

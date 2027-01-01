@@ -1,5 +1,29 @@
 # Development Log
 
+## Milestone 7: Attack animations (2027-01-01)
+
+**Built:** drawn pictures for the light and heavy sword attacks, both bow shots, blocking, parrying
+and the dodge, which is now a roll. They replace the plain lines. The arrow has a picture too.
+Damage, reach, timing and controls are unchanged.
+
+**How it fits together**
+- `HunterSprite` shows what the hunter is doing. It follows the attack's clock and decides nothing.
+- `ActionDrawings` (files in `resources/drawings/`) describes one sheet: 16 directions, one row each.
+- The trail of the blade and the glints are in a second sheet (`_e.png`) that shines at night.
+- The sword and bow are part of the hunter's picture, so they also throw a shadow.
+- `tools/art/draw_actions.py` draws all of it.
+
+**Tested** in Godot 4.8 stable on Linux: all five automatic checks pass. `tests/pictures_test.gd` is new.
+The attacks were also looked at in the village by day and by night.
+
+**Not tested:** a real Windows PC.
+
+**Temporary guesses, not final design**
+- A glint on the blade or arrowhead shows that a heavy attack is about to go off.
+- The hunter is less see-through while dodging than before (75 percent instead of 50), or the roll is hard to see.
+- The sword is in hand only while fighting, not while walking.
+- The soldier's sword is still a plain line.
+
 ## Milestone 6: Day and night (2027-01-01)
 
 **Built:** a clock that decides the look. Morning and afternoon use `resources/looks/day.tres`, and

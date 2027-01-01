@@ -51,7 +51,7 @@ var _safe_left: float = 0.0
 @onready var belongings: Belongings = $Belongings
 @onready var _reaction: HitReaction = $Reaction
 @onready var _input: CombatInput = $CombatInput
-@onready var _sprite: AnimatedSprite2D = $Sprite
+@onready var _sprite: HunterSprite = $Sprite
 @onready var _dodge_sound: AudioStreamPlayer = $DodgeSound
 
 
@@ -279,13 +279,16 @@ func _update_sprite(direction: Vector2) -> void:
 	_sprite.global_position = global_position.round()
 
 	# See-through while dodging, so that the safe moment is visible.
-	_sprite.modulate.a = 0.5 if state == State.DODGE and hurtbox.invincible else 1.0
-	var action := "idle" if direction == Vector2.ZERO or state == State.DEAD else "walk"
-	_sprite.play("%s_%s" % [action, _facing_name()])
-
-
-## There are four drawings for eight directions, so diagonals use the side view.
-func _facing_name() -> String:
-	if absf(facing.x) > 0.1 and absf(facing.x) >= absf(facing.y) * 0.6:
-		return "right" if facing.x > 0.0 else "left"
-	return "down" if facing.y > 0.0 else "up"
+	_sprite.modulate.a = 0.75 if state == State.DODGE and hurtbox.invincible else 1.0
+	var walking := direction != Vector2.ZERO
+	match state:
+		State.ATTACK:
+			_sprite.show_attack(attacker, walking)
+		State.GUARD:
+			_sprite.show_guard(facing, guard.is_parrying(), walking)
+		State.DODGE:
+			_sprite.show_roll(_dodge_direction, _dodge_elapsed / dodge_time)
+		State.DEAD:
+			_sprite.show_walk(facing, false)
+		_:
+			_sprite.show_walk(facing, walking)

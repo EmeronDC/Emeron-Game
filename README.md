@@ -3,7 +3,7 @@
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
 Right now it holds the first short quest: the hunter comes home to a village burned by the king's army,
 hunts a great wolf for the last survivor and earns a reward.
-The pictures are original and drawn by `tools/art/draw_art.py`. The soldier, the practice map and the
+The pictures are original and drawn by the two scripts in `tools/art/`. The soldier, the practice map and the
 sounds are still placeholders.
 
 ## Run the game
@@ -52,10 +52,11 @@ stunned and takes more damage.
 | `scenes/ui/` | The bars, the task, the talk box and messages. |
 | `scripts/` | The code, in matching folders. `scripts/combat/` is shared by the hunter and enemies. |
 | `resources/` | The numbers for weapons and enemies, the quest's text and steps, and items. |
+| `resources/drawings/` | The pictures of each attack, the guard and the roll, and how many moments each has. |
 | `scenes/props/` | Houses, fires, fences and other things to place in a map. |
 | `resources/looks/` | The two looks: day and night. Light, shadows, mist, blur and glow. |
 | `art/`, `audio/` | Pictures, tiles and sounds. |
-| `tools/art/` | The script that draws the pictures. The game does not need it to run. |
+| `tools/art/` | The scripts that draw the pictures. The game does not need them to run. |
 | `tests/` | Automatic checks of walking, fighting and the whole quest. |
 | `docs/` | The development log. |
 
@@ -67,6 +68,10 @@ To change what people say, the tasks or the reward, double-click
 
 To replace the art, save a new picture over a file in `art/` with the same size and layout. The `_n.png`
 picture next to it tells the light which way each pixel faces, so it should match the new shape.
+
+The attack pictures follow the timing in the weapon files, so you can change a timing without redrawing
+anything. If you change how far or wide a sword attack reaches, redraw it with the new numbers in
+`tools/art/draw_actions.py`, or the trail will not match what it hits.
 
 To change how long a day takes or when night falls, open `scenes/main/main.tscn` and click **DayClock**.
 
@@ -81,4 +86,5 @@ godot --headless --fixed-fps 60 --path . -s res://tests/foundation_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/combat_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/defence_and_bow_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/quest_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 ```
