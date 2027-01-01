@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="dialogue"]
 [ext_resource type="Script" path="res://scripts/systems/interaction.gd" id="interaction"]
 [ext_resource type="Script" path="res://scripts/quests/quest_log.gd" id="log"]
+[ext_resource type="Script" path="res://scripts/systems/fullscreen_key.gd" id="fullscreen"]
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
@@ -30,3 +31,6 @@ script = ExtResource("interaction")
 
 [node name="QuestLog" type="Node" parent="."]
 script = ExtResource("log")
+
+[node name="FullscreenKey" type="Node" parent="."]
+script = ExtResource("fullscreen")

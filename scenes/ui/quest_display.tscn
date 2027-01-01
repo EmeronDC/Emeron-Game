@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder_reward.wav" id="reward_sound"]
 
 [node name="QuestDisplay" type="CanvasLayer"]
+layer = 4
 script = ExtResource("display")
 
 [node name="Marker" type="Control" parent="."]

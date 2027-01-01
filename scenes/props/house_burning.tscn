@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/house_burning.tres" id="picture"]
+[ext_resource type="Material" path="res://art/props/standing.tres" id="material"]
+[ext_resource type="Texture2D" path="res://art/props/house_burning_e.png" id="glow"]
+[ext_resource type="PackedScene" path="res://scenes/props/fire.tscn" id="fire"]
+
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(112, 46)
+
+[node name="HouseBurning" type="Node2D"]
+
+[node name="Picture" type="Sprite2D" parent="." groups=["still_shadow"]]
+material = ExtResource("material")
+texture = ExtResource("picture")
+centered = false
+offset = Vector2(-66, -126)
+
+[node name="Glow" type="Sprite2D" parent="Picture"]
+material = SubResource("bright")
+texture = ExtResource("glow")
+centered = false
+offset = Vector2(-66, -126)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Foot" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -23.0)
+shape = SubResource("foot")
+
+[node name="Fire" parent="." instance=ExtResource("fire")]
+position = Vector2(12, -66)
+scale = Vector2(1.5, 1.5)
+
+[node name="Light" parent="Fire" index="3"]
+position = Vector2(0, 12)
+texture_scale = 1.2
+power = 1.25
+height_above_ground = 48.0
+
+[node name="Fire2" parent="." instance=ExtResource("fire")]
+position = Vector2(-8, -74)
+
+[node name="Light" parent="Fire2" index="3"]
+visible = false
+height_above_ground = 74.0
+
+[editable path="Fire"]
+[editable path="Fire2"]

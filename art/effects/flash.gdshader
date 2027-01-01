@@ -4,5 +4,5 @@ shader_type canvas_item;
 uniform float amount : hint_range(0.0, 1.0) = 0.0;
 
 void fragment() {
-	COLOR.rgb = mix(COLOR.rgb, vec3(1.0), amount);
+	COLOR.rgb = mix(COLOR.rgb, vec3(3.0), amount) /* brighter than white, so that it also shows at night */;
 }

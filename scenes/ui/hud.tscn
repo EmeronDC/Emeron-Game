@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
 
 [node name="Hud" type="CanvasLayer"]
+layer = 3
 script = ExtResource("hud")
 
 [node name="HealthBar" type="Control" parent="."]

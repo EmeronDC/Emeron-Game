@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="enemy"]
 [ext_resource type="Resource" path="res://resources/enemies/wolf.tres" id="data"]
-[ext_resource type="SpriteFrames" path="res://art/sprites/placeholder_wolf.tres" id="frames"]
+[ext_resource type="SpriteFrames" path="res://art/characters/wolf.tres" id="frames"]
 [ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_growl.wav" id="warning_sound"]
 [ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
@@ -20,6 +20,9 @@
 [ext_resource type="AudioStream" path="res://audio/placeholder_swing.wav" id="swing_sound"]
 [ext_resource type="AudioStream" path="res://audio/placeholder_hit.wav" id="hit_sound"]
 
+[ext_resource type="SpriteFrames" path="res://art/characters/wolf_eyes.tres" id="eyes"]
+[ext_resource type="Script" path="res://scripts/atmosphere/copy_animation.gd" id="copy"]
+
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(14, 6)
 
@@ -31,6 +34,9 @@ resource_local_to_scene = true
 shader = ExtResource("flash")
 shader_parameter/amount = 0.0
 
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
 [node name="Wolf" type="CharacterBody2D"]
 collision_layer = 4
 collision_mask = 3
@@ -39,11 +45,18 @@ script = ExtResource("enemy")
 data = ExtResource("data")
 falls_on_back = true
 
-[node name="Sprite" type="AnimatedSprite2D" parent="."]
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["moving_shadow"]]
 material = SubResource("flash_material")
 sprite_frames = ExtResource("frames")
 animation = &"idle_down"
 offset = Vector2(0, -12)
+
+[node name="Eyes" type="AnimatedSprite2D" parent="Sprite"]
+material = SubResource("bright")
+sprite_frames = ExtResource("eyes")
+animation = &"idle_down"
+offset = Vector2(0, -12)
+script = ExtResource("copy")
 
 [node name="Collision" type="CollisionShape2D" parent="."]
 position = Vector2(0, -3)
@@ -68,6 +81,7 @@ script = ExtResource("attacker")
 target_layers = 8
 
 [node name="Swing" type="Node2D" parent="Attacker"]
+material = SubResource("bright")
 script = ExtResource("swing")
 shows_blade = false
 show_warning = true
@@ -101,6 +115,7 @@ stream = ExtResource("hit_sound")
 volume_db = -4.0
 
 [node name="HealthBar" type="Control" parent="."]
+material = SubResource("bright")
 z_index = 6
 layout_mode = 3
 anchors_preset = 0
@@ -131,6 +146,7 @@ volume_db = -6.0
 script = ExtResource("stagger")
 
 [node name="StaggerBar" type="Control" parent="."]
+material = SubResource("bright")
 z_index = 6
 layout_mode = 3
 anchors_preset = 0
@@ -144,6 +160,7 @@ fill_color = Color(0.95, 0.78, 0.25, 1)
 starts_empty = true
 
 [node name="StunVisual" type="Node2D" parent="."]
+material = SubResource("bright")
 visible = false
 z_index = 6
 position = Vector2(0, -23)
