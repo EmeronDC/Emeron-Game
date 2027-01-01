@@ -1,0 +1,204 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadows.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/general_seal.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+[ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
+[ext_resource type="Resource" path="res://resources/items/rowans_rope.tres" id="rope"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Talk to Brannoch"
+hint = ""
+target = &"brannoch_star"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: Don't look at me like that. I'm standing. Yrsa said two weeks, and I said nine days.", "Eiran: You're holding on to the banner.", "Brannoch: The banner needs it. Look at them, Eiran. A hundred and twelve, and only thirty can hold a sword. The rest have nowhere else to go.", "Eiran: The stones said a name, the night Morcant died. I was the only one who heard it.", "Brannoch: Whose name?", "Eiran: Rowan.", "Brannoch: Then they have good taste. He's the best man in Greyford. What do they want with him?", "Eiran: I don't know. That's what I don't like.", "Brannoch: Talk to the new ones. They came in the night, from three villages, and none of them wants to talk to an old man with a sword.")
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Listen to the people who came in the night"
+hint = "They sit around the fire."
+target = &"newcomers"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+experience = 30
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Tell Brannoch and Yrsa what they said"
+hint = ""
+target = &"yrsa_star"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Eiran: Tillbrook, Hollin, Ashwell. In nine days.", "Yrsa: We slept in all three. In Tillbrook for one night, two years ago. They gave us soup.", "Eiran: A woman with a book. She asks nothing. She only writes.", "Brannoch: Vane. General Vane. I would rather have ten Morcants.", "Yrsa: Morcant loved fire. Vane loves nothing. She keeps the king's books, and when something is missing, she makes somebody pay for it.", "Brannoch: Listen... Somebody is running.")
+dialogue_after = PackedStringArray("Bram: Greyford! They're on the hill road, hundreds of them, with wagons full of pitch!", "Bram: I wanted to stay. Rowan pushed me out of the door. He said: run to Eiran, you have the longest legs.", "Eiran: Rowan.", "Eiran doesn't say anything else. He is already tying his boots.", "Isolde: Tamsin and I are coming with you. Don't argue.", "Brannoch: Go. I'll bring everybody who can walk. Go!")
+experience = 30
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Take the road to Greyford"
+hint = "West, over the bridge and past the Crooked Goose."
+target = &"grey_road"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Tamsin: There's smoke. Tell me that's only the mill.", "Isolde: It's too wide for a mill.")
+dialogue_after = PackedStringArray("They run until the sun is gone. They don't need it. The sky in front of them is bright enough.")
+rests_until = 21.5
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Go to Greyford"
+hint = ""
+target = &"greyford_burns"
+count = 1
+prompt = ""
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Find out what is happening"
+hint = ""
+target = &"east_end"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Hanne: Eiran! Thank heaven. They came over the bridge with torches, and that woman sat on her horse and counted the houses. Out loud!", "Eiran: Where is Rowan?", "Hanne: At the bridge, with Wenna and Garrick. They threw the first ones into the river and now they hold it. Three people, against all of them!", "Hanne: But some had already crossed. They lock the doors from outside, Eiran. They lock them, and then they use the torch.", "Eiran: Get everybody to the well who can carry a bucket. We open the doors.")
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Beat the soldiers in the street"
+hint = ""
+target = &"street"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Isolde: Listen! There's somebody in that house. There, with the straw roof!", "Eiran: I hear them. Three houses. Maybe four.")
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Open the locked doors"
+hint = "Look for the houses that don't burn yet, and for the mill at the river."
+target = &"trapped"
+count = 3
+prompt = "Break the door"
+dialogue = PackedStringArray()
+experience = 70
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Help Rowan at the bridge"
+hint = ""
+target = &"bridge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Rowan: I told Bram to fetch help. He brought you. That boy does everything twice as well as I ask.", "Eiran: The houses are empty. You can come back now.", "Rowan: If we go back, they cross, and everybody at the well has nowhere to run. So.", "Garrick: So we stay. I'm too old to run anyway.", "Isolde: Tamsin and I take the people out to the east. Hold them as long as you can.", "Wenna: They're coming again!")
+heals = true
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Hold the bridge"
+hint = ""
+target = &"bridge_first"
+count = 4
+prompt = ""
+dialogue = PackedStringArray("Rowan: Ha! Like at the outpost!", "Wenna: At the outpost there were fewer of them!", "Garrick: Shields on the bridge. Here come the next ones.")
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Hold the bridge a little longer"
+hint = ""
+target = &"bridge_second"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("A deep voice: Out of the way. Out of the way! You fight like people who knock.", "Brode: I'm Captain Brode. I open doors.", "Rowan: This one is closed.")
+heals = true
+
+[sub_resource type="Resource" id="step_12"]
+script = ExtResource("step")
+objective = "Beat Captain Brode"
+hint = "Parry the wide swings. When the area is orange, dodge to the side."
+target = &"brode"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Brode: Huh. That... never happens. It's always... the door.", "Garrick: Forty years I made hammers. None of them was as ugly as yours.", "Rowan: Listen. The drum has stopped.")
+halfway_dialogue = PackedStringArray("Brode: She said, one hour for the whole village. You're making me LATE!", "Rowan: Good!")
+
+[sub_resource type="Resource" id="step_13"]
+script = ExtResource("step")
+objective = "Look across the bridge"
+hint = ""
+target = &"far_bank"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Vane: Captain Brode, one. Soldiers, fourteen. It goes into the book.", "Vane: Good evening. You are the boy with the green eyes. I am General Vane. I don't hate you. I hate nobody. I add up.", "Eiran: There were children in those houses.", "Vane: Nine. Listen, it's simple. The king has lost a general. He asked me what a general is worth, and I said: one village for every year that he served.", "Vane: Morcant served for thirty-one years. Greyford is number four.", "Eiran: Then come over here, and we settle it now.", "Vane: That would be one life for a village. That's a good price, and you don't even know it.", "She lifts one finger from the book. On the other side, forty bows are drawn.", "Rowan: Eiran!")
+dialogue_after = PackedStringArray("Rowan stands where Eiran stood a moment ago.", "Garrick: NO! Not one step more! Not ONE!", "Garrick's hammer comes down on the last post, and the middle of the bridge falls into the river.", "Vane: Hm. That was not the right one. But one is one.", "Vane: We go around by the north. I have time, hunter. I have twenty-seven villages.")
+
+[sub_resource type="Resource" id="step_14"]
+script = ExtResource("step")
+objective = "Go to Rowan"
+hint = ""
+target = &"rowan_down"
+count = 1
+prompt = "Kneel down"
+dialogue = PackedStringArray("Rowan: Did they... get out? The ones at the well?", "Eiran: All of them.", "Rowan: All?", "Eiran: All of them, Rowan.", "Rowan: You're a bad liar. It's good. Stay like that.", "Rowan: I should have died on that scaffold. You gave me... what was it... a whole summer. I learned to swim. Did you know that?", "Rowan: Take the rope. From my arm. You cut it, so it's yours.", "Rowan: I always said no to them, all alone, and very loud. Tell the others. It's easier... when there are many.", "The stones knew it. They didn't call him. They said goodbye.")
+dialogue_after = PackedStringArray("In the morning the fire has nothing left to burn. They bury eleven people behind the field. Jory puts a pumpkin on every grave, because there are no flowers.", "Down the east road, people are coming. First Brannoch's hundred and twelve. Then more, from places that Eiran has never heard of.")
+gives = Array[ExtResource("item")]([ExtResource("rope")])
+experience = 60
+rests_until = 6.5
+heals = true
+
+[sub_resource type="Resource" id="step_15"]
+script = ExtResource("step")
+objective = "Talk to Wenna"
+hint = ""
+target = &"wenna_grave"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Wenna: He asked me to marry him, last week. I said: ask me again when the war is over.", "Eiran: I heard his name, Wenna. Nine days ago, at the stones. I didn't understand it. If I had come sooner...", "Wenna: Then you would be dead, and he would be sad, and she would still have her book.", "Wenna: Don't carry him like that. He hated being carried. Go to the square. They're all waiting, and nobody knows for what.", "Eiran: And you?", "Wenna: I'm counting, too. Forty archers stood on that side. I remember every face.")
+experience = 40
+
+[sub_resource type="Resource" id="step_16"]
+script = ExtResource("step")
+objective = "Talk to Brannoch on the square"
+hint = ""
+target = &"brannoch_square"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: I made them a speech on the way here. I've forgotten it.", "Oswin: We knelt. That's what I don't understand. We knelt, we paid, we put up his statue, and he burned us anyway.", "Odo: Hollin knelt, too.", "Ysmay: So did Tillbrook. My man polished that stone head every Sunday.", "Hanne: Then tell me one thing, hunter. What did we kneel for?", "Nobody answers. But everybody looks at the statue. Nobody has thrown a stone at it in all this time. It's still clean.", "Jory: I have a rope. For the cart. It's a good rope.")
+experience = 30
+
+[sub_resource type="Resource" id="step_17"]
+script = ExtResource("step")
+objective = "Pull down the statue of the king"
+hint = ""
+target = &"king_statue"
+count = 1
+prompt = "Put the rope around it"
+dialogue = PackedStringArray("Eiran puts the rope around the stone neck. He doesn't have to ask. Hanne takes the end, then Oswin, then Jory, then so many that the rope is too short.", "Pell: Can the hen help?", "Eiran: The hen can help.")
+dialogue_after = PackedStringArray("The king falls on his face, and his crown breaks off. It's very quiet.", "Then somebody laughs. Then somebody shouts a name, and it isn't Eiran's, and it isn't the king's. It's Rowan's.", "Hanne: We don't have houses any more. So nobody can burn them. Tell us where to stand.", "Brannoch: A hundred and twelve yesterday. Yrsa, how many are we now?", "Yrsa: I stopped at six hundred.", "Brannoch: Then we're not a hiding place any more. This is a revolt. And an army is a big stomach with boots, as Marek says. Her wagons, her pitch, her bread: we take all of it, before she gets to number five.", "Eiran: She wants to go through twenty-seven villages. She won't get to see the next one.", "That night, they sing. Eiran sits at the edge of the light, and the splinter in his pocket becomes warm.", "A whisper says a second name.", "Eiran looks at the fire, and at who is sitting there, laughing. He tells nobody.")
+experience = 80
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 3, part 1"
+part_title = "The price"
+level = ExtResource("level")
+arrive_at = "StarCampSpawn"
+hour = 15.0
+has_power = true
+has_skills = true
+experience = 1900
+already_happened = PackedStringArray("meadows/Objects/Ambush", "meadows/Objects/HeldBack", "meadows/Objects/Brannoch", "meadows/Objects/CampArrival", "meadows/Objects/Camp/Brannoch", "meadows/Objects/Wagon", "meadows/Objects/Camp/BrannochFire", "meadows/Objects/NewDay", "meadows/Objects/Camp/BrannochDay", "meadows/Objects/Burn", "fenwood/Objects/MillFree", "fenwood/Objects/Marek", "fenwood/Objects/Supplies1", "fenwood/Objects/Supplies2", "fenwood/Objects/Supplies3", "fenwood/Objects/Cage", "meadows/Objects/MorcantFalls", "meadows/Objects/BrannochEnd", "meadows/Objects/RainCame")
+wears = Array[ExtResource("item")]([ExtResource("ring"), ExtResource("hunters_hood"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("jacket"), ExtResource("horn")])
+opening = PackedStringArray("Nine days later. It has rained for a week. The fires are out, and between the black patches the first grass is coming back.", "The Northstar doesn't hide any more. Its tents stand at the Singing Stones, where everybody can see them.", "Eiran: And everybody does. Every morning there are more.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14"), SubResource("step_15"), SubResource("step_16"), SubResource("step_17")])
+ending_title = "THE REVOLT HAS BEGUN"
+ending_text = "Chapter 3 goes on. General Vane has twenty-seven villages left in her book."

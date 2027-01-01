@@ -322,6 +322,31 @@ def general():
         return done(p)
     attack("morcant_spin",160,spin,4,7,2); A.SHINE=shine
 
+def brode():
+    """Captain Brode. He breaks doors, and his hammer is made for that."""
+    A.LOOK[0]=looks.BRODE
+    def maul(p,x,y,a,tip):
+        s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux
+        s.ramp((u>=-7)&(u<=tip-2)&(np.abs(v)<1.1),WOODEN,.6,0); head=(np.abs(u-tip+5)<=4.2)&(np.abs(v)<=6.6); s.ramp(head,IRON,.55-.05*v,.3)
+        s.ramp(head&(np.abs(np.abs(v)-4.6)<.8),GOLD,.6,0); s.outline(); p.parts.append(s)
+    def carry(p,a,step):
+        m=-1 if p.view=="down" else 1; sw=[0,1,0,-1][step]; b=p.bob
+        if p.view=="side": maul(p,p.ox+3+sw,p.oy+4+b,-2.2,20); p.arm(0,p.ox+3+sw,p.oy+4+b)
+        else: p.arm(-m,p.ox-m*7.5,p.oy+4+b); maul(p,p.ox+m*8,p.oy+5+b,-math.pi/2+m*.4,20); p.arm(m,p.ox+m*8,p.oy+5+b)
+    walk("brode",80,carry,6.0)
+    swing("brode_swing",maul,36,150,[(0,10,0,0,0,0),(0,-20,-1,0,0,0),(0,-45,-2,1,0,0),(0,-55,-2,2,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,3,2,1,0),(1,8,3,2,.5,0),(1,12,2,1,0,0),(1,30,0,0,0,0)],(4,3,3),size=112)
+    swing("brode_smash",maul,46,50,[(0,-20,0,0,0,0),(0,-50,-1,0,0,0),(0,-80,-2,0,0,0),(0,-95,-3,0,0,3),(.3,0,1,1,1,0),(.7,0,3,2,1,0),(1,-25,4,3,1,0),(1,-25,4,3,.4,0),(1,-20,3,2,0,0),(1,0,1,1,0,0)],(4,3,3),size=128,hand=12)
+def vane():
+    """General Vane. For now she only stands and walks: a thin sword at her side and the king's book under her arm."""
+    A.LOOK[0]=looks.VANE
+    def carry(p,a,step):
+        m=-1 if p.view=="down" else 1; b=p.bob; s=S(64,64); side=p.view=="side"
+        x,y=(p.ox+4,p.oy+1+b) if side else (p.ox-m*6,p.oy+1+b)
+        s.ramp(s.rect(round(x)-3,round(y)-3,6,8),hx("3c141c 64202a 8c3434"),.7-((s.x-x)*.06),0); s.ramp(s.rect(round(x)+2,round(y)-2,1,6),hx("d8ccb0 f4eedc"),.7,0); s.ramp(s.rect(round(x)-1,round(y)-1,2,2),GOLD,.8,0); s.outline()
+        if side: p.sword(p.ox-3,p.oy+4+b,2.3,13); p.parts.append(s); p.arm(0,x,y+2)
+        else: p.sword(p.ox+m*7,p.oy+4+b,math.pi/2+m*-.35,14); p.arm(m,p.ox+m*7,p.oy+4+b); p.parts.append(s); p.arm(-m,x-m*.5,y+3)
+    walk("vane",64,carry)
+
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
     def carry(p,a,step):
@@ -356,6 +381,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general)
+PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

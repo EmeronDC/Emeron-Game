@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
 [ext_resource type="Resource" path="res://resources/items/general_seal.tres" id="seal"]
 
+[ext_resource type="Resource" path="res://resources/quests/the_price.tres" id="next"]
+
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 objective = "Go back to the hidden camp"
@@ -145,5 +147,4 @@ already_happened = PackedStringArray("meadows/Objects/Ambush", "meadows/Objects/
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
 opening = PackedStringArray("They walk the whole day, with the wounded on two carts. In the evening they don't need lanterns any more.", "Isolde: The gate is open. Nobody guards it.", "Eiran: They don't need it any more. Everything behind it is on fire.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11")])
-ending_title = "END OF CHAPTER 2"
-ending_text = "The first general has fallen. Four are left, and now they know Eiran's name."
+next_part = ExtResource("next")

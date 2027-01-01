@@ -157,11 +157,9 @@ func _test_end() -> void:
 	_check(_look() != "night" and _node("HaleGrave").visible, "in the morning they bury Hale")
 	await _read_all()
 	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "chapter 2 ends")
+	await _until_part_begins()
+	_check(current_scene.get_node("Level").scene_file_path.ends_with("meadows.tscn") and _node("Star").visible and _player.belongings.items.any(func(item: ItemData) -> bool: return item.display_name == "Hale's horn"), "chapter 3 begins at once, and he keeps what he has")
 	print("      fell %d times before the general" % _fell)
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
 
 
 func _locals_at(place: Vector2) -> int:
