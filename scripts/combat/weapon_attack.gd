@@ -1,16 +1,19 @@
-class_name MeleeAttack
+class_name WeaponAttack
 extends Node2D
-## Performs one melee attack at a time: windup, active, recovery.
+## Performs one sword or bow attack at a time: windup, active, recovery.
 ##
 ## The hunter and every enemy share this. The owner calls start() and then advance()
 ## on each physics frame, so that the owner can also pause it during a hit freeze.
 
 signal hit_landed(attack: AttackData)
+## The target blocked or parried. Its guard says what that does to the attacker.
+signal defended(result: Hurtbox.Result, guard: Guard)
 signal finished
 
 enum Phase { NONE, WINDUP, ACTIVE, RECOVERY }
 
 const WALLS := 1 # The "World" physics layer.
+const ARROW_SCENE := "res://scenes/weapons/arrow.tscn"
 
 ## Which hurtboxes this can hit.
 @export_flags_2d_physics var target_layers: int = 0
@@ -24,6 +27,7 @@ var _time: float = 0.0
 var _already_hit: Array[Hurtbox] = []
 
 @onready var _swing_sound: AudioStreamPlayer = $SwingSound
+@onready var _shot_sound: AudioStreamPlayer = $ShotSound
 
 
 func start(new_attack: AttackData, new_direction: Vector2, speed: float = 1.0) -> void:
@@ -46,10 +50,15 @@ func advance(delta: float) -> void:
 	if phase == Phase.WINDUP and _time >= attack.windup:
 		_time -= attack.windup
 		phase = Phase.ACTIVE
-		_swing_sound.play()
+		if attack.is_ranged():
+			_shoot()
+		else:
+			_swing_sound.play()
 	if phase == Phase.ACTIVE:
-		_hit_targets()
-		if _time >= attack.active:
+		if not attack.is_ranged():
+			_hit_targets()
+		# A parry cancels the attack, so check that it is still going.
+		if phase == Phase.ACTIVE and _time >= attack.active:
 			_time -= attack.active
 			phase = Phase.RECOVERY
 	if phase == Phase.RECOVERY and _time >= attack.recovery:
@@ -91,9 +100,28 @@ func _hit_targets() -> void:
 		# One swing hits each target only once.
 		if target == null or target in _already_hit or _wall_between(target):
 			continue
-		if target.receive(attack, direction):
+		if report_hit(attack, target, direction):
 			_already_hit.append(target)
-			hit_landed.emit(attack)
+		if phase == Phase.NONE:
+			return # Parried: the swing is over.
+
+
+## Hits the target and tells the owner how it went. Returns false if it missed.
+func report_hit(used_attack: AttackData, target: Hurtbox, towards: Vector2) -> bool:
+	var result := target.receive(used_attack, towards)
+	if result == Hurtbox.Result.HIT:
+		hit_landed.emit(used_attack)
+	elif result != Hurtbox.Result.MISSED:
+		defended.emit(result, target.guard)
+	return result != Hurtbox.Result.MISSED
+
+
+func _shoot() -> void:
+	_shot_sound.play()
+	var arrow: Arrow = (load(ARROW_SCENE) as PackedScene).instantiate()
+	# The arrow belongs to the world, so it does not move along with the shooter.
+	get_parent().get_parent().add_child(arrow)
+	arrow.launch(self, attack, global_position, direction)
 
 
 ## Checked at ground level, because that is where walls are solid.

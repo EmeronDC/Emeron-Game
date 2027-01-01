@@ -249,6 +249,14 @@ dodge={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":32), Object(InputEventJoypadButton,"device":-1,"button_index":1)]
 }
+guard={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":69), Object(InputEventKey,"device":-1,"physical_keycode":76), Object(InputEventJoypadButton,"device":-1,"button_index":9)]
+}
+switch_weapon={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":81), Object(InputEventMouseButton,"device":-1,"button_index":4), Object(InputEventMouseButton,"device":-1,"button_index":5), Object(InputEventJoypadButton,"device":-1,"button_index":10)]
+}
 restart={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":82), Object(InputEventKey,"device":-1,"physical_keycode":4194309), Object(InputEventJoypadButton,"device":-1,"button_index":6)]

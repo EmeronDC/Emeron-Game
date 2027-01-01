@@ -1,5 +1,34 @@
 # Development Log
 
+## Milestone 3: Bow, block, parry, stagger and stun (2027-01-01)
+
+**Built:** a bow with a quick and a strong shot, switching between sword and bow, blocking,
+parrying, and a stagger bar that leads to a stun.
+
+**How it fits together**
+- `Guard` decides whether a hit is taken, blocked or parried. `Stagger` holds the yellow bar.
+- `MeleeAttack` is now called `WeaponAttack`, because it also shoots the bow. `Arrow` is the
+  flying arrow. The bow is another settings file, `resources/weapons/bow.tres`.
+
+**Tested** in Godot 4.8 stable on Linux: `tests/defence_and_bow_test.gd` (new),
+`tests/combat_test.gd` and `tests/foundation_test.gd` pass. They include a full win by parrying.
+
+**Not tested:** a real gamepad, the new sounds by ear, and this version on a real Windows PC.
+
+**Problems found and fixed**
+- A parry pushed the soldier out of reach of the counter-attack. He now only steps back a little.
+- The simulated mouse in the checks was stuck in a corner, so the old aiming check proved little.
+  It now checks the exact direction. The game itself was fine.
+
+**Temporary guesses, not final design**
+- Keys: E or L to block and parry, Q or the mouse wheel to switch weapons.
+- Blocking works from every side. Blocking removes 80 percent of the damage, as the design asks.
+- All numbers for the bow, guarding, stagger and stun. Arrows are unlimited, as the design asks.
+- A heavy attack still interrupts the soldier, besides filling the stagger bar.
+- Water stops arrows, because it counts as solid ground.
+
+**Not in this milestone:** spectral powers, enemies who block or shoot, and deflecting arrows.
+
 ## Milestone 2: First sword fight (2027-01-01)
 
 **Built:** light and heavy sword attacks, dodge with a safe moment, health, stamina, and one
@@ -24,8 +53,8 @@ pass. The combat check includes a full win and a full loss with simulated key pr
 - Mashing one attack won too safely, so the soldier got more health and damage.
 
 **Temporary guesses, not final design**
-- Attack controls and aiming (see the README), and the 16 x 24 character size.
-- All combat numbers, and the soldier as the first enemy.
+- The soldier as the first enemy. The controls, aiming, difficulty and 16 x 24 character size
+  were approved after playing on 2027-01-01.
 - A heavy attack always interrupts the soldier. This stands in for the real stagger system.
 - The soldier, the drawn sword, all sounds and the screen display are placeholders.
 

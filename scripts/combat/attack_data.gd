@@ -7,6 +7,8 @@ extends Resource
 @export var stamina_cost: float = 0.0
 ## How hard the target is pushed back, in pixels per second.
 @export var knockback: float = 80.0
+## How much this fills the target's stagger bar. A full bar means a stun.
+@export var stagger: float = 0.0
 ## How long the target is interrupted, in seconds. 0 means it keeps doing what it was doing.
 @export var flinch_time: float = 0.0
 ## Both fighters freeze for this long when the attack lands. It makes a hit feel solid.
@@ -30,6 +32,12 @@ extends Resource
 ## Forward speed while the blade is active, in pixels per second.
 @export var lunge_speed: float = 0.0
 
+@export_group("Arrow")
+## Above 0, the attack shoots an arrow at this speed instead of swinging a blade.
+@export var arrow_speed: float = 0.0
+## How far the arrow flies, in pixels.
+@export var arrow_range: float = 200.0
+
 @export_group("When an enemy uses it")
 ## The enemy picks this attack when the player is between these distances, in pixels.
 @export var min_distance: float = 0.0
@@ -39,3 +47,7 @@ extends Resource
 ## How far the attacker slides forward during the attack.
 func lunge_distance() -> float:
 	return lunge_speed * active
+
+
+func is_ranged() -> bool:
+	return arrow_speed > 0.0

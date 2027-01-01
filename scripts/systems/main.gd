@@ -21,8 +21,10 @@ func _ready() -> void:
 
 	_hud.watch(_player)
 	# A stronger hit shakes the picture more.
-	for fighter: MeleeAttack in [_player.melee, _enemy.melee]:
+	for fighter: WeaponAttack in [_player.attacker, _enemy.attacker]:
 		fighter.hit_landed.connect(func(attack: AttackData) -> void: _camera.shake(attack.hit_stop * 25.0))
+	_enemy.attacker.defended.connect(func(result: Hurtbox.Result, _guard: Guard) -> void:
+		_camera.shake(3.0 if result == Hurtbox.Result.PARRIED else 1.0))
 	_player.died.connect(_end_fight.bind("YOU DIED", Color("e0584f")))
 	_enemy.died.connect(_end_fight.bind("VICTORY", Color("f2d06b")))
 

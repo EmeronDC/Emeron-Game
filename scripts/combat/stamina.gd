@@ -33,6 +33,14 @@ func _physics_process(delta: float) -> void:
 		changed.emit(value, maximum)
 
 
+## Takes up to this amount. Returns false once nothing is left.
+func drain(amount: float) -> bool:
+	value = maxf(value - amount, 0.0)
+	_rest_left = regeneration_delay
+	changed.emit(value, maximum)
+	return value > 0.0
+
+
 ## Takes the cost and returns true, or takes nothing and returns false.
 func try_spend(cost: float) -> bool:
 	if value < cost:

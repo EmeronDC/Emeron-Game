@@ -3,7 +3,8 @@ extends Node
 ## Remembers the last combat button for a moment, so that a press slightly too early
 ## still counts. Without this, fast fights feel as if buttons were being ignored.
 
-const ACTIONS: Array[StringName] = [&"attack_light", &"attack_heavy", &"dodge"]
+const ACTIONS: Array[StringName] = [
+	&"attack_light", &"attack_heavy", &"dodge", &"guard", &"switch_weapon"]
 
 ## How long a press is remembered, in seconds.
 @export var remember_time: float = 0.2

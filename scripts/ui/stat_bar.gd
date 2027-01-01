@@ -6,9 +6,18 @@ extends Control
 @export var loss_color: Color = Color("f2d9a0")
 @export var back_color: Color = Color("1b1d26")
 
+## On for bars that fill up during the fight instead of emptying.
+@export var starts_empty: bool = false
+
 var _shown: float = 1.0
 var _trail: float = 1.0
 var _alert_left: float = 0.0
+
+
+func _ready() -> void:
+	if starts_empty:
+		_shown = 0.0
+		_trail = 0.0
 
 
 func show_value(value: float, maximum: float) -> void:

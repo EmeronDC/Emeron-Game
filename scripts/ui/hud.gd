@@ -5,6 +5,7 @@ extends CanvasLayer
 
 @onready var _health_bar: StatBar = $HealthBar
 @onready var _stamina_bar: StatBar = $StaminaBar
+@onready var _weapon: Label = $Weapon
 @onready var _result: Control = $Result
 @onready var _title: Label = $Result/Title
 
@@ -13,6 +14,12 @@ func watch(player: Player) -> void:
 	player.health.changed.connect(_health_bar.show_value)
 	player.stamina.changed.connect(_stamina_bar.show_value)
 	player.stamina.refused.connect(_stamina_bar.alert)
+	player.weapon_changed.connect(_show_weapon)
+	_show_weapon(player.weapon)
+
+
+func _show_weapon(weapon: WeaponData) -> void:
+	_weapon.text = weapon.display_name
 
 
 func show_result(text: String, color: Color) -> void:

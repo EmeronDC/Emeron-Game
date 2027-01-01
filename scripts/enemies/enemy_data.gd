@@ -11,5 +11,8 @@ extends Resource
 @export var lose_distance: float = 220.0
 ## Seconds between the end of one attack and the start of the next.
 @export var attack_pause: float = 0.5
+## How much stagger it takes to stun this enemy.
+@export var stagger_limit: float = 100.0
+@export var stun_time: float = 2.5
 ## The first attack whose distances fit is used.
 @export var attacks: Array[AttackData] = []
