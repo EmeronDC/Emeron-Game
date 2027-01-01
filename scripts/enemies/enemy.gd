@@ -1,7 +1,7 @@
 class_name Enemy
 extends CharacterBody2D
 ## An enemy: waits, chases, warns, strikes or shoots, then leaves an opening.
-## Shieldbearer and Assassin add their own skills to this.
+## Shieldbearer, Assassin, Captain and Ally add their own skills to this.
 
 signal died
 
@@ -11,19 +11,26 @@ enum State { WAIT, CHASE, ATTACK, STUNNED, DEAD }
 const SIDESTEP_TIME := 0.35
 ## An archer follows the hunter with his bow for this share of the warning. Then the line stays.
 const AIM_SHARE := 0.75
+## How often it looks again for the nearest opponent, in seconds.
+const CHOOSE_TIME := 0.8
+## Next to his friends, the hunter still draws most of the attention: he counts as this much closer.
+const HUNTER_PULL := 0.7
 
 @export var data: EnemyData
 ## Animals roll onto their back when they die. People fall sideways.
 @export var falls_on_back: bool = false
 
 var state: State = State.WAIT
-## Who to fight. The main scene sets this.
+## The hunter it is after. The main scene sets this. Null means that it leaves everybody alone.
 var target: Player
+## Whom it fights right now: the hunter, or one of his friends.
+var foe: CharacterBody2D
 var facing: Vector2 = Vector2.DOWN
 
 var _pause_left: float = 0.0
 var _sidestep_left: float = 0.0
 var _sidestep_side: float = 1.0
+var _choose_left: float = 0.0
 
 @onready var health: Health = $Health
 @onready var attacker: WeaponAttack = $Attacker
@@ -74,21 +81,25 @@ func _physics_process(delta: float) -> void:
 
 ## Decides what to do and returns how to move this frame.
 func _think(delta: float) -> Vector2:
+	_choose_left -= delta
+	if _choose_left <= 0.0 or not _can_fight(foe):
+		_choose_left = CHOOSE_TIME
+		foe = _find_foe()
 	if state == State.ATTACK:
 		var lunging := attacker.phase == WeaponAttack.Phase.ACTIVE
 		var forward := attacker.direction * attacker.attack.lunge_speed if lunging else Vector2.ZERO
-		if attacker.attack.is_ranged() and target and attacker.phase == WeaponAttack.Phase.WINDUP \
+		if attacker.attack.is_ranged() and foe and attacker.phase == WeaponAttack.Phase.WINDUP \
 				and attacker.progress() < AIM_SHARE:
-			facing = global_position.direction_to(target.global_position)
+			facing = global_position.direction_to(foe.global_position)
 			attacker.direction = facing
 		attacker.advance(delta)
 		return forward
 
-	if target == null or target.health.is_dead():
+	if foe == null:
 		state = State.WAIT
 		return Vector2.ZERO
 
-	var to_target := target.global_position - global_position
+	var to_target := foe.global_position - global_position
 	var distance := to_target.length()
 	if state == State.WAIT:
 		if distance <= data.sight_distance:
@@ -108,6 +119,26 @@ func _think(delta: float) -> Vector2:
 	return _walk(distance, delta)
 
 
+## The nearest opponent.
+func _find_foe() -> CharacterBody2D:
+	if target == null:
+		return null
+	var best: CharacterBody2D = target if _can_fight(target) else null
+	var least := global_position.distance_to(target.global_position) * HUNTER_PULL if best else INF
+	for ally: CharacterBody2D in get_tree().get_nodes_in_group(Ally.GROUP):
+		var distance := global_position.distance_to(ally.global_position)
+		if distance < least and _can_fight(ally):
+			best = ally
+			least = distance
+	return best
+
+
+## The opponent may be gone from the game, so it is checked before anything else.
+func _can_fight(fighter: Variant) -> bool:
+	return (is_instance_valid(fighter) and fighter.is_visible_in_tree()
+			and not (fighter.get_node("Health") as Health).is_dead())
+
+
 ## How to move between two attacks.
 func _walk(distance: float, delta: float) -> Vector2:
 	var way := facing
@@ -124,7 +155,7 @@ func _walk(distance: float, delta: float) -> Vector2:
 ## Nothing solid stands between it and the hunter.
 func _has_clear_shot() -> bool:
 	var up := Vector2(0, -3)
-	var ray := PhysicsRayQueryParameters2D.create(global_position + up, target.global_position + up, WeaponAttack.WALLS)
+	var ray := PhysicsRayQueryParameters2D.create(global_position + up, foe.global_position + up, WeaponAttack.WALLS)
 	return get_world_2d().direct_space_state.intersect_ray(ray).is_empty()
 
 
@@ -156,7 +187,8 @@ func _on_defended(result: Hurtbox.Result, guard: Guard) -> void:
 		return # He stands too far away to feel it.
 	if result == Hurtbox.Result.BLOCKED:
 		_reaction.freeze(0.05)
-		stagger.add(guard.block_stagger)
+		if guard: # A shieldbearer has none.
+			stagger.add(guard.block_stagger)
 		return
 	_interrupt()
 	_reaction.freeze(0.14)
@@ -223,6 +255,7 @@ func _on_died() -> void:
 func stand_down() -> void:
 	attacker.cancel()
 	target = null
+	foe = null
 	state = State.WAIT
 	_hurtbox.invincible = true
 	_bar.hide()

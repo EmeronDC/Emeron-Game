@@ -3,7 +3,7 @@ extends SceneTree
 ## Exporting once dropped all the story text, and only the finished game showed it. Run it after every export:
 ##   godot --headless --fixed-fps 60 --main-pack build/windows/Vendetta.exe -s tests/export_check.gd
 
-const LEVELS: Array[String] = ["village", "village_attack", "village_morning", "greyford"]
+const LEVELS: Array[String] = ["village", "village_attack", "village_morning", "greyford", "outpost"]
 
 var _failures: int = 0
 var _box: DialogueBox
@@ -37,7 +37,8 @@ func _run() -> void:
 		for thing: Interactable in get_nodes_in_group(Interactable.GROUP):
 			# The fallen, the soldiers and some story people only speak when the quest needs them.
 			if not thing.visible or not thing.has_node("Sprite") or thing.prompt == "Look closer" \
-					or thing.id in [&"chief", &"tobin"] or String(thing.name).begins_with("Guard"):
+					or thing.id in [&"chief", &"tobin"] or String(thing.name).begins_with("Guard") \
+					or String(thing.name).ends_with("Inside"):
 				continue
 			(main.get_node("Player") as Player).global_position = thing.global_position + Vector2(0, 14)
 			await _wait(8)

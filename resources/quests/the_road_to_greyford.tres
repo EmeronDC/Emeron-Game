@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/quests/the_outpost.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -103,5 +104,4 @@ hour = 8.0
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
 opening = PackedStringArray("Eiran follows the tracks of the army for two days.", "Eiran: Hundreds of boots, and heavy wagons. They didn't even try to hide their trail.", "Eiran: Greyford must be behind the river.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9")])
-ending_title = "GREYFORD IS FREE"
-ending_text = "The outpost comes next, in chapter 1, part 2."
+next_part = ExtResource("next")

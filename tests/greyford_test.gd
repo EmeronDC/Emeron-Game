@@ -102,11 +102,8 @@ func _test_way_out() -> void:
 	await _walk(TO_EAST)
 	_check(_box.visible, "the four of them meet")
 	await _read_all()
-	await _wait(5)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible and paused, "this part ends")
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
+	await _until_part_begins()
+	_check(_level() == "Outpost" and _player.armed, "the next part follows at once")
 
 
 ## Fights the nearest soldier, and tries again when he loses.

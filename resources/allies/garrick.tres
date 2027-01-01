@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/drawings/garrick_ally_hammer.tres" id="drawings"]
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("1")
+drawings = ExtResource("drawings")
+damage = 12.0
+knockback = 70.0
+stagger = 18.0
+hit_stop = 0.0
+breaks_shields = true
+windup = 0.6
+active = 0.14
+recovery = 0.6
+reach = 30.0
+arc_degrees = 120.0
+max_distance = 27.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Garrick"
+max_health = 140.0
+move_speed = 88.0
+sight_distance = 400.0
+lose_distance = 500.0
+stop_distance = 20.0
+attack_pause = 1.8
+attacks = Array[ExtResource("1")]([SubResource("attack")])

@@ -137,7 +137,7 @@ func _mouse(place: Vector2, pressed: bool) -> void:
 
 
 ## Plays like somebody who knows the enemy: a parry for the assassin, heavy attacks against a shield,
-## and a dodge past everything else.
+## patience with the captain, and a dodge past everything else.
 func _fight_with_tactics() -> int:
 	var frames := 0
 	while not _enemy.health.is_dead() and not _player.health.is_dead() and frames < 5400:
@@ -149,7 +149,8 @@ func _fight_with_tactics() -> int:
 		var attacker := _enemy.attacker
 		var left := attacker.attack.windup * (1.0 - attacker.progress()) if attacker.phase == WeaponAttack.Phase.WINDUP else 10.0
 		var shielded := _enemy is Shieldbearer and (_enemy as Shieldbearer).has_shield_up()
-		if _enemy is Assassin and not _enemy._is_open():
+		var waits := _enemy is Captain and not _enemy._is_open() and _enemy.state == Enemy.State.CHASE
+		if (_enemy is Assassin or _enemy is Captain) and attacker.phase == WeaponAttack.Phase.WINDUP and not _enemy._is_open():
 			if left < 0.12:
 				await _tap(KEY_L)
 		elif left < 0.12:
@@ -163,7 +164,7 @@ func _fight_with_tactics() -> int:
 			_mouse(_enemy.global_position + Vector2(0, -9), true)
 			await _wait(16)
 			_mouse(_enemy.global_position + Vector2(0, -9), false)
-		elif not shielded and _player.stamina.value > 35.0:
+		elif not shielded and not waits and _player.stamina.value > 35.0:
 			_click(MOUSE_BUTTON_LEFT, _enemy.global_position + Vector2(0, -9))
 			await _wait(2)
 	return frames

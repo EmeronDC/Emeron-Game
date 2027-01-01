@@ -679,9 +679,85 @@ def captives():
     both("rowan",FRONT,L_F[0],dict(PAL,h=("4a2c20","2f4a5a"),H=("6e4028","44687a"),i=("985c34","6890a0"),b="6e4028",l="3a3040",L="5a4c5c",m="7c6c78"))
     both("wenna",face,sk,dict(PAL,h=("2a2230","6a3a4a"),H=("3e3244","8c5060"),i=("5c4a60","b07080"),b="3e3244",l="54344a",L="7a4c64",m="a07088",s="3c2c2a",G="c79a52",g="c79a52"))
     both("garrick",FRONT,L_F[0],dict(PAL,h=("77747c","5a4a30"),H=("a09ca2","7c6844"),i=("ccc8c8","a08c60"),b="a09ca2",l="4a4030",L="6c5e48",m="8c7c60"))
+    two("finn",FRONT,L_F[0],dict(PAL,h=("2a2230","3c4434"),H=("3e3244","5c6648"),i=("5c4a60","808c64"),b="3e3244",l="3c322c",L="5c4c40",m="7c6a58"))
+    two("maud",face,sk,dict(PAL,h=("8a8890","3a4450"),H=("b4b2b6","56646f"),i=("dcdad8","7c8c94"),b="b4b2b6",l="30363e",L="4a545e",m="6a7680",s="2a2c34",G="c79a52",g="c79a52"))
+    two("bram",FRONT,L_F[0],dict(PAL,h=("7a3a1c","4c2c24"),H=("a85428","70443a"),i=("d07a3c","986454"),b="a85428",l="2e2c34",L="46444e",m="646070"))
     two("miller",FRONT,L_F[0],dict(PAL,h=("b8b0a4","8a8478"),H=("dcd4c4","b4ac9c"),i=("f4ecdc","d8d0c0"),b="6e4a30",l="6a6258",L="948a7c",m="b8ae9c"))
     two("innkeeper",face,sk,dict(PAL,h=("8a3a20","7a2c34"),H=("b85428","a04048"),i=("e07c3c","c86860"),b="b85428",l="c8bca8",L="e4dac4",m="f4eedc",s="3c2c2a",G="c79a52",g="c79a52"))
     two("reed",FRONT,L_F[0],dict(PAL,h=("2c2420","4c5a34"),H=("443830","68783e"),i=("64544a","8c9c58"),b="443830",l="4c3a2c",L="745840",m="94744e"))
+def outpost():
+    """The soldiers' camp in the hills: walls of tree trunks, towers, tents, cages, and the stone hall with the green light."""
+    PALE=hx("23172a 3f2a30 614038 8a5c40 b48450 d8ac70"); CANVAS=hx("3a1a28 64242e 96363a b85a4c d88c6c"); SAND=hx("4a3a40 766058 a48c74 ccb48e e8d6ac"); IRON_=hx("1e202c 3a3f52 646b80 aeb6c4")
+    GREEN=hx("0c3024 167048 2cc070 90f0a0 e8ffd8")
+    def log(s,x,y,h,seed,w=8):
+        """One trunk with a point, standing on y+h."""
+        u=(s.x-x-w/2+.5)/(w/2); m=(np.abs(u)<1)&(s.y>=y+np.abs(u)*6)&(s.y<y+h); v=.62-u*.22-((s.x*7+s.y//5*3+seed)%11==0)*.16+(noise(s.h,s.w,5,seed)-.5)*.3-(s.y-y)/h*.18
+        s.ramp(m,PALE,v,.3,np.dstack([u*.8,s.x*0+.3,s.x*0+.7])); s.ramp(m&(s.y<y+np.abs(u)*6+2),PALE,.95,0); e=m&((s.x<=x)|(s.x>=x+w-1)); s.c[e]=np.array(PALE[0])
+    def rope(s,x,y,w): s.ramp(s.rect(x,y,w,3)&s.a,SAND,.5-((s.x+s.y)%3==0)*.25,0)
+    s=S(34,50)
+    for k in range(4): log(s,1+k*8,[2,4,1,3][k],46-[0,2,-1,1][k],k+3)
+    rope(s,0,15,34); rope(s,0,36,34); s.outline(); s.bump(); s.save("palisade")
+    for name,long in(("palisade_side_a",144),("palisade_side_b",224)):
+        s=S(14,long+48)
+        for k in range(long//8): log(s,1,2+k*8+(k*5%3),44,k,12)
+        s.outline(); s.bump(); s.save(name)
+    s=S(18,120)   # the gate inside the camp, closed, from the side
+    for k in range(9): log(s,3,4+k*8,46,k,12)
+    for y in(18,46,74,100): s.ramp(s.rect(2,y,14,4)&s.a,IRON_,.7-(s.y-y)*.12,0)
+    s.outline(); s.bump(); s.save("camp_gate")
+    s=S(58,112)   # tower
+    for q in((10,108,14,50),(48,108,44,50),(12,100,46,62),(46,100,12,62)): s.beam(*q,4,ramp=PALE,base=.5)
+    s.ramp(s.rect(5,46,48,8),PALE,.5-((s.x%6)==0)*.25,.3,SOUTH); s.ramp(s.rect(5,44,48,3),PALE,.9,0)
+    s.ramp(s.rect(9,20,40,24),CHAR,.35-(s.y-20)*.006,.3); 
+    for x in(8,48): s.beam(x,46,x,16,4,ramp=PALE,base=.55)
+    s.ramp(s.rect(6,33,46,12),PALE,.66-((s.x%8)==0)*.35+(noise(112,58,5,8)-.5)*.3,.3,SOUTH); s.ramp(s.rect(5,32,48,2),PALE,.95,0)
+    s.ramp((s.y>=3)&(s.y<20)&(np.abs(s.x-28.5)<6+(s.y-3)*1.25),CANVAS,.85-(s.y-3)*.03-((s.x+s.y*0)%7==0)*.25,.4,SLOPE)
+    g=s.rect(26,24,5,6); s.ramp(g,hx("f0a040 ffd878 fff4c8"),.8,0); s.glow(g,(255,205,110)); s.outline(); s.bump(); s.save("watchtower")
+    for name,C in(("tent",CANVAS),("tent_plain",SAND)):
+        s=S(80,62); u=np.abs(s.x-39.5); m=(s.y>=4)&(s.y<58)&(u<(s.y-2)*.68+1); fold=np.sin((s.x-39.5)/np.maximum(s.y-2,1)*26)
+        s.ramp(m,C,.66-(s.x-39)*.005+fold*.13-(s.y-4)*.003+(noise(62,80,9,4)-.5)*.3,.4,np.dstack([(s.x-39.5)/50,s.x*0+.5,s.x*0+.7]))
+        d=(s.y>=20)&(s.y<58)&(u<(s.y-18)*.26); s.ramp(d,CHAR,.3-(s.y-20)*.004,.3); s.ramp((s.y>=18)&(s.y<58)&(np.abs(u-(s.y-16)*.27)<1.3),C,.97,0)
+        s.ramp(m&(s.y>=53)&~d,C,.3,0); s.beam(39.5,10,39.5,0,2); s.outline(); s.bump(); s.save(name)
+    for name in("cage","cage_open"):
+        s=S(44,50); s.ramp(s.rect(3,40,38,7),PALE,.45-((s.x%6)==0)*.2,.3,SOUTH); s.ramp(s.rect(3,39,38,2),PALE,.85,0)
+        for x in(5,39): s.beam(x,46,x,8,4,ramp=PALE,base=.5)
+        s.ramp(s.rect(2,5,40,8),PALE,.75-((s.x%7)==0)*.25-(s.y-5)*.03,.3,(0,-.1,1)); s.ramp(s.rect(2,12,40,2),PALE,.25,0)
+        s.outline(); s.bump()
+        if name=="cage":   # after the outline, so that the prisoner can be seen between the bars
+            for x in(11,17,26,32): s.ramp(s.rect(x,14,1,25),IRON_,.9,0); s.ramp(s.rect(x+1,14,1,25),IRON_,.1,0)
+            s.ramp(s.rect(35,24,6,7),CHAR,0,0); s.ramp(s.rect(36,25,4,5),STRAW,.9-(s.y-25)*.08,0); s.ramp(s.rect(37,27,2,2),CHAR,0,0)
+        s.save(name)
+    s=S(40,26)   # chests and sacks: what the army stole
+    s.ramp(((s.x-30)/8)**2+((s.y-17)/7)**2<1,SAND,.7-(s.y-17)*.05,.4); s.ramp(s.rect(4,11,21,12),WOOD,.5-((s.y%5)==0)*.2,.3,SOUTH); s.ramp(s.rect(4,5,21,7),WOOD,.75-((s.x%7)==0)*.2,.3,(0,-.3,1))
+    for x in(6,21): s.ramp(s.rect(x,5,2,18),IRON_,.7,0)
+    s.ramp(s.rect(13,10,4,5),LEAF,.9,0); s.ramp(s.rect(27,9,5,2),STRAW,.9,0); s.outline(); s.bump(); s.save("loot")
+    s=S(212,156)   # the hall
+    stones(s,s.rect(8,44,196,106),91,13,9,.5); stones(s,s.rect(60,14,92,136),93,13,9,.62)
+    for a,b,y in((8,60,34),(152,204,34),(60,152,4)):
+        for x in range(a,b-6,14): stones(s,s.rect(x,y,9,12),95+x,9,6,.7)
+    s.ramp(s.rect(58,16,96,3)|s.rect(6,46,54,3)|s.rect(152,46,54,3),STONE,.95,.2,(0,-.3,.9))
+    def arch(cx,yt,yb,r,g=0): return (np.abs(s.x-cx)<=r+g)&(s.y<=yb)&((s.y>=yt+r)|(np.hypot(s.x-cx,s.y-yt-r)<=r+g))
+    for cx,yt,yb in((32,74,98),(180,74,98),(86,36,62),(126,36,62)):
+        s.ramp(arch(cx,yt,yb,6,3),STONE,.85,.3,SOUTH); g=arch(cx,yt,yb,6); s.ramp(g,GREEN,.35+(s.y-yt)/40,.6); e=np.dstack([s.c.astype(np.uint8),np.full((s.h,s.w),230,np.uint8)]); s.e[g]=e[g]
+        b=g&((s.x==cx)|(s.y%8==0)); s.ramp(b,STONE,.1,0); s.e[b]=0
+    s.ramp(arch(106,98,150,17,5),STONE,.85-.25*((np.floor(np.degrees(np.arctan2(s.y-115,s.x-106))/15)%2)==0),.3,SOUTH); d=arch(106,98,150,17)
+    s.ramp(d,IRON_,.42-((s.x-106)%9==0)*.2+(noise(156,212,7,6)-.5)*.2,.3,SOUTH)
+    for y in(112,128,143): s.ramp(d&(np.abs(s.y-y)<2),IRON_,.75,0); s.ramp(d&(s.y==y)&(s.x%5==0),IRON_,.99,0)
+    sl=d&(np.abs(s.x-106)<=1); s.ramp(sl,GREEN,.8,0); s.glow(sl,(120,240,150)); f=s.rect(90,148,33,2); s.ramp(f,GREEN,.6,0); s.glow(f,(60,200,120))
+    s.ramp(s.rect(110,126,4,6),LEAF,.8,0)
+    CR=hx("3a1026 64162c 961f30 c83a38")
+    for cx in(72,140):
+        m=(np.abs(s.x-cx)<7)&(s.y>=70)&(s.y<124-np.abs((s.x-cx)%7-3)*2); s.ramp(m,CR,.6+np.sin(s.x*.9)*.18-(s.y-70)/220,.4); s.ramp(s.rect(cx-9,68,19,3),STRAW,.8,0)
+        for row,t in enumerate(["#..#..#","#.###.#","#######","#######"]):
+            for i,c in enumerate(t):
+                if c=="#": s.ramp(s.rect(cx-3+i,84+row,1,1),LEAF,.93,0)
+    iv=(s.a&(noise(156,212,13,7)+np.clip((s.y-110)/160,-.2,.25)>.76)&~arch(106,98,150,17,5)&(s.e[...,3]==0)); s.ramp(iv,GRASS,.45+(noise(156,212,2,7)-.5)*.7,.3)
+    s.outline(); s.bump(1.6); s.save("keep")
+def outpost_ground():
+    """Writes the plan first: one pixel for each tile of the map."""
+    G,D,P=(80,140,70),(160,115,75),(150,150,165); a=np.zeros((46,100,3),np.uint8); a[:]=G
+    a[23:27,0:36]=D; a[24:28,8:14]=D; a[15:41,36:68]=D; a[23:27,66:72]=D; a[19:38,71:91]=P; a[13:16,40:60]=D
+    Image.fromarray(a).save(f"{ROOT}/tools/art/outpost_ground.png"); ground("outpost",plan="outpost_ground")
 def icons():
     """Small pictures for the gear screen, 20 x 20 each: hood, jacket, trousers, boots, amulet, sword, bow, ring."""
     sh=S(160,20); LE=hx("2b1b25 4b2b2e 6c4234 8f5c40 b37e4e d8a868"); CL=hx("16241f 234238 39664a 56885a 7fae68")
@@ -699,7 +775,7 @@ PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirro
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
- church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
  village_green=lambda:ground("village_green",False),greyford_ground=lambda:ground("greyford",plan="greyford_ground"))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

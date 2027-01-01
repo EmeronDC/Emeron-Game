@@ -17,6 +17,9 @@
 [ext_resource type="SpriteFrames" path="res://art/characters/soldier.tres" id="soldier"]
 [ext_resource type="SpriteFrames" path="res://art/characters/assassin.tres" id="assassin"]
 [ext_resource type="SpriteFrames" path="res://art/characters/captain.tres" id="captain"]
+[ext_resource type="SpriteFrames" path="res://art/characters/finn.tres" id="finn"]
+[ext_resource type="SpriteFrames" path="res://art/characters/maud.tres" id="maud"]
+[ext_resource type="SpriteFrames" path="res://art/characters/bram.tres" id="bram"]
 
 [node name="DialogueBox" type="CanvasLayer"]
 process_mode = 3
@@ -37,6 +40,9 @@ faces = Dictionary[String, SpriteFrames]({
 "Garrick": ExtResource("garrick"),
 "Soldier": ExtResource("soldier"),
 "Assassin": ExtResource("assassin"),
+"Finn": ExtResource("finn"),
+"Maud": ExtResource("maud"),
+"Bram": ExtResource("bram"),
 "Varrek": ExtResource("captain")
 })
 

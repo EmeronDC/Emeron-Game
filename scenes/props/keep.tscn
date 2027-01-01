@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/keep.tres" id="picture"]
+[ext_resource type="Material" path="res://art/props/standing.tres" id="material"]
+[ext_resource type="Texture2D" path="res://art/props/keep_e.png" id="glow"]
+[ext_resource type="Script" path="res://scripts/atmosphere/fire_light.gd" id="light"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
+
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(200, 52)
+
+[node name="Keep" type="Node2D"]
+
+[node name="Picture" type="Sprite2D" parent="." groups=["still_shadow"]]
+material = ExtResource("material")
+texture = ExtResource("picture")
+centered = false
+offset = Vector2(-106, -154)
+
+[node name="Glow" type="Sprite2D" parent="Picture"]
+material = SubResource("bright")
+texture = ExtResource("glow")
+centered = false
+offset = Vector2(-106, -154)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Foot" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -26.0)
+shape = SubResource("foot")
+
+[node name="GreenLight" type="PointLight2D" parent="."]
+position = Vector2(0, 4)
+color = Color(0.3, 1, 0.55, 1)
+texture = ExtResource("soft")
+texture_scale = 0.9
+height = 26.0
+script = ExtResource("light")
+power = 0.6
+height_above_ground = 4.0

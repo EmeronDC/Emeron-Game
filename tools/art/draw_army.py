@@ -149,14 +149,14 @@ def soldier(name="soldier",look=looks.SOLDIER):
     attack(name+"_lunge",96,lunge,4,3,2)
 def captain(): soldier("captain",looks.CAPTAIN)
 
-def pikeman():
-    A.LOOK[0]=looks.PIKEMAN
+def pikeman(name="pikeman",look=looks.PIKEMAN):
+    A.LOOK[0]=look
     def carry(p,a,step):
         b=p.bob
         if p.view=="side": p.arm(0,p.ox+6,p.oy+b); p.parts=[]; spear(p,p.ox+6.5,p.oy+b,-math.pi/2+.06,26,19); p.arm(0,p.ox+6.5,p.oy+b)
         else:
             m=-1 if p.view=="down" else 1; p.arm(-m,p.ox-m*6.5,p.oy+4+b); spear(p,p.ox+m*8.5,p.oy+b,-math.pi/2+m*.04,26,19); p.arm(m,p.ox+m*8.5,p.oy+b)
-    walk("pikeman",80,carry)
+    walk(name,80,carry)
     def hold(p,a,far,front=36):
         m=-1 if p.view=="down" else 1; side=0 if p.view=="side" else 3*m; x,y=thrust_point(p,a,far); x-=math.sin(a)*side; y+=math.cos(a)*side*.6
         back=(x-math.cos(a)*9,y-math.sin(a)*9); 
@@ -170,7 +170,7 @@ def pikeman():
         if tr: streak(p,a,24,far+36,4.5,tr)
         if gl: p.star(tip[0]-math.cos(a)*3,tip[1]-math.sin(a)*3,gl)
         return done(p)
-    attack("pikeman_thrust",128,thrust,4,3,3)
+    attack(name+"_thrust",128,thrust,4,3,3)
     def shove(a,c):
         far,lean,bob,tr=[(6,0,0,0),(3,-2,1,0),(3,-2,1,0),(9,2,1,1),(13,3,1,1),(11,2,1,.4),(7,0,0,0)][c]
         p=Pose(96,a,bob=bob,lean=lean); x,y=thrust_point(p,a,far); b=a+math.pi/2 if p.view!="side" else a-math.pi/2+.25
@@ -178,7 +178,7 @@ def pikeman():
         p.arm(-1 if p.view!="side" else 0,x-6*(p.view!="side"),y+(4 if p.view=="side" else 0)); p.arm(1 if p.view!="side" else 0,x+6*(p.view!="side"),y-(5 if p.view=="side" else 0))
         if tr: p.sweep(a-.7,a+.7,24,tr*.8,False,.3)
         return done(p)
-    attack("pikeman_shove",96,shove,3,2,2)
+    attack(name+"_shove",96,shove,3,2,2)
 
 def shieldbearer():
     A.LOOK[0]=looks.SHIELDBEARER
@@ -202,8 +202,8 @@ def shieldbearer():
         walk(name,64,carry,6.0)
         swing(name+"_mace",mace,31,120,[(0,10,0,0,0,0),(0,-20,-1,0,0,0),(0,-45,-2,1,0,0),(0,-60,-2,1,0,0),(0,-60,-2,2,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,3,2,1,0),(1,5,3,2,.6,0),(1,8,3,2,0,0),(1,12,2,1,0,0),(1,30,0,0,0,0)],(5,3,4),extra=put)
 
-def archer():
-    A.LOOK[0]=looks.ARCHER
+def archer(name="archer",look=looks.ARCHER):
+    A.LOOK[0]=look
     def carry(p,a,step):
         m=-1 if p.view=="down" else 1; s=S(64,64); b=p.bob; gx,gy=(p.ox+5,p.oy+4+b) if p.view=="side" else (p.ox+m*8,p.oy+2+b); turn=-1 if p.view=="up" else 1
         pts=[(gx+(3.5*(1-(i/10-1)**2))*(m if p.view!="side" else 1)-1,gy+(i/10-1)*12) for i in range(21)]
@@ -211,9 +211,24 @@ def archer():
         s.ramp(s.line(*pts[0],*pts[-1],1),hx("d8ccb0"),.5,0); s.outline()
         if p.view!="side": p.arm(-m,p.ox-m*6.5,p.oy+4+b)
         p.parts.append(s); p.arm(m if p.view!="side" else 0,gx,gy)
-    A.LOOK[0]=dict(looks.ARCHER,up=(looks.ARCHER["up"][1],)*2,side=(looks.ARCHER["side"][1],)*2); walk("archer",64,carry); A.LOOK[0]=looks.ARCHER
-    A.shoot("archer_bow",[(0,1,1,0,0),(.3,1,0,0,0),(.6,1,0,0,0),(.85,1,0,1,0),(1,1,0,1,1),(1,1,0,1,3),(0,0,0,0,0),(0,0,0,1,0),(0,0,1,0,0)])
-    attack("archer_bow",48,None,6,1,2,4)
+    A.LOOK[0]=dict(look,up=(look["up"][1],)*2,side=(look["side"][1],)*2); walk(name,64,carry); A.LOOK[0]=look
+    A.shoot(name+"_bow",[(0,1,1,0,0),(.3,1,0,0,0),(.6,1,0,0,0),(.85,1,0,1,0),(1,1,0,1,1),(1,1,0,1,3),(0,0,0,0,0),(0,0,0,1,0),(0,0,1,0,0)])
+    attack(name+"_bow",48,None,6,1,2,4)
+
+def hammer(p,x,y,a,tip):
+    """What a smith fights with."""
+    s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux
+    s.ramp((u>=-4)&(u<=tip-2)&(np.abs(v)<.9),WOODEN,.6,0); s.ramp((np.abs(u-tip+3)<=2.4)&(np.abs(v)<=4.4),IRON,.6-.05*v,.2); s.outline(); p.parts.append(s)
+def garrick():
+    A.LOOK[0]=looks.GARRICK
+    def carry(p,a,step):
+        m=-1 if p.view=="down" else 1; sw=[0,1,0,-1][step]
+        if p.view=="side": hammer(p,p.ox+1+sw,p.oy+5+p.bob,.5,13); p.arm(0,p.ox+1+sw,p.oy+5+p.bob)
+        else: p.arm(-m,p.ox-m*6.5,p.oy+4+p.bob); hammer(p,p.ox+m*8,p.oy+4+p.bob,math.pi/2-m*.4,12); p.arm(m,p.ox+m*8,p.oy+4+p.bob)
+    walk("garrick_ally",64,carry)
+    swing("garrick_ally_hammer",hammer,30,120,[(0,10,0,0,0,0),(0,-25,-1,1,0,0),(0,-50,-2,1,0,0),(0,-58,-2,2,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,3,2,1,0),(1,8,3,2,.5,0),(1,12,2,1,0,0),(1,30,0,0,0,0)],(4,3,3))
+def rowan(): pikeman("rowan_ally",looks.ROWAN)
+def wenna(): archer("wenna_ally",looks.WENNA)
 
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
@@ -249,6 +264,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin)
+PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

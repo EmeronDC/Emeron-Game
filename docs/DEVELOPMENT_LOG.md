@@ -1,5 +1,24 @@
 # Development Log
 
+## Milestone 14: Chapter 1, part 2, the outpost (2027-01-01)
+
+**Built:** the outpost in the hills at night. Rowan, Wenna and Garrick fight beside Eiran. They take the gate and the camp,
+open three cages, and hear from Finn about the green crystal. Then Eiran meets Captain Varrek alone. The part ends at
+the door of the hall, where the crystal is.
+
+**How it fits together**
+- `Ally` is an `Enemy` that fights for the hunter. It keeps close to him and only attacks soldiers who are already awake. A beaten ally goes down for 7 seconds and gets up again. The numbers are in `resources/allies/`.
+- An enemy now picks the nearest opponent (`foe`). The hunter counts as closer than he is, so he still gets most of the attention.
+- `Captain` is the new Varrek. His sword stops light attacks between his own. He strikes two times in a row, below half of his health four times, and then he is out of breath and open. The prologue keeps its own Varrek.
+- `QuestPlace.retry_here` lets the hunter wake up there after dying. `QuestStep.halfway_dialogue` is said in the middle of a fight.
+- `EnemyData.same_as` gives both Varreks one page in the glossary.
+- `draw_art.py outpost` and `outpost_ground` draw the camp, `draw_army.py rowan wenna garrick` draws the three friends.
+
+**Tested** in Godot 4.8 stable on Linux: all eleven automatic checks pass, and the exported game was checked with
+`tests/export_check.gd`. `tests/outpost_test.gd` is new and plays this part to the end. Not tried on a real Windows PC.
+
+**Guesses:** all texts, the names Finn, Maud and Bram, that Varrek dies, that the friends can't die, and all numbers.
+
 ## Milestone 13: The story box, and words in the finished game (2027-01-01)
 
 **Problem:** the developer played the Windows game and nobody said a word. Exporting had dropped every line of story text.

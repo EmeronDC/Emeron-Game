@@ -1,0 +1,117 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/outpost.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/aldrics_ring.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/leather_jacket.tres" id="leather_jacket"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Climb to the edge of the camp"
+hint = ""
+target = &"ridge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Rowan: There it is. One gate, two guards. The others sleep or drink.", "Wenna: I can see the cages from here. Behind the fires, on the left.", "Garrick: And that green light... I have worked with fire all my life. That is no fire.", "Eiran: Rowan, keep your spear between you and them. Wenna, stay behind us. Garrick, break their shields.", "Eiran: Nobody runs ahead. We all walk out of here.")
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Take the gate"
+hint = "Your friends fight beside you. While a soldier looks at them, strike him from behind."
+target = &"gate_guards"
+count = 2
+prompt = ""
+dialogue = PackedStringArray("Rowan: We did it. We really did it!", "Eiran: Quiet. That was the easy part.")
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Go into the camp"
+hint = ""
+target = &"camp"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Soldier: Who's there? To arms! They're inside the gate!", "Garrick: So much for going quietly.", "Eiran: Stay together!")
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Fight for the camp"
+hint = "Beat the archer early. Garrick's hammer knocks shields aside."
+target = &"camp_soldiers"
+count = 4
+prompt = ""
+dialogue = PackedStringArray("Soldier: Ring the bell! Wake the captain!", "Wenna: Two more, at the inner gate!")
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Beat the last two"
+hint = "One of them is an assassin. He needs a parry."
+target = &"bell_guards"
+count = 2
+prompt = ""
+dialogue = PackedStringArray("Rowan: The rest are running for the hills. Look at them go!", "Wenna: The cages! Finn! Finn, where are you?")
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Open the cages"
+hint = ""
+target = &"cages"
+count = 3
+prompt = "Open the cage"
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Talk to Finn"
+hint = ""
+target = &"finn"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Wenna: You're so thin. What did they do to you?", "Finn: We carried things. Statues, old books, stones with writing on them. From every village they burned.", "Finn: Then they found the crystal. It hovers, and it glows, and it whispers. The king wants it for himself.", "Eiran: Whispers what?", "Finn: To each man something else. Soldiers touched it to get its power. It did nothing for any of them.", "Finn: Varrek tries every night. He stands in front of it and begs. He hasn't slept for days.", "Eiran: Where is he now?", "Maud: In the yard behind the inner gate. He isn't hiding, boy. He is waiting.", "Eiran: Take everyone to the road. This one I do alone.", "Rowan: We'll hold the gate. Come back to us, Eiran.", "Maud: Drink this first. It's only herbs, but it will keep you on your feet.")
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Face Captain Varrek"
+hint = ""
+target = &"court"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Varrek: All my men, beaten by farmers. And by... you.", "Varrek: I know you. The rabbit hunter. I left you in the ashes.", "Eiran: You said I was too weak to be worth killing.", "Varrek: I say that about most people. Most of them stay down.", "Eiran: Aldric. Borin. Edda. I buried them all. I learned their names so that you would hear them.", "Varrek: Names. The king will own every name on every map. Come, then. Show me what the ashes made.")
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Defeat Captain Varrek"
+hint = "Dodge or parry all his strikes. Then he is out of breath."
+target = &"varrek"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Varrek: So... I was wrong about you.", "Eiran: Where is the king?", "Varrek: In his castle, behind more steel than you can count. He will send others. He always sends others.", "Varrek: I carried that thing for him over half the world. I begged it every night. It never said one word to me...", "Varrek: But it knew that you were coming. It has been singing since you walked through the gate.", "Eiran: That was for my village.")
+halfway_dialogue = PackedStringArray("Varrek: You have learned to stand. Good. Then I don't have to hold back.")
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Open the door of the hall"
+hint = "Varrek had the key."
+target = &"hall_door"
+count = 1
+prompt = "Open the door"
+dialogue = PackedStringArray("The key turns. The door is cold, and the light behind it moves like water.", "Eiran: There's nobody in here...", "A whisper: Closer.")
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 1, part 2"
+part_title = "The outpost"
+level = ExtResource("level")
+hour = 21.0
+wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
+opening = PackedStringArray("They walk until the sun goes down. Nobody talks much.", "Garrick: I made this hammer for ploughs. I never thought I would carry it up a hill at night.", "Wenna: My brother's name is Finn. In case I... in case you find him first.", "Eiran: You'll find him yourself.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10")])
+ending_title = "THE OUTPOST IS FREE"
+ending_text = "What whispers behind the door comes next, in chapter 1, part 3."

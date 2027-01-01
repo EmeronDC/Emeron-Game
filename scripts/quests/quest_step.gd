@@ -14,6 +14,8 @@ extends Resource
 @export var prompt: String = "Talk"
 ## When empty, the person or thing says its own lines. Said when the step is completed. Write each line as "Name: text".
 @export_multiline var dialogue: PackedStringArray = []
+## Said when the enemy of this step has lost half of his health.
+@export_multiline var halfway_dialogue: PackedStringArray = []
 ## What the hunter receives when the step is completed.
 @export var gives: Array[ItemData] = []
 ## The hunter is at full health again when the step is completed.

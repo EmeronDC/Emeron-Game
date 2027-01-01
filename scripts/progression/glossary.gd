@@ -20,20 +20,27 @@ func _physics_process(_delta: float) -> void:
 	if player == null:
 		return
 	for monster: Enemy in get_tree().get_nodes_in_group(MONSTERS):
-		if monster.data not in seen and monster.global_position.distance_to(player.global_position) < sight:
-			seen.append(monster.data)
+		var kind := _page(monster.data)
+		if kind not in seen and monster.global_position.distance_to(player.global_position) < sight:
+			seen.append(kind)
 			changed.emit()
 
 
 ## The hunter learned about somebody without meeting him.
 func add_seen(kind: EnemyData) -> void:
+	kind = _page(kind)
 	if kind not in seen:
 		seen.append(kind)
 		changed.emit()
 
 
 func add_beaten(kind: EnemyData) -> void:
+	kind = _page(kind)
 	if kind not in seen:
 		seen.append(kind)
 	beaten[kind] = beaten.get(kind, 0) + 1
 	changed.emit()
+
+
+func _page(kind: EnemyData) -> EnemyData:
+	return kind.same_as if kind.same_as else kind
