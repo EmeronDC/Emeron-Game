@@ -1,5 +1,23 @@
 # Development Log
 
+## Milestone 6: Day and night (2027-01-01)
+
+**Built:** a clock that decides the look. Morning and afternoon use `resources/looks/day.tres`, and
+night uses `night.tres`. Story scenes follow the clock. This replaces the night that the wolf hunt
+switched on in milestone 5. The word under the weapon shows the time of day.
+
+**How it fits together:** `DayClock` in the main scene counts the hours and tells `Atmosphere` when
+night begins or ends. It stands still during talks.
+
+**Tested** in Godot 4.8 stable on Linux: all four automatic checks pass, with new ones for the clock.
+
+**Approved by the developer after playing milestone 5:** the look and the speed on their PC.
+
+**Temporary guesses, not final design**
+- A whole day takes 16 real minutes. A new game starts at 15:00, sunrise is at 6:00, sunset at 19:00.
+- Dusk and dawn fade over 30 seconds.
+- Time changes only the look so far, not monsters or people.
+
 ## Milestone 5: The art style (2027-01-01)
 
 **Built:** the look the developer chose: clear top-down pixel art with warm evening light, long

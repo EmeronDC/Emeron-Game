@@ -1,11 +1,11 @@
 class_name LookData
 extends Resource
-## One mood of the game, for example evening or night. Change the numbers to change the feel.
+## One mood of the game, day or night. Change the numbers to change the feel.
 
 @export_group("Light")
 ## The colour of everything that no light reaches. Darker makes a darker scene.
 @export var ambient := Color(0.56, 0.54, 0.72)
-## The sun in the evening, the moon at night.
+## The sun by day, the moon at night.
 @export var sun := Color(1.0, 0.74, 0.46)
 @export_range(0.0, 2.0, 0.01) var sun_strength := 0.68
 @export_range(0.0, 1.0, 0.01) var shadows := 0.55

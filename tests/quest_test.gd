@@ -24,6 +24,7 @@ func _run() -> void:
 	await _test_reward()
 	await _test_play_again()
 	await _test_every_target_exists()
+	await _test_day_and_night()
 
 
 func _new_game() -> void:
@@ -92,7 +93,6 @@ func _test_tracks() -> void:
 	await _wait(3)
 	await _read_all()
 	_check(_log.step_index == 2 and _monster() != null, "the tracks lead to the wolf")
-	_check(_look() == "night", "night falls for the hunt")
 
 
 func _test_dying_keeps_progress() -> void:
@@ -125,7 +125,6 @@ func _test_hunt() -> void:
 			"dodging and striking back kills the wolf (%.1f seconds, %d health left)" % [frames / 60.0, _player.health.value])
 	await _wait(5)
 	_check(_log.step_index == 3, "the next task is to return")
-	_check(_look() == "evening", "the evening light is back after the hunt")
 
 
 func _test_reward() -> void:
@@ -212,6 +211,33 @@ func _monster() -> Enemy:
 		if not node.is_queued_for_deletion():
 			return node
 	return null
+
+
+## The clock alone decides the look. A talk stops the clock, and a quest step can't change the time.
+func _test_day_and_night() -> void:
+	var clock: DayClock = current_scene.get_node("DayClock")
+	_check(_look() == "day" and _time_word() == "Afternoon", "a new game starts in the afternoon with the day look")
+	clock.hour = clock.sunset - 0.01
+	await _wait(120)
+	_check(_look() == "night" and _time_word() == "Night", "night falls at sunset")
+	_log.report(_log.current_step().target)
+	await _wait(5)
+	_check(_look() == "night", "the next quest step leaves the night as it is")
+	_box.play(["Test: talking"])
+	var before := clock.hour
+	await _wait(60)
+	_check(clock.hour == before, "the clock stands still during a talk")
+	await _read_all()
+	clock.hour = clock.sunrise - 0.01
+	await _wait(120)
+	_check(_look() == "day" and _time_word() == "Morning", "the day look returns at sunrise")
+	clock.hour = 11.99
+	await _wait(120)
+	_check(_look() == "day" and _time_word() == "Afternoon", "morning and afternoon share the day look")
+
+
+func _time_word() -> String:
+	return (current_scene.get_node("Hud/Time") as Label).text
 
 
 func _look() -> String:

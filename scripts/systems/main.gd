@@ -16,6 +16,7 @@ var _waiting_to_retry: bool = false
 @onready var _dialogue: DialogueBox = $DialogueBox
 @onready var _interaction: Interaction = $Interaction
 @onready var _log: QuestLog = $QuestLog
+@onready var _clock: DayClock = $DayClock
 
 
 func _ready() -> void:
@@ -23,6 +24,11 @@ func _ready() -> void:
 	_camera.set_limits(_level.camera_area)
 	_camera.jump_to_target()
 	_camera.shake_with(_player.attacker)
+
+	_atmosphere.set_night(_clock.is_night(), 0.0)
+	_clock.night_changed.connect(_atmosphere.set_night)
+	_hud.show_time(_clock.part())
+	_clock.part_changed.connect(_hud.show_time)
 
 	_hud.watch(_player)
 	_player.died.connect(_on_player_died)
@@ -60,7 +66,6 @@ func _on_used(thing: Interactable) -> void:
 
 func _on_step_started(step: QuestStep) -> void:
 	_display.show_task(quest.title, step.objective)
-	_atmosphere.change_look(step.look)
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
 		if spawn.id == step.target:
 			_place_monster(spawn)

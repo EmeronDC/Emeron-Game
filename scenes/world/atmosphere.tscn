@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/atmosphere/atmosphere.gd" id="script"]
-[ext_resource type="Resource" path="res://resources/looks/evening.tres" id="evening"]
+[ext_resource type="Resource" path="res://resources/looks/day.tres" id="day"]
+[ext_resource type="Resource" path="res://resources/looks/night.tres" id="night"]
 [ext_resource type="Script" path="res://scripts/atmosphere/shadow_layer.gd" id="shadows"]
 [ext_resource type="Shader" path="res://art/effects/shadow_group.gdshader" id="shadow_shader"]
 [ext_resource type="Shader" path="res://art/effects/silhouette.gdshader" id="silhouette"]
@@ -37,7 +38,8 @@ colors = PackedColorArray(1, 0.88, 0.62, 0, 1, 0.88, 0.62, 0.7, 1, 0.88, 0.62, 0
 [node name="Atmosphere" type="Node2D"]
 process_mode = 3
 script = ExtResource("script")
-look = ExtResource("evening")
+day = ExtResource("day")
+night = ExtResource("night")
 
 [node name="Ambient" type="CanvasModulate" parent="."]
 

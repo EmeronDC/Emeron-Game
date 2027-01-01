@@ -10,5 +10,3 @@ extends Resource
 @export var prompt: String = "Talk"
 ## Said when the step is completed. Write each line as "Name: text".
 @export_multiline var dialogue: PackedStringArray = []
-## The mood of the world from this step on, for example night. Empty changes nothing.
-@export var look: LookData

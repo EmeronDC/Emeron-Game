@@ -53,7 +53,7 @@ stunned and takes more damage.
 | `scripts/` | The code, in matching folders. `scripts/combat/` is shared by the hunter and enemies. |
 | `resources/` | The numbers for weapons and enemies, the quest's text and steps, and items. |
 | `scenes/props/` | Houses, fires, fences and other things to place in a map. |
-| `resources/looks/` | The moods: evening and night. Light, shadows, mist, blur and glow. |
+| `resources/looks/` | The two looks: day and night. Light, shadows, mist, blur and glow. |
 | `art/`, `audio/` | Pictures, tiles and sounds. |
 | `tools/art/` | The script that draws the pictures. The game does not need it to run. |
 | `tests/` | Automatic checks of walking, fighting and the whole quest. |
@@ -67,6 +67,8 @@ To change what people say, the tasks or the reward, double-click
 
 To replace the art, save a new picture over a file in `art/` with the same size and layout. The `_n.png`
 picture next to it tells the light which way each pixel faces, so it should match the new shape.
+
+To change how long a day takes or when night falls, open `scenes/main/main.tscn` and click **DayClock**.
 
 To change the fight, double-click `resources/weapons/sword.tres`, `bow.tres`,
 `resources/enemies/wolf.tres` or `soldier.tres`. Inside `player.tscn`, dodge settings are on **Player**, and
