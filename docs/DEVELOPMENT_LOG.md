@@ -4,7 +4,12 @@
 
 **Built:** drawn pictures for the light and heavy sword attacks, both bow shots, blocking, parrying
 and the dodge, which is now a roll. They replace the plain lines. The arrow has a picture too.
-Damage, reach, timing and controls are unchanged.
+Damage, reach and attack timing are unchanged.
+
+**Controls changed at the developer's request:** on the mouse, a left click is a light attack and holding left
+is a heavy one. Right click parries and holding right blocks. Keys and gamepad work as before. A light attack by
+mouse now starts when the button is let go, and a heavy one after holding for 0.2 seconds (**Hold Time**
+on the CombatInput node in `player.tscn`, a guess).
 
 **How it fits together**
 - `HunterSprite` shows what the hunter is doing. It follows the attack's clock and decides nothing.
@@ -13,7 +18,7 @@ Damage, reach, timing and controls are unchanged.
 - The sword and bow are part of the hunter's picture, so they also throw a shadow.
 - `tools/art/draw_actions.py` draws all of it.
 
-**Tested** in Godot 4.8 stable on Linux: all five automatic checks pass. `tests/pictures_test.gd` is new.
+**Tested** in Godot 4.8 stable on Linux: all six automatic checks pass. `tests/pictures_test.gd` and `mouse_test.gd` are new.
 The attacks were also looked at in the village by day and by night.
 
 **Not tested:** a real Windows PC.
