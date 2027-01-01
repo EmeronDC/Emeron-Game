@@ -251,7 +251,7 @@ dodge={
 }
 guard={
 "deadzone": 0.5,
-"events": [Object(InputEventMouseButton,"device":-1,"button_index":2), Object(InputEventKey,"device":-1,"physical_keycode":69), Object(InputEventKey,"device":-1,"physical_keycode":76), Object(InputEventJoypadButton,"device":-1,"button_index":9)]
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":2), Object(InputEventKey,"device":-1,"physical_keycode":76), Object(InputEventJoypadButton,"device":-1,"button_index":9)]
 }
 switch_weapon={
 "deadzone": 0.5,

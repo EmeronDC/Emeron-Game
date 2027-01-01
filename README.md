@@ -18,7 +18,7 @@ sounds are still placeholders.
 | Light attack | Left click, or J | X |
 | Heavy attack | Hold left click, or K | Y |
 | Dodge | Space | B |
-| Block (hold) or parry (tap just in time) | Right click, E or L | LB |
+| Block (hold) or parry (tap just in time) | Right click or L | LB |
 | Switch between sword and bow | Q or mouse wheel | RB |
 | Talk, examine, next line | F (a click or Space also shows the next line) | A |
 | Gear: what you wear and own | I | Back |
@@ -39,7 +39,7 @@ blow lands when it has filled up. Step or dodge out of it, then strike back duri
 attack interrupts an enemy, a light one does not. Attacks, dodges
 and guarding use the green stamina bar.
 
-**Block and parry (sword only):** holding right click (or E) blocks most of the damage but drains stamina. Pressing
+**Block and parry (sword only):** holding right click (or L) blocks most of the damage but drains stamina. Pressing
 it just before the blow lands parries it: no damage, and the enemy turns yellow and is open for a
 moment. Blocks, parries and hits fill the yellow bar over its head. When it is full the enemy is
 stunned and takes more damage.

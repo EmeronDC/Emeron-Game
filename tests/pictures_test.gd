@@ -59,12 +59,12 @@ func _test_guard() -> void:
 	_player.facing = Vector2.LEFT
 	_player.stamina.restore()
 	await _wait(60)
-	_press(KEY_E, true)
+	_press(KEY_L, true)
 	await _wait(4)
 	_check(_sprite.animation == &"guard_8" and _sprite.frame < 4, "the sword shines while a hit would be parried")
 	await _wait(20)
 	_check(_sprite.frame >= 4, "the sword stops shining when it only blocks")
-	_press(KEY_E, false)
+	_press(KEY_L, false)
 	await _wait(3)
 	_check(_sprite.animation == &"idle_left", "the sword goes away after guarding")
 

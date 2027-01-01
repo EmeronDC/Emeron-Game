@@ -23,14 +23,14 @@ func _slash_against_guard(seconds_before: float, hold: bool) -> void:
 	var slash := _enemy.data.attacks[0]
 	_enemy._start_attack(slash)
 	await _wait(roundi((slash.windup - seconds_before) * 60.0))
-	_press(KEY_E, true)
+	_press(KEY_L, true)
 	if not hold:
 		await _wait(2)
-		_press(KEY_E, false)
+		_press(KEY_L, false)
 	while _enemy.attacker.phase == WeaponAttack.Phase.WINDUP:
 		await physics_frame
 	await _wait(12)
-	_press(KEY_E, false)
+	_press(KEY_L, false)
 
 
 func _test_block() -> void:
@@ -63,19 +63,19 @@ func _test_parry_needs_timing() -> void:
 	_enemy.facing = Vector2.LEFT
 	_enemy._start_attack(_enemy.data.attacks[0])
 	for i in 9:
-		await _tap(KEY_E)
+		await _tap(KEY_L)
 		await _wait(3)
 	_check(_enemy.stagger.value < _player.guard.parry_stagger, "hammering the key does not parry")
 
 
 func _test_guard_is_limited() -> void:
 	await _new_fight(Vector2(200, 0))
-	_press(KEY_E, true)
+	_press(KEY_L, true)
 	await _wait(60)
 	_check(_player.guard.raised, "the guard stays up while the key is held")
 	await _wait(500)
 	_check(not _player.guard.raised, "the guard drops when stamina runs out")
-	_press(KEY_E, false)
+	_press(KEY_L, false)
 
 
 func _test_stun() -> void:
@@ -137,7 +137,7 @@ func _test_arrow_and_walls() -> void:
 func _test_bow_cannot_block() -> void:
 	await _new_fight()
 	await _tap(KEY_Q)
-	await _tap(KEY_E)
+	await _tap(KEY_L)
 	_check(not _player.guard.raised and _player.stamina.value == _player.stamina.maximum, "the bow can't block")
 
 
@@ -154,9 +154,9 @@ func _test_winning_with_parries() -> void:
 		var near := _enemy.global_position.distance_to(_player.global_position) < 34.0
 		if attacker.phase == WeaponAttack.Phase.WINDUP:
 			if attacker.attack.windup * (1.0 - attacker.progress()) < 0.1 and _player.state == Player.State.FREE:
-				_press(KEY_E, true)
+				_press(KEY_L, true)
 				await _wait(2)
-				_press(KEY_E, false)
+				_press(KEY_L, false)
 		elif near and _player.state == Player.State.FREE and _enemy.attacker.phase == WeaponAttack.Phase.NONE:
 			if _enemy.state == Enemy.State.STUNNED or _enemy._reaction.flinch_left > 0.35:
 				_click(MOUSE_BUTTON_LEFT, _enemy.global_position + Vector2(0, -9))

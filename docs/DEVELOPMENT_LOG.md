@@ -9,6 +9,9 @@ villagers who talk, the gear screen (I), the glossary (G) and the weapon choice.
 
 This replaces the first quest, "The Great Wolf". Its burned village is kept as `burned_village.tscn` for a later part.
 
+**After playing this version,** the developer liked it and asked to remove E as a key for blocking and parrying.
+Right click, L and the gamepad's LB still do it.
+
 **How it fits together**
 - `main.gd` changes the map (`Level`) when a `Doorway` is used. The arrow points to the door when the goal is in another map.
 - A `QuestStep` can now need several targets, give items and show a hint. The quest is `resources/quests/a_hunters_morning.tres`.

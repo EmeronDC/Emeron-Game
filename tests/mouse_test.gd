@@ -51,6 +51,11 @@ func _run() -> void:
 	await _wait(3)
 	_check(_player.state == Player.State.FREE, "letting go of right lowers the guard")
 
+	_press(KEY_E, true)
+	await _wait(5)
+	_check(_player.state == Player.State.FREE and not _player.guard.raised, "E no longer raises the guard")
+	_press(KEY_E, false)
+
 
 func _attack() -> AttackData:
 	return _player.attacker.attack if _player.state == Player.State.ATTACK else null
