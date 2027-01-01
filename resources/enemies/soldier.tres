@@ -35,6 +35,8 @@ max_distance = 66.0
 [resource]
 script = ExtResource("2")
 display_name = "King's soldier"
+description = "A soldier of the king, in steel and red cloth."
+advice = "A heavy attack interrupts him. Parry his slash and strike back."
 max_health = 130.0
 move_speed = 62.0
 sight_distance = 120.0

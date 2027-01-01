@@ -39,6 +39,7 @@ arrow_range = 240.0
 [resource]
 script = ExtResource("2")
 display_name = "Bow"
+description = "Strikes from far away, but it can't block."
 attack_speed = 1.0
 can_guard = false
 light_attack = SubResource("light")

@@ -7,6 +7,7 @@ Each picture gets up to three files: name.png (colour), name_n.png (which way ea
 faces, so that light falls on it as if it had volume) and name_e.png (the parts that glow).
 The ground of the village is painted from village_ground.png, where one pixel is one tile:
 green is grass, brown is road, grey is ash.
+village_green.png is the same village before the attack, without the ash.
 The hunter's attacks, guard and roll are in draw_actions.py.
 """
 import numpy as np, math, os, sys
@@ -86,7 +87,7 @@ def stones(s,m,seed,cw=9,ch=6,base=.55,n=SOUTH,ramp=STONE):
         y+=h
     v=v+(noise(s.h,s.w,3,seed+1)-.5)*.22
     s.ramp(m,ramp,v,.35,nn)
-def shingles(s,m,seed,y0,y1):
+def shingles(s,m,seed,y0,y1,ramp=ROOF):
     r=np.random.RandomState(seed); v=np.zeros((s.h,s.w)); nn=np.broadcast_to(SLOPE,(s.h,s.w,3)).copy()
     for k,y in enumerate(range(y0,y1,5)):
         x=-(k%2)*4-r.randint(0,2)
@@ -96,13 +97,13 @@ def shingles(s,m,seed,y0,y1):
             v[s.rect(x,y+4+d,w,1)]=.1; v[s.rect(x+w-1,y,1,5)]=.16; v[s.rect(x,y,w,1)]=b-.16
             t=r.uniform(-.3,.3); nn[q]+=[t,r.uniform(-.1,.25),0]
             x+=w
-    s.ramp(m,ROOF,v+(noise(s.h,s.w,3,seed+5)-.5)*.16,.3,nn)
+    s.ramp(m,ramp,v+(noise(s.h,s.w,3,seed+5)-.5)*.16,.3,nn)
     moss=m&(noise(s.h,s.w,9,seed+9)>.66); s.ramp(moss,GRASS,v*.8,.4)
-def window(s,x,y,w=11,h=13,lit=True):
+def window(s,x,y,w=11,h=13,lit=True,fire=hx("7a2030 c24a2a f08c35 ffd070")):
     s.ramp(s.rect(x-2,y-2,w+4,h+4),WOOD,.34,0); s.ramp(s.rect(x-2,y-2,w+4,1),WOOD,.75,0)
     g=s.rect(x,y,w,h)
     if lit:
-        v=1-(np.hypot(s.x-x-w/2,(s.y-y-h*.8))/h); fire=hx("7a2030 c24a2a f08c35 ffd070")
+        v=1-(np.hypot(s.x-x-w/2,(s.y-y-h*.8))/h)
         s.ramp(g,fire,v,.6); im=s.c.astype(np.uint8); s.e[g]=np.dstack([im,np.full((s.h,s.w),255,np.uint8)])[g]
     else: s.ramp(g,CHAR,.35-(s.y-y)/h*.3)
     bars=s.rect(x+w//2,y,1,h)|s.rect(x,y+h//2,w,1); s.ramp(bars,WOOD,.15,0); s.e[bars]=0
@@ -392,7 +393,7 @@ def den():
     cv=(np.abs(s.x-80)<=13)&(s.y<74)&((s.y>52)|(np.hypot(s.x-80,(s.y-52)*.8)<13)); rim=nd.binary_dilation(cv,iterations=3)&s.a&~cv
     s.c[rim]*=.55; s.ramp(cv,CHAR,.22-(s.y-40)*.003,.4,(0,0,1)); s.outline(); s.bump(1.4); s.save("den")
 FUR=hx("15151f 2a2a3a 424459 62667a 8c909c bdbcb8"); EYE=(255,196,70)
-def wolf_frame(view,step):
+def wolf_frame(view,step,FUR=FUR):
     s=S(32,24); nz=noise(24,32,2,3,1); b=1 if step in(1,3) else 0
     def ball(cx,cy,rx,ry,v):
         dx,dy=(s.x-cx)/rx,(s.y-cy)/ry; d=np.hypot(dx,dy); m=d+(nz-.5)*.25<1; z=np.sqrt(np.clip(1-d*d,0,1))
@@ -430,8 +431,8 @@ def sheet(name,rows,w,h):
             q=(slice(r*h,r*h+h),slice(c*w,c*w+w))
             for a in("c","a","n","e"): getattr(sh,a)[q]=getattr(f,a)
     sh.save(name,"characters")
-def wolf():
-    F=lambda v:[wolf_frame(v,i) for i in range(4)]; sheet("wolf",[F("down"),F("up"),F("side"),[flip(f) for f in F("side")]],32,24)
+def wolf(name="wolf",fur=FUR):
+    F=lambda v:[wolf_frame(v,i,fur) for i in range(4)]; sheet(name,[F("down"),F("up"),F("side"),[flip(f) for f in F("side")]],32,24)
 def person(body,legs,bob,pal=PAL):
     f=S(16,24); rows=[(y+19,l,pal) for y,l in enumerate(legs.split("\n"))]+[(y+bob,l,pal) for y,l in enumerate(body.split("\n"))]
     for y,l,p in rows:
@@ -460,9 +461,10 @@ def decals():
     for i in range(7): x,y=r.randint(33,46),r.randint(1,14); q=s.rect(x,y,1,1); s.ramp(q,LEAF,r.uniform(.5,.9),0); s.glow(q,(255,130,50))
     for i in range(6): x,y=r.randint(50,61),r.randint(8,15); s.ramp(s.line(x,y,x+r.randint(-2,3),y-r.randint(3,6),1),DIRT,r.uniform(.6,.95),0)
     s.save("decals","ground")
-def ground():
+def ground(name="village",burnt_earth=True):
     lay=np.array(Image.open(ROOT+"/tools/art/village_ground.png").convert("RGB")).astype(int); H,W=lay.shape[0]*16,lay.shape[1]*16; s=S(W,H)
     kind=np.argmin(np.stack([np.abs(lay-np.array(c)).sum(2) for c in((80,140,70),(160,115,75),(70,62,62))]),0)
+    if not burnt_earth: kind[kind==2]=0
     def dist(m):   # distance to the edge of an area, below zero inside it, with an uneven rim
         m=np.kron(m,np.ones((16,16)))>0; d=nd.distance_transform_edt(~m)-nd.distance_transform_edt(m); d=nd.gaussian_filter(d,7)
         return d+(noise(H,W,14,2)-.5)*16+(noise(H,W,4,3)-.5)*6
@@ -489,10 +491,152 @@ def ground():
     for i in range(1500):
         x,y=int(r.uniform(2,W-3)),int(r.uniform(2,H-2)); 
         if noise_at(x,y)>.5: s.c[y,x]=LEAF[r.randint(2,6)]; s.c[y,x+1]=LEAF[r.randint(2,5)]
-    s.bump(.7); s.save("village","ground")
+    s.bump(.7); s.save(name,"ground")
 def noise_at(x,y): return .5+.5*math.sin(x*.021+1)*math.cos(y*.027)
+# ---- The village before the attack
+BLUE=hx("1d2238 2c3a58 42587c 5f7fa0 8aa8bb bccdcb"); STRAW=hx("3a2a30 6a4a38 96713f bf9650 dcbb6c f2dc9a")
+def cottage(name,roof_ramp,seed,w=132,smoke=True):
+    """A whole house. w is the picture's width."""
+    s=S(w,128); x=8; W=w-16; m=w//2; rt,rb=14,72; wt,wb=68,122
+    timber_wall(s,x+5,wt,W-10,wb-wt,seed,0); door(s,m,wb,ajar=False); window(s,m-38,86); window(s,m+27,86)
+    if w>150: window(s,m-62,86); window(s,m+51,86)
+    s.c[s.rect(x,wt,W,8)]*=.55
+    shingles(s,s.rect(x-3,rt,W+6,rb-rt),seed,rt,rb,roof_ramp)
+    for sx in(x-3,x+W): s.ramp(s.rect(sx,rt,3,rb-rt+2),WOOD,.5-.0*s.y,.5,SLOPE)
+    s.ramp(s.rect(x-4,rt-3,W+8,4),roof_ramp,.75-(s.y-rt+3)*.15+((s.x%9)==0)*-.5,0,(0,-.3,.9))
+    # A window in the roof
+    dx=m+14; g=s.rect(dx-9,34,20,24); s.ramp(g,PLAS,.6,.4,SOUTH); window(s,dx-4,42,10,11)
+    s.ramp((s.y>24)&(s.y<38)&(np.abs(s.x-dx-.5)<(s.y-22)*1.0),roof_ramp,.72-((s.x+s.y)%5==0)*.3-np.abs(s.x-dx)*.015,.3,SLOPE)
+    ch=s.rect(24,2,16,24); stones(s,ch,31+seed,6,5,.55); s.ramp(s.rect(22,2,20,3),STONE,.85,.3); s.ramp(s.rect(26,2,12,1),CHAR,.1,0)
+    for fx in(m-38,m+27):   # flower boxes
+        s.ramp(s.rect(fx-2,101,15,4),WOOD,.5,.3); fl=s.rect(fx-2,97,15,5)&(noise(s.h,s.w,2,seed+fx,1)>.45); s.ramp(fl,GRASS,.6,.5)
+        s.ramp(fl&(noise(s.h,s.w,1.5,seed+fx+1,1)>.6),LEAF if seed%2 else hx("8e4a86 d48ac0 f4d0e0"),.8,.5)
+    s.outline(); s.bump(1.6); s.save(name)
+def church():
+    """The chapel whose ruin stands in the burned village."""
+    s=S(150,168); roof=s.rect(4,52,142,46)
+    stones(s,s.rect(10,92,130,72),71,12,8,.58); shingles(s,roof,23,52,98,BLUE)
+    s.ramp(s.rect(3,49,144,4),BLUE,.85-((s.x%9)==0)*.5,0,(0,-.3,.9))
+    tw=s.rect(54,40,42,124); stones(s,tw,75,11,8,.66); s.ramp(s.rect(52,90,46,3),STONE,.92,.2,(0,-.3,.9))
+    sp=(s.y>=4)&(s.y<42)&(np.abs(s.x-75)<(s.y-3)*.62); shingles(s,sp,29,4,42,BLUE); s.ramp(s.rect(51,40,48,3),BLUE,.9,.2)
+    s.ramp(s.rect(74,0,2,9)|s.rect(72,2,6,2),LEAF,.93,0)
+    def arch(cx,yt,yb,r,g=0): return (np.abs(s.x-cx)<=r+g)&(s.y<=yb)&((s.y>=yt+r)|(np.hypot(s.x-cx,s.y-yt-r)<=r+g))
+    for cx,yt,yb,r in((75,50,70,6),(31,106,134,7),(119,106,134,7)):
+        s.ramp(arch(cx,yt,yb,r,3),STONE,.85,.3,SOUTH); g=arch(cx,yt,yb,r)
+        s.ramp(g,hx("7a2030 c24a2a f08c35 ffd070") if r>6 else CHAR,1-(np.abs(s.x-cx)+np.abs(s.y-yb+8)*.6)/22,.6)
+        if r>6: e=np.dstack([s.c.astype(np.uint8),np.full((s.h,s.w),230,np.uint8)]); s.e[g]=e[g]
+        b=g&((s.x==cx)|(s.y%8==0)); s.ramp(b,STONE,.3,0); s.e[b]=0
+    s.ramp(s.rect(73,58,5,7),LEAF,.8-(s.y-58)*.05,0)   # bell
+    dr=arch(75,128,163,10); s.ramp(arch(75,128,163,10,4),STONE,.82,.5,SOUTH); s.ramp(dr,WOOD,.5-((s.x%4)==0)*.3,.3,SOUTH); s.ramp(dr&((s.y==140)|(s.y==155)),STONE,.5,0)
+    for bx in(12,138): q=s.rect(bx-7,100,14,64); stones(s,q,80+bx,8,7,.68); s.ramp(s.rect(bx-8,98,16,3),STONE,.92,.2,(0,-.3,.9))
+    iv=s.rect(10,92,130,72)&(noise(s.h,s.w,13,77)+np.clip((s.y-120)/160,-.2,.25)>.74)&~arch(75,128,163,10,4)&(s.e[...,3]==0); s.ramp(iv,GRASS,.5+(noise(s.h,s.w,2,7)-.5)*.7,.3)
+    s.outline(); s.bump(1.6); s.save("church")
+def home():
+    """Inside Eiran's house, one picture of 480 x 270. The room is the part from 96,62 to 384,222."""
+    s=S(480,270); s.ramp(s.rect(0,0,480,270),CHAR,.02,0)
+    fl=s.rect(96,94,288,128); r=np.random.RandomState(9); v=np.zeros((270,480))
+    for k,y in enumerate(range(94,222,9)):
+        x=96-r.randint(0,40)
+        while x<384:
+            w=r.randint(40,74); b=.55+r.uniform(-.09,.09); v[s.rect(x,y,w,9)]=b; v[s.rect(x,y,w,1)]=b+.1; v[s.rect(x,y+8,w,1)]=.2; v[s.rect(x+w-1,y,1,9)]=.2; x+=w
+    s.ramp(fl,WOOD,v+(noise(270,480,5,2)-.5)*.3,.3)
+    wl=s.rect(96,48,288,46); s.ramp(wl,PLAS,.5+(noise(270,480,14,3)-.5)*.4-(s.y<54)*.25,.5,SOUTH); stones(s,s.rect(96,84,288,10),12,9,5,.45)
+    for bx in range(98,384,47): s.beam(bx,48,bx,84,4,base=.42)
+    s.beam(96,50,384,50,5,base=.45)
+    for x in(88,384): s.ramp(s.rect(x,44,8,182),WOOD,.3-((s.y%23)==0)*.2,.3)
+    s.ramp(s.rect(88,222,304,8)&~s.rect(226,222,28,8),WOOD,.3,.3); s.ramp(s.rect(226,222,28,9),STONE,.55-(s.y-222)*.03,.4)
+    s.ramp(s.rect(88,40,304,5),WOOD,.55,.3)
+    for wx in(160,300): window(s,wx,58,16,17,True,hx("8a9ab0 b8c8cc e8e0c0 fff4d0"))
+    # Light from the windows on the floor
+    for wx in(160,300):
+        q=(np.abs(s.x-wx-16-(s.y-94)*.35)<11)&(s.y>100)&(s.y<140); s.c[q]=np.minimum(s.c[q]*1.3+np.array((26,16,4)),255)
+    # Rug
+    d=((s.x-240)/56)**2+((s.y-166)/24)**2; RUG=hx("3a1a30 6a2434 a03a3a cc7044 ecc078")
+    s.ramp(d<1,RUG,.45+(np.floor(d*6)%2)*.25+(noise(270,480,2,8,1)-.5)*.2,.3)
+    # Bed
+    s.ramp(s.rect(102,86,38,62),WOOD,.5,.4,(0,.3,.9)); s.ramp(s.rect(102,82,38,6),WOOD,.8,.3); s.ramp(s.rect(105,92,32,50),PLAS,.55,.4,(0,.1,1))
+    s.ramp(s.rect(109,94,24,11),PLAS,.7,.2,(0,-.3,1)); bl=s.rect(104,110,34,34); s.ramp(bl,GRASS,.52+np.sin(s.x*.5+s.y*.15)*.1-(s.y-110)*.004,.5); s.ramp(s.rect(104,110,34,4),GRASS,.85,.3); s.ramp(s.rect(102,143,38,7),WOOD,.6,.3,SOUTH)
+    # Chest at the foot of the bed
+    s.ramp(s.rect(106,158,30,20),STRAW,.36-((s.y%6)==0)*.2,.3,SOUTH); s.ramp(s.rect(106,158,30,8),STRAW,.62-((s.x%8)==0)*.15,.3,(0,-.2,1))
+    for bx in(110,129): s.ramp(s.rect(bx,158,3,20),STONE,.6,.3)
+    s.ramp(s.rect(119,165,4,5),LEAF,.9,0)
+    # Weapon rack on the back wall
+    bd=s.rect(212,54,64,29); s.ramp(bd,WOOD,.3-((s.y%7)==0)*.15,.3,SOUTH); o=bd&~s.rect(213,55,62,27); s.c[o]=OUTL
+    def hung(m,ramp,v):   # a thing with a dark line around it
+        o=m.copy()
+        for dy,dx in((0,1),(1,0),(0,-1),(-1,0)): o|=np.roll(m,(dy,dx),(0,1))
+        s.c[o]=OUTL; s.ramp(m,ramp,v,.1)
+    hung(s.rect(220,57,3,16),STONE,.95); hung(s.rect(217,73,9,2),STRAW,.9); hung(s.rect(220,75,3,5),WOOD,.6)
+    t=np.hypot((s.x-236)*1.5,s.y-68); hung((np.abs(t-11)<1.5)&(s.x>=237),STRAW,.9); s.ramp(s.rect(237,58,1,21),PLAS,.95,0)
+    hung(s.rect(258,57,3,23),STRAW,.7); hung((s.x>260)&(s.x<269)&(np.abs(s.y-63)<(s.x-256)*.5),STONE,.9)
+    # Hearth
+    stones(s,s.rect(330,46,46,54),44,9,6,.55); s.ramp(s.rect(326,64,54,4),STONE,.9,.3); s.ramp(s.rect(340,74,26,26),CHAR,.1,.3)
+    # Table with bread and a candle, and a stool
+    s.ramp(s.rect(326,150,46,20),WOOD,.75-((s.y%6)==0)*.15,.3,(0,-.1,1)); s.ramp(s.rect(326,170,46,6),WOOD,.4,.3,SOUTH)
+    for bx in(328,367): s.ramp(s.rect(bx,174,4,8),WOOD,.35,0)
+    s.ramp(((s.x-340)/7)**2+((s.y-158)/4)**2<1,STRAW,.75-(s.y-158)*.06,.4); s.ramp(s.rect(357,151,3,8),PLAS,.9,0); q=s.rect(357,148,2,3); s.ramp(q,hx("ffcf62 fff3b8"),.8,0); s.glow(q,(255,215,120))
+    s.ramp(((s.x-312)/8)**2+((s.y-168)/5)**2<1,WOOD,.72,.3)
+    for sh in(s.rect(102,149,40,3),s.rect(104,178,34,3),s.rect(328,182,46,3),s.rect(304,173,17,3),s.rect(96,94,288,4)): s.c[sh&fl]*=.55
+    for q in((101,81,40,70),(105,157,32,22),(325,149,48,28),(326,45,54,56)):   # dark lines around the furniture
+        o=s.rect(*q)&~s.rect(q[0]+1,q[1]+1,q[2]-2,q[3]-2); s.c[o]=OUTL
+    s.bump(1.2); s.save("home","ground")
+DEER=hx("2a1a24 4d2f30 7d4d38 a8714a cf9c68 ecd0a0")
+def deer_frame(view,step):
+    s=S(32,32); nz=noise(32,32,2,3,1); b=1 if step in(1,3) else 0; w=[0,3,0,-3][step]
+    def ball(cx,cy,rx,ry,v):
+        dx,dy=(s.x-cx)/rx,(s.y-cy)/ry; d=np.hypot(dx,dy); z=np.sqrt(np.clip(1-d*d,0,1)); s.ramp(d+(nz-.5)*.12<1,DEER,v-dy*.24-dx*.05+(nz-.5)*.15,.2,np.dstack([dx,dy,z+.3]))
+    def leg(x,y,x2,v): s.ramp(s.line(x,y,x2,29.5,1.8),DEER,v,0,(0,.4,.9)); s.ramp(s.rect(round(x2)-1,29,2,1),DEER,0,0)
+    def horn(*q): s.ramp(s.line(*q,1.2),STRAW,.8,0)
+    if view=="side":
+        leg(8,20,7-w,.3); leg(19,20,20+w,.3); ball(13,17+b,8.5,4.6,.56); leg(9,20,9+w,.5); leg(20,20,21-w,.5)
+        s.ramp(s.line(19,16+b,24,9+b,4.4),DEER,.58,.3,(.2,0,1)); ball(25.5,8+b,3.6,2.7,.62); ball(28.4,9+b,2.2,1.5,.72)
+        s.ramp(s.line(23,6+b,20.5,5+b,1.6),DEER,.45,0); ball(5,15+b,1.8,2,.95); s.ramp(s.rect(10,20+b,8,1),DEER,.9,0)
+        horn(24,6+b,22,1+b); horn(23,3.4+b,26,1+b); horn(22,1+b,19.5,1+b)
+        s.ramp(s.rect(30,8+b,1,1),DEER,0,0); s.ramp(s.rect(26,7+b,1,1),DEER,0,0)
+        for a,c in((10,15),(13,14),(16,16),(8,17)): s.ramp(s.rect(a,c+b,1,1),DEER,.95,0)
+    else:
+        back=view=="up"
+        for x,o in((12,w),(19,-w)): s.ramp(s.rect(x,20,2,9+(o>0)),DEER,.42,0,(0,.4,.9)); s.ramp(s.rect(x,29,2,1),DEER,0,0)
+        ball(15.5,18+b,5,5.6,.54)
+        if back: ball(15.5,9+b,3,3.4,.5); ball(15.5,18+b,2,2.6,.96)
+        else: ball(15.5,19+b,2.6,3.4,.85); s.ramp(s.line(15.5,15+b,15.5,10+b,4.4),DEER,.6,.3); ball(15.5,9+b,3.1,3.6,.62); ball(15.5,12+b,1.8,1.5,.78); s.ramp(s.rect(15,12+b,2,1),DEER,0,0); s.ramp(s.rect(13,8+b,1,1)|s.rect(18,8+b,1,1),DEER,0,0)
+        for k in(-1,1):
+            s.ramp(s.line(15.5+k*3,7+b,15.5+k*6,6+b,1.8),DEER,.5,0); horn(15.5+k*1.5,6+b,15.5+k*4,1+b); horn(15.5+k*3,3.4+b,15.5+k*6.5,2+b)
+    s.outline((20,13,22)); return s
+def deer():
+    F=lambda v:[deer_frame(v,i) for i in range(4)]; sheet("deer",[F("down"),F("up"),F("side"),[flip(f) for f in F("side")]],32,32)
+def villagers():
+    """People made from the hunter's and the survivor's drawings in other colours."""
+    face="\n".join(l if i<7 else l.replace("b","f") for i,l in enumerate(FRONT.split("\n")))
+    sk="""...kllLLLLllk...
+..kllLLmLLLllk..
+..kllLLmLLLllk..
+..kllLmLLLLllk..
+..kkkkkkkkkkkk.."""
+    beard="\n".join(l.replace("FF","ff").replace("b","B") if i in(9,10) else (l.replace("F","B").replace("f","B") if i==8 else l) for i,l in enumerate(face.split("\n")))
+    def two(name,body,legs,p): sheet(name,[[person(body,legs,0,p),person(body,legs,1,p)]],16,24)
+    white=dict(h=("8d8a93","23304c"),H=("bdbabd","33486c"),i=("e4e0dc","4c6a92"),B="dcd8d4",b="dcd8d4")
+    two("chief",beard,sk,dict(PAL,**white,l="22304a",L="33486c",m="c79a52",s="1a2030",G="f2d078",g="c79a52"))
+    two("smith",FRONT,L_F[0],dict(PAL,h=("3a2622","5a2c26"),H=("5b3a2c","7c3d30"),i=("7a5038","a05a40"),b="5b3a2c",l="2e2a34",L="4a4450",m="6a6470"))
+    two("villager",face,sk,dict(PAL,h=("6b3a22","2c4c40"),H=("94552e","3c6c56"),i=("c07c40","5c9070"),b="94552e",l="6a5040",L="a08060",m="c8a880",s="3c2c2a",G="c79a52",g="c79a52"))
+    two("farmer",FRONT,L_F[0],dict(PAL,h=("8a6a30","4a5a70"),H=("c09a48","64788e"),i=("e6c870","88a0b0"),b="a07840",l="4c3a2c",L="745840",m="94744e"))
+def icons():
+    """Small pictures for the gear screen, 20 x 20 each: hood, jacket, trousers, boots, amulet, sword, bow."""
+    sh=S(140,20); LE=hx("2b1b25 4b2b2e 6c4234 8f5c40 b37e4e d8a868"); CL=hx("16241f 234238 39664a 56885a 7fae68")
+    q=lambda k,x,y,w,h: sh.rect(k*20+x,y,w,h); X=lambda k: sh.x-k*20
+    m=(np.hypot(X(0)-9.5,sh.y-9)<7.5)&(sh.y<18)&(X(0)>=0)&(X(0)<20); sh.ramp(m,CL,.75-(sh.y-3)*.04-(X(0)-9)*.03,.4); sh.ramp(np.hypot((X(0)-9.5)/4,(sh.y-11)/5)<1,CL,0,0)
+    sh.ramp(q(1,5,4,10,13)|q(1,2,4,3,9)|q(1,15,4,3,9),LE,.7-(sh.y-4)*.03-(X(1)-9)*.02,.4); sh.ramp(q(1,9,4,2,13),LE,.15,0); sh.ramp(q(1,5,12,10,2),LE,.95,0)
+    sh.ramp(q(2,5,3,10,5)|q(2,5,8,4,9)|q(2,11,8,4,9),STONE,.5-(sh.y-3)*.015,.4); sh.ramp(q(2,5,3,10,2),LE,.8,0)
+    for a in(2,11): sh.ramp(q(3,a,4,5,11)|q(3,a,13,7,4),LE,.6-(sh.y-4)*.02,.4); sh.ramp(q(3,a,4,5,2),LE,.95,0)
+    t=np.hypot(X(4)-9.5,sh.y-7); sh.ramp((np.abs(t-6)<1)&(X(4)>=0),LE,.85,0); sh.ramp((sh.y>=11)&(sh.y<18)&(np.abs(X(4)-9.5)<(18-sh.y)*.5),PLAS,.9-(X(4)-9)*.08,.2)
+    sh.ramp(sh.line(106,13,116,3,2.4),STONE,.9,.3); sh.ramp(sh.line(103,10,109,16,2),LEAF,.8,0); sh.ramp(sh.line(103,16,106,13,2.4),LE,.5,0)
+    t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
+    sh.outline(); sh.save("gear_icons","ui")
 PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
- ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground)
+ ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
+ cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
+ church=church,home=home,deer=deer,villagers=villagers,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ village_green=lambda:ground("village_green",False))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

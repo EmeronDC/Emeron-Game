@@ -33,6 +33,12 @@ func _physics_process(delta: float) -> void:
 		changed.emit(value, maximum)
 
 
+func set_maximum(amount: float) -> void:
+	value = value / maximum * amount
+	maximum = amount
+	changed.emit(value, maximum)
+
+
 func restore() -> void:
 	value = maximum
 	changed.emit(value, maximum)

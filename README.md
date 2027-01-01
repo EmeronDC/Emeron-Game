@@ -1,8 +1,8 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the first short quest: the hunter comes home to a village burned by the king's army,
-hunts a great wolf for the last survivor and earns a reward.
+Right now it holds the first part of the prologue: the hunter Eiran wakes up at home, puts on his gear, meets
+the village chief and hunts deer and wolves in the forest.
 The pictures are original and drawn by the two scripts in `tools/art/`. The soldier, the practice map and the
 sounds are still placeholders.
 
@@ -18,23 +18,28 @@ sounds are still placeholders.
 | Light attack | Left click, or J | X |
 | Heavy attack | Hold left click, or K | Y |
 | Dodge | Space | B |
-| Block (hold) or parry (tap just in time) | Right click, E or L | LB |
+| Block (hold) or parry (tap just in time) | Right click or L | LB |
 | Switch between sword and bow | Q or mouse wheel | RB |
 | Talk, examine, next line | F (a click or Space also shows the next line) | A |
+| Gear: what you wear and own | I | Back |
+| Glossary of animals and enemies | G | (second tab of the gear screen) |
 | Full screen on or off | F11 | |
 | Try again after dying, or play again at the end | R or Enter | Start |
 
 Mouse clicks strike towards the pointer. J, K and the gamepad strike the way you are walking.
 
 **The quest:** your task is in the top right corner, and a yellow arrow points to it. Dying costs no
-progress: you wake up in the village and the wolf has healed.
+progress: you wake up in the village and the wolves that are left have healed.
+
+**Gear:** clothes and amulets only help while you wear them. Click something in your bag to put it on, and click
+it again on the left to take it off.
 
 **How to fight:** a red area on the ground shows where the enemy will strike, and the
 blow lands when it has filled up. Step or dodge out of it, then strike back during the pause. A heavy
 attack interrupts an enemy, a light one does not. Attacks, dodges
 and guarding use the green stamina bar.
 
-**Block and parry (sword only):** holding right click (or E) blocks most of the damage but drains stamina. Pressing
+**Block and parry (sword only):** holding right click (or L) blocks most of the damage but drains stamina. Pressing
 it just before the blow lands parries it: no damage, and the enemy turns yellow and is open for a
 moment. Blocks, parries and hits fill the yellow bar over its head. When it is full the enemy is
 stunned and takes more damage.
@@ -45,8 +50,8 @@ stunned and takes more damage.
 
 | Folder | What it holds |
 | --- | --- |
-| `scenes/main/` | The scene that opens first. It joins the village, the hunter and the quest. Also the practice fight. |
-| `scenes/world/` | Maps. |
+| `scenes/main/` | The scene that opens first. It joins the maps, the hunter and the quest. Also the practice fight. |
+| `scenes/world/` | Maps: Eiran's home, the village, and the burned village for later. |
 | `scenes/player/` | The hunter: body, picture, collision and camera. |
 | `scenes/enemies/` | Enemies. |
 | `scenes/ui/` | The bars, the task, the talk box and messages. |
@@ -57,14 +62,15 @@ stunned and takes more damage.
 | `resources/looks/` | The two looks: day and night. Light, shadows, mist, blur and glow. |
 | `art/`, `audio/` | Pictures, tiles and sounds. |
 | `tools/art/` | The scripts that draw the pictures. The game does not need them to run. |
-| `tests/` | Automatic checks of walking, fighting and the whole quest. |
+| `tests/` | Automatic checks of walking, fighting and the whole first part of the prologue. |
 | `docs/` | The development log. |
 
 To change the feel, open `scenes/player/player.tscn`. Click **Player** to change
 **Move Speed**, or **Camera** to change **Follow Speed**.
 
 To change what people say, the tasks or the reward, double-click
-`resources/quests/the_great_wolf.tres`. Write each line as `Name: text`.
+`resources/quests/a_hunters_morning.tres`. Write each line as `Name: text`. What villagers say when the
+quest does not need them is in `scenes/world/village.tscn`. Items are in `resources/items/`.
 
 To replace the art, save a new picture over a file in `art/` with the same size and layout. The `_n.png`
 picture next to it tells the light which way each pixel faces, so it should match the new shape.
@@ -76,7 +82,7 @@ anything. If you change how far or wide a sword attack reaches, redraw it with t
 To change how long a day takes or when night falls, open `scenes/main/main.tscn` and click **DayClock**.
 
 To change the fight, double-click `resources/weapons/sword.tres`, `bow.tres`,
-`resources/enemies/wolf.tres` or `soldier.tres`. Inside `player.tscn`, dodge settings are on **Player**, and
+`resources/enemies/wolf.tres`, `grey_wolf.tres`, `deer.tres` or `soldier.tres`. Inside `player.tscn`, dodge settings are on **Player**, and
 blocking and stamina settings are on the **Guard** and **Stamina** nodes.
 
 ## Run the automatic checks
@@ -85,7 +91,7 @@ blocking and stamina settings are on the **Guard** and **Stamina** nodes.
 godot --headless --fixed-fps 60 --path . -s res://tests/foundation_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/combat_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/defence_and_bow_test.gd
-godot --headless --fixed-fps 60 --path . -s res://tests/quest_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/prologue_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd
 ```

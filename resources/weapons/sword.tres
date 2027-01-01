@@ -42,6 +42,7 @@ lunge_speed = 70.0
 [resource]
 script = ExtResource("2")
 display_name = "Sword"
+description = "Balanced and reliable. It can block and parry."
 attack_speed = 1.0
 light_attack = SubResource("light")
 heavy_attack = SubResource("heavy")

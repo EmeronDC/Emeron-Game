@@ -3,6 +3,15 @@ extends Resource
 ## The numbers that describe one kind of enemy.
 
 @export var display_name: String = ""
+@export_group("Glossary")
+## Shown once the hunter has seen it.
+@export_multiline var description: String = ""
+## Shown once the hunter has beaten one.
+@export_multiline var advice: String = ""
+## The picture in the glossary.
+@export var portrait: Texture2D
+
+@export_group("Numbers")
 @export var max_health: float = 100.0
 @export var move_speed: float = 60.0
 ## The enemy starts chasing at this distance, in pixels.

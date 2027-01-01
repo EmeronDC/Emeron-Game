@@ -1,5 +1,40 @@
 # Development Log
 
+## Milestone 8: Prologue, part 1: before the attack (2027-01-01)
+
+**Built:** the game now starts on a normal morning. Eiran wakes up at home, opens his chest, puts on his
+clothes, chooses his weapons, talks to Chief Aldric, hunts three deer and two grey wolves, and kills the
+great wolf at its den. It ends when he sees smoke over the village. New: two maps with a door between them, five
+villagers who talk, the gear screen (I), the glossary (G) and the weapon choice.
+
+This replaces the first quest, "The Great Wolf". Its burned village is kept as `burned_village.tscn` for a later part.
+
+**After playing this version,** the developer liked it and asked to remove E as a key for blocking and parrying.
+Right click, L and the gamepad's LB still do it.
+
+**How it fits together**
+- `main.gd` changes the map (`Level`) when a `Doorway` is used. The arrow points to the door when the goal is in another map.
+- A `QuestStep` can now need several targets, give items and show a hint. The quest is `resources/quests/a_hunters_morning.tres`.
+- `Belongings` knows what is owned and what is worn. Only worn items count. `ItemData` says where an item is worn.
+- `Glossary` notes an animal once it is near, and its advice appears after the first one is beaten. The texts are in `resources/enemies/`.
+- `Prey` is an `Enemy` that runs away instead of attacking.
+- A weapon file with **Available** off is shown in grey and can't be chosen.
+
+**Fixed:** the hunter could slip between the trees at the left and right edge and leave the map. `Level` now has a closed edge.
+
+**Tested** in Godot 4.8 stable on Linux: all six automatic checks pass. `tests/prologue_test.gd` replaces `quest_test.gd` and
+plays this part from start to finish with simulated keys and mouse. Every new screen was also looked at.
+
+**Not tested:** a real Windows PC, and a real gamepad on the new screens.
+
+**Temporary guesses, not final design**
+- All names except Eiran, and all texts.
+- The bonuses: hood +5 health, jacket +10 health, trousers +5 health, boots +10 stamina, amulet +20 health.
+- Number of animals and their strength. Deer have 26 health, so one strong arrow is enough. Grey wolves have 60.
+- The game starts at 7:00.
+- Clothes do not change how the hunter looks yet.
+- Only the sword and bow can be chosen, because the other four weapons are not built.
+
 ## Milestone 7: Attack animations (2027-01-01)
 
 **Built:** drawn pictures for the light and heavy sword attacks, both bow shots, blocking, parrying

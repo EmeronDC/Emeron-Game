@@ -251,7 +251,7 @@ dodge={
 }
 guard={
 "deadzone": 0.5,
-"events": [Object(InputEventMouseButton,"device":-1,"button_index":2), Object(InputEventKey,"device":-1,"physical_keycode":69), Object(InputEventKey,"device":-1,"physical_keycode":76), Object(InputEventJoypadButton,"device":-1,"button_index":9)]
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":2), Object(InputEventKey,"device":-1,"physical_keycode":76), Object(InputEventJoypadButton,"device":-1,"button_index":9)]
 }
 switch_weapon={
 "deadzone": 0.5,
@@ -260,6 +260,14 @@ switch_weapon={
 interact={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":70), Object(InputEventJoypadButton,"device":-1,"button_index":0)]
+}
+gear={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":73), Object(InputEventJoypadButton,"device":-1,"button_index":4)]
+}
+glossary={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":71)]
 }
 fullscreen={
 "deadzone": 0.5,

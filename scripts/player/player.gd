@@ -35,6 +35,8 @@ const ENEMY_LAYER := 3
 var state: State = State.FREE
 ## The weapon in hand.
 var weapon: WeaponData
+## Off until the hunter has taken his weapons. He can still walk and dodge.
+var armed: bool = true
 ## The last direction walked or attacked in.
 var facing: Vector2 = Vector2.DOWN
 
@@ -114,6 +116,9 @@ func _start_waiting_action(walking: Vector2) -> void:
 	var action := _input.waiting()
 	if action == &"":
 		return
+	if not armed and action != &"dodge":
+		_input.clear()
+		return
 	var ready_to_act := state == State.FREE or state == State.GUARD
 	# Dodging or guarding may cut short the pause after an attack, but not the attack.
 	var can_defend := ready_to_act or (
@@ -139,6 +144,15 @@ func _start_waiting_action(walking: Vector2) -> void:
 			guard.lower()
 			state = State.ATTACK
 			attacker.start(attack, facing, weapon.attack_speed)
+
+
+## Arms the hunter with one melee and one ranged weapon.
+func take_weapons(melee: WeaponData, ranged: WeaponData) -> void:
+	melee_weapon = melee
+	ranged_weapon = ranged
+	armed = true
+	weapon = melee
+	weapon_changed.emit(weapon)
 
 
 func _switch_weapon() -> void:

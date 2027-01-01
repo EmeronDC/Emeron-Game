@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_tma3w"]
+[ext_resource type="Texture2D" path="res://art/ground/home.tres" id="2_qf4ig"]
+[ext_resource type="Texture2D" path="res://art/ground/home_e.png" id="3_m0hjm"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="4_2u6hf"]
+[ext_resource type="Script" path="res://scripts/world/weapon_rack.gd" id="5_ur2ni"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="6_66dyq"]
+[ext_resource type="Resource" path="res://resources/weapons/sword.tres" id="7_i6tii"]
+[ext_resource type="Resource" path="res://resources/weapons/battle_axe.tres" id="8_6vjml"]
+[ext_resource type="Resource" path="res://resources/weapons/spear.tres" id="9_2wlyf"]
+[ext_resource type="Resource" path="res://resources/weapons/twin_daggers.tres" id="10_8r5nt"]
+[ext_resource type="Resource" path="res://resources/weapons/bow.tres" id="11_hfifl"]
+[ext_resource type="Resource" path="res://resources/weapons/crossbow.tres" id="12_snm2k"]
+[ext_resource type="Script" path="res://scripts/world/doorway.gd" id="13_42rhp"]
+[ext_resource type="PackedScene" path="res://scenes/props/fire.tscn" id="14_jxxfb"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="15_7x7j8"]
+[ext_resource type="Script" path="res://scripts/atmosphere/atmosphere.gd" id="16_qrfjf"]
+[ext_resource type="Resource" path="res://resources/looks/indoors.tres" id="17_gphav"]
+[ext_resource type="Resource" path="res://resources/looks/indoors_night.tres" id="18_iaypx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ssimg"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8pl6e"]
+size = Vector2(304, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vl1d1"]
+size = Vector2(16, 190)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yfe7j"]
+size = Vector2(16, 190)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lag44"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qjytr"]
+size = Vector2(39, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoyv5"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jlpc"]
+size = Vector2(46, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p7twl"]
+size = Vector2(50, 12)
+
+[node name="Home" type="Node2D" unique_id=196584378]
+y_sort_enabled = true
+script = ExtResource("1_tma3w")
+id = &"home"
+camera_area = Rect2i(0, 0, 480, 270)
+
+[node name="Room" type="Sprite2D" parent="." unique_id=576459214]
+z_index = -5
+texture = ExtResource("2_qf4ig")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Room" unique_id=289208956]
+material = SubResource("CanvasItemMaterial_ssimg")
+texture = ExtResource("3_m0hjm")
+centered = false
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=2100362591]
+collision_mask = 0
+
+[node name="BackWall" type="CollisionShape2D" parent="Solid" unique_id=1614144585]
+position = Vector2(240, 69)
+shape = SubResource("RectangleShape2D_8pl6e")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solid" unique_id=967935182]
+position = Vector2(88, 135)
+shape = SubResource("RectangleShape2D_vl1d1")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solid" unique_id=2009757968]
+position = Vector2(392, 135)
+shape = SubResource("RectangleShape2D_yfe7j")
+
+[node name="FrontWall" type="CollisionShape2D" parent="Solid" unique_id=262341338]
+position = Vector2(240, 230)
+shape = SubResource("RectangleShape2D_lag44")
+
+[node name="Bed" type="CollisionShape2D" parent="Solid" unique_id=520665592]
+position = Vector2(121.5, 119.5)
+shape = SubResource("RectangleShape2D_qjytr")
+
+[node name="Chest" type="CollisionShape2D" parent="Solid" unique_id=728502206]
+position = Vector2(121, 170)
+shape = SubResource("RectangleShape2D_eoyv5")
+
+[node name="Table" type="CollisionShape2D" parent="Solid" unique_id=1277041695]
+position = Vector2(349, 166)
+shape = SubResource("RectangleShape2D_2jlpc")
+
+[node name="Hearth" type="CollisionShape2D" parent="Solid" unique_id=1765350334]
+position = Vector2(353, 96)
+shape = SubResource("RectangleShape2D_p7twl")
+
+[node name="Objects" type="Node2D" parent="." unique_id=190146866]
+y_sort_enabled = true
+
+[node name="Chest" type="Node2D" parent="Objects" unique_id=1228347274]
+position = Vector2(122, 178)
+script = ExtResource("4_2u6hf")
+id = &"chest"
+prompt = "Open"
+lines = PackedStringArray("Eiran: It\'s empty now.")
+
+[node name="Rack" type="Node2D" parent="Objects" unique_id=786898718]
+position = Vector2(244, 96)
+script = ExtResource("5_ur2ni")
+melee = Array[ExtResource("6_66dyq")]([ExtResource("7_i6tii"), ExtResource("8_6vjml"), ExtResource("9_2wlyf"), ExtResource("10_8r5nt")])
+ranged = Array[ExtResource("6_66dyq")]([ExtResource("11_hfifl"), ExtResource("12_snm2k")])
+id = &"rack"
+prompt = "Look at the weapons"
+lines = PackedStringArray("Eiran: My weapons. I should get dressed first.")
+
+[node name="Bed" type="Node2D" parent="Objects" unique_id=1239200962]
+position = Vector2(146, 126)
+script = ExtResource("4_2u6hf")
+id = &"bed"
+prompt = "Look at the bed"
+lines = PackedStringArray("Eiran: No, I slept long enough.")
+
+[node name="Door" type="Node2D" parent="Objects" unique_id=1741874145]
+position = Vector2(240, 222)
+script = ExtResource("13_42rhp")
+level = "res://scenes/world/village.tscn"
+arrive_at = "HomeFront"
+opens_at_step = 3
+prompt = "Go outside"
+lines = PackedStringArray("Eiran: Not yet. I need my clothes and my weapons.")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1950148304]
+position = Vector2(160, 140)
+
+[node name="Inside" type="Marker2D" parent="." unique_id=806720352]
+position = Vector2(240, 208)
+
+[node name="Fire" type="Node2D" parent="." unique_id=1259408566 instance=ExtResource("14_jxxfb")]
+position = Vector2(353, 99)
+scale = Vector2(0.7, 0.7)
+
+[node name="Atmosphere" type="Node2D" parent="." unique_id=862411391 instance=ExtResource("15_7x7j8")]
+process_mode = 3
+script = ExtResource("16_qrfjf")
+day = ExtResource("17_gphav")
+night = ExtResource("18_iaypx")
+area = Rect2(96, 62, 288, 160)
