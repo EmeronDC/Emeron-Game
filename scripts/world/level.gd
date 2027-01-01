@@ -10,6 +10,9 @@ extends Node2D
 ## the trees at the edge of the map.
 @export var closed_edge: float = 0.0
 
+## Large maps with several ways in: after dying, he wakes up where he came in.
+@export var is_open_map: bool = false
+
 
 func _ready() -> void:
 	if closed_edge > 0.0:

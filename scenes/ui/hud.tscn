@@ -79,6 +79,32 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
 text = ""
 
+[node name="Level" type="Label" parent="."]
+visible = false
+offset_left = 8.0
+offset_top = 61.0
+offset_right = 160.0
+offset_bottom = 77.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.816, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 10
+text = ""
+
+[node name="ExperienceBar" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 77.0
+offset_right = 80.0
+offset_bottom = 81.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.949, 0.816, 0.42, 1)
+starts_empty = true
+
 [node name="Controls" type="Label" parent="."]
 offset_top = 250.0
 offset_right = 480.0

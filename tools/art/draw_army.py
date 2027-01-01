@@ -239,6 +239,8 @@ def northstar():
     for name,who in(("brannoch",looks.BRANNOCH),("isolde",looks.ISOLDE)): soldier(name,who)
     archer("tamsin",looks.TAMSIN); in_blue(lambda:shieldbearer("corvin",looks.CORVIN)); in_blue(lambda:pikeman("guerrilla",looks.GUERRILLA))
 
+def fenwood(): soldier("marek",looks.MAREK); archer("yrsa",looks.YRSA); pikeman("osric",looks.OSRIC)
+
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
     def carry(p,a,step):
@@ -273,6 +275,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar)
+PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

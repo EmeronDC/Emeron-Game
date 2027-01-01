@@ -290,6 +290,11 @@ func _attack_drawings() -> ActionDrawings:
 	return attacker.attack.drawings
 
 
+## Stunned, or open after a parry.
+func is_helpless() -> bool:
+	return state == State.STUNNED or _reaction.flinch_left > 0.0
+
+
 ## Whether it can't defend itself right now.
 func _is_open() -> bool:
 	return state == State.STUNNED or _reaction.flinch_left > 0.0

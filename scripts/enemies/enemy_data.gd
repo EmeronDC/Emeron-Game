@@ -15,6 +15,8 @@ extends Resource
 @export var same_as: EnemyData
 
 @export_group("Numbers")
+## What the hunter learns from beating it.
+@export var experience: int = 0
 @export var max_health: float = 100.0
 @export var move_speed: float = 60.0
 ## The enemy starts chasing at this distance, in pixels.

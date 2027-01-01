@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://resources/quests/the_outpost.tres" id="quest5"]
 [ext_resource type="Resource" path="res://resources/quests/the_crystal.tres" id="quest6"]
 [ext_resource type="Resource" path="res://resources/quests/the_northstar.tres" id="quest7"]
+[ext_resource type="Resource" path="res://resources/quests/the_hideouts.tres" id="quest8"]
+[ext_resource type="Resource" path="res://resources/enemies/osric.tres" id="osric"]
 [ext_resource type="Script" path="res://scripts/world/explorer.gd" id="explorer"]
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest_data"]
 [ext_resource type="PackedScene" path="res://scenes/world/village.tscn" id="village"]
@@ -39,7 +41,7 @@
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("main")
-parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2"), ExtResource("quest3"), ExtResource("quest4"), ExtResource("quest5"), ExtResource("quest6"), ExtResource("quest7")])
+parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2"), ExtResource("quest3"), ExtResource("quest4"), ExtResource("quest5"), ExtResource("quest6"), ExtResource("quest7"), ExtResource("quest8")])
 menu_level = ExtResource("village")
 
 [node name="Player" parent="." instance=ExtResource("player")]
@@ -66,7 +68,7 @@ script = ExtResource("log")
 
 [node name="Glossary" type="Node" parent="."]
 script = ExtResource("glossary")
-kinds = Array[ExtResource("kind")]([ExtResource("deer"), ExtResource("grey_wolf"), ExtResource("wolf"), ExtResource("soldier"), ExtResource("captain"), ExtResource("pikeman"), ExtResource("archer"), ExtResource("shieldbearer"), ExtResource("assassin"), ExtResource("malgrave")])
+kinds = Array[ExtResource("kind")]([ExtResource("deer"), ExtResource("grey_wolf"), ExtResource("wolf"), ExtResource("soldier"), ExtResource("captain"), ExtResource("osric"), ExtResource("pikeman"), ExtResource("archer"), ExtResource("shieldbearer"), ExtResource("assassin"), ExtResource("malgrave")])
 
 [node name="FullscreenKey" type="Node" parent="."]
 script = ExtResource("fullscreen")

@@ -21,6 +21,9 @@
 [ext_resource type="SpriteFrames" path="res://art/characters/maud.tres" id="maud"]
 [ext_resource type="SpriteFrames" path="res://art/characters/bram.tres" id="bram"]
 [ext_resource type="SpriteFrames" path="res://art/characters/isolde.tres" id="isolde"]
+[ext_resource type="SpriteFrames" path="res://art/characters/marek.tres" id="marek"]
+[ext_resource type="SpriteFrames" path="res://art/characters/yrsa.tres" id="yrsa"]
+[ext_resource type="SpriteFrames" path="res://art/characters/osric.tres" id="osric"]
 [ext_resource type="SpriteFrames" path="res://art/characters/brannoch.tres" id="brannoch"]
 [ext_resource type="SpriteFrames" path="res://art/characters/tamsin.tres" id="tamsin"]
 [ext_resource type="SpriteFrames" path="res://art/characters/corvin.tres" id="corvin"]
@@ -49,6 +52,9 @@ faces = Dictionary[String, SpriteFrames]({
 "Maud": ExtResource("maud"),
 "Bram": ExtResource("bram"),
 "Varrek": ExtResource("captain"),
+"Marek": ExtResource("marek"),
+"Yrsa": ExtResource("yrsa"),
+"Osric": ExtResource("osric"),
 "Isolde": ExtResource("isolde"),
 "Brannoch": ExtResource("brannoch"),
 "Tamsin": ExtResource("tamsin"),

@@ -18,6 +18,12 @@ extends Resource
 @export var starts_lying: bool = false
 ## He already has the power of the crystal.
 @export var has_power: bool = false
+## He has already been taught to learn skills.
+@export var has_skills: bool = false
+## The experience that he has at least, once he can learn skills.
+@export var experience: int = 0
+## What earlier parts already changed in the maps, in order, for example "meadows/Objects/Ambush".
+@export var already_happened: PackedStringArray = []
 ## What he wears when this part is chosen on the start menu. Coming from the part before, he keeps what he has.
 @export var wears: Array[ItemData] = []
 

@@ -28,6 +28,7 @@ display_name = "Grey wolf"
 description = "Thin and hungry. It hunts near the forest road."
 advice = "It only bites. Parry or step back, then strike while it recovers."
 portrait = SubResource("portrait")
+experience = 15
 max_health = 60.0
 move_speed = 72.0
 sight_distance = 110.0

@@ -381,8 +381,9 @@ def mirror(name,new):
         a=np.array(Image.open(f))[:,::-1].copy()
         if e=="_n": a[...,0]=255-a[...,0]
         Image.fromarray(a).save(f"{ROOT}/art/props/{new}{e}.png")
-def den():
-    """The rock wall with the wolf's cave."""
+def cliff(): den(False)
+def den(cave=True):
+    """The rock wall with the wolf's cave, or only the rock."""
     s=S(160,78); pts=[]; r=np.random.RandomState(5)
     for i in range(34): pts.append((r.uniform(24,136),r.uniform(22,62),r.uniform(10,18)))
     pts.sort(key=lambda q:q[1]); nz=noise(78,160,3,4)
@@ -391,8 +392,10 @@ def den():
         s.ramp(m,STONE,.56-dx*.1-dy*.26+(nz-.5)*.34+(d>.86)*-.28,.4,np.dstack([dx*.7,dy*.5+.45,s.x*0+.7]))
     s.ramp(s.rect(8,56,144,18),STONE,.4+(nz-.5)*.5-(s.y-56)*.008,.4,SOUTH)
     mo=s.a&(noise(78,160,12,9)+(30-s.y)/70.>.55); s.ramp(mo,GRASS,.5+(noise(78,160,2,7)-.5)*.6,.3)
-    cv=(np.abs(s.x-80)<=13)&(s.y<74)&((s.y>52)|(np.hypot(s.x-80,(s.y-52)*.8)<13)); rim=nd.binary_dilation(cv,iterations=3)&s.a&~cv
-    s.c[rim]*=.55; s.ramp(cv,CHAR,.22-(s.y-40)*.003,.4,(0,0,1)); s.outline(); s.bump(1.4); s.save("den")
+    if cave:
+        cv=(np.abs(s.x-80)<=13)&(s.y<74)&((s.y>52)|(np.hypot(s.x-80,(s.y-52)*.8)<13)); rim=nd.binary_dilation(cv,iterations=3)&s.a&~cv
+        s.c[rim]*=.55; s.ramp(cv,CHAR,.22-(s.y-40)*.003,.4,(0,0,1))
+    s.outline(); s.bump(1.4); s.save("den" if cave else "cliff")
 FUR=hx("15151f 2a2a3a 424459 62667a 8c909c bdbcb8"); EYE=(255,196,70)
 def wolf_frame(view,step,FUR=FUR):
     s=S(32,24); nz=noise(24,32,2,3,1); b=1 if step in(1,3) else 0
@@ -844,6 +847,24 @@ def meadows_ground():
     for y0,y1,x0,x1 in((9,23,119,141),(59,70,37,55),(8,20,72,90),(69,81,110,130),(39,51,137,153),(24,33,38,52)): a[np.abs((X-(x0+x1-1)/2)/((x1-x0)/2))**2.6+np.abs((Y-(y0+y1-1)/2)/((y1-y0)/2))**2.6<1]=D
     for y in range(92): x=29+round(2.5*math.sin(y*.13)+1.2*math.sin(y*.31)); a[y,x:x+7]=R
     Image.fromarray(a).save(f"{ROOT}/tools/art/meadows_ground.png"); ground("meadows",plan="meadows_ground",pebbles=.07,more=3)
+def fenwood_icons():
+    """Pictures of what can be found in the Fenwood: a ring, a wolf hood and trousers."""
+    q=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([q[:20,140:160],q[:20,0:20],q[:20,40:60]],1).astype(float)
+    for k,c in enumerate(((.75,.8,1.)  ,(1.5,1.2,1.35),(.7,1.15,1.05))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*c,0,255)
+    Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_3.png")
+def fenwood_ground():
+    """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""
+    G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,128,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:128]
+    def path(pts,w=3):
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+            n=int(max(abs(x1-x0),abs(y1-y0)))*2+1
+            for i in range(n+1): x,y=x0+(x1-x0)*i/n,y0+(y1-y0)*i/n; a[round(y-w/2):round(y+w/2),round(x-w/2):round(x+w/2)]=D
+    def blob(c,x0,x1,y0,y1,p=2.6): a[np.abs((X-(x0+x1)/2)/((x1-x0)/2))**p+np.abs((Y-(y0+y1)/2)/((y1-y0)/2))**p<1]=c
+    for p in((8,16,54,60),(30,40,60,68),(66,76,10,18),(86,97,60,68),(64,71,68,82),(88,95,72,86),(14,22,32,38),(74,86,26,34),(108,120,50,57),(56,62,8,13)): blob(Q,*p,2.)
+    path([(0,46),(54,46),(62,44),(80,50),(96,46),(104,38)]); path([(62,44),(62,36)]); path([(26,46),(26,58),(22,70)],2); path([(24,46),(27,30),(22,20)],2); path([(80,50),(79,62),(79,74)],2); path([(92,48),(104,60),(112,70)],2)
+    blob(D,53,71,26,39); blob(D,93,126,15,39,3.4); blob(D,14,31,67,78); blob(D,15,30,13,22); blob(D,72,87,70,83); blob(D,105,119,65,75)
+    for y in range(92): x=44+round(1.6*math.sin(y*.16)*(abs(y-30)>9)); a[y,x:x+7]=Q
+    Image.fromarray(a).save(f"{ROOT}/tools/art/fenwood_ground.png"); ground("fenwood",plan="fenwood_ground",pebbles=.05,more=2)
 def blue(name,new):
     """A picture of the king's army in the blue of the Northstar."""
     for e in("","_n","_e"):
@@ -903,7 +924,7 @@ PARTS=dict(house_burning=house_burning,house_broken=lambda:(house_broken(),mirro
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
- church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,meadows_ground=meadows_ground,meadows=meadows,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,meadows_ground=meadows_ground,fenwood_ground=fenwood_ground,cliff=cliff,fenwood_icons=fenwood_icons,meadows=meadows,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
  village_green=lambda:ground("village_green",False),greyford_ground=lambda:ground("greyford",plan="greyford_ground"))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

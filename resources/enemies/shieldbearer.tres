@@ -30,6 +30,7 @@ display_name = "Shieldbearer"
 description = "A heavy soldier behind a tall shield. Arrows and light attacks do nothing to him."
 advice = "Hit the shield with a heavy attack to knock it aside. Then strike before he lifts it again."
 portrait = SubResource("portrait")
+experience = 40
 max_health = 190.0
 move_speed = 44.0
 sight_distance = 120.0

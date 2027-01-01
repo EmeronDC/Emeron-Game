@@ -12,6 +12,9 @@ const POWER_ROOM := 9.0
 @onready var _power_hint: Label = $PowerHint
 @onready var _weapon: Label = $Weapon
 @onready var _time: Label = $Time
+@onready var _level: Label = $Level
+@onready var _experience_bar: StatBar = $ExperienceBar
+@onready var _keys: Label = $Keys
 @onready var _controls: Label = $Controls
 @onready var _result: Control = $Result
 @onready var _title: Label = $Result/Title
@@ -26,12 +29,25 @@ func watch(player: Player) -> void:
 	player.spectral.unlocked.connect(_make_room_for_power)
 	player.spectral.changed.connect(_show_power)
 	player.spectral.refused.connect(_spectral_bar.alert)
+	player.progress.unlocked.connect(_show_progress.bind(player.progress))
+	player.progress.changed.connect(_show_progress.bind(player.progress))
 	_show_weapon(player.weapon if player.armed else null)
 
 
 func _show_weapon(weapon: WeaponData) -> void:
 	_weapon.text = weapon.display_name if weapon else "No weapon"
 	_controls.visible = weapon != null
+
+
+func _show_progress(progress: Progress) -> void:
+	if not progress.is_unlocked:
+		return
+	var free := progress.attribute_points() + progress.skill_points()
+	_level.text = "Level %d" % progress.level() + (", new points: T" if free > 0 else "")
+	_level.show()
+	_experience_bar.show()
+	_experience_bar.show_value(progress.way_to_next(), 1.0)
+	_keys.text = "T: skills   I: gear   G: glossary   Esc: pause"
 
 
 ## The green bar appears once the hunter has the power of the crystal.

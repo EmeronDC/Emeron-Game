@@ -47,6 +47,7 @@ display_name = "Captain Varrek"
 description = "He leads the king's vanguard. Few have seen him lose a fight."
 advice = "His sword stops light attacks until he strikes. Dodge or parry the whole row, then hit him while he is out of breath."
 portrait = SubResource("portrait")
+experience = 200
 max_health = 400.0
 move_speed = 84.0
 sight_distance = 400.0

@@ -47,6 +47,7 @@ display_name = "Pikeman"
 description = "A soldier with a long spear. He strikes from further away than any sword can reach."
 advice = "Dodge past the point of the spear and stay close to him. Watch out when he pushes you away."
 portrait = SubResource("portrait")
+experience = 30
 max_health = 130.0
 move_speed = 58.0
 sight_distance = 130.0

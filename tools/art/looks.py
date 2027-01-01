@@ -447,6 +447,11 @@ ISOLDE=rebel(("b08c4c","ecd08c"),h="2c2420",H="5a4636",i="7a624a")
 TAMSIN=rebel(("1e1618","3a2c2c"),f="a87050",F="7c4a38",h="1c2826",H="2e4440",i="48645c")
 CORVIN=rebel(("6a3420","a85c34"),beard=True)
 GUERRILLA=rebel(("2c2830","4a4450"),beard=True,h="22242c",H="3a3e4a",i="565c6a")
+MAREK=rebel(("7c7c84","c8c8cc"),beard=True,h="2a2018",H="4c3a2a",i="6a5440")
+YRSA=rebel(("c4c0c0","f4f0ec"),f="8a5a3c",F="643c2a",h="1a2438",H="2c3c5c",i="46587c")
+# Captain Osric: blackened steel, a white plume and a spear.
+def white(h): return [l.replace("R","q") if i<9 else l for i,l in enumerate(h)]
+OSRIC=look(dict(ARMY,a="1c1c26",S="3c3e4c",W="7c8090",R="8a2430",r="4c1420",q="e8e4dc",y="8c8c98",Y="d8d8e0",H="5c6070",L="8a2430"),white(PLUME+HELM)+TABARD,white(PLUME+HELM_BACK)+TABARD_BACK,white(HELM_SIDE)+TABARD_SIDE,2,arm=dict(L="3c3e4c"))
 
 # ---- King Malgrave: a crown of spikes, black armour, a long red cloak and his sword. He is bigger than
 # everybody else. Only the left half is written down, the right half is its mirror image.

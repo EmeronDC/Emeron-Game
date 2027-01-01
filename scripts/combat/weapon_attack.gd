@@ -21,6 +21,9 @@ const FAN := PI * 0.7
 ## Which hurtboxes this can hit.
 @export_flags_2d_physics var target_layers: int = 0
 
+## Optional. Changes how hard an attack hits one target. It gets the attack and the target.
+var adjust: Callable
+
 var phase: Phase = Phase.NONE
 var attack: AttackData
 var direction: Vector2 = Vector2.DOWN
@@ -130,6 +133,8 @@ func _hit_targets() -> void:
 
 ## Hits the target and tells the owner how it went.
 func report_hit(used_attack: AttackData, target: Hurtbox, towards: Vector2) -> Hurtbox.Result:
+	if adjust.is_valid():
+		used_attack = adjust.call(used_attack, target)
 	var result := target.receive(used_attack, towards)
 	if result == Hurtbox.Result.HIT:
 		hit_landed.emit(used_attack)

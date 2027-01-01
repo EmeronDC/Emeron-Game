@@ -140,6 +140,12 @@ func _fade_received() -> void:
 	_received_fade.tween_property(_received, "modulate:a", 0.0, 1.0)
 
 
+func show_level(level: int) -> void:
+	_received.text = "Level %d\nPress T to use your new points" % level
+	_reward_sound.play()
+	_fade_received()
+
+
 ## The name of a place that he sees for the first time.
 func show_discovery(title: String, found: int, of: int) -> void:
 	_received.text = "%s\nDiscovered, %d of %d places" % [title, found, of]

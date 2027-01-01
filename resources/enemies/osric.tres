@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/drawings/osric_shove.tres" id="sweep_drawings"]
+[ext_resource type="Resource" path="res://resources/drawings/osric_thrust.tres" id="thrust_drawings"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/osric.png" id="picture"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(24, 22, 32, 32)
+
+[sub_resource type="Resource" id="thrust"]
+script = ExtResource("1")
+drawings = ExtResource("thrust_drawings")
+damage = 22.0
+knockback = 90.0
+flinch_time = 0.18
+hit_stop = 0.07
+windup = 0.55
+active = 0.16
+recovery = 0.25
+reach = 50.0
+arc_degrees = 20.0
+lunge_speed = 110.0
+min_distance = 26.0
+max_distance = 66.0
+
+[sub_resource type="Resource" id="sweep"]
+script = ExtResource("1")
+drawings = ExtResource("sweep_drawings")
+damage = 16.0
+knockback = 220.0
+flinch_time = 0.18
+hit_stop = 0.07
+windup = 0.5
+active = 0.12
+recovery = 0.3
+reach = 32.0
+arc_degrees = 150.0
+min_distance = 0.0
+max_distance = 26.0
+
+[resource]
+script = ExtResource("2")
+display_name = "Captain Osric"
+description = "One of the king's many captains. He keeps his prisoners at work and his enemies at the end of his spear."
+advice = "Stay close to him. His spear needs room, and after the wide sweep at the end of a row he is out of breath."
+portrait = SubResource("portrait")
+experience = 150
+max_health = 340.0
+move_speed = 72.0
+sight_distance = 400.0
+lose_distance = 2000.0
+stop_distance = 34.0
+attack_pause = 0.5
+stagger_limit = 150.0
+attacks = Array[ExtResource("1")]([SubResource("sweep"), SubResource("thrust")])

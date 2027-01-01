@@ -54,6 +54,7 @@ var _dodge_counted: bool = false
 @onready var guard: Guard = $Guard
 @onready var belongings: Belongings = $Belongings
 @onready var spectral: SpectralPower = $Spectral
+@onready var progress: Progress = $Progress
 @onready var _reaction: HitReaction = $Reaction
 @onready var _input: CombatInput = $CombatInput
 @onready var _sprite: HunterSprite = $Sprite
@@ -132,7 +133,7 @@ func _start_waiting_action(walking: Vector2) -> void:
 	if action == &"dodge":
 		if can_defend:
 			_input.clear()
-			if stamina.try_spend(dodge_stamina):
+			if stamina.try_spend(dodge_stamina * progress.dodge_cost()):
 				_start_dodge(walking if walking != Vector2.ZERO else facing)
 	elif action == &"guard":
 		if can_defend and state != State.GUARD:
@@ -153,7 +154,7 @@ func _start_waiting_action(walking: Vector2) -> void:
 			facing = _input.aim_direction(attacker, walking, facing)
 			guard.lower()
 			state = State.ATTACK
-			attacker.start(attack, facing, weapon.attack_speed)
+			attacker.start(progress.prepared(attack), facing, weapon.attack_speed * progress.attack_speed())
 
 
 ## The power of the crystal, in the way of the weapon in his hand. It costs no stamina.
@@ -163,7 +164,7 @@ func _release_power(walking: Vector2) -> void:
 	facing = _input.aim_direction(attacker, walking, facing)
 	guard.lower()
 	state = State.ATTACK
-	attacker.start(weapon.spectral_attack, facing)
+	attacker.start(progress.prepared(weapon.spectral_attack), facing)
 
 
 ## Nothing can hurt or interrupt him meanwhile.
@@ -172,6 +173,7 @@ func _is_releasing() -> bool:
 
 
 func _on_hit_landed(attack: AttackData) -> void:
+	progress.count_hit(attack)
 	if not attack.is_spectral:
 		spectral.gain(attack.damage * spectral.per_damage)
 
@@ -218,7 +220,7 @@ func _hold_guard(delta: float) -> void:
 	# A quick tap still gets the whole parry moment.
 	if guard.is_parrying():
 		return
-	if not Input.is_action_pressed("guard") or not stamina.drain(guard.hold_stamina * delta):
+	if not Input.is_action_pressed("guard") or not stamina.drain(guard.hold_stamina * progress.guard_cost() * delta):
 		_lower_guard()
 
 
@@ -286,10 +288,11 @@ func _on_guarded(attack: AttackData, direction: Vector2, parried: bool) -> void:
 	_reaction.react_guarded(attack, direction, parried)
 	spectral.gain(spectral.parry if parried else spectral.block)
 	if parried:
+		progress.count_parry()
 		_lower_guard() # Free to strike back at once.
 		return
 	health.take_damage(attack.damage * (1.0 - guard.block_reduction))
-	if not stamina.drain(guard.block_stamina):
+	if not stamina.drain(guard.block_stamina * progress.guard_cost()):
 		_lower_guard()
 
 

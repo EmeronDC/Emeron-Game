@@ -1,9 +1,9 @@
 class_name GearScreen
 extends CanvasLayer
-## Two pages: what the hunter wears and owns, and the glossary of animals and enemies.
+## Three pages: what the hunter wears and owns, his skills, and the glossary of animals and enemies.
 ## The game holds still while it is open.
 
-enum Page { GEAR, GLOSSARY }
+enum Page { GEAR, GLOSSARY, SKILLS }
 
 var _player: Player
 var _glossary: Glossary
@@ -12,6 +12,8 @@ var _chosen: EnemyData
 
 @onready var _gear_tab: GameButton = $Panel/GearTab
 @onready var _glossary_tab: GameButton = $Panel/GlossaryTab
+@onready var _skills_tab: GameButton = $Panel/SkillsTab
+@onready var _skills_page: SkillsPage = $Panel/Skills
 @onready var _gear_page: Control = $Panel/Gear
 @onready var _glossary_page: Control = $Panel/Glossary
 @onready var _worn: VBoxContainer = $Panel/Gear/Worn
@@ -28,11 +30,13 @@ func _ready() -> void:
 	hide()
 	_gear_tab.pressed.connect(_show_page.bind(Page.GEAR))
 	_glossary_tab.pressed.connect(_show_page.bind(Page.GLOSSARY))
+	_skills_tab.pressed.connect(_show_page.bind(Page.SKILLS))
 
 
 func watch(player: Player, glossary: Glossary) -> void:
 	_player = player
 	_glossary = glossary
+	_skills_page.watch(player.progress)
 
 
 func open(page: Page) -> void:
@@ -55,6 +59,8 @@ func _input(event: InputEvent) -> void:
 		wanted = Page.GEAR
 	elif event.is_action_pressed("glossary"):
 		wanted = Page.GLOSSARY
+	elif event.is_action_pressed("skills") and _player.progress.is_unlocked:
+		wanted = Page.SKILLS
 	elif not event.is_action_pressed("ui_cancel"):
 		return
 	get_viewport().set_input_as_handled()
@@ -68,11 +74,16 @@ func _input(event: InputEvent) -> void:
 func _show_page(page: Page) -> void:
 	_page = page
 	_gear_page.visible = page == Page.GEAR
+	_skills_page.visible = page == Page.SKILLS
+	_skills_tab.visible = _player.progress.is_unlocked
+	_skills_tab.disabled = page == Page.SKILLS
 	_glossary_page.visible = page == Page.GLOSSARY
 	_gear_tab.disabled = page == Page.GEAR
 	_glossary_tab.disabled = page == Page.GLOSSARY
 	if page == Page.GEAR:
 		_fill_gear()
+	elif page == Page.SKILLS:
+		_skills_page.fill()
 	else:
 		_fill_glossary()
 
