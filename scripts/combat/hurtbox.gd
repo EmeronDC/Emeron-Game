@@ -29,7 +29,7 @@ func receive(attack: AttackData, direction: Vector2) -> Result:
 	var result := Result.HIT
 	if judge.is_valid():
 		result = judge.call(attack, direction)
-	elif guard:
+	elif guard and not attack.must_be_dodged:
 		result = guard.judge()
 	if result == Result.EVADED:
 		evaded.emit(direction)

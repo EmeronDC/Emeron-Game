@@ -1,5 +1,29 @@
 # Development Log
 
+## Milestone 19: Chapter 2, part 3, General Morcant (2027-01-01)
+
+**Built:** the end of chapter 2. The Long Meadows burn. Eiran looks for the people who are left, says goodbye to Hale, and fights
+General Morcant alone inside a ring of fire. The developer wanted generals to be a real challenge, so that captains look weak.
+
+**The general** (`scripts/enemies/general.gd`, numbers in `morcant.tscn` and `morcant.tres`)
+- Three phases, at two thirds and one third of his health. The rows get longer, and more fire breaks out of the ground.
+- Nothing interrupts him while he strikes. A parry in the middle of a row only adds stagger. After the last strike he is out of breath.
+- `AttackData.must_be_dodged`: an orange warning that goes through block and parry. `AttackData.fires` starts `FireBurst` circles near the target.
+- From far away he charges or calls fire, so shooting from a distance is no way out.
+- `BossBar` shows his name and health. `QuestStep.halfway_dialogue` and `last_phase_dialogue` are his words at a new phase.
+- The next general can use the same script with other attacks.
+
+**How hard he is:** measured alone with simulated players at level 6. One who beats Osric unhurt and Varrek with most of his health
+left loses against Morcant when he still has about half of his health. One who reads every warning nearly perfectly wins, but loses more than half of his health.
+
+**The burning meadows** are the same map: the event `Burn` shows and hides things, through `QuestData.already_happened`. Places for
+enemies and people who wait in sight now only count when they are visible. A victory can change the map, with an event that has the same id as the fight.
+
+**Tested** in Godot 4.8 stable on Linux: all sixteen automatic checks pass, `tests/general_test.gd` is new. The exported game was
+checked with `tests/export_check.gd`. Not tried on a real Windows PC.
+
+**Guesses:** all texts, the name of the village (Reedwick), the death of Hale, the two gifts, every number of the fight.
+
 ## Milestone 18: Chapter 2, part 2, the hideouts (2027-01-01)
 
 **Built:** experience, levels, attributes and skills, and the Fenwood, a second open map (2048 x 1472) behind the toll gate.

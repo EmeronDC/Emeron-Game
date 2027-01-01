@@ -40,6 +40,17 @@ func is_stunned() -> bool:
 	return _stun_left > 0.0
 
 
+## Something stronger wakes him up.
+func end_stun() -> void:
+	if not is_stunned():
+		return
+	_stun_left = 0.0
+	value = 0.0
+	_resist_left = resist_time
+	changed.emit(value, maximum)
+	recovered.emit()
+
+
 func advance(delta: float) -> void:
 	if is_stunned():
 		_stun_left -= delta

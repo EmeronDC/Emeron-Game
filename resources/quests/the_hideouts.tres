@@ -11,6 +11,7 @@
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
 [ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+[ext_resource type="Resource" path="res://resources/quests/the_burning_meadows.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -175,5 +176,4 @@ already_happened = PackedStringArray("meadows/Objects/Ambush", "meadows/Objects/
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet"), ExtResource("ring")])
 opening = PackedStringArray("Three days later. Every night, somebody new sits at the fire.", "Eiran: We were thirty-two. Now I can't count them any more.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14"), SubResource("step_15")])
-ending_title = "TO BE CONTINUED"
-ending_text = "General Morcant is in the meadows, and the grass is burning."
+next_part = ExtResource("next")

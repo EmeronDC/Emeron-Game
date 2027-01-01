@@ -16,6 +16,7 @@ const POWER_ROOM := 9.0
 @onready var _experience_bar: StatBar = $ExperienceBar
 @onready var _keys: Label = $Keys
 @onready var _controls: Label = $Controls
+@onready var _boss: BossBar = $Boss
 @onready var _result: Control = $Result
 @onready var _title: Label = $Result/Title
 @onready var _hint: Label = $Result/Again
@@ -62,6 +63,11 @@ func _make_room_for_power() -> void:
 func _show_power(value: float, maximum: float) -> void:
 	_spectral_bar.show_value(value, maximum)
 	_power_hint.visible = value >= maximum
+
+
+## A general has his bar at the bottom of the screen.
+func show_boss(boss: General) -> void:
+	_boss.watch(boss)
 
 
 ## Morning, afternoon or night.

@@ -1,7 +1,7 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the first two parts of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, and frees their hideouts in the Fenwood, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
+Right now it holds the whole of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, frees their hideouts in the Fenwood and fights the first of the king's five generals, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
 while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any part.
 The pictures are original and drawn by the scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
@@ -53,6 +53,9 @@ and guarding use the green stamina bar.
 it just before the blow lands parries it: no damage, and the enemy turns yellow and is open for a
 moment. Blocks, parries and hits fill the yellow bar over its head. When it is full the enemy is
 stunned and takes more damage.
+
+**Generals:** an orange area can't be blocked or parried, only dodged. When the ground glows in a circle, fire comes out of it a
+moment later. Nothing interrupts a general, and one parry does not end his row of strikes: hold on until the last one.
 
 **Practice fight:** to fight only the soldier, open `scenes/main/practice_fight.tscn` in Godot and press **F6**.
 
@@ -115,6 +118,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/crystal_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/save_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/meadows_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/hideouts_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/general_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/army_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd

@@ -27,6 +27,8 @@ var _hopeless_enemy: Enemy
 var _onlookers: Dictionary[StringName, Enemy] = {}
 ## Steps whose words in the middle of the fight were already said.
 var _said_halfway: Array[QuestStep] = []
+## The same for the phases of a general: the last one that had its words.
+var _said_phases: Dictionary[QuestStep, int] = {}
 var _waiting_to_retry: bool = false
 ## Where the hunter wakes up after dying.
 var _retry_place: Vector2
@@ -335,7 +337,7 @@ func _enter_level(scene: PackedScene, arrive_at: String, quest: QuestData = _log
 	_camera.set_limits(_level.camera_area)
 	_camera.jump_to_target()
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
-		if spawn.waits_in_sight:
+		if spawn.waits_in_sight and spawn.is_visible_in_tree():
 			var monster := _make_monster(spawn)
 			monster.health.lowest = monster.health.maximum
 			_onlookers[spawn.name] = monster
@@ -573,7 +575,10 @@ func _place_monster(spawn: MonsterSpawn) -> void:
 	monster.target = _player
 	_monsters[spawn.name] = monster
 	monster.died.connect(_on_monster_died.bind(spawn.name, spawn.id, monster.data))
-	if not _log.current_step().halfway_dialogue.is_empty():
+	if monster is General:
+		_hud.show_boss(monster)
+		(monster as General).phase_reached.connect(_on_phase_reached.bind(monster, _log.current_step()))
+	elif not _log.current_step().halfway_dialogue.is_empty():
 		monster.health.changed.connect(_on_halfway.bind(monster, _log.current_step()))
 
 
@@ -588,6 +593,17 @@ func _on_halfway(value: float, maximum: float, monster: Enemy, step: QuestStep) 
 		_dialogue.play(step.halfway_dialogue)
 
 
+## A general says something when he becomes more dangerous, each time once.
+func _on_phase_reached(number: int, boss: General, step: QuestStep) -> void:
+	var words := step.halfway_dialogue if number == 2 else step.last_phase_dialogue
+	if _said_phases.get(step, 1) >= number:
+		return
+	_said_phases[step] = number
+	await get_tree().create_timer(0.3, false).timeout
+	if is_instance_valid(boss) and not boss.health.is_dead() and not _player.health.is_dead():
+		_dialogue.play(words)
+
+
 ## The friends in this level come to the hunter, or only those who just joined.
 func _call_allies(only_new: bool = false) -> void:
 	for ally: Ally in get_tree().get_nodes_in_group(Ally.GROUP):
@@ -598,12 +614,13 @@ func _call_allies(only_new: bool = false) -> void:
 
 ## Enemies who live in this level. The ones who were beaten stay away.
 func _place_locals() -> void:
-	for monster: Enemy in _locals.values():
+	for monster: Variant in _locals.values():
 		if is_instance_valid(monster):
 			monster.queue_free()
 	_locals.clear()
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
-		if spawn.lives_here and spawn.name not in _beaten_locals and _level.is_ancestor_of(spawn):
+		if (spawn.lives_here and spawn.name not in _beaten_locals and _level.is_ancestor_of(spawn)
+				and spawn.is_visible_in_tree()):
 			var monster := _make_monster(spawn)
 			monster.target = _player
 			_locals[spawn.name] = monster
@@ -649,6 +666,10 @@ func _on_monster_died(place: StringName, id: StringName, kind: EnemyData) -> voi
 		if _player.health.is_dead():
 			_killed.erase(place) # He did not live to tell. It has to be done again.
 			return
+		for thing: Interactable in get_tree().get_nodes_in_group(Interactable.GROUP):
+			if thing.happens_by_itself and thing.id == id:
+				await _finish_with(thing) # This victory changes the surroundings.
+				return
 		await _dialogue.play(step.dialogue)
 	_log.report(id)
 

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/gear_icons_4.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2")
+region = Rect2(20, 0, 20, 20)
+
+[resource]
+script = ExtResource("1")
+display_name = "The Torch's ring"
+description = "Black iron, and always a little warm. It opened every gate in the kingdom."
+slot = 4
+icon = SubResource("icon")
+health_bonus = 35.0
+stamina_bonus = 0.0

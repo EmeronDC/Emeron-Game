@@ -122,11 +122,11 @@ def swing(name,weapon,reach,arc,moments,parts,size=96,extra=None,hand=7.5):
         if glint: p.star(x+math.cos(now)*(reach-hand-3),y+math.sin(now)*(reach-hand-3),glint)
         return done(p)
     attack(name,size,draw,*parts)
-def streak(p,a,near,far,wide,strength):
+def streak(p,a,near,far,wide,strength,c=(222,232,240)):
     """The bright trail of a thrust."""
     f=p.f; X,Y=f.x-p.ox+.5,f.y-p.oy+.5; u=X*math.cos(a)+Y*math.sin(a); v=-X*math.sin(a)+Y*math.cos(a); t=(u-near)/max(far-near,1)
     m=(t>=0)&(t<=1)&(np.abs(v)<=wide*np.clip(1.15-t,0,1)*np.clip(t*3,0,1))&~p.body.a; al=(np.clip(.35+t*.65,0,1)*230*strength).astype(int)
-    p.glow[m]=np.dstack([np.broadcast_to(np.array((222,232,240)),(*al.shape,3)),al]).astype(np.uint8)[m]
+    p.glow[m]=np.dstack([np.broadcast_to(np.array(c),(*al.shape,3)),al]).astype(np.uint8)[m]
 
 def soldier(name="soldier",look=looks.SOLDIER):
     A.LOOK[0]=look; blade=lambda p,x,y,a,tip: p.sword(x,y,a,tip)
@@ -241,6 +241,87 @@ def northstar():
 
 def fenwood(): soldier("marek",looks.MAREK); archer("yrsa",looks.YRSA); pikeman("osric",looks.OSRIC)
 
+HOT=(255,140,50); BLACK=hx("15121a 2a2630 4a4450 7c7480 b8aeb4"); CLOAK=hx("1e0c14 3c141c 64202a 8c3434")
+def greatsword(p,x,y,a,tip,hot=.5):
+    """A blade as long as a man, with fire in the groove. hot is how brightly it burns, from 0 to 1."""
+    s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); X,Y=s.x-x,s.y-y; u=X*ux+Y*uy; v=-X*uy+Y*ux; lit=-1 if ux>=0 else 1
+    w=np.where(u>tip-7,2.6*(tip-u)/7+.3,2.6); blade=(u>3)&(u<=tip)&(np.abs(v)<=w)
+    s.ramp(blade,BLACK,.6+.35*(v*lit>.8)-.2*(v*lit<-.8),0); s.ramp((u>=-7)&(u<=2.5)&(np.abs(v)<1),WOODEN,.5,0)
+    s.ramp((np.abs(u-3)<=1)&(np.abs(v)<=5.5),BLACK,.8,0); s.ramp(np.hypot(u+7.5,v)<=1.6,GOLD,.5,0)
+    core=blade&(np.abs(v)<.8)&(u<tip-4); s.ramp(core,hx("a03418 ff8a3a ffd890"),.35+hot*.6,0); s.outline()
+    p.glow[core]=(*HOT,int(90+165*hot))
+    if hot>.7:
+        r=np.random.RandomState(int(abs(a)*40)+int(tip)); m=(u>7)&(u<tip+2)&(np.abs(v)<4.2)&(r.rand(*u.shape)>.72)&~blade; p.glow[m]=(255,170,70,210)
+    p.parts.append(s)
+def plates(p):
+    """Horns, shoulder plates and the cloak."""
+    b=p.bob; x0,y0=p.ox+p.lean,p.oy+b; side=p.view=="side"
+    s=S(p.size,p.size); t=(s.y-(y0-4))/17; half=(6.5 if side else 8.2)+t*3.4; X=s.x-(x0-(3.5 if side else 0))+.5
+    m=(t>=0)&(t<=1)&(np.abs(X)<half)&~((t>.86)&(np.sin(s.x*1.9+1)>.2))
+    if side: m&=X<3.5
+    s.ramp(m,CLOAK,.62-np.abs(X)*.035-t*.25+np.sin(X*1.3)*.13,.3); s.glow(m&(t>.78)&(np.sin(s.x*2.7)>.75),HOT,190); s.outline()
+    (p.parts if p.view=="up" else p.far).append(s)
+    s=S(p.size,p.size)
+    for k in((-1,1) if not side else (0,)):
+        cx,cy=x0+k*6.8-(1 if side else 0)-.5,y0-3.5; d=((s.x-cx)/4.6)**2+((s.y-cy)/3.6)**2; s.ramp((d<1),BLACK,.72-(s.y-cy)*.09-(s.x-cx)*k*.02,.4); s.ramp((d<1)&(d>.62)&(s.y>cy),hx("8a4a2a e08a3c"),.5,0)
+        s.ramp(s.line(cx+k*2,cy-2,cx+k*3.5-(1 if side else 0),cy-6,1.6),BLACK,.85,0)
+    s.outline(); p.near=getattr(p,"near",[])+[s]
+    s=S(p.size,p.size); hy=y0-14
+    for k in((-1,1) if not side else (-1,)):
+        q=(x0+k*3-.5,hy+1)
+        for dx,dy,w in((k*3.2,-.5,2.6),(k*2,-3,2.2),(-k*.4 if not side else -.6,-3.4,1.5)):
+            r=(q[0]+dx,q[1]+dy); s.ramp(s.line(*q,*r,w),hx("4a3a34 8c7464 d8c4a4"),.55+(q[1]-r[1])*.08,0); q=r
+    s.outline(); p.near.append(s)
+def general():
+    """Morcant. Everything about him is a little slower and much larger."""
+    A.LOOK[0]=looks.MORCANT; shine,A.SHINE=A.SHINE,(255,176,84)
+    def carry(p,a,step):
+        plates(p); sw=[0,1,0,-1][step]; b=p.bob
+        if p.view=="side": greatsword(p,p.ox+4+sw,p.oy+5+b,-2.35,36,.35); p.arm(0,p.ox+4+sw,p.oy+5+b)
+        else:
+            m=-1 if p.view=="down" else 1; p.arm(-m,p.ox-m*8,p.oy+4+b); greatsword(p,p.ox+m*9,p.oy+6+b,-math.pi/2+m*.5,34,.35); p.arm(m,p.ox+m*9,p.oy+6+b)
+    walk("morcant",96,carry,7.0)
+    def held(size,a,c,now,lean,bob,far=8,tip=38,hot=.5):
+        p=Pose(size,a,bob=bob,lean=lean); plates(p); x,y=p.ox+math.cos(now)*far+p.lean/2,p.oy+math.sin(now)*far*.85+p.bob*.5
+        greatsword(p,x,y,now,tip,hot); q=(x-math.cos(now)*4,y-math.sin(now)*4)
+        if p.view=="side": p.arm(0,x,y)
+        else: p.arm(-1,*q); p.arm(1,x,y)
+        return p,x,y
+    def slash(back):
+        def draw(a,c):
+            where,more,lean,bob,trail,glint=[(0,10,0,0,0,0),(0,-20,-1,1,0,0),(0,-40,-2,1,0,0),(0,-48,-2,1,0,3),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,3,2,1,0),(1,8,3,2,.6,0),(1,12,2,1,0,0),(1,24,0,0,0,0)][c]
+            half=math.radians(65); turn=(1 if view(a)=="side" else -1)*back; start=a-half*turn; now=start+(2*half*where+math.radians(more))*turn
+            p,x,y=held(160,a,c,now,lean,bob)
+            if trail: p.sweep(start,now if where<1 else start+2*half*turn,48,trail,True,.45 if trail==1 else .3)
+            if glint: p.star(x+math.cos(now)*34,y+math.sin(now)*34,glint)
+            return done(p)
+        return draw
+    view=A.view_of
+    attack("morcant_slash",160,slash(1),4,3,3); attack("morcant_back",160,slash(-1),4,3,3)
+    def charge(a,c):
+        far,lean,bob,tr,gl=[(4,0,0,0,0),(0,-1,1,0,0),(-3,-2,1,0,0),(-4,-3,2,0,3),(9,3,1,1,0),(12,4,1,1,0),(12,4,2,1,0),(12,4,2,.5,0),(9,2,1,0,0),(6,0,0,0,0)][c]
+        p,x,y=held(160,a,c,a,lean,bob,far,38,.8)
+        if tr: streak(p,a,14,far+38,6,tr*.7,HOT)
+        if gl: p.star(x+math.cos(a)*34,y+math.sin(a)*34,gl)
+        return done(p)
+    attack("morcant_charge",160,charge,4,3,3)
+    def slam(a,c):
+        up,lean,bob,tr,hot=[(.3,0,0,0,.5),(.7,-1,0,0,.7),(1,-2,0,0,.9),(1,-2,0,0,1),(1,-3,0,0,1),(.45,2,1,1,1),(0,4,3,1,1),(0,4,3,.6,1),(0,4,3,0,.9),(0,3,2,0,.7),(.1,1,1,0,.5)][c]
+        high=-math.pi/2+(.25 if view(a)=="side" else 0); d=(a-high+math.pi)%(2*math.pi)-math.pi; now=high+d*(1-up) if view(a)!="up" else a+(1-up)*0
+        p,x,y=held(160,a,c,now,lean,bob,8 if up<.9 else 4,38,hot)
+        if c in(3,4): p.star(x+math.cos(now)*34,y+math.sin(now)*34,3 if c==3 else 4,(255,210,140))
+        if tr and abs(d)>.3 and c==5: p.sweep(high,now,48,tr,True,.5)
+        if tr and c>5: streak(p,a,12,52,7,tr*.7,HOT)
+        return done(p)
+    attack("morcant_slam",160,slam,5,2,4)
+    def spin(a,c):
+        t=[-.12,-.16,-.18,-.2,0,.17,.34,.5,.67,.84,1,1.02,1.03][c]; now=a+2*math.pi*t; hot=.6 if c<2 else 1
+        p,x,y=held(160,now,c,now,0,2 if c>2 else 1,9,40,hot)
+        if 4<=c<=10 and t>0: p.sweep(now-min(2*math.pi*t,2.6),now,52,1,True,.4)
+        if c==3: p.star(x+math.cos(now)*34,y+math.sin(now)*34,4,(255,210,140))
+        return done(p)
+    attack("morcant_spin",160,spin,4,7,2); A.SHINE=shine
+
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
     def carry(p,a,step):
@@ -275,6 +356,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood)
+PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

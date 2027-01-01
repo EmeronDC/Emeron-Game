@@ -496,3 +496,8 @@ krrrkSSSak..kG
 .krrkaSSSak.kG
 .kkkkkkkkkk..k""".strip("\n").split("\n")
 for l in KING: assert len(l)==14,(len(l),l)
+
+# ---- General Morcant, the first of the five generals: taller than everybody, black iron with glowing seams, two horns
+# and a long burned cloak. The horns, the shoulder plates and the cloak are drawn by draw_army.py general.
+MORCANT=look(dict(ARMY,a="14121a",S="2c2a34",W="625e6c",e="ff8a3a",R="5c1a20",r="34101a",q="8c2c2c",y="8a4a2a",Y="e08a3c",H="3c3844",L="2c2a34",m="4c4854",l="1a1620",t="1e1a24",T="302a36",o="1a1820",O="3c3844",s="1c1418",f="2c2a34"),
+    ["."*16]+bald(HELM)+TABARD,["."*16]+bald(HELM_BACK)+TABARD_BACK,["."*16]+SIDE_PLAIN+TABARD_SIDE,3,arm=dict(L="2c2a34",H="3c3844",m="4c4854",f="1a1620"))

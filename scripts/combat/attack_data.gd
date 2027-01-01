@@ -16,6 +16,11 @@ extends Resource
 ## Both fighters freeze for this long when the attack lands. It makes a hit feel solid.
 @export var hit_stop: float = 0.05
 
+## Nobody can block or parry this. It has to be dodged. Its warning on the ground is orange, not red.
+@export var must_be_dodged: bool = false
+## Above 0, this many fires break out of the ground near the target when the attack strikes.
+@export var fires: int = 0
+
 @export_group("Timing in seconds")
 ## Preparing the attack. For an enemy this is the warning the player can react to.
 @export var windup: float = 0.1
