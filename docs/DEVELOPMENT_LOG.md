@@ -1,5 +1,30 @@
 # Development Log
 
+## Milestone 11: Chapter 1, part 1: the road to Greyford (2027-01-01)
+
+**Built:** chapter 1 begins. Eiran follows the army to a bridge with a guard, asks three frightened villagers about the king,
+stops an execution in the village square, frees three prisoners and hears about the outpost. Four soldiers, in three fights.
+
+**How it fits together**
+- The map is `greyford.tscn`. Its ground is painted from `tools/art/greyford_ground.png`, where blue is a river and light grey is paving.
+- `river.gdshader` lets light drift down the water. The river is closed with collision boxes, except at the bridge.
+- Each prisoner is two things in the level: the kneeling one **Hides** itself and **Shows** the standing one.
+- Every part now begins with full health and stamina.
+- The prologue no longer stops with its own end screen. It leads into chapter 1.
+
+**After playing part 3,** the developer found everything good so far.
+
+**Tested** in Godot 4.8 stable on Linux: all nine automatic checks pass. `tests/greyford_test.gd` is new and plays this part to the end.
+Every scene was also looked at.
+
+**Not tested:** a real gamepad and a real Windows PC.
+
+**Temporary guesses, not final design**
+- All texts and names: Oswin, Hanne, Jory, Rowan, Wenna, Garrick.
+- The king's past: raiders killed his family, he found iron in his mountains, and red stands for his family's blood.
+- The covered wagon with a green light, as a first hint at the crystal.
+- The soldiers still look the same. The developer is preparing ideas for the army.
+
 ## Milestone 10: Prologue, part 3: the morning after (2027-01-01)
 
 **Built:** the prologue is complete. Eiran wakes up in the ruins, searches the village, hears from the dying chief why the king

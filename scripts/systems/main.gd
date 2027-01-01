@@ -83,6 +83,8 @@ func _start() -> void:
 func _begin_part(quest: QuestData) -> void:
 	_log.clear()
 	_player.health.lowest = 0.0
+	_player.health.restore()
+	_player.stamina.restore()
 	_display.hide_task()
 	_clock.hour = quest.hour
 	_enter_level(quest.level, quest.arrive_at)

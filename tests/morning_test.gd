@@ -105,11 +105,8 @@ func _test_way_out() -> void:
 	_press(KEY_D, false)
 	_check(_box.visible, "Mira and Tobin wait at the forest road")
 	await _read_all()
-	await _wait(5)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible and paused, "the prologue ends")
-	await _tap(KEY_R)
-	await _wait(5)
-	_check((current_scene.get_node("StartMenu") as StartMenu).visible, "R leads back to the start menu")
+	await _until_part_begins()
+	_check(_level() == "Greyford" and _player.health.value == _player.health.maximum, "chapter 1 begins with full health")
 
 
 func _node(title: String) -> Node2D:

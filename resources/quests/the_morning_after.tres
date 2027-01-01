@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="Resource" path="res://resources/quests/the_road_to_greyford.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -77,5 +78,4 @@ starts_lying = true
 wears = Array[ExtResource("item")]([ExtResource("hunters_hood"), ExtResource("leather_jacket"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("wolf_tooth_amulet")])
 opening = PackedStringArray("Cold ash falls like snow. It is quiet.", "Eiran: My head... I'm alive. Why am I alive?", "Eiran: Aldric? Tobin? Is anyone there?")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])
-ending_title = "END OF THE PROLOGUE"
-ending_text = "Eiran's journey begins in chapter 1."
+next_part = ExtResource("next")
