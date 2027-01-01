@@ -46,8 +46,14 @@ func _draw_blade(angle: float, length: float) -> void:
 		return
 	var along := Vector2.from_angle(angle)
 	var tip := along * _attacker.attack.reach * length
-	draw_line(along * 5.0, tip, Color("2a2a33"), 4.0)
+	var across := along.orthogonal()
+	draw_line(along * 5.0, tip, Color("1a1422"), 4.0)
 	draw_line(along * 6.0, tip - along, blade_color, 2.0)
+	draw_line(along * 9.0 + across * 0.5, tip - along * 2.0 + across * 0.5, blade_color.darkened(0.35), 1.0)
+	# The guard and the grip.
+	draw_line(along * 8.0 - across * 4.0, along * 8.0 + across * 4.0, Color("1a1422"), 4.0)
+	draw_line(along * 8.0 - across * 3.0, along * 8.0 + across * 3.0, Color("c79a52"), 2.0)
+	draw_line(along * 3.0, along * 7.0, Color("6c1f32"), 2.0)
 
 
 func _draw_trail(from: float, to: float, color: Color) -> void:

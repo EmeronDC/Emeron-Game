@@ -1,11 +1,14 @@
 extends Node2D
 ## The scene that opens when the game starts. It connects the level, the hunter, the
-## quest and the screen display. The quest itself is written in resources/quests/.
+## quest and the screen display. The quests themselves are written in resources/quests/.
 
-@export var quest: QuestData
-@export var first_level: PackedScene
-## Off for a story that begins before the hunter has his weapons.
-@export var starts_armed: bool = false
+## How much of his health an enemy in a hopeless fight loses before he has had enough.
+const HOPELESS_LOSS := 0.4
+
+## The parts of the story that can be chosen on the start menu.
+@export var parts: Array[QuestData] = []
+## What is seen behind the start menu.
+@export var menu_level: PackedScene
 
 var _level: Level
 var _atmosphere: Atmosphere
@@ -15,6 +18,10 @@ var _monsters: Dictionary[StringName, Enemy] = {}
 var _killed: Array[StringName] = []
 ## True in the short moment between the last kill and the hunter's words.
 var _finishing_step: bool = false
+## The enemy in a fight that the hunter can't win, or null.
+var _hopeless_enemy: Enemy
+## Monsters that already stand in the level but do nothing yet, by the name of their spawn place.
+var _onlookers: Dictionary[StringName, Enemy] = {}
 var _waiting_to_retry: bool = false
 
 @onready var _player: Player = $Player
@@ -22,6 +29,7 @@ var _waiting_to_retry: bool = false
 @onready var _hud: Hud = $Hud
 @onready var _display: QuestDisplay = $QuestDisplay
 @onready var _dialogue: DialogueBox = $DialogueBox
+@onready var _menu: StartMenu = $StartMenu
 @onready var _gear: GearScreen = $GearScreen
 @onready var _weapon_choice: WeaponChoice = $WeaponChoice
 @onready var _interaction: Interaction = $Interaction
@@ -31,13 +39,11 @@ var _waiting_to_retry: bool = false
 
 
 func _ready() -> void:
-	_player.armed = starts_armed
 	_camera.shake_with(_player.attacker)
 	_clock.night_changed.connect(func(is_night: bool) -> void: _atmosphere.set_night(is_night))
 	_hud.show_time(_clock.part())
 	_clock.part_changed.connect(_hud.show_time)
 
-	_hud.watch(_player)
 	_player.died.connect(_on_player_died)
 	_player.belongings.changed.connect(_on_belongings_changed)
 	_glossary.player = _player
@@ -52,12 +58,41 @@ func _ready() -> void:
 	_log.progressed.connect(func(_step: QuestStep) -> void: _display.show_objective(_log.objective_text()))
 	_log.step_completed.connect(_on_step_completed)
 	_log.completed.connect(_on_quest_completed)
-	_enter_level(first_level, "PlayerSpawn")
+	_player.health.changed.connect(_on_hopeless_health_changed)
+	_start()
+
+
+## Shows the start menu, and begins the chosen part.
+func _start() -> void:
+	_enter_level(menu_level, "PlayerSpawn")
+	_player.hide()
+	_hud.hide()
+	get_tree().paused = true
+	var quest: QuestData = await _menu.choose(parts)
+	get_tree().paused = false
+	_player.armed = quest.armed
+	_hud.watch(_player)
+	for item in quest.wears:
+		_player.belongings.add_item(item)
+		_player.belongings.wear(item)
+	_player.show()
+	_hud.show()
+	_begin_part(quest)
+
+
+func _begin_part(quest: QuestData) -> void:
+	_log.clear()
+	_player.health.lowest = 0.0
+	_display.hide_task()
+	_clock.hour = quest.hour
+	_enter_level(quest.level, quest.arrive_at)
+	await _display.show_part(quest)
 	await _dialogue.play(quest.opening)
 	_log.begin(quest)
 
 
 func _process(_delta: float) -> void:
+	_check_places()
 	if not _monsters.is_empty():
 		_display.marker.goal = _nearest_monster()
 
@@ -76,6 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Puts the hunter in another map, at the marker with this name.
 func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 	_monsters.clear()
+	_onlookers.clear()
 	_interaction.forget()
 	if _level:
 		remove_child(_level)
@@ -90,6 +126,11 @@ func _enter_level(scene: PackedScene, arrive_at: String) -> void:
 	_player.global_position = (_level.get_node(arrive_at) as Marker2D).global_position
 	_camera.set_limits(_level.camera_area)
 	_camera.jump_to_target()
+	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
+		if spawn.waits_in_sight:
+			var monster := _make_monster(spawn)
+			monster.health.lowest = monster.health.maximum
+			_onlookers[spawn.name] = monster
 	if _log.current_step():
 		_set_goals(_log.current_step())
 	_log.report(_level.id)
@@ -112,12 +153,53 @@ func _on_used(thing: Interactable) -> void:
 
 func _on_step_started(step: QuestStep) -> void:
 	_killed.clear()
-	_display.show_task(quest.title, _log.objective_text(), step.hint)
+	_display.show_task(_log.quest.title, _log.objective_text(), step.hint)
 	_set_goals(step)
 	_check_clothes()
+	if step.is_hopeless:
+		_hopeless_enemy = _nearest_monster()
+		_player.health.lowest = 1.0
+		_hopeless_enemy.health.lowest = _hopeless_enemy.health.maximum * (1.0 - HOPELESS_LOSS)
+		_hopeless_enemy.health.changed.connect(_on_hopeless_health_changed)
+
+
+## A place is reached when the hunter comes close enough.
+func _check_places() -> void:
+	if get_tree().paused or _player.state == Player.State.DEAD or _log.current_step() == null:
+		return
+	for place: QuestPlace in get_tree().get_nodes_in_group(QuestPlace.GROUP):
+		if (_log.is_waiting_for(place.id)
+				and place.global_position.distance_to(_player.global_position) <= place.radius):
+			await _dialogue.play(_log.current_step().dialogue)
+			_log.report(place.id)
+			return
+
+
+## Ends a fight that the hunter can't win.
+func _on_hopeless_health_changed(_value: float, _maximum: float) -> void:
+	if _hopeless_enemy == null or (_player.health.value > _player.health.lowest
+			and _hopeless_enemy.health.value > _hopeless_enemy.health.lowest):
+		return
+	var winner := _hopeless_enemy
+	_hopeless_enemy = null
+	var step := _log.current_step()
+	# After this hit is over, so that it still lands like any other.
+	await get_tree().physics_frame
+	_monsters.clear()
+	winner.stand_down()
+	winner.face(_player.global_position)
+	_display.knock_out()
+	_player.collapse()
+	_display.marker.goal = null
+	await get_tree().create_timer(1.6, false).timeout
+	await _dialogue.play(step.dialogue)
+	_log.report(step.target)
 
 
 func _on_step_completed(step: QuestStep) -> void:
+	if step.heals:
+		_player.health.restore()
+		_player.stamina.restore()
 	for item in step.gives:
 		_player.belongings.add_item(item)
 	if not step.gives.is_empty():
@@ -133,6 +215,9 @@ func _set_goals(step: QuestStep) -> void:
 			goal = thing
 		elif goal == null and thing is Doorway:
 			goal = thing
+	for place: QuestPlace in get_tree().get_nodes_in_group(QuestPlace.GROUP):
+		if place.id == step.target:
+			goal = place
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
 		if spawn.id == step.target and spawn.name not in _killed:
 			_place_monster(spawn)
@@ -142,13 +227,23 @@ func _set_goals(step: QuestStep) -> void:
 
 
 func _place_monster(spawn: MonsterSpawn) -> void:
-	var monster: Enemy = spawn.monster.instantiate()
-	monster.position = spawn.global_position
+	var monster: Enemy = _onlookers.get(spawn.name)
+	if monster:
+		_onlookers.erase(spawn.name)
+		monster.health.lowest = 0.0
+	else:
+		monster = _make_monster(spawn)
 	monster.target = _player
-	_level.add_child(monster)
-	_camera.shake_with(monster.attacker)
 	_monsters[spawn.name] = monster
 	monster.died.connect(_on_monster_died.bind(spawn.name, spawn.id, monster.data))
+
+
+func _make_monster(spawn: MonsterSpawn) -> Enemy:
+	var monster: Enemy = spawn.monster.instantiate()
+	monster.position = spawn.global_position
+	_level.add_child(monster)
+	_camera.shake_with(monster.attacker)
+	return monster
 
 
 func _on_monster_died(place: StringName, id: StringName, kind: EnemyData) -> void:
@@ -199,6 +294,9 @@ func _check_clothes() -> void:
 func _on_quest_completed(done: QuestData) -> void:
 	_display.marker.goal = null
 	_gear.close()
+	if done.next_part:
+		_begin_part(done.next_part)
+		return
 	if await _display.show_ending(done):
 		get_tree().paused = false
 		get_tree().reload_current_scene()
@@ -206,10 +304,10 @@ func _on_quest_completed(done: QuestData) -> void:
 
 func _on_player_died() -> void:
 	_waiting_to_retry = true
-	_hud.show_result("YOU DIED", Color("e0584f"), "Press R to try again from the village")
+	_hud.show_result("YOU DIED", Color("e0584f"), "Press R to try again")
 
 
-## Dying costs no progress. The hunter wakes up in the village, and the living monsters
+## Dying costs no progress. The hunter wakes up where he came into the map, and the living monsters
 ## are back at their places with full health.
 func _retry() -> void:
 	_waiting_to_retry = false

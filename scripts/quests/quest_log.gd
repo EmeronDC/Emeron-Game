@@ -22,6 +22,13 @@ func begin(new_quest: QuestData) -> void:
 	step_started.emit(quest.steps[0])
 
 
+## Between two parts there is no quest.
+func clear() -> void:
+	quest = null
+	step_index = -1
+	done = 0
+
+
 ## The step to do now, or null when there is no quest or it is finished.
 func current_step() -> QuestStep:
 	if quest == null or step_index >= quest.steps.size():

@@ -39,6 +39,7 @@ func _wait(frames: int) -> void:
 
 func _press(key: Key, pressed: bool) -> void:
 	var event := InputEventKey.new()
+	event.keycode = key # The menus listen to this one.
 	event.physical_keycode = key
 	event.pressed = pressed
 	Input.parse_input_event(event)

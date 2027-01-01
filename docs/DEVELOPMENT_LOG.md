@@ -1,5 +1,30 @@
 # Development Log
 
+## Milestone 9: Prologue, part 2: the attack (2027-01-01)
+
+**Built:** part 1 now leads straight into part 2. Eiran runs back at sunset, meets Mira at the edge of the forest, fights two
+soldiers on the road, saves Tobin and stands against Captain Varrek. Nobody can win that fight. The captain knocks him
+out and lets him live. New: the burning village, pictures for the soldier and the captain, and a start menu to choose the part.
+
+**How it fits together**
+- `QuestData` says where and when a part starts, what the hunter wears, and which part follows. `StartMenu` lists the parts in `main.tscn`.
+- `QuestPlace` completes a step when the hunter gets there.
+- A `QuestStep` can heal the hunter. **Is Hopeless** marks a fight that the story decides. It ends when the hunter
+  is almost dead, or when his enemy has lost 40 percent of his health.
+- `MonsterSpawn` with **Waits In Sight** stands in the level before its step begins. Until then it can't be hurt.
+- **Fire Factor** on `Atmosphere` makes the fires less bright where many burn close together.
+
+**Tested** in Godot 4.8 stable on Linux: all seven automatic checks pass. `tests/attack_test.gd` is new and plays part 2 from
+the start menu to the end, including losing once. The start menu and every scene were also looked at.
+
+**Not tested:** a real Windows PC, a slow computer with this many fires, and a real gamepad on the start menu.
+
+**Temporary guesses, not final design**
+- All texts, and the captain's name.
+- The part starts at 19:00, so that night falls during the fight. The clock still decides the look.
+- Three soldiers, one at a time, with the same strength as in the practice fight. Tobin's drink gives back all health.
+- The captain's numbers.
+
 ## Milestone 8: Prologue, part 1: before the attack (2027-01-01)
 
 **Built:** the game now starts on a normal morning. Eiran wakes up at home, opens his chest, puts on his

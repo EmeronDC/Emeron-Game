@@ -8,6 +8,8 @@
 [ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
 [ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="wolf_tooth_amulet"]
+[ext_resource type="PackedScene" path="res://scenes/world/home.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/quests/the_attack.tres" id="next"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -85,8 +87,10 @@ dialogue = PackedStringArray("Eiran: It's over. The road is safe.", "Eiran: Wait
 
 [resource]
 script = ExtResource("quest")
-title = "A Hunter's Morning"
+title = "Prologue, part 1"
+part_title = "A hunter's morning"
+level = ExtResource("level")
+armed = false
+next_part = ExtResource("next")
 opening = PackedStringArray("Morning. Sunlight falls through the windows of your small house.", "Eiran: I slept late. Chief Aldric wanted to see me today.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8")])
-ending_title = "END OF PART ONE"
-ending_text = "The prologue continues in part two: the attack."
