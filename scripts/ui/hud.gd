@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var _health_bar: StatBar = $HealthBar
 @onready var _stamina_bar: StatBar = $StaminaBar
 @onready var _weapon: Label = $Weapon
+@onready var _time: Label = $Time
 @onready var _result: Control = $Result
 @onready var _title: Label = $Result/Title
 @onready var _hint: Label = $Result/Again
@@ -21,6 +22,11 @@ func watch(player: Player) -> void:
 
 func _show_weapon(weapon: WeaponData) -> void:
 	_weapon.text = weapon.display_name
+
+
+## Morning, afternoon or night.
+func show_time(part: String) -> void:
+	_time.text = part
 
 
 func show_result(text: String, color: Color, hint: String = "Press R to fight again") -> void:

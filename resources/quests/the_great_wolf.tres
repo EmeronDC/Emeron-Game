@@ -3,8 +3,6 @@
 [ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
 [ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
 [ext_resource type="Resource" path="res://resources/items/wolf_tooth_amulet.tres" id="amulet"]
-[ext_resource type="Resource" path="res://resources/looks/night.tres" id="night"]
-[ext_resource type="Resource" path="res://resources/looks/evening.tres" id="evening"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -26,7 +24,6 @@ objective = "Follow the tracks and kill the great wolf"
 target = &"great_wolf"
 prompt = ""
 dialogue = PackedStringArray()
-look = ExtResource("night")
 
 [sub_resource type="Resource" id="step_4"]
 script = ExtResource("step")
@@ -34,7 +31,6 @@ objective = "Return to the survivor"
 target = &"survivor"
 prompt = "Talk"
 dialogue = PackedStringArray("Hunter: It's done. The road is safe.", "Survivor: Thank you. We can bring the children out at last.", "Survivor: Take these coins. And this amulet, my mother wore it. It kept her strong.", "Hunter: Keep everyone hidden for now. I will find the king who did this.")
-look = ExtResource("evening")
 
 [resource]
 script = ExtResource("quest")

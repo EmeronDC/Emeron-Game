@@ -1,15 +1,18 @@
 class_name Atmosphere
 extends Node2D
 ## Light, shadows, mist and the camera lens. It changes only how the level looks, never the game.
-## The moods are files in resources/looks/. Use change_look() to go from one to another.
+## The two moods are files in resources/looks/. The DayClock in the main scene says which one it is time for.
 
-@export var look: LookData
+@export var day: LookData
+@export var night: LookData
 ## The area the mist covers, in pixels.
 @export var area: Rect2 = Rect2(0, 0, 1440, 720)
 
 ## What is on the screen now, between two looks while changing.
 var _now: Dictionary[String, Variant] = {}
 var _change: Tween
+## The mood that is showing, or fading in.
+var look: LookData
 
 @onready var _ambient: CanvasModulate = $Ambient
 @onready var _sun: DirectionalLight2D = $Sun
@@ -27,6 +30,7 @@ func _ready() -> void:
 		(mist.material as ShaderMaterial).set_shader_parameter("tiles", area.size / Vector2(350, 220))
 	_dust.position = area.get_center()
 	_dust.emission_rect_extents = area.size / 2.0
+	look = day
 	_now = _values(look)
 	_show()
 	# Wait until the whole level is there.
@@ -45,15 +49,24 @@ func _process(_delta: float) -> void:
 	_lens.set_shader_parameter("focus", clampf(on_screen.y / get_viewport_rect().size.y, 0.35, 0.65))
 
 
-## Fade to another mood.
+## Called when the night begins or ends. Dusk and dawn take this many real seconds.
+func set_night(is_night: bool, seconds: float = 60.0) -> void:
+	change_look(night if is_night else day, seconds)
+
+
+## Fade to another mood. With 0 seconds it changes at once.
 func change_look(to: LookData, seconds: float = 5.0) -> void:
 	if to == null or to == look:
 		return
 	look = to
 	if _change:
 		_change.kill()
-	var from := _now.duplicate()
 	var goal := _values(to)
+	if seconds <= 0.0:
+		_now = goal
+		_show()
+		return
+	var from := _now.duplicate()
 	_change = create_tween()
 	_change.tween_method(func(progress: float) -> void:
 		for key in goal:

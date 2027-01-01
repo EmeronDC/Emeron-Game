@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/systems/interaction.gd" id="interaction"]
 [ext_resource type="Script" path="res://scripts/quests/quest_log.gd" id="log"]
 [ext_resource type="Script" path="res://scripts/systems/fullscreen_key.gd" id="fullscreen"]
+[ext_resource type="Script" path="res://scripts/world/day_clock.gd" id="clock"]
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
@@ -34,3 +35,6 @@ script = ExtResource("log")
 
 [node name="FullscreenKey" type="Node" parent="."]
 script = ExtResource("fullscreen")
+
+[node name="DayClock" type="Node" parent="."]
+script = ExtResource("clock")
