@@ -890,6 +890,59 @@ def revolt():
     icons=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); s=S(40,20); t=np.hypot((s.x-9.5)*.95,(s.y-9.5)*1.15); ring=np.abs(t-6)<1.9   # a piece of rope, worn on a cord
     s.ramp(ring,STRAW,.72-((s.x+s.y)%3==0)*.35-(s.y-9)*.02,0); s.ramp(s.line(9,15,6,19,1.8)|s.line(10,15,13,19,1.8),STRAW,.6,0); s.outline(); legs=icons[:20,40:60].astype(float); legs[...,:3]*=(.75,.85,1.25)
     s.c[:,20:]=legs[...,:3].clip(0,255); s.a[:,20:]=legs[...,3]>0; s.save("gear_icons_5","ui")
+def kingsfields_ground():
+    """The Kingsfields: 144 x 92 tiles of golden farm land. A river, the king's road, and five places around it."""
+    G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,144,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:144]
+    def path(pts,w=3):
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+            n=int(max(abs(x1-x0),abs(y1-y0)))*2+1
+            for i in range(n+1): x,y=x0+(x1-x0)*i/n,y0+(y1-y0)*i/n; a[round(y-w/2):round(y+w/2),round(x-w/2):round(x+w/2)]=D
+    def blob(c,x0,x1,y0,y1,p=2.6): a[np.abs((X-(x0+x1)/2)/((x1-x0)/2))**p+np.abs((Y-(y0+y1)/2)/((y1-y0)/2))**p<1]=c
+    for p in((54,62,54,60),(88,96,22,28),(20,28,56,61),(122,132,72,79)): blob(Q,*p,2.)
+    path([(0,46),(76,46),(92,44),(106,42),(143,42)]); path([(42,46),(44,36),(43,26)]); path([(32,46),(35,58),(36,68)]); path([(88,45),(88,62)]); path([(43,24),(28,20),(18,18)],2); path([(36,72),(50,80),(58,80)],2); path([(106,42),(104,26),(102,16)],2)
+    for p in((34,54,13,27),(26,46,65,79),(79,100,58,71),(10,23,12,23),(53,64,75,85),(106,134,32,54),(95,109,8,18),(8,22,40,53)): blob(D,*p)
+    for y in range(92): x=66+round(2.2*math.sin(y*.12)*(abs(y-46)>6)+1.2*math.sin(y*.27)*(abs(y-46)>6)); a[y,x:x+7]=Q
+    Image.fromarray(a).save(f"{ROOT}/tools/art/kingsfields_ground.png"); ground("kingsfields",plan="kingsfields_ground",pebbles=.05,more=2)
+    f=f"{ROOT}/art/ground/kingsfields.png"; q=np.array(Image.open(f).convert("RGBA")).astype(float); m=(q[...,1]>q[...,0]*1.02)&(q[...,1]>q[...,2]*1.05)   # late summer: the grass is turning to gold
+    q[m,0]=q[m,0]*1.25+q[m,1]*.42; q[m,1]*=1.02; q[m,2]*=.72; Image.fromarray(q.clip(0,255).astype(np.uint8)).save(f)
+def kingsfields():
+    """What only the Kingsfields have: the windmill, whole and fallen, the granary, wheat, a scarecrow, beehives, and arrows from the sky."""
+    for name in("windmill","windmill_fallen"):
+        s=S(150,190); cx=75; fallen=name.endswith("fallen"); top=118 if fallen else 62; t=(s.y-top)/(184-top); half=(26 if not fallen else 32)+np.clip((s.y-62)/122,0,1)*12-(6 if fallen else 0); rim=noise(190,150,7,5)*16*fallen
+        m=(s.y>=top+rim)&(s.y<184)&(np.abs(s.x-cx)<half); stones(s,m,41,10,6,.55-.18*fallen); s.n[m,0]+=((s.x-cx)/half)[m]; s.c[m]*=(1-np.clip((s.x-cx)/half,0,1)*.35)[m][:,None]
+        for y in((104,)if not fallen else()):
+            for x in(cx-16,cx+10): window(s,x,y,8,11)
+        door(s,cx,184,19,30,ajar=fallen)
+        if not fallen:
+            cap=(s.y>34)&(s.y<=66)&(np.abs(s.x-cx)<(s.y-28)*.95); shingles(s,cap,12,30,66,ROOF); s.ramp(s.rect(cx-37,64,75,4),WOOD,.4,.3)
+            for k in range(4):   # the sails
+                a=math.radians(28+90*k); ux,uy=math.cos(a),math.sin(a); u=(s.x-cx)*ux+(s.y-56)*uy; v=-(s.x-cx)*uy+(s.y-56)*ux; cloth=(u>16)&(u<66)&(v>1)&(v<14); s.ramp(cloth,hx("6a5a50 a8947c d8c8a4 f4ead0"),.72-((u%9)<1.2)*.4-(v>12.6)*.35-((v%6)<1)*.2,.25); s.beam(cx,56,cx+ux*68,56+uy*68,3.4,base=.55)
+            s.ramp(np.hypot(s.x-cx,s.y-56)<5,WOOD,.75,.3)
+        else:
+            for q in((40,120,70,182,5),(108,132,70,150,4),(118,182,140,160,5),(12,182,36,150,4),(60,110,92,140,4)): s.beam(*q,ramp=CHAR,base=.5)
+            r=np.random.RandomState(6)
+            for _ in range(40): x,y=r.randint(14,132),r.randint(172,184); s.ramp(s.rect(x,y,r.randint(3,7),r.randint(2,5)),STONE,r.uniform(.25,.7),.3)
+        s.outline(); s.bump(1.3); s.save(name)
+    cottage("granary",hx("2a1a1e 5a2e28 84463a a8644a c88a5c e8b87c"),77,180)
+    s=S(40,26); r=np.random.RandomState(9); W_=hx("5c3e24 94682c c89638 ecc45c fce898")
+    for i in range(34):
+        x=r.randint(3,37); h=r.randint(13,21); y0=r.randint(20,25); lean=r.uniform(-2.5,2.5)
+        s.ramp(s.line(x,y0,x+lean,y0-h,1.1),W_,.3+r.uniform(0,.3),0); s.ramp(((s.x-x-lean)/1.3)**2+((s.y-y0+h)/3.)**2<1,W_,.75+r.uniform(-.1,.2),0)
+    s.bump(); s.save("wheat")
+    s=S(34,46); s.beam(17,45,17,8,2.6); s.beam(3,18,31,18,2.2); s.ramp(s.rect(8,16,18,16)&(np.abs(s.x-17)<9-(s.y-16)*.15),hx("4a1a24 842c34 b0483c"),.6-((s.x+s.y)%7==0)*.3,.3); s.ramp(np.hypot((s.x-17)*1.1,s.y-9)<5.5,STRAW,.75-(s.x-17)*.03,.3); s.ramp(s.rect(10,3,15,2)|s.rect(13,0,9,4),WOOD,.45,.2)
+    s.ramp(s.rect(14,8,2,2)|s.rect(18,8,2,2),CHAR,0,0); s.ramp((s.rect(2,16,5,5)|s.rect(28,16,5,5))&((s.x+s.y)%3>0),STRAW,.8,0); s.outline(); s.bump(); s.save("scarecrow")
+    s=S(26,30)
+    for k in range(5): w=[5,8,10,11,11][k]; s.ramp(((s.x-12.5)/w)**2+((s.y-7-k*4)/3.2)**2<1,STRAW,.8-k*.05-(s.x-12)*.02-((s.x+k*3)%5==0)*.2,.2)
+    s.ramp(np.hypot(s.x-12.5,s.y-21)<2.2,CHAR,.1,0); s.ramp(s.rect(1,26,24,3),WOOD,.5,.2); s.outline(); s.bump(); s.save("beehive")
+    sh=S(120,48); r=np.random.RandomState(4)   # arrows from the sky: falling, falling, stuck in the ground
+    for f in range(3):
+        for i in range(9):
+            a=i*2.4; d=4+13*math.sqrt(i/9); x=f*40+20+math.cos(a)*d; y=38+math.sin(a)*d*.5-[17,6,0][f]; x1=x+4; y1=y-13
+            sh.ramp(sh.line(x,y,x1,y1,1.3),WOOD,.75,0); sh.ramp(sh.line(x1-1,y1+3,x1,y1,2.6),hx("9c2833 cc4a46"),.6,0)
+            if f<2: sh.ramp(sh.line(x-.5,y-1,x,y+1,1.8),STONE,.95,0)
+    sh.outline(); sh.save("arrow_rain"); icons=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([icons[:20,140:160],icons[:20,0:20],icons[:20,60:80]],1).astype(float)   # Vane's ring, a straw hat, boots
+    for k,c in enumerate(((1.2,1.15,1.35),(1.7,1.35,.7),(.9,.95,1.2))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*c,0,255)
+    Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_6.png")
 def fenwood_ground():
     """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""
     G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,128,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:128]
@@ -958,7 +1011,7 @@ def icons():
     t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
     t=np.hypot(X(7)-9.5,(sh.y-11.5)*1.05); sh.ramp((np.abs(t-5)<1.3)&(X(7)>=0),STRAW,.85-(sh.y-6)*.04,.3); sh.ramp(q(7,7,3,6,5),hx("16241f 234238 39664a 56885a 7fae68 c8e8a0"),.9-(sh.y-3)*.13,.3)
     sh.outline(); sh.save("gear_icons","ui")
-PARTS=dict(burning=burning,revolt=revolt,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
+PARTS=dict(burning=burning,revolt=revolt,kingsfields_ground=kingsfields_ground,kingsfields=kingsfields,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
