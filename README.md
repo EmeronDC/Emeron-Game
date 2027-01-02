@@ -1,7 +1,7 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the whole of chapter 3, where the king's revenge comes to Greyford, a revolt begins, Eiran takes the stores of General Vane in the golden Kingsfields and faces her, and then looks for a traitor on the Grey Coast, where the blind General Crake listens in the fog, the whole of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, frees their hideouts in the Fenwood and fights the first of the king's five generals, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
+Right now it holds the first part of chapter 4, where Eiran and everybody who has joined him march on Karrow, the king's castle, and the gatekeeper General Halvard waits for him on the bridge, the whole of chapter 3, where the king's revenge comes to Greyford, a revolt begins, Eiran takes the stores of General Vane in the golden Kingsfields and faces her, and then looks for a traitor on the Grey Coast, where the blind General Crake listens in the fog, the whole of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, frees their hideouts in the Fenwood and fights the first of the king's five generals, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
 while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any part.
 The pictures are original and drawn by the scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
@@ -59,6 +59,8 @@ moment later. Nothing interrupts a general, and one parry does not end his row o
 General Morcant's circle is huge: run or roll out of it at once, and don't block his axe for long.
 Red circles in a line mean arrows from the sky: run through the line, not along it.
 General Crake comes out of the fog with shapes of mist. Mist has no shadow, and one blow is enough for it.
+General Halvard's long spear misses whoever stands right in front of him. Get past the point, strike, and expect him to push you away. When he runs along an orange line, step aside: then he is open.
+Near his end he thrusts seven times in a row, also at somebody close: keep walking round him, and strike after the last one.
 
 **Practice fight:** to fight only the soldier, open `scenes/main/practice_fight.tscn` in Godot and press **F6**.
 

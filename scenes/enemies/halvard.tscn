@@ -1,0 +1,406 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/gatekeeper.gd" id="enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/halvard.tres" id="data"]
+[ext_resource type="SpriteFrames" path="res://art/characters/halvard.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
+[ext_resource type="Script" path="res://scripts/combat/fighter_sprite.gd" id="sprite"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_warning.wav" id="warning_sound"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_attack.gd" id="attacker"]
+[ext_resource type="Script" path="res://scripts/combat/swing_visual.gd" id="swing"]
+[ext_resource type="Script" path="res://scripts/combat/hit_reaction.gd" id="reaction"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_shot.wav" id="shot_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_block.wav" id="block_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_parry.wav" id="parry_sound"]
+[ext_resource type="Script" path="res://scripts/combat/stagger.gd" id="stagger"]
+[ext_resource type="Script" path="res://scripts/enemies/stun_visual.gd" id="stun_visual"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_stun.wav" id="stun_sound"]
+[ext_resource type="Shader" path="res://art/effects/flash.gdshader" id="flash"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_swing.wav" id="swing_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_hit.wav" id="hit_sound"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_thrust.tres" id="thrust"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_shove.tres" id="shove"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_charge.tres" id="charge"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_sweep.tres" id="sweep"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/dust_burst.tscn" id="dust"]
+
+[sub_resource type="Resource" id="shove"]
+script = ExtResource("attack")
+drawings = ExtResource("shove")
+damage = 12.0
+knockback = 260.0
+windup = 0.46
+active = 0.12
+recovery = 0.3
+reach = 36.0
+inner_reach = 0.0
+arc_degrees = 150.0
+lunge_speed = 40.0
+flinch_time = 0.3
+hit_stop = 0.08
+guard_weight = 1.0
+min_distance = 0.0
+max_distance = 32.0
+
+[sub_resource type="Resource" id="open"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 24.0
+knockback = 60.0
+windup = 0.55
+active = 0.12
+recovery = 0.14
+reach = 76.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 60.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+min_distance = 32.0
+max_distance = 84.0
+
+[sub_resource type="Resource" id="long"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 26.0
+knockback = 60.0
+windup = 0.62
+active = 0.2
+recovery = 0.24
+reach = 84.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 270.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+min_distance = 84.0
+max_distance = 150.0
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+drawings = ExtResource("charge")
+damage = 40.0
+knockback = 240.0
+windup = 0.85
+active = 0.55
+recovery = 0.35
+reach = 54.0
+inner_reach = 0.0
+arc_degrees = 50.0
+lunge_speed = 370.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+must_be_dodged = true
+min_distance = 150.0
+max_distance = 280.0
+
+[sub_resource type="Resource" id="storm_first"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 18.0
+knockback = 30.0
+windup = 0.9
+active = 0.1
+recovery = 0.07
+reach = 92.0
+inner_reach = 0.0
+arc_degrees = 24.0
+lunge_speed = 40.0
+flinch_time = 0.1
+hit_stop = 0.08
+guard_weight = 0.8
+
+[sub_resource type="Resource" id="storm_next"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 18.0
+knockback = 30.0
+windup = 0.27
+active = 0.1
+recovery = 0.07
+reach = 92.0
+inner_reach = 0.0
+arc_degrees = 24.0
+lunge_speed = 40.0
+flinch_time = 0.1
+hit_stop = 0.08
+guard_weight = 0.8
+
+[sub_resource type="Resource" id="storm_last"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 32.0
+knockback = 190.0
+windup = 0.75
+active = 0.1
+recovery = 0.4
+reach = 92.0
+inner_reach = 0.0
+arc_degrees = 24.0
+lunge_speed = 40.0
+flinch_time = 0.25
+hit_stop = 0.08
+guard_weight = 0.8
+
+[sub_resource type="Resource" id="next"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 22.0
+knockback = 60.0
+windup = 0.4
+active = 0.12
+recovery = 0.14
+reach = 76.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 60.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+
+[sub_resource type="Resource" id="quick"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 20.0
+knockback = 60.0
+windup = 0.33
+active = 0.12
+recovery = 0.14
+reach = 76.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 60.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+
+[sub_resource type="Resource" id="slow"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 34.0
+knockback = 170.0
+windup = 0.82
+active = 0.12
+recovery = 0.35
+reach = 76.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 130.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.5
+
+[sub_resource type="Resource" id="sweep"]
+script = ExtResource("attack")
+drawings = ExtResource("sweep")
+damage = 32.0
+knockback = 170.0
+windup = 0.7
+active = 0.36
+recovery = 0.4
+reach = 68.0
+inner_reach = 0.0
+arc_degrees = 22.0
+lunge_speed = 0.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+turns = 1
+must_be_dodged = true
+
+[sub_resource type="Resource" id="sweep_fast"]
+script = ExtResource("attack")
+drawings = ExtResource("sweep")
+damage = 32.0
+knockback = 170.0
+windup = 0.6
+active = 0.36
+recovery = 0.4
+reach = 68.0
+inner_reach = 0.0
+arc_degrees = 22.0
+lunge_speed = 0.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+turns = 1
+must_be_dodged = true
+
+[sub_resource type="Resource" id="last_charge"]
+script = ExtResource("attack")
+drawings = ExtResource("charge")
+damage = 40.0
+knockback = 240.0
+windup = 0.7
+active = 0.55
+recovery = 0.35
+reach = 54.0
+inner_reach = 0.0
+arc_degrees = 50.0
+lunge_speed = 400.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+must_be_dodged = true
+min_distance = 150.0
+max_distance = 280.0
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(16, 20)
+
+[sub_resource type="ShaderMaterial" id="flash_material"]
+resource_local_to_scene = true
+shader = ExtResource("flash")
+shader_parameter/amount = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[node name="Halvard" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("enemy")
+data = ExtResource("data")
+tired_time = 1.1
+row_distance = 120.0
+shove = SubResource("shove")
+answer = SubResource("next")
+charge = SubResource("charge")
+last_charge = SubResource("last_charge")
+burst = ExtResource("dust")
+row = Array[ExtResource("attack")]([SubResource("next"), SubResource("slow")])
+second_row = Array[ExtResource("attack")]([SubResource("next"), SubResource("quick"), SubResource("sweep")])
+third_row = Array[ExtResource("attack")]([SubResource("quick"), SubResource("quick"), SubResource("slow"), SubResource("sweep_fast")])
+second_attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("long"), SubResource("charge")])
+third_attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("long"), SubResource("last_charge")])
+storm = Array[ExtResource("attack")]([SubResource("storm_first"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_last")])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["moving_shadow"]]
+material = SubResource("flash_material")
+sprite_frames = ExtResource("frames")
+animation = &"idle_down"
+offset = Vector2(0, -12)
+script = ExtResource("sprite")
+
+[node name="Shine" type="Sprite2D" parent="Sprite"]
+visible = false
+material = SubResource("bright")
+offset = Vector2(0, -12)
+region_enabled = true
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("body_shape")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -9)
+shape = SubResource("hurt_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Attacker" type="Node2D" parent="."]
+position = Vector2(0, -9)
+script = ExtResource("attacker")
+target_layers = 8
+
+[node name="Swing" type="Node2D" parent="Attacker"]
+script = ExtResource("swing")
+show_warning = true
+
+[node name="SwingSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("swing_sound")
+volume_db = -8.0
+
+[node name="Reaction" type="Node2D" parent="." node_paths=PackedStringArray("sprite")]
+position = Vector2(0, -10)
+script = ExtResource("reaction")
+sprite = NodePath("../Sprite")
+
+[node name="Sparks" type="CPUParticles2D" parent="Reaction"]
+z_index = 5
+emitting = false
+amount = 10
+lifetime = 0.28
+one_shot = true
+explosiveness = 1.0
+spread = 50.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 130.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+color = Color(1, 0.85, 0.5, 1)
+
+[node name="HitSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("hit_sound")
+volume_db = -4.0
+
+[node name="HealthBar" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -42.0
+offset_right = 12.0
+offset_bottom = -38.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="WarningSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("warning_sound")
+volume_db = -10.0
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("shot_sound")
+volume_db = -8.0
+
+[node name="BlockSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("block_sound")
+volume_db = -6.0
+
+[node name="ParrySound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("parry_sound")
+volume_db = -6.0
+
+[node name="Stagger" type="Node" parent="."]
+script = ExtResource("stagger")
+
+[node name="StaggerBar" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -39.0
+offset_right = 12.0
+offset_bottom = -36.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.95, 0.78, 0.25, 1)
+starts_empty = true
+
+[node name="StunVisual" type="Node2D" parent="."]
+visible = false
+z_index = 6
+position = Vector2(0, -36)
+script = ExtResource("stun_visual")
+
+[node name="StunSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("stun_sound")
+volume_db = -8.0

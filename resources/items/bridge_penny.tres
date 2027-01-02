@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/gear_icons_8.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2")
+region = Rect2(60, 0, 20, 20)
+
+[resource]
+script = ExtResource("1")
+display_name = "Bridge penny"
+description = "Halvard gives one to every recruit, for the way home. Hardly any of them has ever needed it."
+slot = 5
+icon = SubResource("icon")
+health_bonus = 30.0
+stamina_bonus = 45.0

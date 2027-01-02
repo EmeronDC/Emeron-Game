@@ -102,7 +102,7 @@ func _call() -> AttackData:
 func _start_attack(attack: AttackData) -> void:
 	super(attack)
 	# A charge or a slam from far away stands alone.
-	_next_in_row = 0 if attack.max_distance <= ROW_DISTANCE else row.size()
+	_next_in_row = 0 if attack.max_distance <= row_distance else row.size()
 
 
 func _on_defended(result: Hurtbox.Result, guard: Guard) -> void:

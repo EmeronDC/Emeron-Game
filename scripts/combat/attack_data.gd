@@ -34,6 +34,8 @@ extends Resource
 @export_group("Shape and movement")
 ## How far the blade reaches, in pixels. One tile is 16 pixels.
 @export var reach: float = 28.0
+## Whoever is closer than this is not hit: the point of a long spear goes past him. 0 for everything else.
+@export var inner_reach: float = 0.0
 ## How wide the swing is. Keep it at 180 or below.
 @export_range(10.0, 180.0, 5.0) var arc_degrees: float = 110.0
 ## Walking speed while attacking. 1 is normal speed, 0 stands still.

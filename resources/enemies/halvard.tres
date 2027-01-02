@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://art/characters/halvard.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_thrust.tres" id="thrust"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_shove.tres" id="shove"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_charge.tres" id="charge"]
+[ext_resource type="Resource" path="res://resources/drawings/halvard_sweep.tres" id="sweep"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(28, 24, 40, 40)
+
+[sub_resource type="Resource" id="shove"]
+script = ExtResource("attack")
+drawings = ExtResource("shove")
+damage = 12.0
+knockback = 260.0
+windup = 0.46
+active = 0.12
+recovery = 0.3
+reach = 36.0
+inner_reach = 0.0
+arc_degrees = 150.0
+lunge_speed = 40.0
+flinch_time = 0.3
+hit_stop = 0.08
+guard_weight = 1.0
+min_distance = 0.0
+max_distance = 32.0
+
+[sub_resource type="Resource" id="open"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 24.0
+knockback = 60.0
+windup = 0.55
+active = 0.12
+recovery = 0.14
+reach = 76.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 60.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+min_distance = 32.0
+max_distance = 84.0
+
+[sub_resource type="Resource" id="long"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 26.0
+knockback = 60.0
+windup = 0.62
+active = 0.2
+recovery = 0.24
+reach = 84.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 270.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+min_distance = 84.0
+max_distance = 150.0
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("attack")
+drawings = ExtResource("charge")
+damage = 40.0
+knockback = 240.0
+windup = 0.85
+active = 0.55
+recovery = 0.35
+reach = 54.0
+inner_reach = 0.0
+arc_degrees = 50.0
+lunge_speed = 370.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+must_be_dodged = true
+min_distance = 150.0
+max_distance = 280.0
+
+[resource]
+script = ExtResource("data")
+display_name = "General Halvard"
+description = "The fourth of the king's five generals, the Gatekeeper. For eighteen years he has stood on the bridge of Karrow. He has never burned a village. He has only ever watched the smoke."
+advice = "His spear hits nobody who stands right in front of him. Get past the point, strike, and expect the shaft. When the ground glows orange in a long line, step aside: after the run he is open. Near his end he thrusts seven times in a row: keep walking round him, and wait for the last one."
+portrait = SubResource("portrait")
+experience = 900
+max_health = 1100.0
+move_speed = 80.0
+sight_distance = 600.0
+lose_distance = 3000.0
+stop_distance = 62.0
+attack_pause = 0.4
+stagger_limit = 320.0
+stun_time = 2.5
+attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("long"), SubResource("charge")])
+retreat_distance = 42.0

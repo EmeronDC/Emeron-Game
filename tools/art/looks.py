@@ -546,3 +546,8 @@ _BALD_SIDE=rows("""................
 ...kkhhhFFFk....""")
 CRAKE=look(dict(COAT,f="d8ccc4",F="9c8c92",x="f4ece4",e="f4f8f0",h="2c3038",H="444a54",i="626a74",R="6c7680",r="444c58",q="98a4aa",y="2c3038",Y="7c8690",S="444c58",W="98a4aa",O="2c3038",G="98a4aa",s="2c3038",o="1e1c24",t="2c2c36",T="444652",l="444c58",L="6c7680",m="98a4aa"),
     _coat(_BALD,COAT_FRONT),_coat(_BALD_BACK,COAT_BACK),_coat(_BALD_SIDE,COAT_SIDE),arm=dict(L="6c7680",H="2c3038",h="1e1c24",m="98a4aa",l="444c58",f="2c3038"))
+
+# General Halvard, the Gatekeeper: an old, broad man with a white beard, no helmet, in pale steel that has never been dented.
+_HALVARD=dict(ARMY,a="3c4454",S="7c889c",W="ccd4dc",R="4a5468",r="2e3546",q="7484a0",y="a88a4a",Y="ecd088",h=("a8a4a8","3c4454"),H=("d0ccca","7c889c"),i=("f4f0ea","a88a4a"),b="dcd8d4",D="a8a4a8",x="f4f0ea",f=("d09a78","565c70"),F=("a06c58","3c4454"),e="1a1422",L="4a5468",m="9aa2b2")
+def _steel(head,v): return rows("\n".join(head.split("\n")[:11]))+SHIELDBEARER[v][0][11:]
+HALVARD=look(_HALVARD,_steel(FRONT,"down"),_steel(BACK,"up"),_steel(SIDE,"side"),arm=dict(L="7c889c",H="a88a4a",h="3c4454",m="ccd4dc",l="3c4454",f="565c70"))

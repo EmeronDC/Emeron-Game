@@ -151,11 +151,11 @@ func _test_damaged_files() -> void:
 
 
 func _test_end() -> void:
-	await _new_game(11)
+	await _new_game(12)
 	await _read_all()
 	_log.resume(_log.quest, _log.quest.steps.size() - 1, 0)
 	await _wait(3)
-	_log.report(&"brannoch_end")
+	_log.report(&"gate")
 	await _wait(10)
 	_check(SaveGame.read()["finished"] == true, "the end is saved")
 	await _tap(KEY_R)
