@@ -26,14 +26,9 @@
 [ext_resource type="PackedScene" path="res://scenes/props/spear_rack.tscn" id="24_ylcue"]
 [ext_resource type="PackedScene" path="res://scenes/props/signpost.tscn" id="25_f4iu3"]
 [ext_resource type="PackedScene" path="res://scenes/allies/isolde.tscn" id="26_oh8yh"]
-[ext_resource type="Script" path="res://scripts/enemies/ally.gd" id="27_2ot43"]
-[ext_resource type="Resource" path="res://resources/allies/isolde.tres" id="28_lwwut"]
 [ext_resource type="PackedScene" path="res://scenes/allies/wenna.tscn" id="29_afu4e"]
-[ext_resource type="Resource" path="res://resources/allies/wenna.tres" id="30_ns0fq"]
 [ext_resource type="PackedScene" path="res://scenes/allies/tamsin.tscn" id="31_fecda"]
-[ext_resource type="Resource" path="res://resources/allies/tamsin.tres" id="32_6pu55"]
 [ext_resource type="PackedScene" path="res://scenes/allies/garrick.tscn" id="33_hi8id"]
-[ext_resource type="Resource" path="res://resources/allies/garrick.tres" id="34_jqg4y"]
 [ext_resource type="Script" path="res://scripts/world/interactable.gd" id="35_mhinl"]
 [ext_resource type="SpriteFrames" path="res://art/characters/brannoch.tres" id="36_1g1ic"]
 [ext_resource type="SpriteFrames" path="res://art/characters/yrsa.tres" id="37_58rhs"]
@@ -80,13 +75,14 @@
 [ext_resource type="PackedScene" path="res://scenes/props/flames.tscn" id="78_1bgjk"]
 [ext_resource type="Texture2D" path="res://art/props/scorch1.tres" id="79_pmc60"]
 [ext_resource type="PackedScene" path="res://scenes/allies/guerrilla.tscn" id="80_fjfep"]
-[ext_resource type="Script" path="res://scripts/enemies/roaming_ally.gd" id="81_xwbbp"]
-[ext_resource type="Resource" path="res://resources/allies/guerrilla.tres" id="82_5fmtv"]
 [ext_resource type="PackedScene" path="res://scenes/allies/guerrilla_bow.tscn" id="83_qfpsf"]
-[ext_resource type="Resource" path="res://resources/allies/guerrilla_bow.tres" id="84_mfijn"]
+[ext_resource type="Script" path="res://scripts/world/travel_post.gd" id="84_6vw3f"]
+[ext_resource type="Resource" path="res://resources/items/patched_trousers.tres" id="85_7h2b3"]
 [ext_resource type="Script" path="res://scripts/world/arrival.gd" id="85_li1jl"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/halvard.tscn" id="86_evpl0"]
+[ext_resource type="SpriteFrames" path="res://art/characters/clerk.tres" id="86_fbupo"]
 [ext_resource type="SpriteFrames" path="res://art/characters/bram.tres" id="87_2hwtn"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/thorne.tscn" id="87_kxc3q"]
 [ext_resource type="PackedScene" path="res://scenes/props/tuft3.tscn" id="88_xc1gb"]
 [ext_resource type="PackedScene" path="res://scenes/props/rock2.tscn" id="89_0o1jx"]
 [ext_resource type="PackedScene" path="res://scenes/props/tuft1.tscn" id="90_430tj"]
@@ -187,6 +183,15 @@ size = Vector2(12, 6)
 size = Vector2(12, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8dmel"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vw3f"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7h2b3"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbupo"]
 size = Vector2(12, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ykdjk"]
@@ -392,187 +397,167 @@ tile_set = ExtResource("6_2xatn")
 [node name="Objects" type="Node2D" parent="." unique_id=831702839]
 y_sort_enabled = true
 
-[node name="Keep" type="Node2D" parent="Objects" unique_id=1158508323 instance=ExtResource("7_3ti6j")]
+[node name="Keep" parent="Objects" unique_id=1158508323 instance=ExtResource("7_3ti6j")]
 position = Vector2(904, 196)
 
-[node name="KeepWest" type="Node2D" parent="Objects" unique_id=2085716733 instance=ExtResource("7_3ti6j")]
+[node name="KeepWest" parent="Objects" unique_id=2085716733 instance=ExtResource("7_3ti6j")]
 position = Vector2(474, 176)
 
-[node name="KeepEast" type="Node2D" parent="Objects" unique_id=1093397239 instance=ExtResource("7_3ti6j")]
+[node name="KeepEast" parent="Objects" unique_id=1093397239 instance=ExtResource("7_3ti6j")]
 position = Vector2(1334, 176)
 
-[node name="WallWest0" type="Node2D" parent="Objects" unique_id=600381810 instance=ExtResource("8_1b5sj")]
+[node name="WallWest0" parent="Objects" unique_id=600381810 instance=ExtResource("8_1b5sj")]
 position = Vector2(720, 296)
 
-[node name="WallEast0" type="Node2D" parent="Objects" unique_id=340634648 instance=ExtResource("8_1b5sj")]
+[node name="WallEast0" parent="Objects" unique_id=340634648 instance=ExtResource("8_1b5sj")]
 position = Vector2(1088, 296)
 
-[node name="WallWest1" type="Node2D" parent="Objects" unique_id=891745711 instance=ExtResource("8_1b5sj")]
+[node name="WallWest1" parent="Objects" unique_id=891745711 instance=ExtResource("8_1b5sj")]
 position = Vector2(560, 296)
 
-[node name="WallEast1" type="Node2D" parent="Objects" unique_id=174505615 instance=ExtResource("8_1b5sj")]
+[node name="WallEast1" parent="Objects" unique_id=174505615 instance=ExtResource("8_1b5sj")]
 position = Vector2(1248, 296)
 
-[node name="WallWest2" type="Node2D" parent="Objects" unique_id=215656969 instance=ExtResource("8_1b5sj")]
+[node name="WallWest2" parent="Objects" unique_id=215656969 instance=ExtResource("8_1b5sj")]
 position = Vector2(400, 296)
 
-[node name="WallEast2" type="Node2D" parent="Objects" unique_id=67575371 instance=ExtResource("8_1b5sj")]
+[node name="WallEast2" parent="Objects" unique_id=67575371 instance=ExtResource("8_1b5sj")]
 position = Vector2(1408, 296)
 
-[node name="WallWest3" type="Node2D" parent="Objects" unique_id=665392556 instance=ExtResource("8_1b5sj")]
+[node name="WallWest3" parent="Objects" unique_id=665392556 instance=ExtResource("8_1b5sj")]
 position = Vector2(240, 296)
 
-[node name="WallEast3" type="Node2D" parent="Objects" unique_id=1844158475 instance=ExtResource("8_1b5sj")]
+[node name="WallEast3" parent="Objects" unique_id=1844158475 instance=ExtResource("8_1b5sj")]
 position = Vector2(1568, 296)
 
-[node name="WallWest4" type="Node2D" parent="Objects" unique_id=1984953419 instance=ExtResource("8_1b5sj")]
+[node name="WallWest4" parent="Objects" unique_id=1984953419 instance=ExtResource("8_1b5sj")]
 position = Vector2(80, 296)
 
-[node name="WallEast4" type="Node2D" parent="Objects" unique_id=626373864 instance=ExtResource("8_1b5sj")]
+[node name="WallEast4" parent="Objects" unique_id=626373864 instance=ExtResource("8_1b5sj")]
 position = Vector2(1728, 296)
 
-[node name="Tower1" type="Node2D" parent="Objects" unique_id=1630561040 instance=ExtResource("9_lgh8r")]
+[node name="Tower1" parent="Objects" unique_id=1630561040 instance=ExtResource("9_lgh8r")]
 position = Vector2(320, 300)
 
-[node name="Tower2" type="Node2D" parent="Objects" unique_id=1397738157 instance=ExtResource("9_lgh8r")]
+[node name="Tower2" parent="Objects" unique_id=1397738157 instance=ExtResource("9_lgh8r")]
 position = Vector2(1488, 300)
 
-[node name="Tower3" type="Node2D" parent="Objects" unique_id=1179473969 instance=ExtResource("9_lgh8r")]
+[node name="Tower3" parent="Objects" unique_id=1179473969 instance=ExtResource("9_lgh8r")]
 position = Vector2(640, 300)
 
-[node name="Tower4" type="Node2D" parent="Objects" unique_id=2008103099 instance=ExtResource("9_lgh8r")]
+[node name="Tower4" parent="Objects" unique_id=2008103099 instance=ExtResource("9_lgh8r")]
 position = Vector2(1168, 300)
 
-[node name="GateShut" type="Node2D" parent="Objects" unique_id=1908541299 instance=ExtResource("10_wl5dg")]
+[node name="GateShut" parent="Objects" unique_id=1908541299 instance=ExtResource("10_wl5dg")]
 position = Vector2(904, 302)
 
-[node name="GateOpen" type="Node2D" parent="Objects" unique_id=1064150980 instance=ExtResource("11_5k134")]
+[node name="GateOpen" parent="Objects" unique_id=1064150980 instance=ExtResource("11_5k134")]
 position = Vector2(904, 302)
 
-[node name="RailWest0" type="Node2D" parent="Objects" unique_id=656198309 instance=ExtResource("12_4l8wh")]
+[node name="RailWest0" parent="Objects" unique_id=656198309 instance=ExtResource("12_4l8wh")]
 position = Vector2(838, 352)
 
-[node name="RailEast0" type="Node2D" parent="Objects" unique_id=1969399667 instance=ExtResource("12_4l8wh")]
+[node name="RailEast0" parent="Objects" unique_id=1969399667 instance=ExtResource("12_4l8wh")]
 position = Vector2(970, 352)
 
-[node name="RailWest1" type="Node2D" parent="Objects" unique_id=751639022 instance=ExtResource("12_4l8wh")]
+[node name="RailWest1" parent="Objects" unique_id=751639022 instance=ExtResource("12_4l8wh")]
 position = Vector2(838, 392)
 
-[node name="RailEast1" type="Node2D" parent="Objects" unique_id=242348988 instance=ExtResource("12_4l8wh")]
+[node name="RailEast1" parent="Objects" unique_id=242348988 instance=ExtResource("12_4l8wh")]
 position = Vector2(970, 392)
 
-[node name="RailWest2" type="Node2D" parent="Objects" unique_id=1038837428 instance=ExtResource("12_4l8wh")]
+[node name="RailWest2" parent="Objects" unique_id=1038837428 instance=ExtResource("12_4l8wh")]
 position = Vector2(838, 432)
 
-[node name="RailEast2" type="Node2D" parent="Objects" unique_id=1300402262 instance=ExtResource("12_4l8wh")]
+[node name="RailEast2" parent="Objects" unique_id=1300402262 instance=ExtResource("12_4l8wh")]
 position = Vector2(970, 432)
 
-[node name="RailWest3" type="Node2D" parent="Objects" unique_id=1982700049 instance=ExtResource("12_4l8wh")]
+[node name="RailWest3" parent="Objects" unique_id=1982700049 instance=ExtResource("12_4l8wh")]
 position = Vector2(838, 472)
 
-[node name="RailEast3" type="Node2D" parent="Objects" unique_id=1529181230 instance=ExtResource("12_4l8wh")]
+[node name="RailEast3" parent="Objects" unique_id=1529181230 instance=ExtResource("12_4l8wh")]
 position = Vector2(970, 472)
 
-[node name="RailWest4" type="Node2D" parent="Objects" unique_id=1294656073 instance=ExtResource("12_4l8wh")]
+[node name="RailWest4" parent="Objects" unique_id=1294656073 instance=ExtResource("12_4l8wh")]
 position = Vector2(838, 512)
 
-[node name="RailEast4" type="Node2D" parent="Objects" unique_id=1139065058 instance=ExtResource("12_4l8wh")]
+[node name="RailEast4" parent="Objects" unique_id=1139065058 instance=ExtResource("12_4l8wh")]
 position = Vector2(970, 512)
 
-[node name="RailWest5" type="Node2D" parent="Objects" unique_id=1486114567 instance=ExtResource("12_4l8wh")]
+[node name="RailWest5" parent="Objects" unique_id=1486114567 instance=ExtResource("12_4l8wh")]
 position = Vector2(838, 552)
 
-[node name="RailEast5" type="Node2D" parent="Objects" unique_id=1688841199 instance=ExtResource("12_4l8wh")]
+[node name="RailEast5" parent="Objects" unique_id=1688841199 instance=ExtResource("12_4l8wh")]
 position = Vector2(970, 552)
 
-[node name="RailWest6" type="Node2D" parent="Objects" unique_id=370323488 instance=ExtResource("12_4l8wh")]
+[node name="RailWest6" parent="Objects" unique_id=370323488 instance=ExtResource("12_4l8wh")]
 position = Vector2(838, 592)
 
-[node name="RailEast6" type="Node2D" parent="Objects" unique_id=842994934 instance=ExtResource("12_4l8wh")]
+[node name="RailEast6" parent="Objects" unique_id=842994934 instance=ExtResource("12_4l8wh")]
 position = Vector2(970, 592)
 
-[node name="BLantern1" type="Node2D" parent="Objects" unique_id=1016655820 instance=ExtResource("13_4uejh")]
+[node name="BLantern1" parent="Objects" unique_id=1016655820 instance=ExtResource("13_4uejh")]
 position = Vector2(852, 330)
 
-[node name="BLantern2" type="Node2D" parent="Objects" unique_id=474092636 instance=ExtResource("13_4uejh")]
+[node name="BLantern2" parent="Objects" unique_id=474092636 instance=ExtResource("13_4uejh")]
 position = Vector2(956, 330)
 
-[node name="Tent1" type="Node2D" parent="Objects" unique_id=934442781 instance=ExtResource("14_3iu2f")]
+[node name="Tent1" parent="Objects" unique_id=934442781 instance=ExtResource("14_3iu2f")]
 position = Vector2(200, 1150)
 
-[node name="Tent2" type="Node2D" parent="Objects" unique_id=1123220750 instance=ExtResource("15_cvy61")]
+[node name="Tent2" parent="Objects" unique_id=1123220750 instance=ExtResource("15_cvy61")]
 position = Vector2(276, 1134)
 
-[node name="Tent3" type="Node2D" parent="Objects" unique_id=1440623774 instance=ExtResource("15_cvy61")]
+[node name="Tent3" parent="Objects" unique_id=1440623774 instance=ExtResource("15_cvy61")]
 position = Vector2(510, 1130)
 
-[node name="Tent4" type="Node2D" parent="Objects" unique_id=1319950173 instance=ExtResource("14_3iu2f")]
+[node name="Tent4" parent="Objects" unique_id=1319950173 instance=ExtResource("14_3iu2f")]
 position = Vector2(574, 1170)
 
-[node name="Bed" type="Node2D" parent="Objects" unique_id=205402935 instance=ExtResource("15_cvy61")]
+[node name="Bed" parent="Objects" unique_id=205402935 instance=ExtResource("15_cvy61")]
 position = Vector2(190, 1390)
 
-[node name="CampBanner" type="Node2D" parent="Objects" unique_id=1323697113 instance=ExtResource("16_7akym")]
+[node name="CampBanner" parent="Objects" unique_id=1323697113 instance=ExtResource("16_7akym")]
 position = Vector2(330, 1140)
 
-[node name="CampFire" type="Node2D" parent="Objects" unique_id=1674347033 instance=ExtResource("17_pgkcg")]
+[node name="CampFire" parent="Objects" unique_id=1674347033 instance=ExtResource("17_pgkcg")]
 position = Vector2(350, 1290)
 
-[node name="Table" type="Node2D" parent="Objects" unique_id=1388520736 instance=ExtResource("18_vdptw")]
+[node name="Table" parent="Objects" unique_id=1388520736 instance=ExtResource("18_vdptw")]
 position = Vector2(290, 1196)
 
-[node name="RamCart" type="Node2D" parent="Objects" unique_id=40579702 instance=ExtResource("19_2dg63")]
+[node name="RamCart" parent="Objects" unique_id=40579702 instance=ExtResource("19_2dg63")]
 position = Vector2(460, 1330)
 
-[node name="Head" type="Node2D" parent="Objects" unique_id=730157338 instance=ExtResource("20_wu77u")]
+[node name="Head" parent="Objects" unique_id=730157338 instance=ExtResource("20_wu77u")]
 position = Vector2(520, 1350)
 
-[node name="CampCrate" type="Node2D" parent="Objects" unique_id=1524886187 instance=ExtResource("21_k146f")]
+[node name="CampCrate" parent="Objects" unique_id=1524886187 instance=ExtResource("21_k146f")]
 position = Vector2(226, 1210)
 
-[node name="CampBarrel" type="Node2D" parent="Objects" unique_id=1457715225 instance=ExtResource("22_tvnjj")]
+[node name="CampBarrel" parent="Objects" unique_id=1457715225 instance=ExtResource("22_tvnjj")]
 position = Vector2(244, 1220)
 
-[node name="CampBoat" type="Node2D" parent="Objects" unique_id=836520278 instance=ExtResource("23_wcrkm")]
+[node name="CampBoat" parent="Objects" unique_id=836520278 instance=ExtResource("23_wcrkm")]
 position = Vector2(400, 1400)
 
-[node name="CampRack" type="Node2D" parent="Objects" unique_id=942716684 instance=ExtResource("24_ylcue")]
+[node name="CampRack" parent="Objects" unique_id=942716684 instance=ExtResource("24_ylcue")]
 position = Vector2(560, 1290)
 
-[node name="Sign" type="Node2D" parent="Objects" unique_id=1943789420 instance=ExtResource("25_f4iu3")]
+[node name="Sign" parent="Objects" unique_id=1943789420 instance=ExtResource("25_f4iu3")]
 position = Vector2(600, 1230)
 
-[node name="IsoldeAlly" type="CharacterBody2D" parent="Objects" unique_id=1412279345 instance=ExtResource("26_oh8yh")]
+[node name="IsoldeAlly" parent="Objects" unique_id=1412279345 instance=ExtResource("26_oh8yh")]
 position = Vector2(370, 1260)
-collision_layer = 0
-motion_mode = 1
-script = ExtResource("27_2ot43")
-place = Vector2(24, 16)
-data = ExtResource("28_lwwut")
 
-[node name="WennaAlly" type="CharacterBody2D" parent="Objects" unique_id=451695982 instance=ExtResource("29_afu4e")]
+[node name="WennaAlly" parent="Objects" unique_id=451695982 instance=ExtResource("29_afu4e")]
 position = Vector2(390, 1276)
-collision_layer = 0
-motion_mode = 1
-script = ExtResource("27_2ot43")
-place = Vector2(46, 0)
-data = ExtResource("30_ns0fq")
 
-[node name="TamsinAlly" type="CharacterBody2D" parent="Objects" unique_id=385329759 instance=ExtResource("31_fecda")]
+[node name="TamsinAlly" parent="Objects" unique_id=385329759 instance=ExtResource("31_fecda")]
 position = Vector2(410, 1260)
-collision_layer = 0
-motion_mode = 1
-script = ExtResource("27_2ot43")
-place = Vector2(46, 0)
-data = ExtResource("32_6pu55")
 
-[node name="GarrickAlly" type="CharacterBody2D" parent="Objects" unique_id=785098796 instance=ExtResource("33_hi8id")]
+[node name="GarrickAlly" parent="Objects" unique_id=785098796 instance=ExtResource("33_hi8id")]
 position = Vector2(430, 1280)
-collision_layer = 0
-motion_mode = 1
-script = ExtResource("27_2ot43")
-place = Vector2(24, -16)
-data = ExtResource("34_jqg4y")
 
 [node name="Day" type="Node2D" parent="Objects" unique_id=998643373]
 y_sort_enabled = true
@@ -769,10 +754,10 @@ script = ExtResource("35_mhinl")
 prompt = "Look closer"
 lines = PackedStringArray("A map of Karrow. Somebody has drawn the bridge with a very thin line, as if it hurt.")
 
-[node name="WestThrower" type="Node2D" parent="Objects" unique_id=1278491833 instance=ExtResource("45_yy3w2")]
+[node name="WestThrower" parent="Objects" unique_id=1278491833 instance=ExtResource("45_yy3w2")]
 position = Vector2(320, 760)
 
-[node name="WestCut" type="Node2D" parent="Objects" unique_id=1519787528 instance=ExtResource("46_ku34m")]
+[node name="WestCut" parent="Objects" unique_id=1519787528 instance=ExtResource("46_ku34m")]
 position = Vector2(320, 760)
 
 [node name="WestRope" type="Node2D" parent="Objects" unique_id=1200482514]
@@ -784,25 +769,25 @@ lines = PackedStringArray("A bow as large as a cart. It points at the road, exac
 shows = Array[NodePath]([NodePath("../WestCut")])
 hides = Array[NodePath]([NodePath("../WestThrower"), NodePath(".")])
 
-[node name="WestTent" type="Node2D" parent="Objects" unique_id=1396902868 instance=ExtResource("47_cma5d")]
+[node name="WestTent" parent="Objects" unique_id=1396902868 instance=ExtResource("47_cma5d")]
 position = Vector2(244, 716)
 
-[node name="WestBanner" type="Node2D" parent="Objects" unique_id=975865493 instance=ExtResource("48_cmcr5")]
+[node name="WestBanner" parent="Objects" unique_id=975865493 instance=ExtResource("48_cmcr5")]
 position = Vector2(382, 726)
 
-[node name="WestCrate" type="Node2D" parent="Objects" unique_id=1621665942 instance=ExtResource("21_k146f")]
+[node name="WestCrate" parent="Objects" unique_id=1621665942 instance=ExtResource("21_k146f")]
 position = Vector2(262, 762)
 
-[node name="WestBarrel" type="Node2D" parent="Objects" unique_id=867486007 instance=ExtResource("22_tvnjj")]
+[node name="WestBarrel" parent="Objects" unique_id=867486007 instance=ExtResource("22_tvnjj")]
 position = Vector2(248, 770)
 
-[node name="WestRack" type="Node2D" parent="Objects" unique_id=1555712085 instance=ExtResource("24_ylcue")]
+[node name="WestRack" parent="Objects" unique_id=1555712085 instance=ExtResource("24_ylcue")]
 position = Vector2(400, 780)
 
-[node name="MiddleThrower" type="Node2D" parent="Objects" unique_id=1154584125 instance=ExtResource("45_yy3w2")]
+[node name="MiddleThrower" parent="Objects" unique_id=1154584125 instance=ExtResource("45_yy3w2")]
 position = Vector2(632, 906)
 
-[node name="MiddleCut" type="Node2D" parent="Objects" unique_id=1822774381 instance=ExtResource("46_ku34m")]
+[node name="MiddleCut" parent="Objects" unique_id=1822774381 instance=ExtResource("46_ku34m")]
 position = Vector2(632, 906)
 
 [node name="MiddleRope" type="Node2D" parent="Objects" unique_id=1944299670]
@@ -814,25 +799,25 @@ lines = PackedStringArray("A bow as large as a cart. It points at the road, exac
 shows = Array[NodePath]([NodePath("../MiddleCut")])
 hides = Array[NodePath]([NodePath("../MiddleThrower"), NodePath(".")])
 
-[node name="MiddleTent" type="Node2D" parent="Objects" unique_id=1998140852 instance=ExtResource("47_cma5d")]
+[node name="MiddleTent" parent="Objects" unique_id=1998140852 instance=ExtResource("47_cma5d")]
 position = Vector2(556, 862)
 
-[node name="MiddleBanner" type="Node2D" parent="Objects" unique_id=1464144652 instance=ExtResource("48_cmcr5")]
+[node name="MiddleBanner" parent="Objects" unique_id=1464144652 instance=ExtResource("48_cmcr5")]
 position = Vector2(694, 872)
 
-[node name="MiddleCrate" type="Node2D" parent="Objects" unique_id=612692924 instance=ExtResource("21_k146f")]
+[node name="MiddleCrate" parent="Objects" unique_id=612692924 instance=ExtResource("21_k146f")]
 position = Vector2(574, 908)
 
-[node name="MiddleBarrel" type="Node2D" parent="Objects" unique_id=787710023 instance=ExtResource("22_tvnjj")]
+[node name="MiddleBarrel" parent="Objects" unique_id=787710023 instance=ExtResource("22_tvnjj")]
 position = Vector2(560, 916)
 
-[node name="MiddleRack" type="Node2D" parent="Objects" unique_id=1871646818 instance=ExtResource("24_ylcue")]
+[node name="MiddleRack" parent="Objects" unique_id=1871646818 instance=ExtResource("24_ylcue")]
 position = Vector2(712, 926)
 
-[node name="EastThrower" type="Node2D" parent="Objects" unique_id=1593319905 instance=ExtResource("45_yy3w2")]
+[node name="EastThrower" parent="Objects" unique_id=1593319905 instance=ExtResource("45_yy3w2")]
 position = Vector2(1464, 812)
 
-[node name="EastCut" type="Node2D" parent="Objects" unique_id=323438269 instance=ExtResource("46_ku34m")]
+[node name="EastCut" parent="Objects" unique_id=323438269 instance=ExtResource("46_ku34m")]
 position = Vector2(1464, 812)
 
 [node name="EastRope" type="Node2D" parent="Objects" unique_id=27447570]
@@ -844,19 +829,19 @@ lines = PackedStringArray("A bow as large as a cart. It points at the road, exac
 shows = Array[NodePath]([NodePath("../EastCut")])
 hides = Array[NodePath]([NodePath("../EastThrower"), NodePath(".")])
 
-[node name="EastTent" type="Node2D" parent="Objects" unique_id=799744280 instance=ExtResource("47_cma5d")]
+[node name="EastTent" parent="Objects" unique_id=799744280 instance=ExtResource("47_cma5d")]
 position = Vector2(1388, 768)
 
-[node name="EastBanner" type="Node2D" parent="Objects" unique_id=492180905 instance=ExtResource("48_cmcr5")]
+[node name="EastBanner" parent="Objects" unique_id=492180905 instance=ExtResource("48_cmcr5")]
 position = Vector2(1526, 778)
 
-[node name="EastCrate" type="Node2D" parent="Objects" unique_id=1992727584 instance=ExtResource("21_k146f")]
+[node name="EastCrate" parent="Objects" unique_id=1992727584 instance=ExtResource("21_k146f")]
 position = Vector2(1406, 814)
 
-[node name="EastBarrel" type="Node2D" parent="Objects" unique_id=1277497946 instance=ExtResource("22_tvnjj")]
+[node name="EastBarrel" parent="Objects" unique_id=1277497946 instance=ExtResource("22_tvnjj")]
 position = Vector2(1392, 822)
 
-[node name="EastRack" type="Node2D" parent="Objects" unique_id=428806739 instance=ExtResource("24_ylcue")]
+[node name="EastRack" parent="Objects" unique_id=428806739 instance=ExtResource("24_ylcue")]
 position = Vector2(1544, 832)
 
 [node name="W1" type="Marker2D" parent="Objects" unique_id=930447976]
@@ -919,19 +904,19 @@ script = ExtResource("49_xbe50")
 monster = ExtResource("51_lekbf")
 lives_here = true
 
-[node name="TollHouse" type="Node2D" parent="Objects" unique_id=891319292 instance=ExtResource("55_tvgqx")]
+[node name="TollHouse" parent="Objects" unique_id=891319292 instance=ExtResource("55_tvgqx")]
 position = Vector2(1190, 716)
 
-[node name="TFence1" type="Node2D" parent="Objects" unique_id=1161344395 instance=ExtResource("56_575d6")]
+[node name="TFence1" parent="Objects" unique_id=1161344395 instance=ExtResource("56_575d6")]
 position = Vector2(1120, 780)
 
-[node name="TBarrel" type="Node2D" parent="Objects" unique_id=505598450 instance=ExtResource("22_tvnjj")]
+[node name="TBarrel" parent="Objects" unique_id=505598450 instance=ExtResource("22_tvnjj")]
 position = Vector2(1256, 724)
 
-[node name="TLantern" type="Node2D" parent="Objects" unique_id=1618753533 instance=ExtResource("13_4uejh")]
+[node name="TLantern" parent="Objects" unique_id=1618753533 instance=ExtResource("13_4uejh")]
 position = Vector2(1116, 700)
 
-[node name="TCrate" type="Node2D" parent="Objects" unique_id=114591770 instance=ExtResource("21_k146f")]
+[node name="TCrate" parent="Objects" unique_id=114591770 instance=ExtResource("21_k146f")]
 position = Vector2(1270, 736)
 
 [node name="Emmet" type="Node2D" parent="Objects" unique_id=407517623]
@@ -963,28 +948,28 @@ prompt = "Search"
 lines = PackedStringArray("The book of the toll keeper. One line for everybody who has crossed the bridge. Two carts of wine. A bride. Forty sheep.", "The last full page is two years old. \"Two hundred guests, in blue coats. Free of charge, by order of the king.\"", "And under it, in another hand: \"Thirty-one, back. I saw nothing. H.\"", "Behind the book lies a grey hood.")
 gives = Array[ExtResource("58_jdy80")]([ExtResource("59_qx7k1")])
 
-[node name="Ruin1" type="Node2D" parent="Objects" unique_id=1546550116 instance=ExtResource("60_suuih")]
+[node name="Ruin1" parent="Objects" unique_id=1546550116 instance=ExtResource("60_suuih")]
 position = Vector2(1290, 1170)
 
-[node name="Ruin2" type="Node2D" parent="Objects" unique_id=1380152114 instance=ExtResource("61_gwakq")]
+[node name="Ruin2" parent="Objects" unique_id=1380152114 instance=ExtResource("61_gwakq")]
 position = Vector2(1460, 1330)
 
-[node name="House1" type="Node2D" parent="Objects" unique_id=164012823 instance=ExtResource("62_fdmgh")]
+[node name="House1" parent="Objects" unique_id=164012823 instance=ExtResource("62_fdmgh")]
 position = Vector2(1400, 1140)
 
-[node name="Ruin3" type="Node2D" parent="Objects" unique_id=568392003 instance=ExtResource("63_l7yp7")]
+[node name="Ruin3" parent="Objects" unique_id=568392003 instance=ExtResource("63_l7yp7")]
 position = Vector2(1240, 1310)
 
-[node name="UWell" type="Node2D" parent="Objects" unique_id=1474501596 instance=ExtResource("64_qce80")]
+[node name="UWell" parent="Objects" unique_id=1474501596 instance=ExtResource("64_qce80")]
 position = Vector2(1360, 1250)
 
-[node name="UFence" type="Node2D" parent="Objects" unique_id=1573671700 instance=ExtResource("65_meaac")]
+[node name="UFence" parent="Objects" unique_id=1573671700 instance=ExtResource("65_meaac")]
 position = Vector2(1500, 1190)
 
-[node name="UCart" type="Node2D" parent="Objects" unique_id=1510826422 instance=ExtResource("19_2dg63")]
+[node name="UCart" parent="Objects" unique_id=1510826422 instance=ExtResource("19_2dg63")]
 position = Vector2(1330, 1330)
 
-[node name="UTree" type="Node2D" parent="Objects" unique_id=607115262 instance=ExtResource("66_f0tou")]
+[node name="UTree" parent="Objects" unique_id=607115262 instance=ExtResource("66_f0tou")]
 position = Vector2(1520, 1260)
 
 [node name="Berta" type="Node2D" parent="Objects" unique_id=18426294]
@@ -1030,16 +1015,16 @@ script = ExtResource("49_xbe50")
 monster = ExtResource("51_lekbf")
 lives_here = true
 
-[node name="Ferry" type="Node2D" parent="Objects" unique_id=1745844582 instance=ExtResource("23_wcrkm")]
+[node name="Ferry" parent="Objects" unique_id=1745844582 instance=ExtResource("23_wcrkm")]
 position = Vector2(176, 690)
 
-[node name="FNets" type="Node2D" parent="Objects" unique_id=412507423 instance=ExtResource("68_blep0")]
+[node name="FNets" parent="Objects" unique_id=412507423 instance=ExtResource("68_blep0")]
 position = Vector2(96, 710)
 
-[node name="FLantern" type="Node2D" parent="Objects" unique_id=176939697 instance=ExtResource("13_4uejh")]
+[node name="FLantern" parent="Objects" unique_id=176939697 instance=ExtResource("13_4uejh")]
 position = Vector2(120, 660)
 
-[node name="FBarrel" type="Node2D" parent="Objects" unique_id=417276074 instance=ExtResource("22_tvnjj")]
+[node name="FBarrel" parent="Objects" unique_id=417276074 instance=ExtResource("22_tvnjj")]
 position = Vector2(226, 716)
 
 [node name="FerryBoots" type="Node2D" parent="Objects" unique_id=1800121246]
@@ -1325,13 +1310,13 @@ animation = &"idle_up"
 autoplay = "idle_up"
 offset = Vector2(0, -12)
 
-[node name="BBanner1" type="Node2D" parent="Objects/Battle" unique_id=802019517 instance=ExtResource("16_7akym")]
+[node name="BBanner1" parent="Objects/Battle" unique_id=802019517 instance=ExtResource("16_7akym")]
 position = Vector2(790, 1160)
 
-[node name="BBanner2" type="Node2D" parent="Objects/Battle" unique_id=1586067497 instance=ExtResource("16_7akym")]
+[node name="BBanner2" parent="Objects/Battle" unique_id=1586067497 instance=ExtResource("16_7akym")]
 position = Vector2(1040, 1170)
 
-[node name="BBanner3" type="Node2D" parent="Objects/Battle" unique_id=665472788 instance=ExtResource("16_7akym")]
+[node name="BBanner3" parent="Objects/Battle" unique_id=665472788 instance=ExtResource("16_7akym")]
 position = Vector2(1030, 746)
 
 [node name="Burn1Mark" type="Sprite2D" parent="Objects/Battle" unique_id=929960144]
@@ -1339,13 +1324,13 @@ z_index = -3
 position = Vector2(1060, 930)
 texture = ExtResource("76_j8fbw")
 
-[node name="Burn10" type="Node2D" parent="Objects/Battle" unique_id=1772641749 instance=ExtResource("77_ur73i")]
+[node name="Burn10" parent="Objects/Battle" unique_id=1772641749 instance=ExtResource("77_ur73i")]
 position = Vector2(1040, 930)
 
-[node name="Burn11" type="Node2D" parent="Objects/Battle" unique_id=1308323419 instance=ExtResource("78_1bgjk")]
+[node name="Burn11" parent="Objects/Battle" unique_id=1308323419 instance=ExtResource("78_1bgjk")]
 position = Vector2(1060, 921)
 
-[node name="Burn12" type="Node2D" parent="Objects/Battle" unique_id=228221528 instance=ExtResource("78_1bgjk")]
+[node name="Burn12" parent="Objects/Battle" unique_id=228221528 instance=ExtResource("78_1bgjk")]
 position = Vector2(1080, 937)
 
 [node name="Burn2Mark" type="Sprite2D" parent="Objects/Battle" unique_id=1688449467]
@@ -1353,13 +1338,13 @@ z_index = -3
 position = Vector2(744, 1096)
 texture = ExtResource("76_j8fbw")
 
-[node name="Burn20" type="Node2D" parent="Objects/Battle" unique_id=1902806190 instance=ExtResource("77_ur73i")]
+[node name="Burn20" parent="Objects/Battle" unique_id=1902806190 instance=ExtResource("77_ur73i")]
 position = Vector2(726, 1096)
 
-[node name="Burn21" type="Node2D" parent="Objects/Battle" unique_id=916509592 instance=ExtResource("78_1bgjk")]
+[node name="Burn21" parent="Objects/Battle" unique_id=916509592 instance=ExtResource("78_1bgjk")]
 position = Vector2(744, 1087)
 
-[node name="Burn22" type="Node2D" parent="Objects/Battle" unique_id=1080002870 instance=ExtResource("78_1bgjk")]
+[node name="Burn22" parent="Objects/Battle" unique_id=1080002870 instance=ExtResource("78_1bgjk")]
 position = Vector2(762, 1103)
 
 [node name="Burn3Mark" type="Sprite2D" parent="Objects/Battle" unique_id=1858965570]
@@ -1367,29 +1352,19 @@ z_index = -3
 position = Vector2(1100, 660)
 texture = ExtResource("79_pmc60")
 
-[node name="Burn30" type="Node2D" parent="Objects/Battle" unique_id=2049619113 instance=ExtResource("77_ur73i")]
+[node name="Burn30" parent="Objects/Battle" unique_id=2049619113 instance=ExtResource("77_ur73i")]
 position = Vector2(1091, 660)
 
-[node name="Burn31" type="Node2D" parent="Objects/Battle" unique_id=1537451196 instance=ExtResource("78_1bgjk")]
+[node name="Burn31" parent="Objects/Battle" unique_id=1537451196 instance=ExtResource("78_1bgjk")]
 position = Vector2(1109, 651)
 
-[node name="RoamSpear" type="CharacterBody2D" parent="Objects/Battle" unique_id=822145282 instance=ExtResource("80_fjfep")]
+[node name="RoamSpear" parent="Objects/Battle" unique_id=822145282 instance=ExtResource("80_fjfep")]
 position = Vector2(880, 1180)
-collision_layer = 0
-motion_mode = 1
-script = ExtResource("81_xwbbp")
 route = PackedVector2Array(904, 1080, 904, 720)
-place = Vector2(0, 14)
-data = ExtResource("82_5fmtv")
 
-[node name="RoamBow" type="CharacterBody2D" parent="Objects/Battle" unique_id=207594271 instance=ExtResource("83_qfpsf")]
+[node name="RoamBow" parent="Objects/Battle" unique_id=207594271 instance=ExtResource("83_qfpsf")]
 position = Vector2(930, 1190)
-collision_layer = 0
-motion_mode = 1
-script = ExtResource("81_xwbbp")
 route = PackedVector2Array(904, 1080, 904, 720)
-place = Vector2(-22, -14)
-data = ExtResource("84_mfijn")
 
 [node name="HalvardStands" type="Node2D" parent="Objects/Battle" unique_id=615392143]
 position = Vector2(904, 420)
@@ -1721,608 +1696,701 @@ happens_by_itself = true
 shows = Array[NodePath]([NodePath("../GateOpen"), NodePath("../End")])
 hides = Array[NodePath]([NodePath("../Watching"), NodePath("../GateShut")])
 
-[node name="Plant0" type="Node2D" parent="Objects" unique_id=1488282612 instance=ExtResource("88_xc1gb")]
+[node name="Plant0" parent="Objects" unique_id=1488282612 instance=ExtResource("88_xc1gb")]
 position = Vector2(1664, 1347)
 
-[node name="Plant1" type="Node2D" parent="Objects" unique_id=906072812 instance=ExtResource("89_0o1jx")]
+[node name="Plant1" parent="Objects" unique_id=906072812 instance=ExtResource("89_0o1jx")]
 position = Vector2(1686, 819)
 
-[node name="Plant3" type="Node2D" parent="Objects" unique_id=598620966 instance=ExtResource("88_xc1gb")]
+[node name="Plant3" parent="Objects" unique_id=598620966 instance=ExtResource("88_xc1gb")]
 position = Vector2(1691, 1046)
 
-[node name="Plant4" type="Node2D" parent="Objects" unique_id=1771231899 instance=ExtResource("89_0o1jx")]
+[node name="Plant4" parent="Objects" unique_id=1771231899 instance=ExtResource("89_0o1jx")]
 position = Vector2(1719, 694)
 
-[node name="Plant12" type="Node2D" parent="Objects" unique_id=1330282222 instance=ExtResource("88_xc1gb")]
+[node name="Plant12" parent="Objects" unique_id=1330282222 instance=ExtResource("88_xc1gb")]
 position = Vector2(634, 1156)
 
-[node name="Plant13" type="Node2D" parent="Objects" unique_id=1075126013 instance=ExtResource("88_xc1gb")]
+[node name="Plant13" parent="Objects" unique_id=1075126013 instance=ExtResource("88_xc1gb")]
 position = Vector2(1236, 1383)
 
-[node name="Plant16" type="Node2D" parent="Objects" unique_id=390708646 instance=ExtResource("90_430tj")]
+[node name="Plant16" parent="Objects" unique_id=390708646 instance=ExtResource("90_430tj")]
 position = Vector2(1029, 1060)
 
-[node name="Plant24" type="Node2D" parent="Objects" unique_id=1930228542 instance=ExtResource("88_xc1gb")]
+[node name="Plant24" parent="Objects" unique_id=1930228542 instance=ExtResource("88_xc1gb")]
 position = Vector2(111, 1431)
 
-[node name="Plant27" type="Node2D" parent="Objects" unique_id=1985370380 instance=ExtResource("88_xc1gb")]
+[node name="Plant27" parent="Objects" unique_id=1985370380 instance=ExtResource("88_xc1gb")]
 position = Vector2(1693, 1426)
 
-[node name="Plant28" type="Node2D" parent="Objects" unique_id=312902368 instance=ExtResource("90_430tj")]
+[node name="Plant28" parent="Objects" unique_id=312902368 instance=ExtResource("90_430tj")]
 position = Vector2(910, 1395)
 
-[node name="Plant29" type="Node2D" parent="Objects" unique_id=1645317873 instance=ExtResource("91_ktvfn")]
+[node name="Plant29" parent="Objects" unique_id=1645317873 instance=ExtResource("91_ktvfn")]
 position = Vector2(860, 1393)
 
-[node name="Plant31" type="Node2D" parent="Objects" unique_id=1930022650 instance=ExtResource("91_ktvfn")]
+[node name="Plant31" parent="Objects" unique_id=1930022650 instance=ExtResource("91_ktvfn")]
 position = Vector2(1538, 1006)
 
-[node name="Plant34" type="Node2D" parent="Objects" unique_id=1990205132 instance=ExtResource("88_xc1gb")]
+[node name="Plant34" parent="Objects" unique_id=1990205132 instance=ExtResource("88_xc1gb")]
 position = Vector2(314, 947)
 
-[node name="Plant35" type="Node2D" parent="Objects" unique_id=1850254386 instance=ExtResource("88_xc1gb")]
+[node name="Plant35" parent="Objects" unique_id=1850254386 instance=ExtResource("88_xc1gb")]
 position = Vector2(750, 1435)
 
-[node name="Plant37" type="Node2D" parent="Objects" unique_id=517969355 instance=ExtResource("90_430tj")]
+[node name="Plant37" parent="Objects" unique_id=517969355 instance=ExtResource("90_430tj")]
 position = Vector2(1443, 658)
 
-[node name="Plant40" type="Node2D" parent="Objects" unique_id=1822015432 instance=ExtResource("91_ktvfn")]
+[node name="Plant40" parent="Objects" unique_id=1822015432 instance=ExtResource("91_ktvfn")]
 position = Vector2(976, 940)
 
-[node name="Plant42" type="Node2D" parent="Objects" unique_id=1157214857 instance=ExtResource("88_xc1gb")]
+[node name="Plant42" parent="Objects" unique_id=1157214857 instance=ExtResource("88_xc1gb")]
 position = Vector2(898, 1315)
 
-[node name="Plant43" type="Node2D" parent="Objects" unique_id=1950882911 instance=ExtResource("91_ktvfn")]
+[node name="Plant43" parent="Objects" unique_id=1950882911 instance=ExtResource("91_ktvfn")]
 position = Vector2(678, 1413)
 
-[node name="Plant47" type="Node2D" parent="Objects" unique_id=78421216 instance=ExtResource("88_xc1gb")]
+[node name="Plant47" parent="Objects" unique_id=78421216 instance=ExtResource("88_xc1gb")]
 position = Vector2(1638, 1072)
 
-[node name="Plant52" type="Node2D" parent="Objects" unique_id=261114310 instance=ExtResource("90_430tj")]
+[node name="Plant52" parent="Objects" unique_id=261114310 instance=ExtResource("90_430tj")]
 position = Vector2(944, 1331)
 
-[node name="Plant55" type="Node2D" parent="Objects" unique_id=721877993 instance=ExtResource("90_430tj")]
+[node name="Plant55" parent="Objects" unique_id=721877993 instance=ExtResource("90_430tj")]
 position = Vector2(98, 1343)
 
-[node name="Plant59" type="Node2D" parent="Objects" unique_id=1669499992 instance=ExtResource("91_ktvfn")]
+[node name="Plant59" parent="Objects" unique_id=1669499992 instance=ExtResource("91_ktvfn")]
 position = Vector2(1076, 1178)
 
-[node name="Plant61" type="Node2D" parent="Objects" unique_id=730274942 instance=ExtResource("88_xc1gb")]
+[node name="Plant61" parent="Objects" unique_id=730274942 instance=ExtResource("88_xc1gb")]
 position = Vector2(1743, 1163)
 
-[node name="Plant63" type="Node2D" parent="Objects" unique_id=971725502 instance=ExtResource("88_xc1gb")]
+[node name="Plant63" parent="Objects" unique_id=971725502 instance=ExtResource("88_xc1gb")]
 position = Vector2(1650, 1288)
 
-[node name="Plant72" type="Node2D" parent="Objects" unique_id=1195275632 instance=ExtResource("88_xc1gb")]
+[node name="Plant72" parent="Objects" unique_id=1195275632 instance=ExtResource("88_xc1gb")]
 position = Vector2(1593, 1412)
 
-[node name="Plant75" type="Node2D" parent="Objects" unique_id=2035058803 instance=ExtResource("88_xc1gb")]
+[node name="Plant75" parent="Objects" unique_id=2035058803 instance=ExtResource("88_xc1gb")]
 position = Vector2(573, 1064)
 
-[node name="Plant77" type="Node2D" parent="Objects" unique_id=1773966032 instance=ExtResource("89_0o1jx")]
+[node name="Plant77" parent="Objects" unique_id=1773966032 instance=ExtResource("89_0o1jx")]
 position = Vector2(352, 1002)
 
-[node name="Plant78" type="Node2D" parent="Objects" unique_id=978963658 instance=ExtResource("88_xc1gb")]
+[node name="Plant78" parent="Objects" unique_id=978963658 instance=ExtResource("88_xc1gb")]
 position = Vector2(1636, 1075)
 
-[node name="Plant80" type="Node2D" parent="Objects" unique_id=1900710429 instance=ExtResource("88_xc1gb")]
+[node name="Plant80" parent="Objects" unique_id=1900710429 instance=ExtResource("88_xc1gb")]
 position = Vector2(164, 1007)
 
-[node name="Plant83" type="Node2D" parent="Objects" unique_id=767697475 instance=ExtResource("88_xc1gb")]
+[node name="Plant83" parent="Objects" unique_id=767697475 instance=ExtResource("88_xc1gb")]
 position = Vector2(197, 950)
 
-[node name="Plant85" type="Node2D" parent="Objects" unique_id=1374075829 instance=ExtResource("91_ktvfn")]
+[node name="Plant85" parent="Objects" unique_id=1374075829 instance=ExtResource("91_ktvfn")]
 position = Vector2(647, 1358)
 
-[node name="Plant87" type="Node2D" parent="Objects" unique_id=399457842 instance=ExtResource("88_xc1gb")]
+[node name="Plant87" parent="Objects" unique_id=399457842 instance=ExtResource("88_xc1gb")]
 position = Vector2(671, 1340)
 
-[node name="Plant91" type="Node2D" parent="Objects" unique_id=2016872370 instance=ExtResource("90_430tj")]
+[node name="Plant91" parent="Objects" unique_id=2016872370 instance=ExtResource("90_430tj")]
 position = Vector2(1091, 1165)
 
-[node name="Plant92" type="Node2D" parent="Objects" unique_id=1497061620 instance=ExtResource("89_0o1jx")]
+[node name="Plant92" parent="Objects" unique_id=1497061620 instance=ExtResource("89_0o1jx")]
 position = Vector2(673, 1302)
 
-[node name="Plant93" type="Node2D" parent="Objects" unique_id=539694343 instance=ExtResource("88_xc1gb")]
+[node name="Plant93" parent="Objects" unique_id=539694343 instance=ExtResource("88_xc1gb")]
 position = Vector2(677, 1379)
 
-[node name="Plant94" type="Node2D" parent="Objects" unique_id=922657115 instance=ExtResource("91_ktvfn")]
+[node name="Plant94" parent="Objects" unique_id=922657115 instance=ExtResource("91_ktvfn")]
 position = Vector2(792, 1351)
 
-[node name="Plant95" type="Node2D" parent="Objects" unique_id=1014594867 instance=ExtResource("90_430tj")]
+[node name="Plant95" parent="Objects" unique_id=1014594867 instance=ExtResource("90_430tj")]
 position = Vector2(1294, 997)
 
-[node name="Plant103" type="Node2D" parent="Objects" unique_id=107127073 instance=ExtResource("91_ktvfn")]
+[node name="Plant103" parent="Objects" unique_id=107127073 instance=ExtResource("91_ktvfn")]
 position = Vector2(1448, 1407)
 
-[node name="Plant114" type="Node2D" parent="Objects" unique_id=1738312507 instance=ExtResource("88_xc1gb")]
+[node name="Plant114" parent="Objects" unique_id=1738312507 instance=ExtResource("88_xc1gb")]
 position = Vector2(1675, 829)
 
-[node name="Plant123" type="Node2D" parent="Objects" unique_id=648715211 instance=ExtResource("88_xc1gb")]
+[node name="Plant123" parent="Objects" unique_id=648715211 instance=ExtResource("88_xc1gb")]
 position = Vector2(1474, 996)
 
-[node name="Plant125" type="Node2D" parent="Objects" unique_id=416487527 instance=ExtResource("89_0o1jx")]
+[node name="Plant125" parent="Objects" unique_id=416487527 instance=ExtResource("89_0o1jx")]
 position = Vector2(1343, 1031)
 
-[node name="Plant126" type="Node2D" parent="Objects" unique_id=241140065 instance=ExtResource("88_xc1gb")]
+[node name="Plant126" parent="Objects" unique_id=241140065 instance=ExtResource("88_xc1gb")]
 position = Vector2(1599, 941)
 
-[node name="Plant132" type="Node2D" parent="Objects" unique_id=611366875 instance=ExtResource("88_xc1gb")]
+[node name="Plant132" parent="Objects" unique_id=611366875 instance=ExtResource("88_xc1gb")]
 position = Vector2(719, 1328)
 
-[node name="Plant133" type="Node2D" parent="Objects" unique_id=1042370815 instance=ExtResource("88_xc1gb")]
+[node name="Plant133" parent="Objects" unique_id=1042370815 instance=ExtResource("88_xc1gb")]
 position = Vector2(985, 1423)
 
-[node name="Plant135" type="Node2D" parent="Objects" unique_id=1910521583 instance=ExtResource("88_xc1gb")]
+[node name="Plant135" parent="Objects" unique_id=1910521583 instance=ExtResource("88_xc1gb")]
 position = Vector2(208, 922)
 
-[node name="Plant145" type="Node2D" parent="Objects" unique_id=575322010 instance=ExtResource("88_xc1gb")]
+[node name="Plant145" parent="Objects" unique_id=575322010 instance=ExtResource("88_xc1gb")]
 position = Vector2(488, 889)
 
-[node name="Plant146" type="Node2D" parent="Objects" unique_id=1783382446 instance=ExtResource("91_ktvfn")]
+[node name="Plant146" parent="Objects" unique_id=1783382446 instance=ExtResource("91_ktvfn")]
 position = Vector2(1734, 916)
 
-[node name="Plant147" type="Node2D" parent="Objects" unique_id=981963864 instance=ExtResource("88_xc1gb")]
+[node name="Plant147" parent="Objects" unique_id=981963864 instance=ExtResource("88_xc1gb")]
 position = Vector2(1189, 1162)
 
-[node name="Plant152" type="Node2D" parent="Objects" unique_id=1206086779 instance=ExtResource("66_f0tou")]
+[node name="Plant152" parent="Objects" unique_id=1206086779 instance=ExtResource("66_f0tou")]
 position = Vector2(754, 1404)
 
-[node name="Plant153" type="Node2D" parent="Objects" unique_id=1409399813 instance=ExtResource("88_xc1gb")]
+[node name="Plant153" parent="Objects" unique_id=1409399813 instance=ExtResource("88_xc1gb")]
 position = Vector2(307, 931)
 
-[node name="Plant154" type="Node2D" parent="Objects" unique_id=972215394 instance=ExtResource("91_ktvfn")]
+[node name="Plant154" parent="Objects" unique_id=972215394 instance=ExtResource("91_ktvfn")]
 position = Vector2(1631, 995)
 
-[node name="Plant155" type="Node2D" parent="Objects" unique_id=709150498 instance=ExtResource("66_f0tou")]
+[node name="Plant155" parent="Objects" unique_id=709150498 instance=ExtResource("66_f0tou")]
 position = Vector2(617, 1065)
 
-[node name="Plant158" type="Node2D" parent="Objects" unique_id=1533989249 instance=ExtResource("91_ktvfn")]
+[node name="Plant158" parent="Objects" unique_id=1533989249 instance=ExtResource("91_ktvfn")]
 position = Vector2(1009, 1113)
 
-[node name="Plant161" type="Node2D" parent="Objects" unique_id=1534112931 instance=ExtResource("88_xc1gb")]
+[node name="Plant161" parent="Objects" unique_id=1534112931 instance=ExtResource("88_xc1gb")]
 position = Vector2(1080, 1419)
 
-[node name="Plant163" type="Node2D" parent="Objects" unique_id=261859862 instance=ExtResource("90_430tj")]
+[node name="Plant163" parent="Objects" unique_id=261859862 instance=ExtResource("90_430tj")]
 position = Vector2(658, 1323)
 
-[node name="Plant164" type="Node2D" parent="Objects" unique_id=1890335362 instance=ExtResource("88_xc1gb")]
+[node name="Plant164" parent="Objects" unique_id=1890335362 instance=ExtResource("88_xc1gb")]
 position = Vector2(987, 1428)
 
-[node name="Plant169" type="Node2D" parent="Objects" unique_id=1928555724 instance=ExtResource("90_430tj")]
+[node name="Plant169" parent="Objects" unique_id=1928555724 instance=ExtResource("90_430tj")]
 position = Vector2(702, 1153)
 
-[node name="Plant172" type="Node2D" parent="Objects" unique_id=1601664068 instance=ExtResource("66_f0tou")]
+[node name="Plant172" parent="Objects" unique_id=1601664068 instance=ExtResource("66_f0tou")]
 position = Vector2(1696, 1155)
 
-[node name="Plant174" type="Node2D" parent="Objects" unique_id=687764564 instance=ExtResource("88_xc1gb")]
+[node name="Plant174" parent="Objects" unique_id=687764564 instance=ExtResource("88_xc1gb")]
 position = Vector2(102, 1028)
 
-[node name="Plant177" type="Node2D" parent="Objects" unique_id=2125281414 instance=ExtResource("88_xc1gb")]
+[node name="Plant177" parent="Objects" unique_id=2125281414 instance=ExtResource("88_xc1gb")]
 position = Vector2(1659, 814)
 
-[node name="Plant179" type="Node2D" parent="Objects" unique_id=73947161 instance=ExtResource("89_0o1jx")]
+[node name="Plant179" parent="Objects" unique_id=73947161 instance=ExtResource("89_0o1jx")]
 position = Vector2(1022, 1120)
 
-[node name="Plant180" type="Node2D" parent="Objects" unique_id=293146100 instance=ExtResource("88_xc1gb")]
+[node name="Plant180" parent="Objects" unique_id=293146100 instance=ExtResource("88_xc1gb")]
 position = Vector2(675, 1432)
 
-[node name="Plant181" type="Node2D" parent="Objects" unique_id=1304593066 instance=ExtResource("88_xc1gb")]
+[node name="Plant181" parent="Objects" unique_id=1304593066 instance=ExtResource("88_xc1gb")]
 position = Vector2(1648, 1194)
 
-[node name="Plant189" type="Node2D" parent="Objects" unique_id=528782998 instance=ExtResource("88_xc1gb")]
+[node name="Plant189" parent="Objects" unique_id=528782998 instance=ExtResource("88_xc1gb")]
 position = Vector2(790, 840)
 
-[node name="Plant194" type="Node2D" parent="Objects" unique_id=210113269 instance=ExtResource("89_0o1jx")]
+[node name="Plant194" parent="Objects" unique_id=210113269 instance=ExtResource("89_0o1jx")]
 position = Vector2(728, 1152)
 
-[node name="Plant196" type="Node2D" parent="Objects" unique_id=2032041877 instance=ExtResource("91_ktvfn")]
+[node name="Plant196" parent="Objects" unique_id=2032041877 instance=ExtResource("91_ktvfn")]
 position = Vector2(1591, 1192)
 
-[node name="Plant197" type="Node2D" parent="Objects" unique_id=991044654 instance=ExtResource("91_ktvfn")]
+[node name="Plant197" parent="Objects" unique_id=991044654 instance=ExtResource("91_ktvfn")]
 position = Vector2(1165, 1423)
 
-[node name="Plant201" type="Node2D" parent="Objects" unique_id=1334919464 instance=ExtResource("88_xc1gb")]
+[node name="Plant201" parent="Objects" unique_id=1334919464 instance=ExtResource("88_xc1gb")]
 position = Vector2(1661, 1338)
 
-[node name="Plant202" type="Node2D" parent="Objects" unique_id=1494221019 instance=ExtResource("89_0o1jx")]
+[node name="Plant202" parent="Objects" unique_id=1494221019 instance=ExtResource("89_0o1jx")]
 position = Vector2(924, 1375)
 
-[node name="Plant203" type="Node2D" parent="Objects" unique_id=348602910 instance=ExtResource("90_430tj")]
+[node name="Plant203" parent="Objects" unique_id=348602910 instance=ExtResource("90_430tj")]
 position = Vector2(344, 960)
 
-[node name="Plant208" type="Node2D" parent="Objects" unique_id=1922297057 instance=ExtResource("90_430tj")]
+[node name="Plant208" parent="Objects" unique_id=1922297057 instance=ExtResource("90_430tj")]
 position = Vector2(993, 1357)
 
-[node name="Plant210" type="Node2D" parent="Objects" unique_id=102188118 instance=ExtResource("88_xc1gb")]
+[node name="Plant210" parent="Objects" unique_id=102188118 instance=ExtResource("88_xc1gb")]
 position = Vector2(1665, 1007)
 
-[node name="Plant211" type="Node2D" parent="Objects" unique_id=1514445597 instance=ExtResource("89_0o1jx")]
+[node name="Plant211" parent="Objects" unique_id=1514445597 instance=ExtResource("89_0o1jx")]
 position = Vector2(1317, 677)
 
-[node name="Plant214" type="Node2D" parent="Objects" unique_id=42332408 instance=ExtResource("88_xc1gb")]
+[node name="Plant214" parent="Objects" unique_id=42332408 instance=ExtResource("88_xc1gb")]
 position = Vector2(981, 1173)
 
-[node name="Plant215" type="Node2D" parent="Objects" unique_id=106082603 instance=ExtResource("88_xc1gb")]
+[node name="Plant215" parent="Objects" unique_id=106082603 instance=ExtResource("88_xc1gb")]
 position = Vector2(1496, 1405)
 
-[node name="Plant217" type="Node2D" parent="Objects" unique_id=1402268059 instance=ExtResource("89_0o1jx")]
+[node name="Plant217" parent="Objects" unique_id=1402268059 instance=ExtResource("89_0o1jx")]
 position = Vector2(685, 1405)
 
-[node name="Plant221" type="Node2D" parent="Objects" unique_id=1291455833 instance=ExtResource("88_xc1gb")]
+[node name="Plant221" parent="Objects" unique_id=1291455833 instance=ExtResource("88_xc1gb")]
 position = Vector2(1702, 759)
 
-[node name="Plant222" type="Node2D" parent="Objects" unique_id=2068454433 instance=ExtResource("88_xc1gb")]
+[node name="Plant222" parent="Objects" unique_id=2068454433 instance=ExtResource("88_xc1gb")]
 position = Vector2(1659, 1313)
 
-[node name="Plant227" type="Node2D" parent="Objects" unique_id=1831701023 instance=ExtResource("88_xc1gb")]
+[node name="Plant227" parent="Objects" unique_id=1831701023 instance=ExtResource("88_xc1gb")]
 position = Vector2(86, 1324)
 
-[node name="Plant230" type="Node2D" parent="Objects" unique_id=1464488066 instance=ExtResource("91_ktvfn")]
+[node name="Plant230" parent="Objects" unique_id=1464488066 instance=ExtResource("91_ktvfn")]
 position = Vector2(113, 971)
 
-[node name="Plant231" type="Node2D" parent="Objects" unique_id=744842242 instance=ExtResource("88_xc1gb")]
+[node name="Plant231" parent="Objects" unique_id=744842242 instance=ExtResource("88_xc1gb")]
 position = Vector2(1726, 1294)
 
-[node name="Plant234" type="Node2D" parent="Objects" unique_id=204822531 instance=ExtResource("88_xc1gb")]
+[node name="Plant234" parent="Objects" unique_id=204822531 instance=ExtResource("88_xc1gb")]
 position = Vector2(1618, 905)
 
-[node name="Plant239" type="Node2D" parent="Objects" unique_id=135844779 instance=ExtResource("89_0o1jx")]
+[node name="Plant239" parent="Objects" unique_id=135844779 instance=ExtResource("89_0o1jx")]
 position = Vector2(1002, 1338)
 
-[node name="Plant241" type="Node2D" parent="Objects" unique_id=224302487 instance=ExtResource("91_ktvfn")]
+[node name="Plant241" parent="Objects" unique_id=224302487 instance=ExtResource("91_ktvfn")]
 position = Vector2(1483, 641)
 
-[node name="Plant243" type="Node2D" parent="Objects" unique_id=1448221238 instance=ExtResource("88_xc1gb")]
+[node name="Plant243" parent="Objects" unique_id=1448221238 instance=ExtResource("88_xc1gb")]
 position = Vector2(1712, 700)
 
-[node name="Plant248" type="Node2D" parent="Objects" unique_id=303943896 instance=ExtResource("88_xc1gb")]
+[node name="Plant248" parent="Objects" unique_id=303943896 instance=ExtResource("88_xc1gb")]
 position = Vector2(1067, 1294)
 
-[node name="Plant250" type="Node2D" parent="Objects" unique_id=1205295522 instance=ExtResource("88_xc1gb")]
+[node name="Plant250" parent="Objects" unique_id=1205295522 instance=ExtResource("88_xc1gb")]
 position = Vector2(1444, 1415)
 
-[node name="Plant251" type="Node2D" parent="Objects" unique_id=1767161317 instance=ExtResource("91_ktvfn")]
+[node name="Plant251" parent="Objects" unique_id=1767161317 instance=ExtResource("91_ktvfn")]
 position = Vector2(1179, 1371)
 
-[node name="Plant255" type="Node2D" parent="Objects" unique_id=2134850012 instance=ExtResource("88_xc1gb")]
+[node name="Plant255" parent="Objects" unique_id=2134850012 instance=ExtResource("88_xc1gb")]
 position = Vector2(1111, 1359)
 
-[node name="Plant256" type="Node2D" parent="Objects" unique_id=1604207555 instance=ExtResource("90_430tj")]
+[node name="Plant256" parent="Objects" unique_id=1604207555 instance=ExtResource("90_430tj")]
 position = Vector2(1442, 1408)
 
-[node name="Plant257" type="Node2D" parent="Objects" unique_id=1752236143 instance=ExtResource("90_430tj")]
+[node name="Plant257" parent="Objects" unique_id=1752236143 instance=ExtResource("90_430tj")]
 position = Vector2(581, 1030)
 
-[node name="Plant259" type="Node2D" parent="Objects" unique_id=1679607184 instance=ExtResource("90_430tj")]
+[node name="Plant259" parent="Objects" unique_id=1679607184 instance=ExtResource("90_430tj")]
 position = Vector2(1637, 696)
 
-[node name="Plant260" type="Node2D" parent="Objects" unique_id=1887964631 instance=ExtResource("91_ktvfn")]
+[node name="Plant260" parent="Objects" unique_id=1887964631 instance=ExtResource("91_ktvfn")]
 position = Vector2(219, 1016)
 
-[node name="Plant261" type="Node2D" parent="Objects" unique_id=298417274 instance=ExtResource("88_xc1gb")]
+[node name="Plant261" parent="Objects" unique_id=298417274 instance=ExtResource("88_xc1gb")]
 position = Vector2(53, 1394)
 
-[node name="Plant262" type="Node2D" parent="Objects" unique_id=889830929 instance=ExtResource("88_xc1gb")]
+[node name="Plant262" parent="Objects" unique_id=889830929 instance=ExtResource("88_xc1gb")]
 position = Vector2(647, 1047)
 
-[node name="Plant263" type="Node2D" parent="Objects" unique_id=278117790 instance=ExtResource("91_ktvfn")]
+[node name="Plant263" parent="Objects" unique_id=278117790 instance=ExtResource("91_ktvfn")]
 position = Vector2(1598, 660)
 
-[node name="Plant265" type="Node2D" parent="Objects" unique_id=524521890 instance=ExtResource("88_xc1gb")]
+[node name="Plant265" parent="Objects" unique_id=524521890 instance=ExtResource("88_xc1gb")]
 position = Vector2(1235, 1020)
 
-[node name="Plant266" type="Node2D" parent="Objects" unique_id=1761618698 instance=ExtResource("88_xc1gb")]
+[node name="Plant266" parent="Objects" unique_id=1761618698 instance=ExtResource("88_xc1gb")]
 position = Vector2(140, 1068)
 
-[node name="Plant268" type="Node2D" parent="Objects" unique_id=1739956929 instance=ExtResource("91_ktvfn")]
+[node name="Plant268" parent="Objects" unique_id=1739956929 instance=ExtResource("91_ktvfn")]
 position = Vector2(791, 850)
 
-[node name="Plant270" type="Node2D" parent="Objects" unique_id=555607648 instance=ExtResource("88_xc1gb")]
+[node name="Plant270" parent="Objects" unique_id=555607648 instance=ExtResource("88_xc1gb")]
 position = Vector2(959, 1166)
 
-[node name="Plant272" type="Node2D" parent="Objects" unique_id=1942200 instance=ExtResource("66_f0tou")]
+[node name="Plant272" parent="Objects" unique_id=1942200 instance=ExtResource("66_f0tou")]
 position = Vector2(1630, 1317)
 
-[node name="Plant273" type="Node2D" parent="Objects" unique_id=1793864020 instance=ExtResource("88_xc1gb")]
+[node name="Plant273" parent="Objects" unique_id=1793864020 instance=ExtResource("88_xc1gb")]
 position = Vector2(1739, 1300)
 
-[node name="Plant275" type="Node2D" parent="Objects" unique_id=411420372 instance=ExtResource("89_0o1jx")]
+[node name="Plant275" parent="Objects" unique_id=411420372 instance=ExtResource("89_0o1jx")]
 position = Vector2(1006, 1295)
 
-[node name="Plant276" type="Node2D" parent="Objects" unique_id=948044282 instance=ExtResource("88_xc1gb")]
+[node name="Plant276" parent="Objects" unique_id=948044282 instance=ExtResource("88_xc1gb")]
 position = Vector2(229, 903)
 
-[node name="Plant278" type="Node2D" parent="Objects" unique_id=1609783865 instance=ExtResource("91_ktvfn")]
+[node name="Plant278" parent="Objects" unique_id=1609783865 instance=ExtResource("91_ktvfn")]
 position = Vector2(670, 1360)
 
-[node name="Plant280" type="Node2D" parent="Objects" unique_id=659278919 instance=ExtResource("91_ktvfn")]
+[node name="Plant280" parent="Objects" unique_id=659278919 instance=ExtResource("91_ktvfn")]
 position = Vector2(1716, 1045)
 
-[node name="Plant282" type="Node2D" parent="Objects" unique_id=1466955922 instance=ExtResource("88_xc1gb")]
+[node name="Plant282" parent="Objects" unique_id=1466955922 instance=ExtResource("88_xc1gb")]
 position = Vector2(486, 758)
 
-[node name="Plant283" type="Node2D" parent="Objects" unique_id=484678935 instance=ExtResource("88_xc1gb")]
+[node name="Plant283" parent="Objects" unique_id=484678935 instance=ExtResource("88_xc1gb")]
 position = Vector2(44, 1182)
 
-[node name="Plant285" type="Node2D" parent="Objects" unique_id=330073892 instance=ExtResource("88_xc1gb")]
+[node name="Plant285" parent="Objects" unique_id=330073892 instance=ExtResource("88_xc1gb")]
 position = Vector2(1553, 656)
 
-[node name="Plant287" type="Node2D" parent="Objects" unique_id=143417355 instance=ExtResource("91_ktvfn")]
+[node name="Plant287" parent="Objects" unique_id=143417355 instance=ExtResource("91_ktvfn")]
 position = Vector2(840, 1421)
 
-[node name="Plant288" type="Node2D" parent="Objects" unique_id=417993720 instance=ExtResource("88_xc1gb")]
+[node name="Plant288" parent="Objects" unique_id=417993720 instance=ExtResource("88_xc1gb")]
 position = Vector2(1708, 1099)
 
-[node name="Plant290" type="Node2D" parent="Objects" unique_id=1250316973 instance=ExtResource("90_430tj")]
+[node name="Plant290" parent="Objects" unique_id=1250316973 instance=ExtResource("90_430tj")]
 position = Vector2(1118, 1418)
 
-[node name="Plant291" type="Node2D" parent="Objects" unique_id=565872777 instance=ExtResource("88_xc1gb")]
+[node name="Plant291" parent="Objects" unique_id=565872777 instance=ExtResource("88_xc1gb")]
 position = Vector2(1622, 865)
 
-[node name="Plant293" type="Node2D" parent="Objects" unique_id=32455952 instance=ExtResource("88_xc1gb")]
+[node name="Plant293" parent="Objects" unique_id=32455952 instance=ExtResource("88_xc1gb")]
 position = Vector2(373, 976)
 
-[node name="Plant294" type="Node2D" parent="Objects" unique_id=1018745833 instance=ExtResource("88_xc1gb")]
+[node name="Plant294" parent="Objects" unique_id=1018745833 instance=ExtResource("88_xc1gb")]
 position = Vector2(772, 1360)
 
-[node name="Plant296" type="Node2D" parent="Objects" unique_id=560995817 instance=ExtResource("90_430tj")]
+[node name="Plant296" parent="Objects" unique_id=560995817 instance=ExtResource("90_430tj")]
 position = Vector2(660, 1167)
 
-[node name="Plant298" type="Node2D" parent="Objects" unique_id=1039026513 instance=ExtResource("91_ktvfn")]
+[node name="Plant298" parent="Objects" unique_id=1039026513 instance=ExtResource("91_ktvfn")]
 position = Vector2(1738, 920)
 
-[node name="Plant301" type="Node2D" parent="Objects" unique_id=1076079818 instance=ExtResource("91_ktvfn")]
+[node name="Plant301" parent="Objects" unique_id=1076079818 instance=ExtResource("91_ktvfn")]
 position = Vector2(257, 1032)
 
-[node name="Plant303" type="Node2D" parent="Objects" unique_id=1383441152 instance=ExtResource("66_f0tou")]
+[node name="Plant303" parent="Objects" unique_id=1383441152 instance=ExtResource("66_f0tou")]
 position = Vector2(333, 1033)
 
-[node name="Plant306" type="Node2D" parent="Objects" unique_id=1895538115 instance=ExtResource("91_ktvfn")]
+[node name="Plant306" parent="Objects" unique_id=1895538115 instance=ExtResource("91_ktvfn")]
 position = Vector2(1619, 1023)
 
-[node name="Plant308" type="Node2D" parent="Objects" unique_id=1510093134 instance=ExtResource("90_430tj")]
+[node name="Plant308" parent="Objects" unique_id=1510093134 instance=ExtResource("90_430tj")]
 position = Vector2(930, 1368)
 
-[node name="Plant309" type="Node2D" parent="Objects" unique_id=713204094 instance=ExtResource("66_f0tou")]
+[node name="Plant309" parent="Objects" unique_id=713204094 instance=ExtResource("66_f0tou")]
 position = Vector2(1721, 1139)
 
-[node name="Plant312" type="Node2D" parent="Objects" unique_id=1306826007 instance=ExtResource("66_f0tou")]
+[node name="Plant312" parent="Objects" unique_id=1306826007 instance=ExtResource("66_f0tou")]
 position = Vector2(1751, 821)
 
-[node name="Plant314" type="Node2D" parent="Objects" unique_id=569597172 instance=ExtResource("90_430tj")]
+[node name="Plant314" parent="Objects" unique_id=569597172 instance=ExtResource("90_430tj")]
 position = Vector2(47, 815)
 
-[node name="Plant318" type="Node2D" parent="Objects" unique_id=882203581 instance=ExtResource("88_xc1gb")]
+[node name="Plant318" parent="Objects" unique_id=882203581 instance=ExtResource("88_xc1gb")]
 position = Vector2(1536, 994)
 
-[node name="Plant323" type="Node2D" parent="Objects" unique_id=38777827 instance=ExtResource("88_xc1gb")]
+[node name="Plant323" parent="Objects" unique_id=38777827 instance=ExtResource("88_xc1gb")]
 position = Vector2(1635, 1162)
 
-[node name="Plant324" type="Node2D" parent="Objects" unique_id=1308689571 instance=ExtResource("89_0o1jx")]
+[node name="Plant324" parent="Objects" unique_id=1308689571 instance=ExtResource("89_0o1jx")]
 position = Vector2(1701, 819)
 
-[node name="Plant330" type="Node2D" parent="Objects" unique_id=932266504 instance=ExtResource("91_ktvfn")]
+[node name="Plant330" parent="Objects" unique_id=932266504 instance=ExtResource("91_ktvfn")]
 position = Vector2(1485, 1028)
 
-[node name="Plant331" type="Node2D" parent="Objects" unique_id=1799777559 instance=ExtResource("91_ktvfn")]
+[node name="Plant331" parent="Objects" unique_id=1799777559 instance=ExtResource("91_ktvfn")]
 position = Vector2(1631, 1217)
 
-[node name="Plant334" type="Node2D" parent="Objects" unique_id=868957486 instance=ExtResource("91_ktvfn")]
+[node name="Plant334" parent="Objects" unique_id=868957486 instance=ExtResource("91_ktvfn")]
 position = Vector2(1631, 884)
 
-[node name="Plant336" type="Node2D" parent="Objects" unique_id=518456986 instance=ExtResource("88_xc1gb")]
+[node name="Plant336" parent="Objects" unique_id=518456986 instance=ExtResource("88_xc1gb")]
 position = Vector2(1557, 1018)
 
-[node name="Plant337" type="Node2D" parent="Objects" unique_id=1122183978 instance=ExtResource("88_xc1gb")]
+[node name="Plant337" parent="Objects" unique_id=1122183978 instance=ExtResource("88_xc1gb")]
 position = Vector2(1651, 968)
 
-[node name="Plant338" type="Node2D" parent="Objects" unique_id=1520314208 instance=ExtResource("90_430tj")]
+[node name="Plant338" parent="Objects" unique_id=1520314208 instance=ExtResource("90_430tj")]
 position = Vector2(201, 902)
 
-[node name="Plant344" type="Node2D" parent="Objects" unique_id=1563987354 instance=ExtResource("91_ktvfn")]
+[node name="Plant344" parent="Objects" unique_id=1563987354 instance=ExtResource("91_ktvfn")]
 position = Vector2(1589, 1422)
 
-[node name="Plant345" type="Node2D" parent="Objects" unique_id=901611864 instance=ExtResource("89_0o1jx")]
+[node name="Plant345" parent="Objects" unique_id=901611864 instance=ExtResource("89_0o1jx")]
 position = Vector2(115, 804)
 
-[node name="Plant347" type="Node2D" parent="Objects" unique_id=1054133452 instance=ExtResource("89_0o1jx")]
+[node name="Plant347" parent="Objects" unique_id=1054133452 instance=ExtResource("89_0o1jx")]
 position = Vector2(873, 1391)
 
-[node name="Plant348" type="Node2D" parent="Objects" unique_id=1940895447 instance=ExtResource("91_ktvfn")]
+[node name="Plant348" parent="Objects" unique_id=1940895447 instance=ExtResource("91_ktvfn")]
 position = Vector2(1087, 1058)
 
-[node name="Plant349" type="Node2D" parent="Objects" unique_id=1227811482 instance=ExtResource("91_ktvfn")]
+[node name="Plant349" parent="Objects" unique_id=1227811482 instance=ExtResource("91_ktvfn")]
 position = Vector2(828, 1163)
 
-[node name="Plant353" type="Node2D" parent="Objects" unique_id=209704029 instance=ExtResource("66_f0tou")]
+[node name="Plant353" parent="Objects" unique_id=209704029 instance=ExtResource("66_f0tou")]
 position = Vector2(74, 808)
 
-[node name="Plant354" type="Node2D" parent="Objects" unique_id=1736480987 instance=ExtResource("91_ktvfn")]
+[node name="Plant354" parent="Objects" unique_id=1736480987 instance=ExtResource("91_ktvfn")]
 position = Vector2(1069, 1362)
 
-[node name="Plant356" type="Node2D" parent="Objects" unique_id=117214123 instance=ExtResource("88_xc1gb")]
+[node name="Plant356" parent="Objects" unique_id=117214123 instance=ExtResource("88_xc1gb")]
 position = Vector2(699, 1038)
 
-[node name="Plant358" type="Node2D" parent="Objects" unique_id=1385797149 instance=ExtResource("89_0o1jx")]
+[node name="Plant358" parent="Objects" unique_id=1385797149 instance=ExtResource("89_0o1jx")]
 position = Vector2(986, 1079)
 
-[node name="Plant361" type="Node2D" parent="Objects" unique_id=872080718 instance=ExtResource("90_430tj")]
+[node name="Plant361" parent="Objects" unique_id=872080718 instance=ExtResource("90_430tj")]
 position = Vector2(1638, 907)
 
-[node name="Plant366" type="Node2D" parent="Objects" unique_id=1895713504 instance=ExtResource("90_430tj")]
+[node name="Plant366" parent="Objects" unique_id=1895713504 instance=ExtResource("90_430tj")]
 position = Vector2(36, 697)
 
-[node name="Plant367" type="Node2D" parent="Objects" unique_id=436610830 instance=ExtResource("91_ktvfn")]
+[node name="Plant367" parent="Objects" unique_id=436610830 instance=ExtResource("91_ktvfn")]
 position = Vector2(672, 1412)
 
-[node name="Plant368" type="Node2D" parent="Objects" unique_id=168042469 instance=ExtResource("90_430tj")]
+[node name="Plant368" parent="Objects" unique_id=168042469 instance=ExtResource("90_430tj")]
 position = Vector2(136, 955)
 
-[node name="Plant369" type="Node2D" parent="Objects" unique_id=1083067240 instance=ExtResource("90_430tj")]
+[node name="Plant369" parent="Objects" unique_id=1083067240 instance=ExtResource("90_430tj")]
 position = Vector2(50, 840)
 
-[node name="Plant371" type="Node2D" parent="Objects" unique_id=83640862 instance=ExtResource("90_430tj")]
+[node name="Plant371" parent="Objects" unique_id=83640862 instance=ExtResource("90_430tj")]
 position = Vector2(1747, 1250)
 
-[node name="Plant372" type="Node2D" parent="Objects" unique_id=1659577616 instance=ExtResource("90_430tj")]
+[node name="Plant372" parent="Objects" unique_id=1659577616 instance=ExtResource("90_430tj")]
 position = Vector2(698, 1347)
 
-[node name="Plant375" type="Node2D" parent="Objects" unique_id=1903637012 instance=ExtResource("88_xc1gb")]
+[node name="Plant375" parent="Objects" unique_id=1903637012 instance=ExtResource("88_xc1gb")]
 position = Vector2(981, 829)
 
-[node name="Plant384" type="Node2D" parent="Objects" unique_id=1321279320 instance=ExtResource("88_xc1gb")]
+[node name="Plant384" parent="Objects" unique_id=1321279320 instance=ExtResource("88_xc1gb")]
 position = Vector2(218, 910)
 
-[node name="Plant390" type="Node2D" parent="Objects" unique_id=1902455341 instance=ExtResource("88_xc1gb")]
+[node name="Plant390" parent="Objects" unique_id=1902455341 instance=ExtResource("88_xc1gb")]
 position = Vector2(1209, 1020)
 
-[node name="Plant395" type="Node2D" parent="Objects" unique_id=601876504 instance=ExtResource("91_ktvfn")]
+[node name="Plant395" parent="Objects" unique_id=601876504 instance=ExtResource("91_ktvfn")]
 position = Vector2(778, 1334)
 
-[node name="Plant396" type="Node2D" parent="Objects" unique_id=930881949 instance=ExtResource("88_xc1gb")]
+[node name="Plant396" parent="Objects" unique_id=930881949 instance=ExtResource("88_xc1gb")]
 position = Vector2(972, 1383)
 
-[node name="Plant398" type="Node2D" parent="Objects" unique_id=202434584 instance=ExtResource("66_f0tou")]
+[node name="Plant398" parent="Objects" unique_id=202434584 instance=ExtResource("66_f0tou")]
 position = Vector2(960, 1318)
 
-[node name="Plant399" type="Node2D" parent="Objects" unique_id=2021202819 instance=ExtResource("90_430tj")]
+[node name="Plant399" parent="Objects" unique_id=2021202819 instance=ExtResource("90_430tj")]
 position = Vector2(1303, 1416)
 
-[node name="Plant400" type="Node2D" parent="Objects" unique_id=230969770 instance=ExtResource("91_ktvfn")]
+[node name="Plant400" parent="Objects" unique_id=230969770 instance=ExtResource("91_ktvfn")]
 position = Vector2(1029, 1338)
 
-[node name="Plant401" type="Node2D" parent="Objects" unique_id=1215219751 instance=ExtResource("66_f0tou")]
+[node name="Plant401" parent="Objects" unique_id=1215219751 instance=ExtResource("66_f0tou")]
 position = Vector2(499, 899)
 
-[node name="Plant405" type="Node2D" parent="Objects" unique_id=41932807 instance=ExtResource("91_ktvfn")]
+[node name="Plant405" parent="Objects" unique_id=41932807 instance=ExtResource("91_ktvfn")]
 position = Vector2(352, 966)
 
-[node name="Plant406" type="Node2D" parent="Objects" unique_id=274251376 instance=ExtResource("88_xc1gb")]
+[node name="Plant406" parent="Objects" unique_id=274251376 instance=ExtResource("88_xc1gb")]
 position = Vector2(82, 804)
 
-[node name="Plant408" type="Node2D" parent="Objects" unique_id=1509121270 instance=ExtResource("91_ktvfn")]
+[node name="Plant408" parent="Objects" unique_id=1509121270 instance=ExtResource("91_ktvfn")]
 position = Vector2(1698, 720)
 
-[node name="Plant412" type="Node2D" parent="Objects" unique_id=1478453951 instance=ExtResource("90_430tj")]
+[node name="Plant412" parent="Objects" unique_id=1478453951 instance=ExtResource("90_430tj")]
 position = Vector2(590, 707)
 
-[node name="Plant414" type="Node2D" parent="Objects" unique_id=1638758770 instance=ExtResource("66_f0tou")]
+[node name="Plant414" parent="Objects" unique_id=1638758770 instance=ExtResource("66_f0tou")]
 position = Vector2(775, 1319)
 
-[node name="Plant420" type="Node2D" parent="Objects" unique_id=1267046283 instance=ExtResource("88_xc1gb")]
+[node name="Plant420" parent="Objects" unique_id=1267046283 instance=ExtResource("88_xc1gb")]
 position = Vector2(1460, 1393)
 
-[node name="Plant422" type="Node2D" parent="Objects" unique_id=78238376 instance=ExtResource("88_xc1gb")]
+[node name="Plant422" parent="Objects" unique_id=78238376 instance=ExtResource("88_xc1gb")]
 position = Vector2(1283, 982)
 
-[node name="Plant431" type="Node2D" parent="Objects" unique_id=932029029 instance=ExtResource("90_430tj")]
+[node name="Plant431" parent="Objects" unique_id=932029029 instance=ExtResource("90_430tj")]
 position = Vector2(683, 1396)
 
-[node name="Plant432" type="Node2D" parent="Objects" unique_id=1750971824 instance=ExtResource("66_f0tou")]
+[node name="Plant432" parent="Objects" unique_id=1750971824 instance=ExtResource("66_f0tou")]
 position = Vector2(1295, 979)
 
-[node name="Plant433" type="Node2D" parent="Objects" unique_id=1356156290 instance=ExtResource("91_ktvfn")]
+[node name="Plant433" parent="Objects" unique_id=1356156290 instance=ExtResource("91_ktvfn")]
 position = Vector2(370, 1043)
 
-[node name="Plant434" type="Node2D" parent="Objects" unique_id=698386506 instance=ExtResource("66_f0tou")]
+[node name="Plant434" parent="Objects" unique_id=698386506 instance=ExtResource("66_f0tou")]
 position = Vector2(107, 1058)
 
-[node name="Plant435" type="Node2D" parent="Objects" unique_id=1315051429 instance=ExtResource("90_430tj")]
+[node name="Plant435" parent="Objects" unique_id=1315051429 instance=ExtResource("90_430tj")]
 position = Vector2(1081, 1288)
 
-[node name="Plant438" type="Node2D" parent="Objects" unique_id=1552625476 instance=ExtResource("90_430tj")]
+[node name="Plant438" parent="Objects" unique_id=1552625476 instance=ExtResource("90_430tj")]
 position = Vector2(1240, 1057)
 
-[node name="Plant441" type="Node2D" parent="Objects" unique_id=1956681772 instance=ExtResource("66_f0tou")]
+[node name="Plant441" parent="Objects" unique_id=1956681772 instance=ExtResource("66_f0tou")]
 position = Vector2(805, 1152)
 
-[node name="Plant444" type="Node2D" parent="Objects" unique_id=1913939713 instance=ExtResource("91_ktvfn")]
+[node name="Plant444" parent="Objects" unique_id=1913939713 instance=ExtResource("91_ktvfn")]
 position = Vector2(1643, 986)
 
-[node name="Plant446" type="Node2D" parent="Objects" unique_id=639590211 instance=ExtResource("88_xc1gb")]
+[node name="Plant446" parent="Objects" unique_id=639590211 instance=ExtResource("88_xc1gb")]
 position = Vector2(1721, 1392)
 
-[node name="Plant448" type="Node2D" parent="Objects" unique_id=1870599602 instance=ExtResource("88_xc1gb")]
+[node name="Plant448" parent="Objects" unique_id=1870599602 instance=ExtResource("88_xc1gb")]
 position = Vector2(74, 834)
 
-[node name="Plant452" type="Node2D" parent="Objects" unique_id=1960611674 instance=ExtResource("66_f0tou")]
+[node name="Plant452" parent="Objects" unique_id=1960611674 instance=ExtResource("66_f0tou")]
 position = Vector2(170, 981)
 
-[node name="Plant467" type="Node2D" parent="Objects" unique_id=389951569 instance=ExtResource("91_ktvfn")]
+[node name="Plant467" parent="Objects" unique_id=389951569 instance=ExtResource("91_ktvfn")]
 position = Vector2(55, 1259)
 
-[node name="Plant470" type="Node2D" parent="Objects" unique_id=330346586 instance=ExtResource("88_xc1gb")]
+[node name="Plant470" parent="Objects" unique_id=330346586 instance=ExtResource("88_xc1gb")]
 position = Vector2(1490, 1418)
 
-[node name="Plant471" type="Node2D" parent="Objects" unique_id=1962055736 instance=ExtResource("89_0o1jx")]
+[node name="Plant471" parent="Objects" unique_id=1962055736 instance=ExtResource("89_0o1jx")]
 position = Vector2(889, 1429)
 
-[node name="Plant472" type="Node2D" parent="Objects" unique_id=1223603833 instance=ExtResource("88_xc1gb")]
+[node name="Plant472" parent="Objects" unique_id=1223603833 instance=ExtResource("88_xc1gb")]
 position = Vector2(567, 700)
 
-[node name="Plant474" type="Node2D" parent="Objects" unique_id=961441994 instance=ExtResource("91_ktvfn")]
+[node name="Plant474" parent="Objects" unique_id=961441994 instance=ExtResource("91_ktvfn")]
 position = Vector2(140, 1013)
 
-[node name="Plant475" type="Node2D" parent="Objects" unique_id=617480356 instance=ExtResource("91_ktvfn")]
+[node name="Plant475" parent="Objects" unique_id=617480356 instance=ExtResource("91_ktvfn")]
 position = Vector2(1175, 1287)
 
-[node name="Plant476" type="Node2D" parent="Objects" unique_id=1336349220 instance=ExtResource("89_0o1jx")]
+[node name="Plant476" parent="Objects" unique_id=1336349220 instance=ExtResource("89_0o1jx")]
 position = Vector2(834, 1166)
 
-[node name="Plant478" type="Node2D" parent="Objects" unique_id=16415409 instance=ExtResource("90_430tj")]
+[node name="Plant478" parent="Objects" unique_id=16415409 instance=ExtResource("90_430tj")]
 position = Vector2(709, 1322)
 
-[node name="Plant480" type="Node2D" parent="Objects" unique_id=1669666345 instance=ExtResource("91_ktvfn")]
+[node name="Plant480" parent="Objects" unique_id=1669666345 instance=ExtResource("91_ktvfn")]
 position = Vector2(843, 1401)
 
-[node name="Plant485" type="Node2D" parent="Objects" unique_id=1326230929 instance=ExtResource("91_ktvfn")]
+[node name="Plant485" parent="Objects" unique_id=1326230929 instance=ExtResource("91_ktvfn")]
 position = Vector2(1160, 1056)
 
-[node name="Plant487" type="Node2D" parent="Objects" unique_id=48946668 instance=ExtResource("90_430tj")]
+[node name="Plant487" parent="Objects" unique_id=48946668 instance=ExtResource("90_430tj")]
 position = Vector2(523, 664)
 
-[node name="Plant489" type="Node2D" parent="Objects" unique_id=1322065584 instance=ExtResource("91_ktvfn")]
+[node name="Plant489" parent="Objects" unique_id=1322065584 instance=ExtResource("91_ktvfn")]
 position = Vector2(842, 1025)
 
-[node name="Plant491" type="Node2D" parent="Objects" unique_id=1451182922 instance=ExtResource("90_430tj")]
+[node name="Plant491" parent="Objects" unique_id=1451182922 instance=ExtResource("90_430tj")]
 position = Vector2(1440, 1394)
 
-[node name="Plant492" type="Node2D" parent="Objects" unique_id=2118573573 instance=ExtResource("90_430tj")]
+[node name="Plant492" parent="Objects" unique_id=2118573573 instance=ExtResource("90_430tj")]
 position = Vector2(1576, 1097)
 
-[node name="Plant494" type="Node2D" parent="Objects" unique_id=1736562487 instance=ExtResource("90_430tj")]
+[node name="Plant494" parent="Objects" unique_id=1736562487 instance=ExtResource("90_430tj")]
 position = Vector2(1034, 1358)
 
-[node name="Plant495" type="Node2D" parent="Objects" unique_id=2118476668 instance=ExtResource("91_ktvfn")]
+[node name="Plant495" parent="Objects" unique_id=2118476668 instance=ExtResource("91_ktvfn")]
 position = Vector2(1669, 1185)
 
-[node name="Plant500" type="Node2D" parent="Objects" unique_id=409913064 instance=ExtResource("66_f0tou")]
+[node name="Plant500" parent="Objects" unique_id=409913064 instance=ExtResource("66_f0tou")]
 position = Vector2(1036, 1322)
 
-[node name="Plant502" type="Node2D" parent="Objects" unique_id=969070793 instance=ExtResource("90_430tj")]
+[node name="Plant502" parent="Objects" unique_id=969070793 instance=ExtResource("90_430tj")]
 position = Vector2(653, 1336)
 
-[node name="Plant503" type="Node2D" parent="Objects" unique_id=614607184 instance=ExtResource("88_xc1gb")]
+[node name="Plant503" parent="Objects" unique_id=614607184 instance=ExtResource("88_xc1gb")]
 position = Vector2(896, 1414)
 
-[node name="Plant504" type="Node2D" parent="Objects" unique_id=1816878669 instance=ExtResource("91_ktvfn")]
+[node name="Plant504" parent="Objects" unique_id=1816878669 instance=ExtResource("91_ktvfn")]
 position = Vector2(969, 917)
 
-[node name="Plant510" type="Node2D" parent="Objects" unique_id=1531908642 instance=ExtResource("88_xc1gb")]
+[node name="Plant510" parent="Objects" unique_id=1531908642 instance=ExtResource("88_xc1gb")]
 position = Vector2(969, 886)
 
-[node name="Plant511" type="Node2D" parent="Objects" unique_id=876643319 instance=ExtResource("89_0o1jx")]
+[node name="Plant511" parent="Objects" unique_id=876643319 instance=ExtResource("89_0o1jx")]
 position = Vector2(936, 1355)
 
-[node name="Plant514" type="Node2D" parent="Objects" unique_id=968659730 instance=ExtResource("88_xc1gb")]
+[node name="Plant514" parent="Objects" unique_id=968659730 instance=ExtResource("88_xc1gb")]
 position = Vector2(1323, 1432)
 
-[node name="Plant515" type="Node2D" parent="Objects" unique_id=2147035130 instance=ExtResource("90_430tj")]
+[node name="Plant515" parent="Objects" unique_id=2147035130 instance=ExtResource("90_430tj")]
 position = Vector2(557, 1049)
 
-[node name="Plant517" type="Node2D" parent="Objects" unique_id=177355203 instance=ExtResource("91_ktvfn")]
+[node name="Plant517" parent="Objects" unique_id=177355203 instance=ExtResource("91_ktvfn")]
 position = Vector2(350, 1043)
+
+[node name="PeaceLife" type="Node2D" parent="Objects" unique_id=637251091]
+y_sort_enabled = true
+
+[node name="PostPicture" type="Node2D" parent="Objects/PeaceLife" unique_id=2136471144 instance=ExtResource("25_f4iu3")]
+position = Vector2(330, 1180)
+
+[node name="Travel" type="Node2D" parent="Objects/PeaceLife" unique_id=1855271193]
+position = Vector2(330, 1184)
+script = ExtResource("84_6vw3f")
+prompt = "Travel"
+lines = PackedStringArray()
+
+[node name="BertaPeace" type="Node2D" parent="Objects/PeaceLife" unique_id=1912276935]
+position = Vector2(1420, 1180)
+script = ExtResource("35_mhinl")
+prompt = "Talk"
+lines = PackedStringArray("In the clerk\'s bag is a key. It\'s as long as a hand, and it has become quite smooth. \"Underwall, third house.\"", "Berta: The third house. That was my sister\'s. They pulled it down, and then they took the KEY. I\'ve never understood that. What does one want with a key to nothing?", "Eiran: Perhaps they only knew how to take things.", "She weighs it in her hand. Then she hangs it on a nail next to her own door.", "Berta: We\'re building it up again. The first wall is standing. And the lock will be made to fit the key, and not the other way round. I\'ve insisted on that.", "Berta: Here. I made them out of the flags from the castle. Eleven of them. I\'ve never had such good cloth.")
+gives = Array[ExtResource("58_jdy80")]([ExtResource("85_7h2b3")])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/PeaceLife/BertaPeace" unique_id=1275802659 groups=["moving_shadow"]]
+sprite_frames = ExtResource("67_yio4c")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/PeaceLife/BertaPeace" unique_id=1373460821]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PeaceLife/BertaPeace/Body" unique_id=549683563]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_6vw3f")
+
+[node name="EmmetHome" type="Node2D" parent="Objects/PeaceLife" unique_id=501512154]
+position = Vector2(1352, 1214)
+script = ExtResource("35_mhinl")
+prompt = "Talk"
+lines = PackedStringArray("Emmet: I carry stones. In the beginning they didn\'t want to talk to me, because of the coat. Then I dropped one on my foot. Since then it\'s been better.", "Emmet: I\'m wearing the scarf. Please tell my mother that, if you see her.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/PeaceLife/EmmetHome" unique_id=1822951513 groups=["moving_shadow"]]
+sprite_frames = ExtResource("57_vmarh")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/PeaceLife/EmmetHome" unique_id=678021257]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PeaceLife/EmmetHome/Body" unique_id=417421801]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_7h2b3")
+
+[node name="KarrowGuide" type="Node2D" parent="Objects/PeaceLife" unique_id=1219167206]
+position = Vector2(372, 1212)
+script = ExtResource("35_mhinl")
+prompt = "Talk"
+lines = PackedStringArray("A man from the council: The castle? They\'re still in there, arguing. Two hundred and eleven of them. They\'ve opened all the windows.", "A man from the council: At night they sing now. Badly. One can hear it as far as Underwall.", "A man from the council: But at the eastern bolt thrower somebody has dug himself in. He says that he\'s the sixth general. We asked him to write a letter to the council about it. He threw an axe.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/PeaceLife/KarrowGuide" unique_id=1095274414 groups=["moving_shadow"]]
+sprite_frames = ExtResource("86_fbupo")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/PeaceLife/KarrowGuide" unique_id=145618923]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/PeaceLife/KarrowGuide/Body" unique_id=1315190547]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_fbupo")
+
+[node name="LastThorne" type="Marker2D" parent="Objects/PeaceLife" unique_id=1559935095]
+position = Vector2(1464, 876)
+script = ExtResource("49_xbe50")
+id = &"last_captains"
+monster = ExtResource("87_kxc3q")
+
+[node name="Th1" type="Marker2D" parent="Objects/PeaceLife" unique_id=420330096]
+position = Vector2(1430, 892)
+script = ExtResource("49_xbe50")
+monster = ExtResource("53_culxo")
+lives_here = true
+
+[node name="Th3" type="Marker2D" parent="Objects/PeaceLife" unique_id=214913571]
+position = Vector2(1440, 850)
+script = ExtResource("49_xbe50")
+monster = ExtResource("51_lekbf")
+lives_here = true
+
+[node name="Peace" type="Node2D" parent="Objects" unique_id=1462235417]
+script = ExtResource("35_mhinl")
+id = &"peace"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../PeaceLife"), NodePath("../GateOpen"), NodePath("../WestCut"), NodePath("../MiddleCut"), NodePath("../EastCut")])
+hides = Array[NodePath]([NodePath("../IsoldeAlly"), NodePath("../WennaAlly"), NodePath("../TamsinAlly"), NodePath("../GarrickAlly"), NodePath("../Day"), NodePath("../Marek"), NodePath("../Finn"), NodePath("../Pell"), NodePath("../Emmet"), NodePath("../Berta"), NodePath("../DayGuard"), NodePath("../Night"), NodePath("../Battle"), NodePath("../Watching"), NodePath("../End"), NodePath("../Page"), NodePath("../GateShut"), NodePath("../WestThrower"), NodePath("../MiddleThrower"), NodePath("../EastThrower"), NodePath("../WestRope"), NodePath("../MiddleRope"), NodePath("../EastRope"), NodePath("../Blanket")])
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=426213721]
 position = Vector2(150, 1290)

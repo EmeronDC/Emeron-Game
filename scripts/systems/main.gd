@@ -9,6 +9,8 @@ const HOPELESS_LOSS := 0.4
 const DISCOVERY_EXPERIENCE := 20
 ## How long the way from one part of the land to another takes.
 const TRAVEL_HOURS := 3.0
+## Enemies who are farther away than this don't stop him from leaving.
+const HUNTED_RANGE := 400.0
 
 ## The parts of the story that can be chosen on the start menu.
 @export var parts: Array[QuestData] = []
@@ -540,7 +542,9 @@ func _travel() -> void:
 
 
 func _is_hunted() -> bool:
-	return _is_fighting_locals() or _monsters.values().any(func(monster: Enemy) -> bool: return monster.state != Enemy.State.WAIT)
+	return _is_fighting_locals() or _monsters.values().any(func(monster: Enemy) -> bool:
+		return (monster.state != Enemy.State.WAIT
+				and monster.global_position.distance_to(_player.global_position) < HUNTED_RANGE))
 
 
 ## A place is reached when the hunter comes close enough.

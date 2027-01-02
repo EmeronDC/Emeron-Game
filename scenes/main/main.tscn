@@ -16,6 +16,9 @@
 [ext_resource type="Resource" path="res://resources/quests/the_gatekeeper.tres" id="quest13"]
 [ext_resource type="Resource" path="res://resources/quests/the_last_general.tres" id="quest14"]
 [ext_resource type="Resource" path="res://resources/quests/the_third_song.tres" id="quest15"]
+[ext_resource type="Resource" path="res://resources/quests/nineteen_days.tres" id="quest16"]
+[ext_resource type="Resource" path="res://resources/quests/reedwick.tres" id="quest17"]
+[ext_resource type="Resource" path="res://resources/quests/the_open_land.tres" id="quest18"]
 [ext_resource type="Resource" path="res://resources/enemies/brode.tres" id="brode"]
 [ext_resource type="Resource" path="res://resources/enemies/morcant.tres" id="morcant"]
 [ext_resource type="Resource" path="res://resources/enemies/vane.tres" id="vane"]
@@ -55,7 +58,7 @@
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("main")
-parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2"), ExtResource("quest3"), ExtResource("quest4"), ExtResource("quest5"), ExtResource("quest6"), ExtResource("quest7"), ExtResource("quest8"), ExtResource("quest9"), ExtResource("quest10"), ExtResource("quest11"), ExtResource("quest12"), ExtResource("quest13"), ExtResource("quest14"), ExtResource("quest15")])
+parts = Array[ExtResource("quest_data")]([ExtResource("quest"), ExtResource("quest2"), ExtResource("quest3"), ExtResource("quest4"), ExtResource("quest5"), ExtResource("quest6"), ExtResource("quest7"), ExtResource("quest8"), ExtResource("quest9"), ExtResource("quest10"), ExtResource("quest11"), ExtResource("quest12"), ExtResource("quest13"), ExtResource("quest14"), ExtResource("quest15"), ExtResource("quest16"), ExtResource("quest17"), ExtResource("quest18")])
 menu_level = ExtResource("village")
 
 [node name="Player" parent="." instance=ExtResource("player")]

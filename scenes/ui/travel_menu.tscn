@@ -8,7 +8,7 @@ process_mode = 3
 layer = 6
 script = ExtResource("menu")
 places = Dictionary[String, String]({
-"res://scenes/world/village_spring.tscn": "Reedwick, home",
+"res://scenes/world/village_home.tscn": "Reedwick, home",
 "res://scenes/world/meadows.tscn": "The meadows",
 "res://scenes/world/fenwood.tscn": "Fenwood",
 "res://scenes/world/kingsfields.tscn": "The King's Fields",

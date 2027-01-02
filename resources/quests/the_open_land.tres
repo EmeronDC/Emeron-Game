@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/village_home.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/oilskin_hood.tres" id="hood2"]
+[ext_resource type="Resource" path="res://resources/items/sea_boots.tres" id="boots2"]
+[ext_resource type="Resource" path="res://resources/items/bridge_penny.tres" id="penny"]
+[ext_resource type="Resource" path="res://resources/items/mended_coat.tres" id="mended"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Find the king's last captains"
+hint = "One is hiding in each part of the land. Use the signposts to travel.\nAnd five people are waiting for something from the clerk's bag."
+target = &"last_captains"
+count = 5
+prompt = ""
+dialogue = PackedStringArray("It's very quiet, as it always is afterwards. Somewhere, a bird begins again where it had stopped.", "That was the last one. There's nobody left now who still burns something down because a dead man told him to.", "Eiran: I'm done.", "He says it aloud, in order to find out how it sounds. It sounds like supper.")
+experience = 300
+heals = true
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Go home to Reedwick"
+hint = "Somebody is cooking there."
+target = &"supper"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: You're late.", "Eiran: There were five of them.", "Isolde: The soup doesn't care how many there were.", "Somebody has put up a table, in the middle of the road, because it didn't fit anywhere else. And behind the hill he hears wheels, and a lot of people who are all talking at the same time.", "Isolde: I've invited a few people. I hope that you don't mind. I did count them first.")
+experience = 400
+dialogue_after = PackedStringArray("Lisbet: Who made this soup?! Who puts a whole turnip into it? Out of the way!", "Garrick: I've brought the nose. I didn't know what you give people for a new house.", "Brannoch: To the hunter!", "Eiran: No. To the table.", "Wenna: To everybody who should be sitting here.", "It's quiet for as long as that takes. Then somebody passes the bread.", "There aren't enough chairs. There's only one, and it wobbles, and all evening long everybody offers it to somebody else.")
+rests_until = 20.5
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Go wherever you like"
+hint = "There's nothing left that you have to do."
+target = &"free"
+count = 1
+prompt = ""
+dialogue = PackedStringArray()
+experience = 0
+
+[resource]
+script = ExtResource("quest")
+title = "After the war"
+part_title = "A land without a king"
+level = ExtResource("level")
+has_power = true
+has_skills = true
+experience = 8600
+wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("hood2"), ExtResource("boots2"), ExtResource("penny"), ExtResource("mended")])
+opening = PackedStringArray("The roof is finished. It's a little crooked, like everything that Isolde sews.", "Every few days somebody comes up the road and tells them something. A captain in the meadows who still collects tolls. One in Fenwood who's hanging up red flags. Five, if one counts them all.", "And on the hook by the door hangs the clerk's bag.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])
+arrive_at = "PlayerSpawn"
+hour = 8.0
+has_avenger = true
+already_happened = PackedStringArray("village_home/Objects/Peace", "meadows/Objects/Peace", "fenwood/Objects/Peace", "kingsfields/Objects/Peace", "coast/Objects/Peace", "karrow/Objects/Peace")

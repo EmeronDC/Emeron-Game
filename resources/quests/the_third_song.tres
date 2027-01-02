@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://resources/items/feathered_coat.tres" id="coat2"]
 [ext_resource type="Resource" path="res://resources/items/coat_of_names.tres" id="names"]
 
+[ext_resource type="Resource" path="res://resources/quests/nineteen_days.tres" id="next"]
+
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 objective = "Run down to the others"
@@ -140,3 +142,4 @@ opening = PackedStringArray("Two hundred and twelve steps down, and then the lon
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10")])
 ending_title = "IT HAD SAID TWO NAMES"
 ending_text = "King Malgrave is dead. The gate of Karrow stands open, and all over the land people are lighting lamps without being afraid of who might see them. And at a fountain in the middle of the yard, somebody is holding a hunter's hand, and isn't letting go."
+next_part = ExtResource("next")

@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/castle_yard.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/oilskin_hood.tres" id="hood2"]
+[ext_resource type="Resource" path="res://resources/items/sea_boots.tres" id="boots2"]
+[ext_resource type="Resource" path="res://resources/items/bridge_penny.tres" id="penny"]
+[ext_resource type="Resource" path="res://resources/items/coat_of_names.tres" id="names"]
+[ext_resource type="Resource" path="res://resources/items/mended_coat.tres" id="mended"]
+[ext_resource type="Resource" path="res://resources/quests/reedwick.tres" id="next"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Talk to Isolde"
+hint = "They've carried you out into the sun."
+target = &"isolde_wakes"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: Don't get up. You're getting up. Of course you're getting up.", "Eiran: How long?", "Isolde: Nineteen days. You've talked in your sleep. Mostly about a spoon.", "Eiran: It said my name, Isolde. It's never wrong.", "Isolde: It wasn't wrong.", "She has dark rings under her eyes, and she's folding a blanket that is already folded.", "Isolde: You were gone. There, at the water. No breath, nothing. I held your hand, and I didn't know what to do, so I counted. I thought: if I don't stop, then it isn't over.", "Isolde: At ninety you coughed.", "Eiran: Ninety.", "Isolde: It said that you would die, and you did. It was right. But it never said for how long. Nobody ever asked it that. Twenty-six years, two hundred and eleven villages, and nobody ever ASKED.", "She puts something blue on his knees. It's been washed. Under the ribs there's a new seam, and it's terribly crooked.", "Isolde: The blade went through the coat. Yrsa sewed the pieces over each other, because she had so many. It went through Orrin, and Little Ann, and all the others, one after the other.", "Isolde: It stopped in the last one. Two fingers from your heart. A hundred and sixty-nine people stood in front of you, Eiran.", "For a while he can only look at the seam.", "Eiran: Who sewed that?", "Isolde: I did. Don't say anything.")
+experience = 150
+heals = true
+gives = Array[ExtResource("item")]([ExtResource("mended")])
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Say goodbye to the others"
+hint = "Lisbet, the clerk, Garrick, Brannoch and Wenna. In any order."
+target = &"goodbye"
+count = 5
+prompt = "Talk"
+dialogue = PackedStringArray()
+experience = 60
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Talk to Isolde once more"
+hint = ""
+target = &"isolde_goodbye"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: You've said goodbye to everybody. You've packed your bow. And you thought that I wouldn't notice.", "Eiran: I have to go home. There's nobody there, I know that. But I promised to tell them how it ended.", "Isolde: I know.", "Eiran: I'd like to do it alone. The first evening. Afterwards...", "Isolde: Afterwards somebody has to come and count.", "Eiran: Yes.", "Isolde: But not today. You can't even carry the chair yet. Wait until the pumpkins are ripe. And when you go, then go slowly, for once. Nobody is chasing you.", "He had forgotten that one can walk like that.")
+experience = 100
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Leave Karrow"
+hint = "Through the gate, and over the bridge."
+target = &"way_home"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("He stays until the leaves turn red. He learns to walk again, and then to carry things, and then to carry a chair.", "And then, one morning, the road lies there as if it had never been anything but a road.", "Garrick: Wait! You've forgotten your CHAIR!")
+experience = 0
+
+[resource]
+script = ExtResource("quest")
+title = "Epilogue, part 1"
+part_title = "Nineteen days"
+level = ExtResource("level")
+has_power = true
+has_skills = true
+experience = 8600
+wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("hood2"), ExtResource("boots2"), ExtResource("penny"), ExtResource("names")])
+opening = PackedStringArray("First, there's only the water.", "Then it smells of burnt wood. Not of a village. Only of a spoon.", "Somebody laughs: You've done it again. Look at that handle!", "Eiran: Mother?", "You're early, my heart. Much too early. And without a coat... no. With a coat. With such a lot of coat.", "Eiran: Can I stay?", "Somebody is out there counting. Can't you hear it? She's at eighty-six, and she's very angry.", "Somebody gives him a push between the shoulders, the way that one does with children who don't want to go to school.", "Isolde: Eighty-eight. Eighty-nine. Breathe, you stubborn man. BREATHE!", "And he does.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])
+arrive_at = "BedSide"
+hour = 9.0
+starts_lying = true
+already_happened = PackedStringArray("castle_yard/Objects/Peace")
+next_part = ExtResource("next")

@@ -158,10 +158,10 @@ func _test_end() -> void:
 	_log.report(&"splinter")
 	await _wait(10)
 	_check(SaveGame.read()["finished"] == true, "the end is saved")
-	await _tap(KEY_R)
-	await _wait(5)
-	_find_parts()
-	_check(_row("Continue") == null and _row("New game") != null, "after the last part there is nothing to continue yet")
+	await _open_game()
+	await _continue()
+	await _read_all()
+	_check(_log.quest and _log.quest.title == "Epilogue, part 1", "whoever stopped at the end of chapter 4 goes on with the epilogue")
 
 
 func _open_game() -> void:

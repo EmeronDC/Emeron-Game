@@ -1315,7 +1315,15 @@ def icons():
     t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
     t=np.hypot(X(7)-9.5,(sh.y-11.5)*1.05); sh.ramp((np.abs(t-5)<1.3)&(X(7)>=0),STRAW,.85-(sh.y-6)*.04,.3); sh.ramp(q(7,7,3,6,5),hx("16241f 234238 39664a 56885a 7fae68 c8e8a0"),.9-(sh.y-3)*.13,.3)
     sh.outline(); sh.save("gear_icons","ui")
-PARTS=dict(karrow_ground=karrow_ground,karrow=karrow,coast_ground=coast_ground,coast=coast,burning=burning,revolt=revolt,kingsfields_ground=kingsfields_ground,kingsfields=kingsfields,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
+def own_chair():
+    """Eiran's chair from his mother's kitchen. One side is burnt, and it wobbles."""
+    s=S(18,24)
+    for x0,y0,x1,y1 in((4,3,4,21),(12,3,12,20),(3,13,2,22),(14,13,14,22)): s.ramp(s.line(x0,y0,x1,y1,2.),WOOD,.62 if x0<8 else .4,.2)
+    for y in(4,8): s.ramp(s.rect(4,y,9,2),WOOD,.72-.03*(s.x-4),.3)
+    s.ramp(s.rect(2,12,13,3),WOOD,.85-.04*(s.x-2),.3,(0,-.3,.9)); s.ramp(s.rect(2,15,13,1),WOOD,.3,0)
+    burnt=s.a&(s.x>10)&(noise(24,18,4,3)+(s.x-10)*.07>.52); s.ramp(burnt,CHAR,.45,.5); s.outline(); s.bulge(2,.6); s.bump(); s.save("chair")
+
+PARTS=dict(own_chair=own_chair,karrow_ground=karrow_ground,karrow=karrow,coast_ground=coast_ground,coast=coast,burning=burning,revolt=revolt,kingsfields_ground=kingsfields_ground,kingsfields=kingsfields,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),

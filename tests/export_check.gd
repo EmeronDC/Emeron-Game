@@ -3,7 +3,7 @@ extends SceneTree
 ## Exporting once dropped all the story text, and only the finished game showed it. Run it after every export:
 ##   godot --headless --fixed-fps 60 --main-pack build/windows/Vendetta.exe -s tests/export_check.gd
 
-const LEVELS: Array[String] = ["village", "village_attack", "village_morning", "greyford", "outpost", "hall", "meadows", "fenwood", "greyford_burns", "kingsfields", "coast", "karrow", "castle", "castle_tower", "castle_yard"]
+const LEVELS: Array[String] = ["village", "village_attack", "village_morning", "greyford", "outpost", "hall", "meadows", "fenwood", "greyford_burns", "kingsfields", "coast", "karrow", "castle", "castle_tower", "castle_yard", "village_home"]
 
 var _failures: int = 0
 var _box: DialogueBox
@@ -41,11 +41,13 @@ func _run() -> void:
 		if camp: # The quest opens it later.
 			camp.show()
 			camp.process_mode = Node.PROCESS_MODE_INHERIT
-		for later: String in ["Star", "Dawn", "Evening", "Morning", "Night", "End", "Before", "After", "Waiting"]:
+		for later: String in ["Star", "Dawn", "Evening", "Morning", "Night", "End", "Before", "After", "Waiting", "PeaceLife", "Spirits", "CampLife", "Party"]:
 			var place := main.get_node_or_null("Level/Objects/" + later) as Node2D
 			if place:
 				place.show()
 				place.process_mode = Node.PROCESS_MODE_INHERIT
+		for post: TravelPost in get_nodes_in_group(TravelPost.POSTS): # They open a menu, and everybody is shown at once here.
+			post.free()
 		for thing: Interactable in get_nodes_in_group(Interactable.GROUP):
 			# The fallen, the soldiers and some story people only speak when the quest needs them.
 			if not thing.is_visible_in_tree() or not thing.has_node("Sprite") or thing.prompt == "Look closer" \

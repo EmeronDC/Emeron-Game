@@ -1,5 +1,35 @@
 # Development Log
 
+## Milestone 27: The epilogue, and an open land (2027-01-02)
+
+**Built:** the end of the story, and the time after it. Asked for by the person who plays: Eiran is still alive, the spirits of his village thank
+him and leave, he cries, a crystal hums, and it becomes The Avenger, a weapon that turns into all six kinds. Then he can go on exploring.
+
+- Part 1, "Nineteen days": he wakes up in the yard of Karrow and says goodbye to his friends.
+- Part 2, "Reedwick": home, the graves, the spirits, The Avenger, and the last torches. Then THE END.
+- "A land without a king": five last captains, five people who get something back, a supper, and then nothing that he has to do.
+
+**How it fits together**
+- `resources/quests/nineteen_days.tres`, `reedwick.tres` and `the_open_land.tres` follow `the_third_song.tres`. A part can now show its ending
+  and still have a next part. Whoever stopped at the end of chapter 4 goes on here with "Continue".
+- `scenes/world/village_home.tscn` is Reedwick a year later. In every map, the event `Peace` shows the group `PeaceLife` and hides the war.
+- The Avenger: `Player.avenger_shapes` holds six `WeaponData` files (`resources/weapons/avenger_*.tres`). `take_avenger()` gives it to him, and
+  `QuestData.has_avenger` and `QuestStep.unlocks_avenger` say when. Changing is also allowed while he recovers from a blow. `ShapeRow` shows the shapes.
+- `TravelPost` opens `TravelMenu`. A way takes three hours. Enemies closer than 400 pixels stop him. When nothing in a map is left to do, the arrow
+  points to the signpost. A step with the target `free` never ends.
+- `Spirit` and `spirit.gdshader` draw the spirits, `SceneSound` fades a sound in and out with its place.
+- Sounds: `tools/make_sounds.py`. Pictures: `tools/art/draw_avenger.py` and `own_chair` in `draw_art.py`.
+
+**Measured** with the simple simulated player who attacks the captain first and ignores his men: it loses about 400 to 2400 health against each of
+the last captains, and about 2000 against King Malgrave alone. Captains Keld and Thorne were weakened after the first measurement (2900 and 4200).
+
+**Tested** in Godot 4.8 stable on Linux: all automatic checks, with the new `tests/epilogue_test.gd` and `tests/open_land_test.gd`, and the exported game
+with `tests/export_check.gd`.
+
+**Not tested:** a real Windows PC, and the three new sounds by ear.
+
+**Temporary guesses, not final design:** all texts, why Eiran lives, the words of the song, the names of the captains, the gifts, every number.
+
 ## Milestone 26: Chapter 4, part 3, "The third song" (2027-01-02)
 
 **Built:** the last battle. The king's army has forced the gate, and everybody fights in the yard of Karrow. Eiran fights his way to the

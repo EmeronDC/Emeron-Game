@@ -1,0 +1,140 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/village_home.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/oilskin_hood.tres" id="hood2"]
+[ext_resource type="Resource" path="res://resources/items/sea_boots.tres" id="boots2"]
+[ext_resource type="Resource" path="res://resources/items/bridge_penny.tres" id="penny"]
+[ext_resource type="Resource" path="res://resources/items/mended_coat.tres" id="mended"]
+[ext_resource type="Resource" path="res://resources/quests/the_open_land.tres" id="next"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Go to the two tents by the road"
+hint = "Mira and Tobin are there."
+target = &"camp"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("In front of a tent somebody is peeling turnips. She looks up, and the turnip falls into the grass.", "Mira: EIRAN!", "Tobin: I told you. I told you that he walks like that. Nobody else walks like that.", "Mira: They say in Greyford that the king is dead. They say that it was a hunter. I said: then I know which one.", "Eiran: You came back.", "Tobin: Where else would we go? We've got four goats again. Three. One is an idiot, we don't count her.", "Mira: We haven't touched anything in the village. We thought that you should be the first.", "Tobin: Is that a chair?", "Eiran: Yes.", "Tobin: Good. We haven't got one.")
+experience = 80
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Put the chair back in your house"
+hint = "It has travelled far enough."
+target = &"put_chair"
+count = 1
+prompt = "Put down the chair"
+dialogue = PackedStringArray("Here was the door. Here was the table. He could walk through it with closed eyes, and for a moment he does.", "There's grass where the floor was. It's quite short and very green, as it always is after a fire.", "He puts down the chair where it used to stand, beside the stove, on the warm side. It wobbles. It always wobbled.")
+experience = 80
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Visit the graves"
+hint = "At the edge of the village."
+target = &"graves"
+count = 1
+prompt = "Kneel down"
+dialogue = PackedStringArray("He pulls out the weeds. He puts the stones straight. It takes a long time, and he doesn't hurry, because she told him to go slowly.", "When he's finished, it's dark.")
+experience = 80
+rests_until = 21.5
+dialogue_after = PackedStringArray("It gets warm. He thinks that it's a lantern.", "It isn't a lantern.")
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Talk to the people of Reedwick"
+hint = "They've been waiting for you."
+target = &"spirits"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+experience = 80
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Talk to Aldric"
+hint = "He stands at the back, as he always did."
+target = &"aldric_spirit"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Aldric: You still have my ring.", "Eiran: As long as somebody wears it, the village isn't gone. You said that.", "Aldric: I said it so that you'd get up again. I had no idea whether it was true.", "He looks around. At the old ones, at the children, at the smith who still hasn't put down his hammer.", "Aldric: It was true.", "Eiran: I wasn't there in time. I was hunting wolves, Aldric. If I'd run faster...", "Aldric: Then there would be one stone more here, and nobody to put it straight.", "Aldric: I said no to a king, and you all paid for it. I've thought about that, too. We've had time. And do you know what we all agreed on? Even Edda?", "Eiran: What?", "Aldric: That it was the right word. Only the wrong man was asked for it. You have said it for us, where he could hear it.", "Aldric: We can't give you anything, boy. We've only got what we always had on long evenings. Stay where you are.", "They close the circle around him. Nobody gives a sign. Edda simply begins, a little too high, as always, and the others come in.", "All: We went without a candle, we went without a bell, and nobody was left at dawn to say what there was to tell.", "All: We waited in the winter, we waited in the rain. You learned our names and carried them, and said them all again.", "All: The crown lies in the water, the red coats lie in the hay. And nobody's home is paid for now to buy a king one day.", "All: So put us down, our hunter, your back was never that wide. You carried a village up the stairs. Now leave it here outside.", "All: Sleep late, and burn your spoons again, and let the wolves go by. We thank you, and we thank you. And now, my heart. Goodbye.", "The last note is so quiet that he doesn't know whether he still hears it.")
+experience = 120
+dialogue_after = PackedStringArray("They don't all go at once. First the children, because it's late. Then Borin, who taps him on the shoulder with a hand that weighs nothing.", "His father nods to him, as he did when a shot was good. His mother looks at the chair in the ruins, and laughs.", "Aldric is the last one. He turns down the light, as he did every evening, and then it's dark.")
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Sit down for a while"
+hint = "On your own chair."
+target = &"alone"
+count = 1
+prompt = "Sit down"
+dialogue = PackedStringArray("It's very quiet. He sits down on the chair, in a house without walls, and the stars are where the roof was.", "He didn't cry when he buried them. There was no time. He didn't cry on the bridge, and not on the tower, and not at the fountain.", "Now he does. He cries like a child, loudly, with his hands in front of his face, and he doesn't stop until there's nothing left.", "Nobody tells him that it will be all right. It's a good thing that nobody does.", "After a long time he wipes his nose on a hundred and sixty-nine names, and apologises to them.")
+experience = 100
+dialogue_after = PackedStringArray("And then, in all that silence, something hums. Very softly, as somebody hums who is doing the washing-up.")
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Find out what is humming"
+hint = "It comes from the road."
+target = &"avenger"
+count = 1
+prompt = "Take it"
+dialogue = PackedStringArray("It hangs in the air above the road, quite calmly, as if it had always lived here. It's as green as the first grass in the year.", "The splinter in his pocket becomes light. It slips out between his fingers and flies to the others, like a child that has seen its mother.", "He knows what comes now. He holds his breath. It always says a name.", "It says: Reedwick.", "And nothing terrible happens. It's only a name. It says it the way that one says it when one is asked where one comes from.", "Eiran: So you CAN say something else.", "He puts out his hand. Not because it calls him. Because he wants to.")
+experience = 200
+unlocks_avenger = true
+dialogue_after = PackedStringArray("It doesn't disappear into him, as it did on the first day. It lies down in his hand, and it's a sword.", "He thinks of an axe, and it's an axe.")
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Try all the shapes of The Avenger"
+hint = "Q or the mouse wheel: the next shape. 1 to 6: choose one.\nA change right after a blow makes the blow shorter."
+target = &"all_shapes"
+count = 6
+prompt = ""
+dialogue = PackedStringArray("Sword and axe, spear and daggers, bow and crossbow. Everything that the king ever learned out of fear, and in this hand it weighs nothing.", "On the handle, somebody has scratched a few letters, small and crooked: THE AVENGER.", "Borin always put a name on his work. And he always asked first how it was spelled.", "Then he hears Mira scream.")
+experience = 150
+dialogue_after = PackedStringArray("Mira: EIRAN! There are torches on the road! There are torches on the road AGAIN!", "Hask: The king's dead, they say. Well, I've still got his orders. \"Reedwick: nothing left standing.\" And what do I see there? Two tents and a chair.", "Eiran: Last time I came too late.", "He isn't even angry. That surprises him the most.", "Eiran: This time I'm here.")
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Protect Reedwick"
+hint = "Captain Hask, and seven who go with him."
+target = &"last_torches"
+count = 8
+prompt = ""
+dialogue = PackedStringArray("The last torch falls into the wet grass and goes out. It makes a very small sound.", "Nothing is burning. He looks around for it, twice, because he can't believe it. Two tents. Three goats, and an idiot. A chair.", "Everything is still standing.", "Tobin: I hit one! Eiran, I hit one with a TURNIP!", "Mira: Come and eat something. You're shaking. It's over. Come.")
+experience = 400
+heals = true
+dialogue_after = PackedStringArray("In the morning, somebody is sitting on the chair.", "She has dusty boots, and she's reading the names on the stones from far away, with her lips moving.")
+rests_until = 7.0
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Talk to Isolde"
+hint = "On your chair."
+target = &"isolde_spring"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: It wobbles.", "Eiran: It always has.", "Isolde: You said the first evening. I've waited for the first evening to be over. I've been sitting behind that hill since yesterday, and then there were torches, and I ran, and when I got here, you were having soup.", "Eiran: You counted.", "Isolde: ...I got to four thousand.", "He tells her about it. About the singing, and the ring, and how Edda had complained to the end. She doesn't ask whether it's true.", "Isolde: And now?", "Eiran: There are still people out there with red coats and old orders. And a clerk gave me a bag of things that belong to somebody. And here one should build a roof before it rains.", "Isolde: That's three things. You can remember two.", "Eiran: Then somebody else has to remember the third one.", "She stands up. She picks up a board from the grass, looks at it from both sides, and puts it where a wall could be.", "Isolde: The roof, then. But I'm warning you. I can only sew.")
+experience = 300
+
+[resource]
+script = ExtResource("quest")
+title = "Epilogue, part 2"
+part_title = "Reedwick"
+level = ExtResource("level")
+has_power = true
+has_skills = true
+experience = 8600
+wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("hood2"), ExtResource("boots2"), ExtResource("penny"), ExtResource("mended")])
+opening = PackedStringArray("It's autumn again. A year ago, on a morning like this, he went out to hunt three deer.", "He has taken his bow, the coat and the chair. They had offered him a horse, and a title, and a castle with eight hundred candles.", "It's eleven days to Reedwick. On the way, people are standing in the fields. They straighten up when he comes, and then they go on working. It's the best thing that he's ever seen.", "On the last evening, he smells wood smoke, and for a moment his heart stops. But it's only somebody cooking.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10")])
+arrive_at = "RoadEast"
+hour = 18.5
+ending_title = "THE END"
+ending_text = "The avenger came home, and then he was a hunter again. In Reedwick there is a house with a new roof, and next to the stove a chair that wobbles. But the land is large, and not everybody in it has heard yet that the war is over. The story has been told. The road is still open."
+next_part = ExtResource("next")
