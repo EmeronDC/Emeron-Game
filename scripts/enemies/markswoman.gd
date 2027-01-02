@@ -6,6 +6,8 @@ extends General
 ## - From time to time she draws the bow all the way. Nobody can parry that arrow, but it doesn't go through stone.
 ##   Afterwards she is open.
 ## - From the second phase on, some of her arrows are thrown back by the walls.
+## - The less health she has left, the shorter all her pauses are, and the more often she does everything.
+## - In the second phase, she lands with three arrows on the string.
 ## - In the last phase, every leap ends with arrows in all directions, and she draws the bow twice.
 
 ## Closer than this is too close for her.
@@ -15,14 +17,17 @@ const LEAP_SPEED := 300.0
 ## How high the leap is, in pixels. This is only the picture.
 const LEAP_HEIGHT := 16.0
 ## Seconds from one leap to the next. Until then the hunter can stay close to her.
-const LEAP_EVERY := 3.0
+const LEAP_EVERY := 2.8
 ## A leap passes the hunter at this distance, as long as there is another way.
 const LEAP_ROOM := 24.0
-const HEAVY_EVERY := 11.0
+const HEAVY_EVERY := 9.0
 ## How long she stumbles when her own arrow hits her, in seconds.
 const STUMBLE := 0.9
 ## The name of the arrow that flies back, so that she knows it again.
 const RETURNED := "returned"
+
+## All her times are multiplied by this when she is nearly dead. At full health it is 1.
+const LAST_HURRY := 0.5
 
 ## The blow with the bow.
 @export var strike: AttackData
@@ -30,6 +35,8 @@ const RETURNED := "returned"
 @export var heavy: AttackData
 ## The arrows in all directions after a leap in the last phase.
 @export var ring: AttackData
+## The arrows after a leap in the second phase.
+@export var landing: AttackData
 ## What a parried arrow does to her.
 @export var returned: AttackData
 
@@ -40,6 +47,28 @@ var _since_heavy: float = 0.0
 var _has_drawn_again: bool = false
 ## He has just got the better of her. Next time she leaps away without a blow.
 var _wants_away: bool = false
+var _calm_pause: float
+var _calm_tired: float
+var _calm_call: float
+
+
+func _ready() -> void:
+	super()
+	_calm_pause = data.attack_pause
+	_calm_tired = tired_time
+	_calm_call = call_every
+
+
+## 1 at full health, and less and less until LAST_HURRY.
+func hurry() -> float:
+	return lerpf(LAST_HURRY, 1.0, clampf(health.value / health.maximum, 0.0, 1.0))
+
+
+func _on_health_changed(value: float, maximum: float) -> void:
+	super(value, maximum)
+	data.attack_pause = _calm_pause * hurry()
+	tired_time = _calm_tired * hurry()
+	call_every = _calm_call * hurry()
 
 
 func _think(delta: float) -> Vector2:
@@ -59,7 +88,7 @@ func _think(delta: float) -> Vector2:
 			if _leap_left <= 0.0:
 				_start_attack(strike)
 			return Vector2.ZERO
-		if _since_heavy >= HEAVY_EVERY and _has_clear_shot():
+		if _since_heavy >= HEAVY_EVERY * hurry() and _has_clear_shot():
 			_start_attack(heavy)
 			return Vector2.ZERO
 	return super(delta)
@@ -71,7 +100,7 @@ func _is_foe_close() -> bool:
 
 func _start_attack(attack: AttackData) -> void:
 	super(attack)
-	if attack in [strike, heavy, ring]:
+	if attack in [strike, heavy, ring, landing]:
 		_next_in_row = row.size() # These stand alone.
 	if attack == heavy:
 		_since_heavy = 0.0
@@ -79,7 +108,7 @@ func _start_attack(attack: AttackData) -> void:
 
 func _on_attack_finished() -> void:
 	var attack := attacker.attack
-	if attack == strike or attack == ring:
+	if attack in [strike, ring, landing]:
 		state = State.CHASE
 		_pause_left = data.attack_pause
 		if attack == strike:
@@ -100,7 +129,7 @@ func _on_attack_finished() -> void:
 
 ## Away from him. With her back to the wall, she leaps over his head.
 func _leap() -> void:
-	if _since_leap < LEAP_EVERY or not _can_fight(foe):
+	if _since_leap < LEAP_EVERY * hurry() or not _can_fight(foe):
 		return
 	var way := _way_out(false)
 	if way == Vector2.ZERO:
@@ -150,9 +179,13 @@ func _set_in_air(in_air: bool) -> void:
 func _land() -> void:
 	_leap_left = 0.0
 	_set_in_air(false)
-	if phase == 3 and _can_fight(foe):
-		facing = global_position.direction_to(foe.global_position)
+	if not _can_fight(foe):
+		return
+	facing = global_position.direction_to(foe.global_position)
+	if phase == 3:
 		_start_attack(ring)
+	elif phase == 2 and _has_clear_shot():
+		_start_attack(landing)
 
 
 ## She has nothing that could stop a sword.
@@ -193,7 +226,7 @@ func _begin_phase() -> void:
 	_set_in_air(false)
 	_has_drawn_again = false
 	super()
-	_since_heavy = HEAVY_EVERY - 5.0
+	_since_heavy = HEAVY_EVERY * hurry() - 4.0
 	_since_call = 0.0
 
 

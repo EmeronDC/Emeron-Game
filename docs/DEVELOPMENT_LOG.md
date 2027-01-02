@@ -12,7 +12,10 @@ shoots, and faces her on the highest tower. All five generals have fallen, and t
   `After`, `Waiting`, `Archer` and `End` are shown and hidden by the story.
 - `Sharpshooter` is Quill at the end of the gallery. She can't be reached. She aims as soon as nothing stands between her and the hunter.
 - `Markswoman` adds to `General`: a blow with the bow for whoever is close, then a leap away. A parried arrow flies back to her and breaks off
-  her row, so the sword alone is enough. Every 11 seconds she draws the bow all the way: that arrow can't be parried, but stone stops it.
+  her row, so the sword alone is enough. From time to time she draws the bow all the way: that arrow can't be parried, but stone stops it.
+- After the first play-through ("pretty easy", "chasing her was fun") she got faster: `Markswoman.hurry()` goes from 1 at full health to 0.5, and all
+  her pauses and the times between her leaps, heavy arrows and arrow rains are multiplied by it. In the second phase she also shoots when she lands.
+  The best simulated player won 2 of 8 fights before, and wins 0 of 8 now, with about 380 of her 1300 health left (median).
 - `AttackData.fan`, `fan_degrees` and `bounces`: several arrows at once, and arrows that walls throw back. `Arrow.way_of` works out the corners, for
   the arrow and for the line on the ground.
 - Pictures: `draw_art.py castle_inside castle_tower_top castle_things` and `draw_army.py quill`.

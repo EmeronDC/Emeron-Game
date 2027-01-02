@@ -194,10 +194,16 @@ func _test_quill_rules() -> void:
 	await physics_frame
 	var arrows := boss.get_parent().get_children().filter(func(node: Node) -> bool: return node is Arrow).size()
 	_check(arrows >= 3, "three arrows fly (%d)" % arrows)
+	boss.global_position = TOWER # Not in a corner.
+	boss._since_leap = 99.0
+	await _until_quill(boss, func(attack: AttackData) -> bool: return attack == boss.landing, 22.0)
+	_check(boss.phase == 2 and boss.attacker.attack == boss.landing, "in the second phase, she lands with arrows on the string")
 	boss.health.take_damage(boss.health.value - boss.health.maximum * 0.3)
 	await _wait(3)
 	await _until_talk()
 	await _read_all()
+	_check(boss.hurry() < 0.7 and boss.data.attack_pause < boss._calm_pause * 0.7 and boss.tired_time < boss._calm_tired * 0.7
+			and boss.call_every < boss._calm_call * 0.7, "the less health she has left, the shorter her pauses are")
 	boss.global_position = TOWER # Not in a corner.
 	boss._since_leap = 99.0
 	await _until_quill(boss, func(attack: AttackData) -> bool: return attack == boss.ring, 22.0)
