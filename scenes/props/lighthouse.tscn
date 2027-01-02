@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/props/lighthouse.tres" id="picture"]
+[ext_resource type="Material" path="res://art/props/standing.tres" id="material"]
+[ext_resource type="Script" path="res://scripts/world/lighthouse.gd" id="script"]
+[ext_resource type="Texture2D" path="res://art/props/lighthouse_lit.png" id="lit"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_bell.wav" id="bell"]
+
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="beam"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="foot"]
+size = Vector2(54, 18)
+
+[node name="Lighthouse" type="Node2D"]
+script = ExtResource("script")
+
+[node name="Picture" type="Sprite2D" parent="." groups=["still_shadow"]]
+material = ExtResource("material")
+texture = ExtResource("picture")
+centered = false
+offset = Vector2(-55, -198)
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Foot" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -9.0)
+shape = SubResource("foot")
+
+[node name="Lamp" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("bright")
+position = Vector2(0, -162)
+texture = ExtResource("lit")
+region_enabled = true
+region_rect = Rect2(44, 26, 22, 20)
+
+[node name="Beam" type="Polygon2D" parent="."]
+visible = false
+z_index = 4
+material = SubResource("beam")
+
+[node name="Light" type="PointLight2D" parent="."]
+visible = false
+position = Vector2(0, 90)
+color = Color(1, 0.93, 0.72, 1)
+energy = 0.22
+texture = ExtResource("soft")
+texture_scale = 5.0
+height = 60.0
+
+[node name="Bell" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("bell")
+volume_db = -9.0

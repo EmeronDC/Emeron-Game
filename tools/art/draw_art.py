@@ -467,7 +467,7 @@ def decals():
     for i in range(6): x,y=r.randint(50,61),r.randint(8,15); s.ramp(s.line(x,y,x+r.randint(-2,3),y-r.randint(3,6),1),DIRT,r.uniform(.6,.95),0)
     s.save("decals","ground")
 WATER=hx("12263a 1a3a52 24566c 3c7c88 74aca8 c4e0d4")
-def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.,more=1):
+def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.,more=1,sea=False):
     lay=np.array(Image.open(f"{ROOT}/tools/art/{plan}.png").convert("RGB")).astype(int); H,W=lay.shape[0]*16,lay.shape[1]*16; s=S(W,H)
     kind=np.argmin(np.stack([np.abs(lay-np.array(c)).sum(2) for c in((80,140,70),(160,115,75),(70,62,62),(60,110,160),(150,150,165))]),0)
     if not burnt_earth: kind[kind==2]=0
@@ -502,7 +502,7 @@ def ground(name="village",burnt_earth=True,plan="village_ground",pebbles=1.,more
         moss=(sq<0)&(noise(H,W,20,72)>.62)&(noise(H,W,2.5,73,1)>.5); s.ramp(moss,GRASS,.45,.4)
     if (kind==3).any():   # a river that flows down the picture
         wa=dist(kind==3); m=wa<0; bank=(wa>=0)&(wa<7); s.ramp(bank,DIRT,.28+wa*.05+(f-.5)*.3,.4); s.ramp((wa>=7)&(wa<8.5),GRASS,.12,0)
-        st=nd.gaussian_filter(np.random.RandomState(74).rand(H,W),(9,1.6),mode="wrap"); st=(st-st.min())/np.ptp(st)
+        st=nd.gaussian_filter(np.random.RandomState(74).rand(H,W),(1.6,9) if sea else (9,1.6),mode="wrap"); st=(st-st.min())/np.ptp(st)
         s.ramp(m,WATER,.40-np.clip(-wa/40,0,.22)+(st-.5)*.5,.35); s.ramp((wa<0)&(wa>-2.2),WATER,.72+(f-.5)*.5,.4); s.n[m]=(0,0,1)
         Image.fromarray(np.dstack([np.full((H,W,3),255),m*255]).astype(np.uint8)).save(f"{ROOT}/art/ground/{name}_water.png")
     for i in range(1500*more*more):
@@ -948,6 +948,66 @@ def kingsfields():
     i=S(20,20); i.ramp(i.rect(3,4,14,12),hx("3a0c14 6a1620 9c2833 cc4a46"),.6-(i.x-9.5)*.02,.3); i.ramp(i.rect(4,15,12,2),STONE,.95,0); i.ramp(i.rect(5,4,1,12)|i.rect(9,8,4,4),hx("7a5a20 c8a040 f0d880"),.7,0); i.outline()   # the king's book
     new=np.concatenate([new,np.dstack([i.c,i.a[...,None]*255 if i.a.ndim==2 else i.a*255]).astype(float)],1).clip(0,255)
     Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_6.png")
+def coast_ground():
+    """The Grey Coast: 144 x 92 tiles. Sand, pale grass, and the sea in the east and in the south."""
+    G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,144,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:144]
+    def path(pts,w=3):
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+            n=int(max(abs(x1-x0),abs(y1-y0)))*2+1
+            for i in range(n+1): x,y=x0+(x1-x0)*i/n,y0+(y1-y0)*i/n; a[round(y-w/2):round(y+w/2),round(x-w/2):round(x+w/2)]=D
+    def blob(c,x0,x1,y0,y1,p=2.6): a[np.abs((X-(x0+x1)/2)/((x1-x0)/2))**p+np.abs((Y-(y0+y1)/2)/((y1-y0)/2))**p<1]=c
+    east=119+2.5*np.sin(Y*.21)+1.5*np.sin(Y*.47)+14*np.clip((31-Y)/7,0,1)-np.clip(Y-58,0,40)*.35; south=82+2*np.sin(X*.13)+1.2*np.sin(X*.37); north=4+1.5*np.sin(X*.16)-6*(X<50)
+    sea=(X>=east)|(Y>=south)|(Y<north); beach=(X>=east-4-2*np.sin(Y*.3))|(Y>=south-5-1.5*np.sin(X*.21)); a[beach&((Y>30)|(X<100))]=D
+    path([(0,47),(40,47),(66,44),(92,47),(106,47)]); path([(40,47),(42,32),(38,20)],2); path([(66,44),(70,30),(76,20)],2); path([(60,45),(58,58),(60,68)],2); path([(92,47),(92,62),(96,70)],2); path([(108,42),(113,30),(116,20)]); path([(24,50),(30,62),(34,72)],2); path([(76,20),(60,12),(54,9)],2)
+    for p in((6,25,39,54),(29,47,11,25),(65,87,12,27),(47,73,60,75),(83,109,62,79),(95,118,37,55),(103,130,9,28),(25,43,65,79)): blob(D,*p)
+    for p in((49,55,62,66),(64,71,62,66),(49,56,70,74)): blob(Q,*p,3.)   # the salt pans
+    a[sea]=Q; Image.fromarray(a).save(f"{ROOT}/tools/art/coast_ground.png"); ground("coast",plan="coast_ground",pebbles=.04,more=2,sea=True)
+    f=f"{ROOT}/art/ground/coast.png"; q=np.array(Image.open(f).convert("RGBA")).astype(float); wet=np.array(Image.open(f"{ROOT}/art/ground/coast_water.png"))[...,3]>0
+    g=(q[...,1]>q[...,0]*1.02)&(q[...,1]>q[...,2]*1.05)&~wet; grey=q[...,:3].mean(2)   # pale grass, and sand instead of earth
+    for k,c in enumerate((138,140,108)): q[g,k]=q[g,k]*.72+grey[g]*.1+c*.27
+    s=~g&~wet; 
+    for k,c in enumerate((176,178,170)): q[s,k]=q[s,k]*.22+grey[s]*.34+c*.42
+    d=nd.distance_transform_edt(wet); foam=wet&((d<2.2)|((np.abs(d-9-3*np.sin(np.mgrid[0:q.shape[0],0:q.shape[1]][1]*.05))<.9)&(noise(*wet.shape,12,7)>.5))); q[foam,:3]=(206,224,222)
+    Image.fromarray(q.clip(0,255).astype(np.uint8)).save(f)
+def coast():
+    """What only the Grey Coast has: the lighthouse, boats, a wreck, the bones of a whale, the house of the doves, nets, salt."""
+    PALE=hx("3a3a50 62647a 8e92a0 b8bcc0 dcdcd6 f6f2e6")
+    s=S(110,200); cx=55; t=(s.y-52)/(192-52); half=15+np.clip(t,0,1)*13; m=(s.y>=52)&(s.y<192)&(np.abs(s.x-cx)<half)   # the lighthouse
+    stones(s,m,61,11,7,.62,ramp=PALE); s.n[m,0]+=((s.x-cx)/half)[m]; band=m&(((s.y-52)//28)%2==1); s.ramp(band,hx("3c1420 6a2030 94343a b85448 d07c60"),.62+(noise(200,110,4,3)-.5)*.5,.4); s.c[m]*=(1-np.clip((s.x-cx)/half,0,1)*.38)[m][:,None]
+    door(s,cx,192,19,30,ajar=False); window(s,cx-5,118,8,11,lit=False); window(s,cx-5,78,8,11,lit=False)
+    s.ramp(s.rect(cx-21,48,42,5),WOOD,.55,.3); s.ramp(s.rect(cx-12,24,24,24),hx("1c2436 32445a 54708a"),.55-(s.x-cx)*.02,.3)
+    for x in(-12,-4,4,11): s.ramp(s.rect(cx+x,24,1,24),STONE,.3,0)
+    s.ramp(s.rect(cx-21,40,42,1)|((s.y>40)&(s.y<48)&(np.abs(s.x-cx)<21)&((s.x-cx)%5==0)),STONE,.35,0); s.ramp((s.y>10)&(s.y<=24)&(np.abs(s.x-cx)<(s.y-8)*1.0),ROOF,.6-(s.x-cx)*.015,.3); s.ramp(s.rect(cx-1,4,2,8),STONE,.5,0)
+    s.ramp(s.rect(cx-27,57,8,2),WOOD,.5,0); bell=(s.y>=60)&(s.y<71)&(np.abs(s.x-(cx-23.5))<2.5+(s.y-60)*.35); s.ramp(bell,hx("4a3018 8a5e28 c8963c f0cc70"),.75-(s.x-cx+23)*.05,.2)   # the fog bell
+    s.outline(); s.bump(1.1); s.save("lighthouse"); lamp=s.rect(cx-10,27,20,18); s.ramp(lamp,hx("ffcf62 fff3b8 fffbe8"),.9-np.hypot(s.x-cx,s.y-36)*.06,.3); s.glow(lamp,(255,232,160)); s.save("lighthouse_lit")
+    s=S(70,34); hull=(s.y>12+np.abs(s.x-34)**2*.006*-1+((np.abs(s.x-34)/34)**2)*-8+4)&(s.y<30-((s.x-34)/34)**4*14)&(np.abs(s.x-34)<33)   # a fishing boat on the sand
+    s.ramp(hull,WOOD,.62-((s.y%5)==0)*.25-(s.y-14)*.01,.3); top=hull&~np.roll(hull,2,0); s.ramp(top,hx("2a4a5c 447488 78a8b0"),.7,.2); s.beam(34,16,34,2,2); s.outline(); s.bump(); s.save("boat")
+    s=S(170,96); r=np.random.RandomState(4)   # the wreck: half a ship, lying on its side
+    hull=(s.y>40+((s.x-10)/150.)**2*-26+noise(96,170,9,3)*12)&(s.y<88)&(s.x>8+(88-s.y)*.25)&(s.x<160-(88-s.y)*.1); hole=hull&(((s.x-96)/22)**2+((s.y-66)/15)**2+(noise(96,170,7,8)-.5)<.9); s.ramp(hull,WOOD,.55-((s.y+s.x*.06)%7<1)*.3+(noise(96,170,14,2)-.5)*.4,.4); s.ramp(hole,CHAR,.35,.3)
+    for k in range(7): x=22+k*20; s.beam(x,60-k*3,x+8,26-k*2+r.randint(0,8),3.2,base=.45)
+    s.beam(60,60,38,4,4); s.beam(32,20,62,12,2.4); s.outline(); s.bump(1.2); s.save("wreck")
+    s=S(140,74); BONE=hx("5a5668 8c8a92 bcb8b0 e0dccc f8f4e4")   # what is left of a whale
+    for k in range(7):
+        x=34+k*14; h=52-abs(k-2)*6
+        for i in range(14): u=i/13*math.pi*.62; X,Y=x+math.sin(u)*13,66-h*(i/13)**.8; s.ramp(np.hypot(s.x-X,s.y-Y)<2.6-.1*i,BONE,.85-i*.02-(s.x-X)*.08,.2)
+    s.beam(28,66,132,68,5,BONE,.7); m=((s.x-17)/16)**2+((s.y-60)/10)**2<1; s.ramp(m,BONE,.8-(s.y-54)*.04,.3); s.ramp(((s.x-15)/3.2)**2+((s.y-58)/2.6)**2<1,CHAR,.2,0); s.outline(); s.bulge(3,.7); s.save("whale")
+    s=S(74,112); cx=37; m=(s.y>46)&(s.y<106)&(np.abs(s.x-cx)<24); stones(s,m,33,10,6,.6,ramp=PALE); s.n[m,0]+=((s.x-cx)/24)[m]; s.c[m]*=(1-np.clip((s.x-cx)/24,0,1)*.35)[m][:,None]; door(s,cx,106,15,24,ajar=False)   # the house of the doves, with a new roof
+    for y in(54,66):
+        for x in(-16,-6,4,14): q=s.rect(cx+x-1,y,5,6); s.ramp(q,CHAR,.2,0); s.ramp(s.rect(cx+x-2,y+6,7,1),WOOD,.8,0)
+    roof=(s.y>10)&(s.y<=48)&(np.abs(s.x-cx)<(s.y-6)*.78); shingles(s,roof,14,8,48,hx("3c1a20 6e2c2a a44834 cc6c44 e89c60 f8cc88"))
+    for x,y in((18,38),(49,30),(30,50),(56,62)): s.ramp(s.rect(x,y,5,3)|s.rect(x+4,y-2,2,3),PALE,.95,0); s.ramp(s.rect(x+6,y-1,1,1),LEAF,.8,0)
+    s.outline(); s.bump(); s.save("dovecote")
+    s=S(64,44)   # nets that dry in the wind
+    for x in(6,32,58): s.beam(x,42,x,6,2.6)
+    s.beam(4,8,60,8,2); net=(s.y>8)&(s.y<30+4*np.sin(s.x*.24))&(s.x>6)&(s.x<58)&(((s.x+s.y)%4==0)|((s.x-s.y)%4==0)); s.ramp(net,hx("2c4a50 4c7474 7ca09a"),.65,.2)
+    for x in range(10,58,8): s.ramp(s.rect(x,29+round(4*math.sin(x*.24)),3,3),hx("a8502a d8823c"),.7,0)
+    s.outline(); s.save("nets")
+    s=S(40,24); m=(s.y>22-(18*np.clip(1-np.abs(s.x-19)/19.,0,1)**.8))&(s.y<22); s.ramp(m,hx("7c8498 a8b0bc d0d4d8 eceef0 ffffff"),.85-(s.x-19)*.025-(noise(24,40,3,2)-.5)*.3,.4); s.outline(); s.bulge(4,.8); s.save("salt")
+    s=S(18,34); s.beam(9,3,9,24,3.4,hx("1e202c 3a3f52 646b80 aeb6c4"),.6); s.ramp(np.hypot(s.x-8.5,(s.y-26)*.8)<5,hx("1e202c 3a3f52 646b80 aeb6c4"),.75-(s.x-8)*.06,.2); s.ramp((np.abs(np.hypot(s.x-8.5,s.y-4)-3)<1),STONE,.7,0); s.outline(); s.save("bell_tongue")
+    q=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([q[:20,20:40],q[:20,0:20],q[:20,60:80],q[:20,80:100]],1).astype(float)   # the Listener's coat, an oilskin hood, sea boots, a dove whistle
+    for k,c in enumerate(((1.1,1.2,1.35),(2.0,1.55,.5),(.6,.85,1.1),(1.2,1.25,1.3))):
+        z=new[:,k*20:k*20+20]; g=z[...,:3].mean(2,keepdims=True); z[...,:3]=np.clip(g*np.array(c)*1.1,0,255)
+    Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_7.png")
 def fenwood_ground():
     """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""
     G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,128,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:128]
@@ -1016,7 +1076,7 @@ def icons():
     t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
     t=np.hypot(X(7)-9.5,(sh.y-11.5)*1.05); sh.ramp((np.abs(t-5)<1.3)&(X(7)>=0),STRAW,.85-(sh.y-6)*.04,.3); sh.ramp(q(7,7,3,6,5),hx("16241f 234238 39664a 56885a 7fae68 c8e8a0"),.9-(sh.y-3)*.13,.3)
     sh.outline(); sh.save("gear_icons","ui")
-PARTS=dict(burning=burning,revolt=revolt,kingsfields_ground=kingsfields_ground,kingsfields=kingsfields,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
+PARTS=dict(coast_ground=coast_ground,coast=coast,burning=burning,revolt=revolt,kingsfields_ground=kingsfields_ground,kingsfields=kingsfields,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),

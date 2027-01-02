@@ -26,6 +26,8 @@ const ROW_PARRY := 0.5
 @export var burst: PackedScene = preload("res://scenes/weapons/fire_burst.tscn")
 ## The circles come all at once in a line across the way, instead of following the opponent one by one.
 @export var bursts_in_line: bool = false
+## Above 0, this many seconds after his last circles he calls the next ones, from any distance.
+@export var call_every: float = 0.0
 ## Soldiers who step in when the second and the third phase begin.
 @export var second_helpers: Array[PackedScene] = []
 @export var third_helpers: Array[PackedScene] = []
@@ -34,6 +36,7 @@ var phase: int = 1
 
 var _first_attacks: Array[AttackData] = []
 var _gather_left: float = 0.0
+var _since_call: float = 0.0
 var _helpers: Array[Enemy] = []
 ## The middle of the place where the fight is.
 var _middle: Vector2
@@ -67,11 +70,30 @@ func _think(delta: float) -> Vector2:
 		if _can_fight(foe):
 			facing = global_position.direction_to(foe.global_position)
 		return Vector2.ZERO
+	_since_call += delta
+	if _wants_to_call():
+		_start_attack(_call())
+		return Vector2.ZERO
 	var before := attacker.phase
 	var way := super(delta)
 	if state == State.ATTACK and before == WeaponAttack.Phase.WINDUP and attacker.phase == WeaponAttack.Phase.ACTIVE:
 		_call_fires(attacker.attack.fires)
+		if attacker.attack.fires > 0:
+			_since_call = 0.0
 	return way
+
+
+func _wants_to_call() -> bool:
+	return (call_every > 0.0 and _since_call >= call_every and state == State.CHASE and _pause_left <= 0.0
+			and _tired_left <= 0.0 and _can_fight(foe) and _call() != null)
+
+
+## His attack that brings the circles in this phase, or null.
+func _call() -> AttackData:
+	for attack in data.attacks:
+		if attack.fires > 0:
+			return attack
+	return null
 
 
 ## He always strikes the whole row.

@@ -44,6 +44,8 @@ extends Resource
 @export var arrow_speed: float = 0.0
 ## How far the arrow flies, in pixels.
 @export var arrow_range: float = 200.0
+## Something else that flies instead of an arrow, for example a knife. It turns in the air.
+@export var missile: Texture2D
 
 @export_group("Spectral power")
 ## Comes from the crystal. It can't be dodged by an assassin, and it doesn't fill the green bar.

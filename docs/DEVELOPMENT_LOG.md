@@ -1,5 +1,34 @@
 # Development Log
 
+## Milestone 22: Chapter 3, part 3, "The star" (2027-01-02)
+
+**Built:** the end of chapter 3. A new open map, the Grey Coast, with eight places to find. Eiran looks for the person who
+sold the hideouts, sets a trap with one last letter, and faces General Crake, the third of the five generals.
+
+**How it fits together**
+- `Listener` adds to `General`: he steps into the fog and comes back near the hunter. In the second phase, `Shade`s come back
+  with him. They are light enemies without a shadow that strike once. In the last phase the `Lighthouse` is lit, its bell
+  rings, and he comes back alone but faster.
+- `AttackData.missile` lets an attack throw something else than an arrow. `Crake` throws knives.
+- `General.call_every` makes a general call his circles again after this many seconds, from any distance.
+- The ground can have a sea (`sea=True` in `draw_art.py`, `is_sea` in `river.gdshader`).
+
+**Changed after playing (2027-01-02)**
+- General Vane was slightly easier than General Morcant. Close to her, her arrows never came in the first two phases. Now
+  they come every 9 seconds or a bit later, from any distance.
+- General Morcant fights with a battleaxe. Timing, reach and damage are the same as before.
+- Decided: every general has another kind of weapon. The last two get a bow and a spear.
+
+**Problems found and fixed**
+- People who were not there yet already had shadows on the ground. This was so in all parts of the story.
+
+**Tested** in Godot 4.8 stable on Linux: all automatic checks, with the new `tests/star_test.gd`. The strength of Crake was
+measured with simulated players: the careful one loses 1 of 4 fights, the one who only parries and strikes loses all.
+
+**Not tested:** a real Windows PC, and the sounds by ear.
+
+**Temporary guesses, not final design:** all texts and names, the gifts, the numbers of Crake, and the 9 seconds of Vane.
+
 ## Milestone 21: Chapter 3, part 2, the book (2027-01-02)
 
 **Built:** Eiran takes the stores of General Vane, in any order, on a new open map. She answers by burning Larkmoor. Corvin holds the

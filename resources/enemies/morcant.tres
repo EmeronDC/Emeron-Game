@@ -65,7 +65,7 @@ hit_stop = 0.08
 [resource]
 script = ExtResource("data")
 display_name = "General Morcant"
-description = "The first of the king's five generals. They call him the Torch. Where he rides, nothing grows for a year."
+description = "The first of the king's five generals. They call him the Torch. Where he rides, nothing grows for a year. His battleaxe has never been cold."
 advice = "Red can be parried, orange has to be dodged. One parry does not stop him: hold on until the last strike of the row. Keep moving when the ground glows."
 portrait = SubResource("portrait")
 experience = 600

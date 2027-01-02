@@ -227,6 +227,7 @@ second_attacks = Array[ExtResource("attack")]([SubResource("open"), SubResource(
 third_attacks = Array[ExtResource("attack")]([SubResource("open"), SubResource("lunge_fast"), SubResource("call5")])
 burst = ExtResource("rain")
 bursts_in_line = true
+call_every = 9.0
 second_helpers = Array[PackedScene]([ExtResource("soldier")])
 third_helpers = Array[PackedScene]([ExtResource("soldier"), ExtResource("pikeman")])
 

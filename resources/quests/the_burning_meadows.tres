@@ -105,7 +105,7 @@ target = &"into_ring"
 count = 1
 prompt = ""
 dialogue = PackedStringArray("Morcant: Varrek wrote about you. \"Too weak to be worth a blow.\" Varrek is dead. I read letters carefully.", "Morcant: No friends this time.")
-dialogue_after = PackedStringArray("The general draws his sword through the grass, and a ring of fire closes behind Eiran.", "Isolde: Eiran! We can't get through!", "Morcant: Your village, the one with the stubborn old man. I signed that order. I don't remember the name.", "Eiran: You will.")
+dialogue_after = PackedStringArray("The general draws his battleaxe through the grass, and a ring of fire closes behind Eiran.", "Isolde: Eiran! We can't get through!", "Morcant: Your village, the one with the stubborn old man. I signed that order. I don't remember the name.", "Eiran: You will.")
 heals = true
 
 [sub_resource type="Resource" id="step_10"]

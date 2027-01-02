@@ -1,0 +1,205 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/coast.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+[ext_resource type="Resource" path="res://resources/items/corvins_star.tres" id="star"]
+[ext_resource type="Resource" path="res://resources/items/general_seal.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
+[ext_resource type="Resource" path="res://resources/items/rowans_rope.tres" id="rope"]
+[ext_resource type="Resource" path="res://resources/items/listeners_coat.tres" id="coat"]
+[ext_resource type="Resource" path="res://resources/items/dove_whistle.tres" id="whistle"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Talk to Brannoch and Yrsa"
+hint = ""
+target = &"brannoch_table"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Yrsa: I've read the book four times. Forty-one lines, and behind every one of them a small star. The quarry. The old mill. The hidden camp, on the night before Morcant came.", "Brannoch: Who knew all of them?", "Yrsa: Five people. You. Me. Hale. Isolde. And...", "Isolde: Say it.", "Yrsa: And Tamsin.", "Isolde: She was on the coast for a week, to buy fish. She came back without fish. I laughed about it.", "Brannoch: Then let her explain it. Where is she?", "Nobody answers. At the edge of the camp stands a small tent, and it has been closed all morning.")
+experience = 30
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Look into Tamsin's tent"
+hint = ""
+target = &"tamsin_tent"
+count = 1
+prompt = "Open it"
+dialogue = PackedStringArray("The blanket is cold. Her bow is gone. Under the pillow lies a bundle of letters, tied with fishing line.", "Eiran: \"Dear Tam. Tell me where you are sleeping tonight, and who snores. Then I can imagine it. Your brother, Levin.\"", "Isolde: She has a brother? She never said that.", "Eiran: There are forty of them. He always asks the same thing. And here, one of hers. She didn't finish it.", "Eiran: \"Dear Levin. Tonight we're in the old mill. Marek cooks, and Hale snores like a saw.\"", "Yrsa: One name, one place, one night.", "Eiran: And under it she has drawn a star. Seven points. So that he knows it's really from her.", "Wenna: Forty archers stood on that side of the river. Because somebody wrote a letter. I'm coming with you.", "Isolde: Wenna. We want to ask her something. Only ask.", "Wenna: You ask. I'll bring the bow.")
+dialogue_after = PackedStringArray("Her tracks lead to the east, along the sand. She didn't try to hide them.")
+experience = 40
+heals = true
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Ask about Tamsin on the coast"
+hint = "At the old wreck, at the salt pans, and in the fishing village. In any order."
+target = &"coast_people"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+experience = 90
+heals = true
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Go to the keeper of the doves"
+hint = ""
+target = &"dove_keeper"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Gulda: No letters today. The doves are tired.", "Eiran: We don't have one. We're looking for Tamsin.", "Gulda: ...I taught her to write, you know. Her and Levin, at this table. He made his L like a fish hook. I told him a hundred times.", "Isolde: You have a new roof, Gulda.", "Gulda: It was raining on the doves.", "Wenna: How much?", "Gulda: Three silver for a letter. He only wanted to hear them! I read them to him, and then they flew on. I thought, who is hurt by it? It's only who cooks, and who snores.", "Eiran: Who wanted to hear them?", "Gulda: General Crake. He can't see. He sits in the lighthouse, and he listens. They call him that, the Listener. The first thing he did was to put out the light. He doesn't need it.", "Isolde: And what does Levin say about all this?", "Gulda: Levin...", "Gulda: Oh, child. Levin has been dead for two winters. His boat came back without him.", "Eiran: Then who writes her those letters?", "Gulda looks at her hand. There is ink on three of her fingers.", "Gulda: I only write what he tells me. But I make the L like a fish hook.")
+dialogue_after = PackedStringArray("One dove flies up. Then all of them, at once.", "Gulda: He heard you. I'm sorry. He hears EVERYTHING!")
+experience = 60
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Beat the grey men"
+hint = ""
+target = &"dove_fight"
+count = 3
+prompt = ""
+dialogue = PackedStringArray("Isolde: Gone. And the old woman is still sitting there and crying into the bird seed.", "Wenna: So Tamsin didn't know.", "Eiran: She went home to see her brother. Somebody should be there when she finds him.", "Gulda: The chapel in the north-west. Our drowned ones are there. She asked me this morning why the door was open. I couldn't say it.")
+experience = 30
+heals = true
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Find Tamsin at the chapel of the drowned"
+hint = ""
+target = &"levin_grave"
+count = 1
+prompt = "Go to her"
+dialogue = PackedStringArray("Tamsin sits in the grass in front of a stone. She doesn't turn round.", "Tamsin: You walk loud for a hunter.", "Wenna: Get up.", "Isolde: Wenna. Put the bow down.", "Wenna: Rowan is dead. Hale is dead. Corvin. I want to see her face when I say their names.", "Tamsin turns round. She has nothing in her hands but letters.", "Tamsin: I wrote to him about Hale. I wrote how he snores. I thought, Levin will laugh about that.", "Tamsin: When Yrsa read it out, one name, one place, one night, I knew it. I ran the whole way. I wanted him to say that it wasn't him.", "Tamsin: And it wasn't. He's been lying here for two winters. I've got forty letters from him, and I don't know which was the last one that was real.", "Nobody says anything. The string of Wenna's bow makes a small sound, like a question.", "Tamsin: Do it, if it helps. I mean that.", "Wenna: ...He would have asked you if you've eaten.", "Wenna puts the arrow back. It takes her three tries to find the quiver.", "Wenna: I don't forgive you. I want you to know that. But I won't be one more thing that Crake has made.", "Eiran: He thinks that you still believe in those letters, Tamsin.", "Tamsin: ...Yes. Yes, he does.", "Tamsin: Then he gets one more.")
+dialogue_after = PackedStringArray("Tamsin: \"Dear Levin. Tonight we're all at the old wreck. Brannoch too. We have wine.\" And the star.", "Isolde: He'll send everybody he has. And Brannoch waits for them behind the dunes.", "Tamsin: And the lighthouse is empty. Levin and I grew up in there. Our father kept the light.")
+experience = 90
+rests_until = 20.5
+heals = true
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Bring the last letter to Gulda"
+hint = ""
+target = &"last_letter"
+count = 1
+prompt = "Give it to her"
+dialogue = PackedStringArray("Gulda: Tam. Tam, I...", "Tamsin: Read it to him. Read it nicely. You were always good at reading aloud.", "Gulda: And then?", "Tamsin: Then you take the doves, and you go very far away from the lighthouse.", "Gulda: There's something you should know. He hears a mouse in the grass. In the fog he hears you breathe. Only one thing ever made him angry. The fog bell.", "Gulda: It rang on his first night, and he fell on his knees and held his ears. In the morning he had its tongue taken out.", "Tamsin: Where is it?", "Gulda: At the salt pans. They use it to hold down the covers. It's only iron to them.")
+dialogue_after = PackedStringArray("Half an hour later, the men leave the lighthouse. Nobody talks, and nobody carries a lamp. Eiran counts sixty.", "And then, from the sea, comes the fog.")
+experience = 50
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Beat the guards at the salt pans"
+hint = ""
+target = &"salt_night"
+count = 4
+prompt = ""
+dialogue = PackedStringArray("Wenna: Quiet now. They didn't even have time to shout.", "Isolde: Would it matter? He's heard it anyway.")
+heals = true
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Take the tongue of the bell"
+hint = ""
+target = &"bell_tongue"
+count = 1
+prompt = "Lift it"
+dialogue = PackedStringArray("It lies on a wet cloth, between two heaps of salt: a piece of iron, as long as an arm.", "Tamsin: Levin and I had to polish it every Sunday. I hated it so much.", "Tamsin holds it like somebody who has found a child.", "Tamsin: There's a ladder at the back of the tower. I know which steps make a noise. You keep him busy, and I hang it up.", "Eiran: How long do you need?", "Tamsin: Longer than you'll like.")
+experience = 40
+heals = true
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Go to the lighthouse"
+hint = "Up to the headland, north of the village."
+target = &"light_edge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("There is no light in front of them. Only a place where the dark is a bit taller.", "Isolde: I can't see my own hand.", "Tamsin: Seven steps, then a stone, then eleven steps. Good luck, Eiran. Don't be quiet. He likes it when people are quiet.", "And then she isn't there any more.")
+heals = true
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Go to General Crake"
+hint = "He hears better than you can see."
+target = &"into_fog"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Crake: Eiran of Reedwick. The left boot is newer than the right one. You've slept badly since Greyford. Come closer, I've heard so much about you.", "Eiran: From a girl who thought that she was writing to her brother.", "Crake: She writes well. I was looking forward to it every week. Do you know how seldom that is? People only ever send me reports.", "Crake: But today she wrote \"all of us\". She never writes \"all of us\". She always writes who snores.", "Isolde: He knew it. Eiran, he KNEW it!", "Crake: Of course. I let them go anyway. It's so much quieter without them.")
+dialogue_after = PackedStringArray("The fog closes like a door. Isolde calls something, but it sounds as if she were under water.", "Crake: I was at the door, too, at that feast. I counted thirty-one pairs of feet. I told nobody. I wanted to know where they'd run.")
+heals = true
+
+[sub_resource type="Resource" id="step_12"]
+script = ExtResource("step")
+objective = "Beat General Crake"
+hint = "Mist has no shadow. Strike it, or parry one after the other. Dodge orange."
+target = &"crake"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Crake: It's so... loud. Is it always so loud... for all of you?", "Eiran: That's only the sea. And somebody who is angry with you.", "Crake: The girl. Yes. I should have... answered her honestly. Once.", "He turns his head, as if somebody were calling him from very far away. Then he only listens.", "On the tower, the bell rings one more time. Then it's quiet, and for the first time in two years the light of Saltmere goes out over the sea.")
+halfway_dialogue = PackedStringArray("Crake: Your heart beats faster on the left side. Did you know that?", "Crake: Which of us is breathing, hunter? Listen.")
+last_phase_dialogue = PackedStringArray("Tamsin: EIRAN! HOLD YOUR EARS!", "High above them, a bell begins to ring. And then there is light.", "Crake: No. No! Make it STOP! I can't hear you! I can't hear ANYTHING!")
+gives = Array[ExtResource("item")]([ExtResource("coat")])
+experience = 190
+heals = true
+
+[sub_resource type="Resource" id="step_13"]
+script = ExtResource("step")
+objective = "Talk to Tamsin"
+hint = ""
+target = &"tamsin_end"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Tamsin: I rang it with my hands at the end. The rope was rotten. Look, I'm shaking. I never shake.", "Eiran: You have been crying.", "Tamsin: In his desk was a letter. With a real L. He wrote it two winters ago, and nobody ever sent it.", "Tamsin: \"Tam. Don't write any more. Somebody is listening. I'm going out tonight, to tell you myself. L.\"", "Isolde: He went out in a storm. For that.", "Tamsin: He drew the star under it. Badly. He never could do the seventh point.", "Tamsin: This was his whistle. When one of us was too far out, the other one blew it, and you came home. I want you to have it. You're always too far out, Eiran.")
+gives = Array[ExtResource("item")]([ExtResource("whistle")])
+experience = 80
+heals = true
+
+[sub_resource type="Resource" id="step_14"]
+script = ExtResource("step")
+objective = "Look at the general's letters"
+hint = ""
+target = &"king_letter"
+count = 1
+prompt = "Read it"
+dialogue = PackedStringArray("One letter has a black seal. The writing is large, and the pen has gone through the paper in three places.", "Wenna: \"Crake. You will not kill the boy with the green eyes. None of you will. I have said it to Vane, too, and she wrote it down and did as she liked.\"", "Wenna: \"The stone is silent since the day it chose him. I ask it every night. It only ever wanted to talk to him. So he will come here, and it will talk.\"", "Wenna: \"Burn what he loves. He'll come by himself. M.\"", "It takes a while until somebody breathes.", "Isolde: The villages. Greyford. It wasn't for Morcant at all.", "Eiran: It was so that I come.", "The splinter in his pocket is as cold as a coin. Somewhere, somebody is waiting for it to say something, too.")
+dialogue_after = PackedStringArray("In the morning the fog is gone. Out on the water there are sails, five, then nine. They have seen the light.", "Brannoch comes along the beach, with sand in his beard, and in a very good mood.")
+experience = 60
+rests_until = 6.5
+heals = true
+
+[sub_resource type="Resource" id="step_15"]
+script = ExtResource("step")
+objective = "Talk to Brannoch"
+hint = ""
+target = &"brannoch_end"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: Sixty men, and not one of them saw us. I've missed that.", "Yrsa: Tamsin. The book says forty-one letters. I have to ask you, in front of everybody.", "Tamsin: Yes. All of them. I wrote them all.", "Brannoch looks at her for a long time. Then he looks at Wenna.", "Wenna: I've said what I had to say. She sits next to me. She has the better eyes.", "Brannoch: Good. The king keeps a list of what people owe him. We don't.", "Brannoch: Three generals, Eiran. Two are left, and they stand on both sides of his throne.", "Eiran: He wants me to come. He's burning half the land so that I come.", "Brannoch: I know. It's a trap. It's the worst trap I have ever heard of. He only forgot one thing.", "Eiran: What?", "Brannoch: He only invited you.", "Behind him, the first boats run up on the sand. People climb out. They have oars, and hooks, and very old swords. And they aren't asking where the fish is.")
+experience = 90
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 3, part 3"
+part_title = "The star"
+level = ExtResource("level")
+arrive_at = "PlayerSpawn"
+hour = 8.0
+has_power = true
+has_skills = true
+experience = 3200
+wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("hunters_hood"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("jacket"), ExtResource("star"), ExtResource("ring"), ExtResource("horn"), ExtResource("rope")])
+opening = PackedStringArray("The wheat ends, and then the earth ends, too. The Northstar camps on the Grey Coast, because no army likes to march on sand.", "Six hundred people, and it's quiet. They share their bread, and they look at each other's hands.", "Eiran: One of us drew a star. I'd rather have a general in front of me than that.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14"), SubResource("step_15")])
+ending_title = "THE LIGHT IS LIT"
+ending_text = "Chapter 3 is over. Three generals have fallen, two are left. The king is waiting, and this time, nobody goes alone."

@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://art/characters/crake.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/crake_cut.tres" id="cut"]
+[ext_resource type="Resource" path="res://resources/drawings/crake_stab.tres" id="stab"]
+[ext_resource type="Resource" path="res://resources/drawings/crake_whirl.tres" id="whirl"]
+[ext_resource type="Resource" path="res://resources/drawings/crake_throw.tres" id="throw"]
+[ext_resource type="Texture2D" path="res://art/effects/knife.png" id="knife"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(12, 8, 40, 40)
+
+[sub_resource type="Resource" id="open"]
+script = ExtResource("attack")
+drawings = ExtResource("cut")
+damage = 22.0
+knockback = 50.0
+windup = 0.5
+active = 0.12
+recovery = 0.12
+reach = 38.0
+arc_degrees = 130.0
+lunge_speed = 90.0
+flinch_time = 0.2
+hit_stop = 0.08
+min_distance = 0.0
+max_distance = 46.0
+
+[sub_resource type="Resource" id="throw"]
+script = ExtResource("attack")
+drawings = ExtResource("throw")
+damage = 20.0
+knockback = 50.0
+windup = 0.62
+active = 0.06
+recovery = 0.35
+reach = 38.0
+arc_degrees = 130.0
+lunge_speed = 0.0
+flinch_time = 0.2
+hit_stop = 0.08
+arrow_speed = 300.0
+arrow_range = 230.0
+missile = ExtResource("knife")
+min_distance = 84.0
+max_distance = 215.0
+
+[resource]
+script = ExtResource("data")
+display_name = "General Crake"
+description = "The third of the king's five generals. He is blind, and they call him the Listener. In thirty years nobody has told him a secret, and he knows all of them."
+advice = "When he steps into the fog, look at the ground: mist has no shadow. One blow is enough for a shape of mist. Each of them strikes at another moment, so parry one after the other. Orange has to be dodged."
+portrait = SubResource("portrait")
+experience = 800
+max_health = 1100.0
+move_speed = 88.0
+sight_distance = 600.0
+lose_distance = 3000.0
+stop_distance = 30.0
+attack_pause = 0.4
+stagger_limit = 300.0
+stun_time = 2.5
+attacks = Array[ExtResource("attack")]([SubResource("open"), SubResource("throw")])

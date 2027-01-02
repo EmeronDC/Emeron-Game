@@ -242,16 +242,17 @@ def northstar():
 def fenwood(): soldier("marek",looks.MAREK); archer("yrsa",looks.YRSA); pikeman("osric",looks.OSRIC)
 
 HOT=(255,140,50); BLACK=hx("15121a 2a2630 4a4450 7c7480 b8aeb4"); CLOAK=hx("1e0c14 3c141c 64202a 8c3434")
-def greatsword(p,x,y,a,tip,hot=.5):
-    """A blade as long as a man, with fire in the groove. hot is how brightly it burns, from 0 to 1."""
-    s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); X,Y=s.x-x,s.y-y; u=X*ux+Y*uy; v=-X*uy+Y*ux; lit=-1 if ux>=0 else 1
-    w=np.where(u>tip-7,2.6*(tip-u)/7+.3,2.6); blade=(u>3)&(u<=tip)&(np.abs(v)<=w)
-    s.ramp(blade,BLACK,.6+.35*(v*lit>.8)-.2*(v*lit<-.8),0); s.ramp((u>=-7)&(u<=2.5)&(np.abs(v)<1),WOODEN,.5,0)
-    s.ramp((np.abs(u-3)<=1)&(np.abs(v)<=5.5),BLACK,.8,0); s.ramp(np.hypot(u+7.5,v)<=1.6,GOLD,.5,0)
-    core=blade&(np.abs(v)<.8)&(u<tip-4); s.ramp(core,hx("a03418 ff8a3a ffd890"),.35+hot*.6,0); s.outline()
+def greataxe(p,x,y,a,tip,hot=.5):
+    """A battleaxe with two blades, as long as a man, with fire in the iron. hot is how brightly it burns, from 0 to 1."""
+    s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); X,Y=s.x-x,s.y-y; u=X*ux+Y*uy; v=-X*uy+Y*ux; lit=-1 if ux>=0 else 1; mid=tip-8; w=np.abs(v)
+    s.ramp((u>=-9)&(u<=tip-1)&(w<1.1),WOODEN,.55+.15*(v*lit>0),0); s.ramp((u>=-3)&(u<=3)&(w<1.4)&((u.astype(int)%2)==0),CLOAK,.7,0); s.ramp(np.hypot(u+9.5,v)<=1.5,GOLD,.5,0)
+    half=2.2+w*.62; blade=(np.abs(u-mid)<=half)&(w>=1)&(np.hypot((u-mid)*.95,v)<=11.5)   # wide at the edge, narrow at the shaft
+    s.ramp(blade,BLACK,.62+.25*(v*lit>0)-.1*(w<4),.2); edge=blade&(np.hypot((u-mid)*.95,v)>9.7); s.ramp(edge,BLACK,.95,0)
+    s.ramp((np.abs(u-mid)<=3)&(w<=2),BLACK,.75,0); s.ramp((u>tip-4)&(u<=tip+2)&(w<=(tip+2-u)*.4),BLACK,.9,0)
+    core=blade&(np.abs(u-mid)<.9+w*.12)&(w>2)&(w<8.5); s.ramp(core,hx("a03418 ff8a3a ffd890"),.35+hot*.6,0); s.outline()
     p.glow[core]=(*HOT,int(90+165*hot))
     if hot>.7:
-        r=np.random.RandomState(int(abs(a)*40)+int(tip)); m=(u>7)&(u<tip+2)&(np.abs(v)<4.2)&(r.rand(*u.shape)>.72)&~blade; p.glow[m]=(255,170,70,210)
+        r=np.random.RandomState(int(abs(a)*40)+int(tip)); m=(np.hypot(u-mid,v)<14)&(r.rand(*u.shape)>.8)&~blade; p.glow[m]=(255,170,70,210)
     p.parts.append(s)
 def plates(p):
     """Horns, shoulder plates and the cloak."""
@@ -277,13 +278,13 @@ def general():
     A.LOOK[0]=looks.MORCANT; shine,A.SHINE=A.SHINE,(255,176,84)
     def carry(p,a,step):
         plates(p); sw=[0,1,0,-1][step]; b=p.bob
-        if p.view=="side": greatsword(p,p.ox+4+sw,p.oy+5+b,-2.35,36,.35); p.arm(0,p.ox+4+sw,p.oy+5+b)
+        if p.view=="side": greataxe(p,p.ox+4+sw,p.oy+5+b,-2.35,36,.35); p.arm(0,p.ox+4+sw,p.oy+5+b)
         else:
-            m=-1 if p.view=="down" else 1; p.arm(-m,p.ox-m*8,p.oy+4+b); greatsword(p,p.ox+m*9,p.oy+6+b,-math.pi/2+m*.5,34,.35); p.arm(m,p.ox+m*9,p.oy+6+b)
+            m=-1 if p.view=="down" else 1; p.arm(-m,p.ox-m*8,p.oy+4+b); greataxe(p,p.ox+m*9,p.oy+6+b,-math.pi/2+m*.5,34,.35); p.arm(m,p.ox+m*9,p.oy+6+b)
     walk("morcant",96,carry,7.0)
     def held(size,a,c,now,lean,bob,far=8,tip=38,hot=.5):
         p=Pose(size,a,bob=bob,lean=lean); plates(p); x,y=p.ox+math.cos(now)*far+p.lean/2,p.oy+math.sin(now)*far*.85+p.bob*.5
-        greatsword(p,x,y,now,tip,hot); q=(x-math.cos(now)*4,y-math.sin(now)*4)
+        greataxe(p,x,y,now,tip,hot); q=(x-math.cos(now)*4,y-math.sin(now)*4)
         if p.view=="side": p.arm(0,x,y)
         else: p.arm(-1,*q); p.arm(1,x,y)
         return p,x,y
@@ -374,6 +375,48 @@ def vane():
         return done(p)
     attack("vane_call",112,call,4,2,3)
 
+def crake():
+    """General Crake, the Listener: two curved knives, and more of them in his sleeves."""
+    A.LOOK[0]=looks.CRAKE
+    def carry(p,a,step):
+        b=p.bob
+        if p.view=="side": q=p.parts; p.parts=[]; dagger(p,p.ox-4,p.oy+5+b,2.2,-1,13); p.far+=p.parts; p.parts=q; p.arm(0,p.ox+4,p.oy+4+b); dagger(p,p.ox+5,p.oy+5+b,.9,1,13)
+        else:
+            for m in(-1,1): p.arm(m,p.ox+m*7.5,p.oy+4+b); dagger(p,p.ox+m*8,p.oy+5+b,math.pi/2-m*.45,m,13)
+    walk("crake",64,carry,6.0)
+    def other(p,a,m):
+        """The second knife waits close to him."""
+        if p.view!="side": dagger(p,p.ox+m*7,p.oy+3+p.bob,a+.9*m,m,12); p.arm(m,p.ox+m*6.5,p.oy+3+p.bob)
+    swing("crake_cut",lambda p,x,y,a,tip:dagger(p,x,y,a,1,tip*.72),38,130,[(0,10,0,0,0,0),(0,-20,-1,1,0,0),(0,-42,-2,1,0,0),(0,-50,-2,1,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,2,1,1,0),(1,8,2,1,.6,0),(1,12,1,1,0,0),(1,26,0,0,0,0)],(4,3,3),size=96,extra=other)
+    def stab(a,c):
+        far,lean,bob,tr,gl=[(2,-1,1,0,0),(-2,-2,2,0,0),(-4,-3,2,0,0),(-5,-3,3,0,4),(10,3,1,1,0),(14,4,1,1,0),(14,4,1,1,0),(12,3,1,.5,0),(8,2,1,0,0),(5,0,0,0,0)][c]
+        p=Pose(96,a,bob=bob,lean=lean)
+        for m in(-1,1):
+            x,y=thrust_point(p,a,far-(2 if m<0 else 0)); w=4.5 if p.view!="side" else 2.5; x-=math.sin(a)*w*m; y+=math.cos(a)*w*m*.8
+            p.arm(m if p.view!="side" else 0,x,y); dagger(p,x,y,a+.25*m,-m,14)
+            if gl and m>0: p.star(x+math.cos(a)*12,y+math.sin(a)*12,gl)
+        if tr: streak(p,a,6,far+16,8,tr)
+        return done(p)
+    attack("crake_stab",96,stab,4,3,3)
+    def whirl(a,c):
+        t=[-.1,-.16,-.18,-.2,0,.25,.5,.75,1,1.03,1.05][c]; now=a+2*math.pi*t; p=Pose(112,now,bob=2 if c>2 else 1)
+        for k in(0,math.pi):
+            x,y=p.ox+math.cos(now+k)*9,p.oy+math.sin(now+k)*7.5+p.bob*.5; dagger(p,x,y,now+k,1,16); p.arm(0 if p.view=="side" else (1 if math.cos(now+k)>0 else -1),x,y)
+            if c==3: p.star(x+math.cos(now+k)*13,y+math.sin(now+k)*13,4,(255,206,150))
+        if 4<c<=8: p.sweep(now-1.6,now,42,1,True,.4); p.sweep(now-1.6+math.pi,now+math.pi,42,1,True,.4)
+        return done(p)
+    attack("crake_whirl",112,whirl,4,5,2)
+    def throw(a,c):
+        """One knife flies. He always has another one."""
+        far,lean,bob=[(3,0,0),(0,-1,1),(-3,-2,1),(-4,-3,2),(13,3,1),(13,3,1),(9,2,1),(5,0,0)][c]; p=Pose(96,a,bob=bob,lean=lean); x,y=thrust_point(p,a,far); m=-1 if p.view=="down" else 1; other(p,a,-m); y-=3 if c<4 else 0
+        if c<4 or c==7: dagger(p,x,y,a-(.9 if c<4 else .2),1,12)
+        p.arm(0 if p.view=="side" else m,x,y)
+        if c==3: p.star(x+math.cos(a-.9)*10,y+math.sin(a-.9)*10,3)
+        return done(p)
+    attack("crake_throw",96,throw,4,1,3)
+    class Air: size=16; parts=[]; far=[]
+    dagger(Air,4,9,0,1,10); Air.parts[0].save("knife","effects")   # the knife in the air
+
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
     def carry(p,a,step):
@@ -408,6 +451,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
+PARTS=dict(crake=crake,king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

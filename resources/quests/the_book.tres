@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://resources/items/corvins_star.tres" id="star"]
 [ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
 
+[ext_resource type="Resource" path="res://resources/quests/the_star.tres" id="next"]
+
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 objective = "Make a plan with Yrsa"
@@ -167,5 +169,4 @@ experience = 2500
 wears = Array[ExtResource("item")]([ExtResource("ring"), ExtResource("hunters_hood"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("jacket"), ExtResource("horn"), ExtResource("rope")])
 opening = PackedStringArray("Six hundred people can't hide. So the Northstar has moved into the Kingsfields, where the king's wheat grows, and where the king's general eats.", "Three days have passed since Greyford. Eiran has slept badly. The splinter in his pocket keeps saying the same name.", "Eiran: Not him. Say another one. Please.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12")])
-ending_title = "THE BOOK IS CLOSED"
-ending_text = "Chapter 3 goes on. Two generals have fallen, three are left, and somebody in the Northstar has sold his friends."
+next_part = ExtResource("next")
