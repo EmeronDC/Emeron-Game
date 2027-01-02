@@ -63,6 +63,24 @@ guard_weight = 1.2
 min_distance = 32.0
 max_distance = 84.0
 
+[sub_resource type="Resource" id="long"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 26.0
+knockback = 60.0
+windup = 0.62
+active = 0.2
+recovery = 0.24
+reach = 84.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 270.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+min_distance = 84.0
+max_distance = 150.0
+
 [sub_resource type="Resource" id="charge"]
 script = ExtResource("attack")
 drawings = ExtResource("charge")
@@ -79,8 +97,56 @@ flinch_time = 0.22
 hit_stop = 0.08
 guard_weight = 1.2
 must_be_dodged = true
-min_distance = 100.0
+min_distance = 150.0
 max_distance = 280.0
+
+[sub_resource type="Resource" id="storm_first"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 18.0
+knockback = 30.0
+windup = 0.9
+active = 0.1
+recovery = 0.07
+reach = 92.0
+inner_reach = 0.0
+arc_degrees = 24.0
+lunge_speed = 40.0
+flinch_time = 0.1
+hit_stop = 0.08
+guard_weight = 0.8
+
+[sub_resource type="Resource" id="storm_next"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 18.0
+knockback = 30.0
+windup = 0.27
+active = 0.1
+recovery = 0.07
+reach = 92.0
+inner_reach = 0.0
+arc_degrees = 24.0
+lunge_speed = 40.0
+flinch_time = 0.1
+hit_stop = 0.08
+guard_weight = 0.8
+
+[sub_resource type="Resource" id="storm_last"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 32.0
+knockback = 190.0
+windup = 0.75
+active = 0.1
+recovery = 0.4
+reach = 92.0
+inner_reach = 0.0
+arc_degrees = 24.0
+lunge_speed = 40.0
+flinch_time = 0.25
+hit_stop = 0.08
+guard_weight = 0.8
 
 [sub_resource type="Resource" id="next"]
 script = ExtResource("attack")
@@ -182,7 +248,7 @@ flinch_time = 0.22
 hit_stop = 0.08
 guard_weight = 1.2
 must_be_dodged = true
-min_distance = 100.0
+min_distance = 150.0
 max_distance = 280.0
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
@@ -205,8 +271,8 @@ collision_mask = 3
 motion_mode = 1
 script = ExtResource("enemy")
 data = ExtResource("data")
-tired_time = 1.3
-row_distance = 100.0
+tired_time = 1.1
+row_distance = 120.0
 shove = SubResource("shove")
 answer = SubResource("next")
 charge = SubResource("charge")
@@ -215,8 +281,9 @@ burst = ExtResource("dust")
 row = Array[ExtResource("attack")]([SubResource("next"), SubResource("slow")])
 second_row = Array[ExtResource("attack")]([SubResource("next"), SubResource("quick"), SubResource("sweep")])
 third_row = Array[ExtResource("attack")]([SubResource("quick"), SubResource("quick"), SubResource("slow"), SubResource("sweep_fast")])
-second_attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("charge")])
-third_attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("last_charge")])
+second_attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("long"), SubResource("charge")])
+third_attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("long"), SubResource("last_charge")])
+storm = Array[ExtResource("attack")]([SubResource("storm_first"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_next"), SubResource("storm_last")])
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." groups=["moving_shadow"]]
 material = SubResource("flash_material")

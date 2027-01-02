@@ -687,6 +687,7 @@ def captives():
     two("bram",FRONT,L_F[0],dict(PAL,h=("7a3a1c","4c2c24"),H=("a85428","70443a"),i=("d07a3c","986454"),b="a85428",l="2e2c34",L="46444e",m="646070"))
     two("miller",FRONT,L_F[0],dict(PAL,h=("b8b0a4","8a8478"),H=("dcd4c4","b4ac9c"),i=("f4ecdc","d8d0c0"),b="6e4a30",l="6a6258",L="948a7c",m="b8ae9c"))
     two("innkeeper",face,sk,dict(PAL,h=("8a3a20","7a2c34"),H=("b85428","a04048"),i=("e07c3c","c86860"),b="b85428",l="c8bca8",L="e4dac4",m="f4eedc",s="3c2c2a",G="c79a52",g="c79a52"))
+    two("emmet",face,sk.replace("m","L"),dict(PAL,h=("4a2e1c","8a8272"),H=("7a5030","b8b09c"),i=("a87848","dcd6c4"),b="7a5030",l="2c2e3a",L="444858",m="5c6274",s="3c2c2a",G="8a8c94",g="8a8c94"))   # a deserter, without the king's colours
     two("reed",FRONT,L_F[0],dict(PAL,h=("2c2420","4c5a34"),H=("443830","68783e"),i=("64544a","8c9c58"),b="443830",l="4c3a2c",L="745840",m="94744e"))
 def outpost():
     """The soldiers' camp in the hills: walls of tree trunks, towers, tents, cages, and the stone hall with the green light."""

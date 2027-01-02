@@ -60,6 +60,7 @@ General Morcant's circle is huge: run or roll out of it at once, and don't block
 Red circles in a line mean arrows from the sky: run through the line, not along it.
 General Crake comes out of the fog with shapes of mist. Mist has no shadow, and one blow is enough for it.
 General Halvard's long spear misses whoever stands right in front of him. Get past the point, strike, and expect him to push you away. When he runs along an orange line, step aside: then he is open.
+Near his end he thrusts seven times in a row, also at somebody close: keep walking round him, and strike after the last one.
 
 **Practice fight:** to fight only the soldier, open `scenes/main/practice_fight.tscn` in Godot and press **F6**.
 

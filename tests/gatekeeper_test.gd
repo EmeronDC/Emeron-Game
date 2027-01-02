@@ -61,15 +61,15 @@ func _test_hills() -> void:
 		if side == "Middle":
 			await _reopen()
 			_check(_node("WestCut").visible and not _node("WestThrower").visible and _log.done == 2, "after continuing, two are still cut")
-	_check(_log.current_step().target == &"deserter", "a soldier gives up")
-	await _use("Tobin", Vector2(0, 14))
+	_check(_log.current_step().target == &"deserter", "a deserter waits at the toll house")
+	await _use("Emmet", Vector2(0, 14))
 	await _until_target(&"brannoch_evening")
 	await _use("Day/BrannochEvening", Vector2(0, 14))
 	await _until_free()
 
 
 func _test_night() -> void:
-	_check(_look() == "night" and _node("Night").visible and not _node("Day").visible and not _node("Tobin").visible and _following() == 0, "in the evening, everybody sits by the fire")
+	_check(_look() == "night" and _node("Night").visible and not _node("Day").visible and not _node("Emmet").visible and _following() == 0, "in the evening, everybody sits by the fire")
 	for title: String in ["Isolde", "Wenna", "Garrick"]:
 		await _use("Night/" + title, Vector2(0, 14))
 		await _until_free()
@@ -143,6 +143,27 @@ func _test_halvard_rules() -> void:
 	await _until_talk()
 	await _read_all()
 	_check(boss.phase == 3, "the last phase begins")
+	await _until_attack(boss, func(attack: AttackData) -> bool: return attack == boss.storm[0], 20.0)
+	_check(boss.attacker.attack == boss.storm[0], "it begins with a storm of thrusts, also against somebody who is close")
+	boss.global_position = BRIDGE # Away from the ends of the bridge.
+	var thrusts := 1
+	var current := boss.attacker.attack
+	before = _player.health.value
+	while boss.state == Enemy.State.ATTACK:
+		if boss.attacker.phase == WeaponAttack.Phase.WINDUP and boss.attacker.progress() < 0.1 and boss._next_in_row >= thrusts:
+			thrusts += 1
+		if thrusts < 4: # Always a step to the side of the point.
+			_player.global_position = boss.global_position + boss.attacker.direction.rotated(1.2) * 20.0
+		await physics_frame
+		if thrusts == 4 and current:
+			_check(_player.health.value == before, "whoever keeps walking round him is not hit")
+			current = null
+			_player.global_position = boss.global_position + boss.attacker.direction * 20.0
+	_check(thrusts == 7 and _player.health.value < before, "seven thrusts, and they hit whoever stands still (%d)" % thrusts)
+	await _wait(3)
+	_check(boss._is_open(), "after the storm he is open")
+	_check(boss.data.attacks.any(func(attack: AttackData) -> bool: return attack.inner_reach > 0.0 and attack.max_distance > 140.0), "his long thrust reaches whoever stays away")
+	boss._since_storm = -99.0
 	boss._since_charge = 99.0
 	await _until_attack(boss, func(attack: AttackData) -> bool: return boss._is_run(attack), 100.0)
 	aside = boss.attacker.direction.orthogonal() * 48.0

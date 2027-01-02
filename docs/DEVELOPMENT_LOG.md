@@ -11,9 +11,17 @@ them, and faces General Halvard, the fourth of the five generals, alone on the b
 - `scenes/world/karrow.tscn`: `Day`, `DayGuard`, `Night`, `Battle`, `Watching` and `End` are groups that the story shows and hides.
 - `Gatekeeper` adds to `General`: he pushes away whoever is too close, jumps back and thrusts again. Every 9 seconds he runs along a line.
   If he misses, he is open for 2.2 seconds. In the last phase he turns round and runs again first.
+- In the last phase `Gatekeeper.storm` is a row of seven thrusts, also against somebody who is close. Each goes where the hunter is at
+  that moment, so walking round him avoids them.
 - `AttackData.inner_reach`: whoever is closer than this is not hit. The red area on the ground has a gap there.
 - `Captain.row_distance` was a fixed number. A spear needs more.
 - Pictures: `draw_art.py karrow_ground karrow` and `draw_army.py halvard`.
+
+**Changed after playing (2027-01-02)**
+- Halvard was good but a little underwhelming with the sword. New: a long thrust from up to 150 pixels away, the storm of thrusts, and a
+  shorter rest after a row.
+- The deserter at the toll house had the same name as Tobin from the prologue, and still wore the king's armour. He is now called Emmet
+  and has thrown his armour into the lake.
 
 **Tested** in Godot 4.8 stable on Linux: all automatic checks, with the new `tests/gatekeeper_test.gd`. Simulated players: see the pull request.
 

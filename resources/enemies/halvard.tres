@@ -48,6 +48,24 @@ guard_weight = 1.2
 min_distance = 32.0
 max_distance = 84.0
 
+[sub_resource type="Resource" id="long"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 26.0
+knockback = 60.0
+windup = 0.62
+active = 0.2
+recovery = 0.24
+reach = 84.0
+inner_reach = 30.0
+arc_degrees = 22.0
+lunge_speed = 270.0
+flinch_time = 0.22
+hit_stop = 0.08
+guard_weight = 1.2
+min_distance = 84.0
+max_distance = 150.0
+
 [sub_resource type="Resource" id="charge"]
 script = ExtResource("attack")
 drawings = ExtResource("charge")
@@ -64,14 +82,14 @@ flinch_time = 0.22
 hit_stop = 0.08
 guard_weight = 1.2
 must_be_dodged = true
-min_distance = 100.0
+min_distance = 150.0
 max_distance = 280.0
 
 [resource]
 script = ExtResource("data")
 display_name = "General Halvard"
 description = "The fourth of the king's five generals, the Gatekeeper. For eighteen years he has stood on the bridge of Karrow. He has never burned a village. He has only ever watched the smoke."
-advice = "His spear hits nobody who stands right in front of him. Get past the point, strike, and expect the shaft. When the ground glows orange in a long line, step aside: after the run he is open."
+advice = "His spear hits nobody who stands right in front of him. Get past the point, strike, and expect the shaft. When the ground glows orange in a long line, step aside: after the run he is open. Near his end he thrusts seven times in a row: keep walking round him, and wait for the last one."
 portrait = SubResource("portrait")
 experience = 900
 max_health = 1100.0
@@ -82,5 +100,5 @@ stop_distance = 62.0
 attack_pause = 0.4
 stagger_limit = 320.0
 stun_time = 2.5
-attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("charge")])
+attacks = Array[ExtResource("attack")]([SubResource("shove"), SubResource("open"), SubResource("long"), SubResource("charge")])
 retreat_distance = 42.0
