@@ -941,7 +941,12 @@ def kingsfields():
             sh.ramp(sh.line(x,y,x1,y1,1.3),WOOD,.75,0); sh.ramp(sh.line(x1-1,y1+3,x1,y1,2.6),hx("9c2833 cc4a46"),.6,0)
             if f<2: sh.ramp(sh.line(x-.5,y-1,x,y+1,1.8),STONE,.95,0)
     sh.outline(); sh.save("arrow_rain"); icons=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([icons[:20,140:160],icons[:20,0:20],icons[:20,60:80]],1).astype(float)   # Vane's ring, a straw hat, boots
-    for k,c in enumerate(((1.2,1.15,1.35),(1.7,1.35,.7),(.9,.95,1.2))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*c,0,255)
+    grey=new[:,20:40,:3].mean(2,keepdims=True); new[:,20:40,:3]=grey*np.array((2.3,1.8,.95))   # straw, not green
+    for k,c in enumerate(((1.2,1.15,1.35),(1.,1.,1.),(.9,.95,1.2))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*c,0,255)
+    i=S(20,20); r=np.hypot(i.x-9.5,i.y-9.5); i.ramp(r<8,hx("1a2c4c 28508a 3c78b8 78b0dc"),.65-(i.x-9.5)*.03-(r>6)*.35,.2); i.ramp((np.abs(i.x-9.5)+np.abs(i.y-9.5)*.6<2.6)|(np.abs(i.y-9.5)+np.abs(i.x-9.5)*.6<2.6),STONE,.95,0); i.outline()   # a piece of Corvin's shield
+    new=np.concatenate([new,np.dstack([i.c,i.a[...,None]*255 if i.a.ndim==2 else i.a*255]).astype(float)],1).clip(0,255)
+    i=S(20,20); i.ramp(i.rect(3,4,14,12),hx("3a0c14 6a1620 9c2833 cc4a46"),.6-(i.x-9.5)*.02,.3); i.ramp(i.rect(4,15,12,2),STONE,.95,0); i.ramp(i.rect(5,4,1,12)|i.rect(9,8,4,4),hx("7a5a20 c8a040 f0d880"),.7,0); i.outline()   # the king's book
+    new=np.concatenate([new,np.dstack([i.c,i.a[...,None]*255 if i.a.ndim==2 else i.a*255]).astype(float)],1).clip(0,255)
     Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_6.png")
 def fenwood_ground():
     """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""

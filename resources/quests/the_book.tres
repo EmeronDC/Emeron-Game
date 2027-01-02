@@ -1,0 +1,171 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/kingsfields.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/general_seal.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+[ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
+[ext_resource type="Resource" path="res://resources/items/rowans_rope.tres" id="rope"]
+[ext_resource type="Resource" path="res://resources/items/corvins_star.tres" id="star"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Make a plan with Yrsa"
+hint = ""
+target = &"yrsa_plan"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Yrsa: Look at the map. This is how you kill a general without touching her.", "Yrsa: She burns one village every three days. For that she needs bread for her soldiers, pitch for the fire, and wagons to carry it. All of it is here, in the Kingsfields.", "Brannoch: Three places. I would take them one after the other.", "Yrsa: You would. Every place has guards, but she counts so well that she never puts one man too many.", "Eiran: And when it's all gone?", "Yrsa: Then her book doesn't add up. I don't think that has ever happened to her.", "Isolde: I'm coming. Corvin stays and teaches people how to stand.")
+dialogue_after = PackedStringArray("Corvin lifts his hand, without looking up. Eiran looks away too quickly.")
+experience = 30
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Take away what Vane needs"
+hint = "The granary in the north, the pitch in the south, the wagons east of the river. In any order."
+target = &"stores"
+count = 3
+prompt = "Use"
+dialogue = PackedStringArray()
+experience = 90
+heals = true
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Go back to the camp"
+hint = ""
+target = &"camp_evening"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: We saw the smoke from here. Everybody cheered. I may have cheered, too.", "Yrsa: She has to send for new wagons. That's a week. A week, Eiran! Seven villages sleep tonight because of you.", "Marek: And I have FLOUR! Sit down, all of you. Nobody gets up before the bread is gone.")
+dialogue_after = PackedStringArray("It's the first evening with enough to eat. Children are asleep between the tents. Corvin sits at the fire, and there is a free place beside him.")
+experience = 40
+rests_until = 20.5
+heals = true
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Sit down with Corvin"
+hint = ""
+target = &"corvin_fire"
+count = 1
+prompt = "Sit down"
+dialogue = PackedStringArray("Corvin: You've looked at me for three days as if I were already dead.", "Eiran: ...", "Corvin: Rowan, and then a second name. The stones. I can add up, too.", "Eiran: I didn't know how to say it.", "Corvin: Nobody does. It's all right. Listen, I want to tell you something, and then we never talk about it again.", "Corvin: When we still served the king, there was a mill. People had locked themselves in. The order said: burn it. So I held the torch, and I held the door.", "Corvin: I've carried a shield ever since. Everybody thinks it's to keep things away from me.", "Eiran: You could leave. Tonight. Go far away, where no name finds you.", "Corvin: And then somebody else holds the shield. No.", "Corvin: Besides, stones can be wrong. They're stones.")
+dialogue_after = PackedStringArray("Nobody sees the smoke at first, because the sun comes up behind it.", "Isolde: EIRAN! Larkmoor! Larkmoor is burning!", "Yrsa: That can't be. She has no pitch, she has no wagons...", "Corvin: She has torches, and she's angry. I didn't know she could be.", "Corvin: I'm coming with you. Don't look at me like that. I'm coming.")
+experience = 40
+rests_until = 6.5
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Run to Larkmoor"
+hint = "East, over the river and along the king's road."
+target = &"lark_edge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Isolde: The houses are empty. Where is everybody?", "Corvin: Listen.", "Under the noise of the fire, there are voices. Many voices. They come from the windmill.", "Corvin: No. Not again.")
+heals = true
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Beat the soldiers on the square"
+hint = ""
+target = &"lark_soldiers"
+count = 4
+prompt = ""
+dialogue = PackedStringArray("Corvin: The mill! It's oak, and they've put a beam across it!")
+heals = true
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Open the windmill"
+hint = ""
+target = &"mill_door"
+count = 1
+prompt = "Lift the beam"
+dialogue = PackedStringArray("Eiran: It's too hot, I can't hold it!", "Corvin: I can.", "Corvin puts his shoulder under the burning beam and stands up. The door opens as wide as one person.", "Corvin: OUT! One after the other! Don't push, there's time. I have time.", "Eiran pulls out a woman, then two children, then a man with a cat. He counts without wanting to. Thirty. Thirty-five.", "Eiran: Forty! That's all of them! Corvin, let go!", "Corvin: If I let go, it falls on you. Go on. Go.")
+dialogue_after = PackedStringArray("Eiran goes. Behind him, the windmill breathes in once, like somebody who is about to say something.", "Then it falls.")
+experience = 80
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Go to Corvin"
+hint = ""
+target = &"corvin_down"
+count = 1
+prompt = "Kneel down"
+dialogue = PackedStringArray("Corvin: Did somebody count?", "Eiran: Forty. All of them.", "Corvin: Forty. Good. That's... more than were in the other one.", "Isolde: Don't talk. We carry you to Marek. He sews everything.", "Corvin: Isolde. You hold it like a tray. I never told you. I thought it was funny.", "Corvin: I burned a mill once. Now I've opened one.", "Corvin: Tell the stones... they were late. I knew it first.", "Isolde closes his eyes. Her hand is black afterwards, and she doesn't wipe it off.")
+dialogue_after = PackedStringArray("Somebody is clapping. Slowly, and exactly three times.", "Vane: Forty out, one in. I had expected it the other way round.")
+gives = Array[ExtResource("item")]([ExtResource("star")])
+experience = 60
+heals = true
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Go to General Vane"
+hint = "Be ready. Talk is the last thing she gives away for free."
+target = &"into_ring"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Vane: You've burned my wagons, my pitch and my bread. I had to come here on foot, hunter. I have a stone in my boot.", "Eiran: You come to a village, and you have nothing left but torches.", "Vane: I have the book. Everything that you have taken from me is written in it, and on the other side I write what it costs.", "Vane: Shields.")
+dialogue_after = PackedStringArray("Twenty-six shields close around the two of them. They make one sound, like a door.", "Isolde: Eiran! EIRAN!", "Vane: You're worth a great deal. I've done the sum twice.")
+heals = true
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Beat General Vane"
+hint = "Parry red, the slow thrust comes last. Dodge orange. Run through the line of circles."
+target = &"vane"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Vane: No. That's... not right. I had... it all... written down.", "Eiran: What did you write for Corvin?", "Vane: Who?", "She looks for the page. She doesn't find it. Then she doesn't look any more.", "For a moment, nobody moves. Then one of the shields is laid on the ground. Then the next one. The soldiers go away, across the fields, and nobody counts them.")
+halfway_dialogue = PackedStringArray("Vane: You don't stop. Interesting. One more line, then.", "Vane: Archers. Where he stands, please.")
+last_phase_dialogue = PackedStringArray("Vane: I have never... made a mistake. Not ONE! Twenty-two years!", "Eiran: You burned Greyford. That was one.")
+gives = Array[ExtResource("item")]([ExtResource("ring2")])
+experience = 170
+heals = true
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Look into the book"
+hint = ""
+target = &"vane_book"
+count = 1
+prompt = "Open it"
+dialogue = PackedStringArray("Page after page, in small and beautiful letters. Tillbrook, 61. Hollin, 48. And behind every village, a price.", "Yrsa: Wait. Go back. That's not a village. That's the old mill in the Fenwood. And there, the quarry. The hidden camp in the meadows.", "Yrsa: These are our hideouts. All of them. With the day on which we slept there.", "Isolde: Morcant found the camp at night, without a light. We always thought he was lucky.", "Yrsa: Nobody found us. Somebody sold us. Look: \"One name, one place, one night.\" And then the money.", "Eiran: Who?", "Yrsa: There's no name. She has only drawn a small star. Seven points, like ours.", "Nobody says anything. But everybody looks at everybody else, and that is the worst thing in the whole book.", "Brannoch: Close it. Today we bury a friend. Tomorrow we look for the other one.")
+dialogue_after = PackedStringArray("They bury Corvin where the mill stood. Forty people dig, and nobody wants to give the shovel away.")
+experience = 60
+rests_until = 18.0
+heals = true
+
+[sub_resource type="Resource" id="step_12"]
+script = ExtResource("step")
+objective = "Say goodbye to Corvin"
+hint = ""
+target = &"corvin_grave"
+count = 1
+prompt = "Stand with him"
+dialogue = PackedStringArray("Anselm: We'll build it again. And the door gets no lock.", "Isolde: He always said that standing close together is half of it. He never told me the other half.", "Eiran: I think he showed us.", "Brannoch: Two generals. Three are left. And now they know that we can add up, too.", "Yrsa: The book stays with me. Day and night. Whoever wants it has to wake me first.", "Eiran puts his hand into his pocket. The splinter is cold. For the first time in weeks, it has nothing to say.", "Over the black fields, one lark starts to sing. It's the wrong time of day. Nobody tells it.")
+experience = 80
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 3, part 2"
+part_title = "The book"
+level = ExtResource("level")
+arrive_at = "PlayerSpawn"
+hour = 9.0
+has_power = true
+has_skills = true
+experience = 2500
+wears = Array[ExtResource("item")]([ExtResource("ring"), ExtResource("hunters_hood"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("jacket"), ExtResource("horn"), ExtResource("rope")])
+opening = PackedStringArray("Six hundred people can't hide. So the Northstar has moved into the Kingsfields, where the king's wheat grows, and where the king's general eats.", "Three days have passed since Greyford. Eiran has slept badly. The splinter in his pocket keeps saying the same name.", "Eiran: Not him. Say another one. Please.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12")])
+ending_title = "THE BOOK IS CLOSED"
+ending_text = "Chapter 3 goes on. Two generals have fallen, three are left, and somebody in the Northstar has sold his friends."

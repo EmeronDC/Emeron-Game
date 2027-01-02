@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://art/characters/vane.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/vane_thrust.tres" id="thrust"]
+[ext_resource type="Resource" path="res://resources/drawings/vane_cut.tres" id="cut"]
+[ext_resource type="Resource" path="res://resources/drawings/vane_lunge.tres" id="lunge"]
+[ext_resource type="Resource" path="res://resources/drawings/vane_call.tres" id="call"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(12, 8, 40, 40)
+
+[sub_resource type="Resource" id="open"]
+script = ExtResource("attack")
+drawings = ExtResource("thrust")
+damage = 22.0
+knockback = 50.0
+windup = 0.55
+active = 0.12
+recovery = 0.12
+reach = 46.0
+arc_degrees = 50.0
+lunge_speed = 110.0
+flinch_time = 0.2
+hit_stop = 0.08
+min_distance = 0.0
+max_distance = 48.0
+
+[sub_resource type="Resource" id="lunge"]
+script = ExtResource("attack")
+drawings = ExtResource("lunge")
+damage = 36.0
+knockback = 200.0
+windup = 0.72
+active = 0.3
+recovery = 0.45
+reach = 46.0
+arc_degrees = 36.0
+lunge_speed = 300.0
+flinch_time = 0.2
+hit_stop = 0.08
+must_be_dodged = true
+min_distance = 64.0
+max_distance = 170.0
+
+[sub_resource type="Resource" id="call"]
+script = ExtResource("attack")
+drawings = ExtResource("call")
+damage = 16.0
+knockback = 160.0
+windup = 0.6
+active = 0.12
+recovery = 0.3
+reach = 40.0
+arc_degrees = 170.0
+lunge_speed = 0.0
+flinch_time = 0.2
+hit_stop = 0.08
+must_be_dodged = true
+fires = 3
+min_distance = 100.0
+max_distance = 600.0
+
+[resource]
+script = ExtResource("data")
+display_name = "General Vane"
+description = "The second of the king's five generals. She keeps his books. She has never raised her voice, and never forgotten a debt."
+advice = "Her thrusts are fast, and the slow one comes last: wait for it. Orange has to be dodged, to the side. When she opens the book, run through the line of red circles, not along it."
+portrait = SubResource("portrait")
+experience = 700
+max_health = 1000.0
+move_speed = 84.0
+sight_distance = 600.0
+lose_distance = 3000.0
+stop_distance = 36.0
+attack_pause = 0.4
+stagger_limit = 300.0
+stun_time = 2.5
+attacks = Array[ExtResource("attack")]([SubResource("open"), SubResource("lunge"), SubResource("call")])

@@ -1,7 +1,7 @@
 class_name FireBurst
 extends Node2D
-## Fire that breaks out of the ground. First a circle warns where it will be, then it burns everybody
-## who stands there once. Nobody can block it.
+## Fire that breaks out of the ground, or arrows that fall from the sky. First a circle warns where it
+## will be, then it hurts everybody who stands there once. Nobody can block it.
 
 ## Seconds between the warning and the fire.
 const WARNING := 0.95
@@ -9,6 +9,9 @@ const WARNING := 0.95
 const BURNING := 0.9
 
 @export var attack: AttackData
+## The colour of the circle that warns, inside and at its edge.
+@export var warning_fill: Color = Color(1.0, 0.5, 0.1, 0.3)
+@export var warning_edge: Color = Color(1.0, 0.75, 0.3, 0.7)
 
 var _attacker: WeaponAttack
 var _time: float = 0.0
@@ -44,6 +47,7 @@ func _physics_process(delta: float) -> void:
 func _break_out() -> void:
 	_is_burning = true
 	_flame.show()
+	_flame.play()
 	_light.show()
 	_sound.play()
 	if not is_instance_valid(_attacker):
@@ -57,5 +61,5 @@ func _draw() -> void:
 		return
 	# The circle is flat on the ground, so it is drawn a little lower than wide.
 	for size: float in [1.0, _time / WARNING]:
-		draw_circle(Vector2.ZERO, attack.reach * size, Color(1.0, 0.5, 0.1, 0.3))
-	draw_arc(Vector2.ZERO, attack.reach, 0.0, TAU, 32, Color(1.0, 0.75, 0.3, 0.7), 1.0)
+		draw_circle(Vector2.ZERO, attack.reach * size, warning_fill)
+	draw_arc(Vector2.ZERO, attack.reach, 0.0, TAU, 32, warning_edge, 1.0)

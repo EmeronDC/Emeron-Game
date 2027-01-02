@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/fire_burst.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="SpriteFrames" path="res://art/props/arrow_rain.tres" id="flame"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_shot.wav" id="sound"]
+
+[sub_resource type="Resource" id="burn"]
+script = ExtResource("attack")
+damage = 22.0
+knockback = 120.0
+flinch_time = 0.15
+must_be_dodged = true
+reach = 22.0
+
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[node name="ArrowRain" type="Node2D"]
+z_index = -1
+script = ExtResource("script")
+attack = SubResource("burn")
+warning_fill = Color(0.75, 0.1, 0.15, 0.28)
+warning_edge = Color(1, 0.45, 0.45, 0.75)
+
+[node name="Flame" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 2
+scale = Vector2(1.2, 1.2)
+sprite_frames = ExtResource("flame")
+animation = &"fall"
+offset = Vector2(0, -14)
+
+[node name="Light" type="PointLight2D" parent="."]
+visible = false
+position = Vector2(0, -8)
+color = Color(0.12, 0.12, 0.16, 1)
+texture = ExtResource("soft")
+texture_scale = 1.1
+height = 26.0
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound")
+volume_db = -10.0
