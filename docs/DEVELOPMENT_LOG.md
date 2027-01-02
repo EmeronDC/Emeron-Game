@@ -1,5 +1,27 @@
 # Development Log
 
+## Milestone 20: Chapter 3, part 1, the price (2027-01-01)
+
+**Built:** the revolt begins. Refugees come to the open camp at the Singing Stones, General Vane burns Greyford, Eiran opens the locked
+doors and holds the bridge with Rowan, Wenna and Garrick, Rowan dies, and the village pulls down the statue of the king.
+
+**How it fits together**
+- `resources/quests/the_price.tres` holds the story. It follows `the_burning_meadows.tres` at once.
+- The camp is a part of the meadows: the event `RainCame` shows `Star` and hides the fires. The burned grass has uncovered a small find.
+- `scenes/world/greyford_burns.tscn` is Greyford again. `Night` and `Dawn` are two groups of things in the same map; kneeling beside Rowan swaps them.
+- After the volley the bridge is replaced by a broken one that nobody can cross.
+- Enemies who live in a map leave when their place disappears (`_dismiss_locals` in `main.gd`).
+
+**Captain Brode** uses the script of the other captains. His wide swings can be parried, his last blow is orange and must be dodged.
+Alone, a simulated player who reads every warning loses 32 of 195 health. One who only dodges loses. In the story three friends help.
+
+**General Vane** only stands and walks so far. Her fight belongs to a later part.
+
+**Tested** in Godot 4.8 stable on Linux: all seventeen automatic checks pass, `tests/price_test.gd` is new. The exported game was
+checked with `tests/export_check.gd`. Not tried on a real Windows PC.
+
+**Guesses:** all texts and new names (Vane, Brode, Ysmay, Odo, Pell, Ayla, Greta, the villages), the death of Rowan, the two gifts, every number of the fights.
+
 ## Milestone 19: Chapter 2, part 3, General Morcant (2027-01-01)
 
 **Built:** the end of chapter 2. The Long Meadows burn. Eiran looks for the people who are left, says goodbye to Hale, and fights

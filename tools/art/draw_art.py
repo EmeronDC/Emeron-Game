@@ -860,6 +860,36 @@ def burning():
     q=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([q[:20,80:100],q[:20,140:160]],1).astype(float)
     for k,c in enumerate(((1.1,.85,.55),(1.35,.6,.45))): new[:,k*20:k*20+20,:3]=np.clip(new[:,k*20:k*20+20,:3]*c,0,255)
     Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_4.png")
+def revolt():
+    """Chapter 3: people who lost their villages, a child with a hen, the king's fallen statue, the broken bridge, and things to find."""
+    face="\n".join(l if i<7 else l.replace("b","f") for i,l in enumerate(FRONT.split("\n"))); sk="...kllLLLLllk...\n..kllLLmLLLllk..\n..kllLLmLLLllk..\n..kllLmLLLLllk..\n..kkkkkkkkkkkk.."
+    def two(name,body,legs,p,change=lambda f,i:f): sheet(name,[[change(person(body,legs,i,p),i) for i in(0,1)]],16,24)
+    two("ysmay",face,sk,dict(PAL,h=("5c3a24","4a3a54"),H=("84583a","6a5478"),i=("ac7c54","8c749c"),b="84583a",l="3a2e44",L="54445e",m="74607c",s="2c2026",G="c79a52",g="c79a52"))
+    two("odo",FRONT,L_F[0],dict(PAL,h=("9a98a0","4c4034"),H=("c8c6ca","6c5a46"),i=("ecebe8","8c765c"),b="d4d2d4",l="2e2a30",L="48424a",m="605860"))
+    def small(f,i):
+        g=S(16,24); keep=[y for y in range(24) if y not in(13,14,16,19,20)]   # the same person, five lines shorter
+        for a in("c","a","n"): getattr(g,a)[5:]=getattr(f,a)[keep]
+        for y,l in enumerate(("..ww.....","..www...w","ywwwwwww.","..wwwww..","...www...")):   # the hen
+            for x,c in enumerate(l):
+                if c!=".": g.c[15+y+i,4+x]=(226,218,204) if c=="w" else (224,150,60); g.a[15+y+i,4+x]=True
+        g.c[14+i,6:8]=(190,50,44); g.c[16+i,6]=(20,16,24); return g
+    two("pell",face,L_F[0],dict(PAL,h=("a06c34","5a3c34"),H=("c8944c","7c5846"),i=("e8bc74","9c765e"),b="c8944c",l="3a2c30",L="564248",m="705a5e"),small)
+    q=Image.open(f"{OUT}/statue.png").convert("RGBA"); a=np.array(q); w,h=92,58; s=S(w,h)   # only the block still stands, the king lies beside it
+    s.c[38:58,0:44]=a[38:58,:,:3]; s.a[38:58,0:44]=a[38:58,:,3]>0
+    king=np.array(Image.fromarray(a[0:37,8:36]).rotate(-82,expand=True,resample=0)); kh,kw=king.shape[:2]; y0,x0=57-kh,91-kw; m=king[...,3]>0; m[:, kw-9:kw-6]=False
+    s.c[y0:y0+kh,x0:x0+kw][m]=king[...,:3][m]; s.a[y0:y0+kh,x0:x0+kw]|=m; r=np.random.RandomState(5)
+    for _ in range(9): x,y=r.randint(36,86),r.randint(48,56); s.ramp(s.rect(x,y,r.randint(2,5),r.randint(2,4)),STONE,r.uniform(.4,.8),.3)
+    s.c,s.a=s.c[:,::-1].copy(),s.a[:,::-1].copy(); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue_down")
+    for e in("","_n"):   # the bridge without its middle
+        b=np.array(Image.open(f"{OUT}/bridge{e}.png").convert("RGBA")); H,W=b.shape[:2]; Y,X=np.mgrid[0:H,0:W]; edge=noise(H,1,5,7,2)[:,0]*26+((np.arange(H)//7)%2)*7; gap=(X>30+edge[:,None])&(X<W-18-edge[::-1][:,None]*.7); b[gap]=0
+        if e=="": burnt=(X>20+edge[:,None])&(X<W-8-edge[::-1][:,None]*.7)&(b[...,3]>0); b[burnt,:3]=(b[burnt,:3]*.45).astype(np.uint8)
+        Image.fromarray(b).save(f"{OUT}/bridge_broken{e}.png")
+    s=S(56,26); d=((s.x-28)/25)**2+((s.y-13)/10.5)**2+(noise(26,56,6,4)-.5)*.35; s.ramp(d<1,CHAR,.75-np.clip(1-d,0,1)*.7,.3); s.ramp((d<1)&(d>.72)&(s.y<14),DIRT,.5,.4)   # a hole that something from the sky has made
+    for x,y in((24,15),(31,12),(29,17)): g=s.rect(x,y,3,2); s.ramp(g,SPECTRE,.75,0); s.glow(g,(70,225,130),210)
+    s.save("crater")
+    icons=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); s=S(40,20); t=np.hypot((s.x-9.5)*.95,(s.y-9.5)*1.15); ring=np.abs(t-6)<1.9   # a piece of rope, worn on a cord
+    s.ramp(ring,STRAW,.72-((s.x+s.y)%3==0)*.35-(s.y-9)*.02,0); s.ramp(s.line(9,15,6,19,1.8)|s.line(10,15,13,19,1.8),STRAW,.6,0); s.outline(); legs=icons[:20,40:60].astype(float); legs[...,:3]*=(.75,.85,1.25)
+    s.c[:,20:]=legs[...,:3].clip(0,255); s.a[:,20:]=legs[...,3]>0; s.save("gear_icons_5","ui")
 def fenwood_ground():
     """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""
     G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,128,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:128]
@@ -928,7 +958,7 @@ def icons():
     t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
     t=np.hypot(X(7)-9.5,(sh.y-11.5)*1.05); sh.ramp((np.abs(t-5)<1.3)&(X(7)>=0),STRAW,.85-(sh.y-6)*.04,.3); sh.ramp(q(7,7,3,6,5),hx("16241f 234238 39664a 56885a 7fae68 c8e8a0"),.9-(sh.y-3)*.13,.3)
     sh.outline(); sh.save("gear_icons","ui")
-PARTS=dict(burning=burning,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
+PARTS=dict(burning=burning,revolt=revolt,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),

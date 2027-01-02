@@ -1,7 +1,7 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the whole of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, frees their hideouts in the Fenwood and fights the first of the king's five generals, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
+Right now it holds the first part of chapter 3, where the king's revenge comes to Greyford and a revolt begins, the whole of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, frees their hideouts in the Fenwood and fights the first of the king's five generals, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
 while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any part.
 The pictures are original and drawn by the scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
@@ -65,7 +65,7 @@ moment later. Nothing interrupts a general, and one parry does not end his row o
 | --- | --- |
 | `scenes/main/` | The scene that opens first. It joins the maps, the hunter and the quest. Also the practice fight. |
 | `scenes/allies/` | The friends who fight beside Eiran. |
-| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, Greyford, the outpost, its treasure room, the wilderness, the open meadows, the Fenwood, and the first version of the burned village. |
+| `scenes/world/` | Maps: Eiran's home, the village, the village under attack, the village the morning after, Greyford, the outpost, its treasure room, the wilderness, the open meadows, the Fenwood, Greyford in the night of the attack, and the first version of the burned village. |
 | `scenes/player/` | The hunter: body, picture, collision and camera. |
 | `scenes/enemies/` | Enemies. |
 | `scenes/ui/` | The bars, the task, the story box with the speaker's face and messages. |
@@ -119,6 +119,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/save_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/meadows_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/hideouts_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/general_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/price_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/army_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd

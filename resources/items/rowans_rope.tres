@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/gear_icons_5.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 20, 20)
+
+[resource]
+script = ExtResource("1")
+display_name = "Rowan's rope"
+description = "Eiran cut it from his hands on the scaffold in Greyford. Rowan wore it ever since, so that he would not forget what a day is worth."
+slot = 5
+icon = SubResource("icon")
+health_bonus = 40.0
+stamina_bonus = 10.0

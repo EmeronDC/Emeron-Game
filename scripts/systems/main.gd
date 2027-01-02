@@ -432,6 +432,7 @@ func _finish_with(thing: Interactable) -> void:
 	_changed_things.append(_level.get_path_to(thing))
 	if not thing.shows.is_empty() or not thing.hides.is_empty():
 		_atmosphere.redo_shadows()
+		_dismiss_locals()
 	_call_allies(true)
 	if step.lets_time_pass():
 		await _display.fade_in()
@@ -625,6 +626,14 @@ func _place_locals() -> void:
 			monster.target = _player
 			_locals[spawn.name] = monster
 			monster.died.connect(_on_local_died.bind(spawn.name, monster.data))
+
+
+## Enemies whose place has just disappeared, for example because the night is over, are gone, too.
+func _dismiss_locals() -> void:
+	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
+		if spawn.name in _locals and not spawn.is_visible_in_tree():
+			_locals[spawn.name].queue_free()
+			_locals.erase(spawn.name)
 
 
 func _on_local_died(place: StringName, kind: EnemyData) -> void:

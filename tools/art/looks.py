@@ -501,3 +501,12 @@ for l in KING: assert len(l)==14,(len(l),l)
 # and a long burned cloak. The horns, the shoulder plates and the cloak are drawn by draw_army.py general.
 MORCANT=look(dict(ARMY,a="14121a",S="2c2a34",W="625e6c",e="ff8a3a",R="5c1a20",r="34101a",q="8c2c2c",y="8a4a2a",Y="e08a3c",H="3c3844",L="2c2a34",m="4c4854",l="1a1620",t="1e1a24",T="302a36",o="1a1820",O="3c3844",s="1c1418",f="2c2a34"),
     ["."*16]+bald(HELM)+TABARD,["."*16]+bald(HELM_BACK)+TABARD_BACK,["."*16]+SIDE_PLAIN+TABARD_SIDE,3,arm=dict(L="2c2a34",H="3c3844",m="4c4854",f="1a1620"))
+
+# ---- Chapter 3. Captain Brode: as wide as a door, in the heavy armour of the shieldbearers with gold on it.
+BRODE=look(dict(ARMY,a="2a2430",S="4c4654",W="8c8696",R="a8502a",r="642a1c",q="d8823c",y="c79a52",Y="f2d078",L="a8502a",H="c79a52"),
+    *[crowned(SHIELDBEARER[v][0],5) for v in("down","up","side")],arm=dict(L="4c4654",H="c79a52"))
+# General Vane: no helmet, grey hair tied back, a long white coat with red edges. She looks like a judge, not like a soldier.
+_VANE=dict(COAT,h="6c6a78",H="9c9aa8",i="ccc8d0",D="6c6a78",x="ccc8d0",b="9c9aa8",R="d4ccc4",r="9c9296",q="f4f0e8",y="8e2029",Y="e0b858",S="8e2029",W="c23a38",O="4a2c34",G="e0b858",s="2e1c26",o="1e1822",t="2a2630",T="4a4450",l="9c9296",L="d4ccc4",m="f4f0e8")
+def _coat(head,coat): return head+coat[11:]
+VANE=look(_VANE,_coat(plain(rows("\n".join(FRONT.split("\n")[:11]))),COAT_FRONT),_coat([l.replace("D","H") for l in NO_PACK[:11]],[l.replace("H","R") for l in COAT_BACK]),
+    _coat([l.replace("bbb","fff") if i>7 else l for i,l in enumerate(HAT)],[l.replace("H","R").replace("i","q") for l in COAT_SIDE]),arm=dict(L="d4ccc4",H="8e2029",h="5a1824",m="f4f0e8",l="9c9296"))
