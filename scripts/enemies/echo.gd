@@ -19,3 +19,14 @@ func _on_attack_finished() -> void:
 		return
 	facing = global_position.direction_to(foe.global_position)
 	_start_attack(_moves.pop_front())
+
+
+## As quick as the king himself is at full health.
+func _start_attack(attack: AttackData) -> void:
+	super(attack)
+	attacker.start(attack, facing, King.QUICKNESS)
+
+
+func _think(delta: float) -> Vector2:
+	var way := super(delta)
+	return way * King.QUICKNESS if state == State.ATTACK else way
