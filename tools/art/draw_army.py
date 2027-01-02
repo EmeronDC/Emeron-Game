@@ -520,6 +520,92 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(quill=quill,halvard=halvard,crake=crake,king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
+STAR=[(96,12,20),(190,30,34),(255,86,62),(255,206,180)]   # the light of his piece of the star
+def malgrave():
+    """King Malgrave in the last battle. What he holds is a piece of the star. It turns into the six weapons, so all of them have the same light."""
+    global HOT,IRON,BLACK
+    old=HOT,IRON,BLACK,A.SHINE; HOT=STAR[2]; A.SHINE=(255,190,170); IRON=hx("14141c 2c2e3c 50566a 949cac dfe2e8"); A.LOOK[0]=looks.MALGRAVE; view=A.view_of
+    def lit(p,more=0):
+        """The bright edges of the weapon drawn last burn red."""
+        s=p.parts[-1]; v=s.c.astype(float).max(2); m=s.a&(v>150-more); p.glow[m]=(*STAR[2],235); q=s.a&(v>95-more)&~m; p.glow[q]=(*STAR[1],130)
+    def dress(p):
+        b=p.bob; x0,y0=p.ox+p.lean,p.oy+b-1; side=p.view=="side"
+        s=S(p.size,p.size); t=(s.y-(y0-5))/20; half=(7 if side else 9)+t*4; X=s.x-(x0-(4 if side else 0))+.5; m=(t>=0)&(t<=1)&(np.abs(X)<half)&~((t>.9)&(np.sin(s.x*1.7)>.35))
+        if side: m&=X<3.5
+        s.ramp(m,hx("2c0a14 4c121c 8e2029 c23a38"),.66-np.abs(X)*.03-t*.2+np.sin(X*1.2)*.15,.3); s.outline(); (p.parts if p.view=="up" else p.far).append(s)
+        s=S(p.size,p.size); D=hx("14121c 20222c 343846 555b6c 8a92a4")
+        for k in((-1,1) if not side else (0,)):
+            cx,cy=x0+k*7.6-(1 if side else 0)-.5,y0-4; d=((s.x-cx)/5)**2+((s.y-cy)/3.8)**2; s.ramp(d<1,D,.6-(s.y-cy)*.1-(s.x-cx)*k*.02,.4); s.ramp((d<1)&(np.abs(s.y-cy-1)<.6),D,.15,0)
+            for dx,dy,ln in((2.5,-2,4.5),(-.5,-3,4),(4,0,3.5)): s.ramp(s.line(cx+k*dx,cy+dy,cx+k*(dx+ln*.55)-(ln*.3 if side else 0),cy+dy-ln,1.4),D,.85,0)
+        s.outline(); p.near=getattr(p,"near",[])+[s]
+        s=S(p.size,p.size); hy=y0-14   # the crown
+        s.ramp(s.rect(round(x0)-5,round(hy),10,2),D,.7,0)
+        for dx,h in((-5,5),(-3,3),(-1,8),(0,8),(2,3),(4,5)): s.ramp(s.rect(round(x0)+dx,round(hy)-h,1,h),D,.5+(hy-s.y)*.06,0)
+        s.ramp(s.rect(round(x0)-1,round(hy),2,2),hx("8e2029 ff6a4a"),.8,0); s.outline(); p.near.append(s)
+    def blade(p,x,y,a,tip):
+        """A long sword with a cross of thorns."""
+        s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux; w=np.minimum(2.2,(tip-u)*.45+.2); w=w+.6*((u.astype(int)%6)==0)*(u<tip-6)
+        s.ramp((u>-4)&(u<2)&(np.abs(v)<1),hx("2c0a14 64202a"),.7,0); s.ramp((u>2)&(u<=tip)&(np.abs(v)<=w),IRON,.66+.3*(v<0),0); s.ramp((np.abs(u-2)<1+np.abs(v)*.12)&(np.abs(v)<5.5),IRON,.55,0); s.ramp((np.hypot(u+4.5,v)<1.5),IRON,.7,0); s.outline(); p.parts.append(s)
+        m=(u>4)&(u<tip-3)&(np.abs(v)<.7); p.glow[m]=(*STAR[2],255)
+    def carry(p,a,step):
+        dress(p); sw=[0,1,0,-1][step]; b=p.bob; m=-1 if p.view=="down" else 1
+        if p.view=="side": blade(p,p.ox+4+sw,p.oy+5+b,.62,27); p.arm(0,p.ox+4+sw,p.oy+5+b)
+        else: p.arm(-m,p.ox-m*8,p.oy+5+b); blade(p,p.ox+m*9,p.oy+5+b,math.pi/2-m*.5,25); p.arm(m,p.ox+m*9,p.oy+5+b)
+    walk("malgrave_king",96,carry,7.0)
+    def hands(p,a,x,y,back=5):
+        if p.view=="side": p.arm(0,x,y)
+        else: p.arm(-1,x-math.cos(a)*back,y-math.sin(a)*back); p.arm(1,x,y)
+    A.sword_spin("malgrave_spin",STAR,dress,done); t=open(f"{ROOT}/resources/drawings/sword_spin.tres").read()
+    attack("malgrave_spin",144,None,3,16,4); q=f"{ROOT}/resources/drawings/malgrave_spin.tres"; t=open(q).read().replace("size = 144","size = 144\ndirections = 4"); open(q,"w").write(t)
+    def cone(a,c):
+        """The axe comes down, and the ground breaks in front of it."""
+        up,lean,bob,tr=[(.3,0,0,0),(.7,-1,0,0),(1,-2,0,0),(1,-2,0,0),(1,-3,0,0),(.45,2,1,1),(0,4,3,1),(0,4,3,.6),(0,4,3,0),(0,3,2,0),(.1,1,1,0)][c]; high=-math.pi/2+(.25 if view(a)=="side" else 0); d=(a-high+math.pi)%(2*math.pi)-math.pi; now=high+d*(1-up) if view(a)!="up" else a
+        p=Pose(176,a,bob=bob,lean=lean); dress(p); far=8 if up<.9 else 4; x,y=p.ox+math.cos(now)*far+p.lean/2,p.oy+math.sin(now)*far*.85+p.bob*.5; greataxe(p,x,y,now,42,.9); lit(p); hands(p,now,x,y)
+        if c in(3,4): p.star(x+math.cos(now)*38,y+math.sin(now)*38,3 if c==3 else 5,STAR[3])
+        if tr and abs(d)>.3 and c==5: p.sweep(high,now,52,tr,True,.5)
+        if tr and c>5: streak(p,a,14,60,12,tr*.7,STAR[2])
+        return done(p)
+    attack("malgrave_axe",176,cone,5,2,4)
+    def thrust(a,c):
+        far,lean,bob,tr,gl=[(6,0,0,0,0),(2,-1,1,0,0),(-3,-2,1,0,0),(-5,-3,2,0,3),(12,2,1,1,0),(17,3,1,1,0),(18,4,1,1,0),(16,3,1,.5,0),(11,2,1,0,0),(6,0,0,0,0)][c]; p=Pose(208,a,bob=bob,lean=lean); dress(p); x,y=thrust_point(p,a,far); front=66
+        s=S(208,208); ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux; n=front-18; s.ramp((u>=-22)&(u<=n)&(np.abs(v)<=1),BLACK,.5+.25*(v<0),0); s.ramp((np.abs(u-n)<1.3)&(np.abs(v)<5),IRON,.6,0); s.ramp((u>n+1)&(u<=front)&(np.abs(v)<=np.minimum((front-u)*.4+.2,3.4)),IRON,.66+.3*(v<0),0); s.outline(); p.parts.append(s); lit(p); hands(p,a,x,y,8)
+        if tr: streak(p,a,34,far+68,5,tr,STAR[3])
+        if gl: p.star(x+ux*(front-5),y+uy*(front-5),gl,STAR[3])
+        return done(p)
+    attack("malgrave_spear",208,thrust,4,3,3)
+    def stab(a,c):
+        far,lean,bob,tr,gl=[(2,-1,1,0,0),(-2,-2,2,0,0),(-4,-3,2,0,0),(-5,-3,3,0,4),(10,3,1,1,0),(14,4,1,1,0),(14,4,1,1,0),(12,3,1,.5,0),(8,2,1,0,0),(5,0,0,0,0)][c]; p=Pose(112,a,bob=bob,lean=lean); dress(p)
+        for m in(-1,1):
+            x,y=thrust_point(p,a,far-(2 if m<0 else 0)); w=5 if p.view!="side" else 3; x-=math.sin(a)*w*m; y+=math.cos(a)*w*m*.8; p.arm(m if p.view!="side" else 0,x,y); dagger(p,x,y,a+.25*m,-m,17); lit(p,20)
+            if gl and m>0: p.star(x+math.cos(a)*14,y+math.sin(a)*14,gl,STAR[3])
+        if tr: streak(p,a,6,far+19,9,tr,STAR[2])
+        return done(p)
+    attack("malgrave_dagger",112,stab,4,3,3)
+    def strung(p,s,x,y,a,half,bend,pull):
+        ux,uy=math.cos(a),math.sin(a); pts=[(x-uy*t*half-ux*bend*t*t,y+ux*t*half-uy*bend*t*t) for t in(i/10-1 for i in range(21))]; w=S(p.size,p.size)
+        for q,r in zip(pts,pts[1:]): w.ramp(w.line(*q,*r,2.3),IRON,.8-.25*(w.y>q[1]+1),0)
+        w.outline(); n=(x-ux*pull,y-uy*pull)
+        for q in(pts[0],pts[-1]): m=s.line(*q,*n,1.1); s.ramp(m,hx("ff9a80"),.5,0); p.glow[m]=(*STAR[2],200)
+        p.parts+=[s,w]; lit(p); return n
+    def volley(a,c):
+        """Into the air, like the hunter. One arrow after the other."""
+        pull,arrow,bob,gl=[(0,1,0,0),(.5,1,1,0),(1,1,1,2),(1,1,1,4),(0,0,0,0),(1,1,1,1),(0,0,0,0),(1,1,1,1),(0,0,0,0),(1,1,1,1),(0,0,0,0),(0,0,1,0)][c]; p=Pose(112,a,bob=bob); dress(p); aim=-.8+a*.25 if p.view=="side" else a; ux,uy=math.cos(aim),math.sin(aim); r=dict(side=11,down=8,up=10)[p.view]; gx,gy=p.ox+ux*r,p.oy+uy*r-1
+        main=-1 if p.view=="down" else 1; p.arm(-main if p.view!="side" else 0,gx,gy); n=strung(p,S(112,112),gx,gy,aim,15,4+3*pull,5+6*pull)
+        if arrow: s=S(112,112); A.draw_arrow(s,*n,aim,17); m=s.a.copy(); s.outline(); p.parts.append(s); p.glow[m]=(*STAR[3],255)
+        p.arm(main if p.view!="side" else 0,*(n if arrow else (p.ox-ux*3,p.oy+2)))
+        if gl: p.star(n[0]+ux*17,n[1]+uy*17,gl,STAR[3])
+        return done(p)
+    attack("malgrave_bow",112,volley,4,7,1)
+    def bolt(a,c):
+        back,lean,bob,gl=[(0,0,0,0),(0,0,0,0),(0,-1,1,0),(0,-1,1,2),(0,-1,1,4),(0,-1,1,6),(5,-3,2,0),(4,-2,2,0),(2,-1,1,0),(0,0,0,0)][c]; p=Pose(128,a,bob=bob,lean=lean); dress(p); ux,uy=math.cos(a),math.sin(a); x,y=thrust_point(p,a,9-back); s=S(128,128); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux
+        s.ramp((u>-12)&(u<12)&(np.abs(v)<2),BLACK,.5+.25*(v<0),0); s.ramp((u>-12)&(u<-5)&(np.abs(v)<2.8),BLACK,.4,0); s.outline(); p.parts.append(s); n=strung(p,S(128,128),x+ux*12,y+uy*12,a,13,5 if c<6 else 2,12 if c<6 else 4)
+        if c<6: s=S(128,128); A.draw_arrow(s,*n,a,20); m=s.a.copy(); s.outline(); p.parts.append(s); p.glow[m]=(*STAR[2 if c<3 else 3],255)
+        hands(p,a,x,y,7)
+        if gl: p.star(x+ux*20,y+uy*20,gl,STAR[3])
+        if c==6: streak(p,a,20,60,7,1,STAR[2])
+        return done(p)
+    attack("malgrave_crossbow",128,bolt,6,1,3); HOT,IRON,BLACK,A.SHINE=old
+
+PARTS=dict(malgrave=malgrave,quill=quill,halvard=halvard,crake=crake,king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

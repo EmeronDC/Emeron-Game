@@ -1,5 +1,49 @@
 # Development Log
 
+## Milestone 26: Chapter 4, part 3, "The third song" (2027-01-02)
+
+**Built:** the last battle. The king's army has forced the gate, and everybody fights in the yard of Karrow. Eiran fights his way to the
+gate beside his friends, helps three people to hold out in any order, closes the gate, and faces King Malgrave in the middle of the battle.
+
+**King Malgrave.** Asked for by the person who plays: all six weapons in a random order, as hard as one general at full health and as two at
+low health, a sword and a bow like Eiran's own power, an axe with a cone, a spear like Halvard, daggers like Crake, a crossbow with a
+piercing bolt.
+
+| Weapon | What he does | Answer |
+| --- | --- | --- |
+| Sword | Two full turns, like the hunter's own power, in red | orange: dodge |
+| Battleaxe | The ground breaks open in a cone. Most damage, longest stagger | orange: dodge |
+| Crossbow | A bolt that goes through every guard, but not through stone | orange: dodge, or the fountain and the pillars |
+| Bow | 5, 7 or 9 arrows that find the hunter | red: parry |
+| Spear | 4, 5 or 6 thrusts in a row, the last one slow | red: parry |
+| Daggers | He disappears and comes back behind the hunter, 2, 3 or 4 times | red: parry |
+
+**How it fits together**
+- `resources/quests/the_third_song.tres` holds the story. It follows `the_last_general.tres` at once.
+- `scenes/world/castle_yard.tscn`: the groups `Battle`, `Shut`, `Waiting` and `End` are shown and hidden by the story.
+- `King` adds to `General`. Each weapon comes once before any of them comes again (`_next_weapon`). He rests after one weapon in the first phase,
+  after two in the second and after three in the third (`BEFORE_REST`, `REST`). `pace()` makes everything up to a quarter faster.
+- In the last phase `Echo`, a red shape of him, uses another weapon at the same time. One blow or one parry is enough for it.
+- If the hunter keeps running away from a short weapon, he takes one that reaches him.
+- `AttackData.light` colours the arrows of the star, `AttackData.breaks_ground` shows `GroundCracks`. Both are only pictures.
+- `Skirmish`: two people who fight each other at the edge of the picture. Nobody can touch them.
+- Pictures: `draw_art.py castle_yard` and `draw_army.py malgrave`.
+
+**After the first play** (2027-01-02): the person liked the fight, but found it a little easy and asked for 20% more movement and attack speed
+during the whole fight. `King.QUICKNESS` makes every attack a fifth faster, his echo's too, and he walks at 110 instead of 92. How long he rests,
+his damage and the flight of his arrows are unchanged. Also fixed: with the crossbow in his hand he could stand behind the fountain forever
+without attacking. Now he takes the bow or the daggers instead. The simulated player loses as much health as before (48 instead of 47 for
+every 100 points over the whole fight, eight fights each), because it reacts at once. Only a person can tell how much harder it is.
+
+**Measured before that change** with a simulated player who never dies. Health lost for every 100 points of damage that he deals: about 22 on average against the
+five generals (from 12 against Halvard to 33 against Vane), 23 against the king at full health, 40 in the middle and 59 near his end.
+
+**Tested** in Godot 4.8 stable on Linux: all automatic checks, with the new `tests/yard_test.gd`.
+
+**Not tested:** a real Windows PC.
+
+**Temporary guesses, not final design:** all texts, that his weapons are one piece of the star, the echo, the gifts, every number of the fight.
+
 ## Milestone 25: Chapter 4, part 2, "Two hundred chairs" (2027-01-02)
 
 **Built:** the inside of Karrow. The table of the feast is laid again, and the king's guard waits behind it. In three places, in any order, Eiran

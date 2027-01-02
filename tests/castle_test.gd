@@ -243,7 +243,10 @@ func _test_quill() -> void:
 
 
 ## Parries every arrow that she sends, and strikes when she is close.
+## Walks around a pillar when one is in the way.
 func _fight_her_arrows() -> void:
+	var last := Vector2.INF
+	var blocked := 0
 	for frame in 5400:
 		if _enemy.health.is_dead() or _player.health.is_dead() or _box.visible:
 			return
@@ -256,7 +259,14 @@ func _fight_her_arrows() -> void:
 		if is_struck or _is_arrow_close():
 			await _tap(KEY_L)
 		elif way.length() > 28.0:
-			await _step_towards(way)
+			blocked = blocked + 1 if _player.global_position.distance_to(last) < 0.2 else 0
+			last = _player.global_position
+			if blocked > 20:
+				for i in 30:
+					await _step_towards(way.orthogonal())
+				blocked = 0
+			else:
+				await _step_towards(way)
 		elif _player.stamina.value > 30.0:
 			_click(MOUSE_BUTTON_LEFT, _enemy.global_position + Vector2(0, -9))
 			await _wait(2)
@@ -285,6 +295,6 @@ func _test_valley() -> void:
 	_player.global_position = Vector2(340, 200)
 	_check(await _walk([Vector2(22, 10.5)]), "the way to the edge is free")
 	await _use("Edge", Vector2(-14, 8))
-	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "part 2 of chapter 4 ends")
+	await _until_part_begins()
+	_check(_level() == "Castle Yard", "part 3 of chapter 4 follows at once")
 	print("      fell %d times" % _fell)

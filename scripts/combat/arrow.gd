@@ -65,7 +65,19 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 		_turn_picture()
 	global_position = from.round()
 	_spectral.visible = attack.is_spectral
+	if attack.is_spectral:
+		_color_light(attack.light)
 	hide()
+
+
+func _color_light(color: Color) -> void:
+	var glow: Sprite2D = _spectral.get_node("Glow")
+	glow.modulate = Color(color, glow.modulate.a)
+	(_spectral.get_node("Light") as PointLight2D).color = color
+	var trail: CPUParticles2D = _spectral.get_node("Trail")
+	trail.color_ramp = trail.color_ramp.duplicate()
+	trail.color_ramp.set_color(0, color.lightened(0.4))
+	trail.color_ramp.set_color(1, Color(color.darkened(0.6), 0.0))
 
 
 func _physics_process(delta: float) -> void:

@@ -1,0 +1,1056 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_n11qq"]
+[ext_resource type="Texture2D" path="res://art/ground/castle_yard.tres" id="2_sytwd"]
+[ext_resource type="Texture2D" path="res://art/ground/castle_yard_e.png" id="3_fbpmk"]
+[ext_resource type="PackedScene" path="res://scenes/props/fountain.tscn" id="4_4jfbk"]
+[ext_resource type="PackedScene" path="res://scenes/props/broken_pillar.tscn" id="5_3ijbx"]
+[ext_resource type="PackedScene" path="res://scenes/props/candle_stand.tscn" id="6_eclro"]
+[ext_resource type="PackedScene" path="res://scenes/props/lantern.tscn" id="7_3a72f"]
+[ext_resource type="PackedScene" path="res://scenes/props/statue.tscn" id="8_nsfrl"]
+[ext_resource type="PackedScene" path="res://scenes/props/cart.tscn" id="9_xag5j"]
+[ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="10_2ye8a"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="11_0vawd"]
+[ext_resource type="PackedScene" path="res://scenes/props/spear_rack.tscn" id="12_danbi"]
+[ext_resource type="Script" path="res://scripts/world/skirmish.gd" id="13_so10c"]
+[ext_resource type="Resource" path="res://resources/drawings/guerrilla_thrust.tres" id="14_j71cs"]
+[ext_resource type="Resource" path="res://resources/drawings/soldier_slash.tres" id="15_d1nmr"]
+[ext_resource type="Resource" path="res://resources/drawings/marek_slash.tres" id="16_j3sw2"]
+[ext_resource type="Resource" path="res://resources/drawings/shieldbearer_mace.tres" id="17_0sv6v"]
+[ext_resource type="Resource" path="res://resources/drawings/brannoch_slash.tres" id="18_7w8tj"]
+[ext_resource type="Resource" path="res://resources/drawings/soldier_lunge.tres" id="19_fvjxx"]
+[ext_resource type="Resource" path="res://resources/drawings/garrick_ally_hammer.tres" id="20_m7xyf"]
+[ext_resource type="Resource" path="res://resources/drawings/guerrilla_shove.tres" id="21_enpff"]
+[ext_resource type="Resource" path="res://resources/drawings/pikeman_thrust.tres" id="22_4gagf"]
+[ext_resource type="Resource" path="res://resources/drawings/marek_lunge.tres" id="23_eje7k"]
+[ext_resource type="Resource" path="res://resources/drawings/brannoch_lunge.tres" id="24_onoej"]
+[ext_resource type="Texture2D" path="res://art/props/scorch2.tres" id="25_i0g1l"]
+[ext_resource type="PackedScene" path="res://scenes/props/fire.tscn" id="26_g6xqv"]
+[ext_resource type="PackedScene" path="res://scenes/props/flames.tscn" id="27_srhq7"]
+[ext_resource type="Texture2D" path="res://art/props/scorch1.tres" id="28_gpqum"]
+[ext_resource type="PackedScene" path="res://scenes/allies/isolde.tscn" id="29_4iiv2"]
+[ext_resource type="Script" path="res://scripts/enemies/ally.gd" id="30_ec87i"]
+[ext_resource type="Resource" path="res://resources/allies/isolde.tres" id="31_8wsfm"]
+[ext_resource type="PackedScene" path="res://scenes/allies/wenna.tscn" id="32_2xo2h"]
+[ext_resource type="Resource" path="res://resources/allies/wenna.tres" id="33_c7uov"]
+[ext_resource type="PackedScene" path="res://scenes/allies/tamsin.tscn" id="34_c4ydd"]
+[ext_resource type="Resource" path="res://resources/allies/tamsin.tres" id="35_wi4dv"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="36_hth2m"]
+[ext_resource type="SpriteFrames" path="res://art/characters/farmer.tres" id="37_yqowq"]
+[ext_resource type="Script" path="res://scripts/world/monster_spawn.gd" id="38_vapyt"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldier.tscn" id="39_ve07w"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pikeman.tscn" id="40_snl2u"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shieldbearer.tscn" id="41_53b3o"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/archer.tscn" id="42_qetcr"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/assassin.tscn" id="43_jommv"]
+[ext_resource type="PackedScene" path="res://scenes/props/kitchen_table.tscn" id="44_ek0uc"]
+[ext_resource type="SpriteFrames" path="res://art/characters/cook.tres" id="45_c3og4"]
+[ext_resource type="PackedScene" path="res://scenes/props/name_drawers.tscn" id="46_vf0sv"]
+[ext_resource type="SpriteFrames" path="res://art/characters/clerk.tres" id="47_d0gfv"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="48_qlfwc"]
+[ext_resource type="Resource" path="res://resources/items/wooden_spoon.tres" id="49_n5amn"]
+[ext_resource type="SpriteFrames" path="res://art/characters/garrick.tres" id="50_ttc5b"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/captain.tscn" id="51_lqlum"]
+[ext_resource type="PackedScene" path="res://scenes/props/statue_down.tscn" id="52_ylq1i"]
+[ext_resource type="SpriteFrames" path="res://art/characters/isolde.tres" id="53_4dkx8"]
+[ext_resource type="SpriteFrames" path="res://art/characters/wenna.tres" id="54_1eivd"]
+[ext_resource type="SpriteFrames" path="res://art/characters/tamsin.tres" id="55_a51ot"]
+[ext_resource type="SpriteFrames" path="res://art/characters/brannoch.tres" id="56_5vd75"]
+[ext_resource type="SpriteFrames" path="res://art/characters/yrsa.tres" id="57_goaql"]
+[ext_resource type="Script" path="res://scripts/world/arrival.gd" id="58_3km3r"]
+[ext_resource type="SpriteFrames" path="res://art/characters/malgrave_king.tres" id="59_2fp5h"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/malgrave.tscn" id="60_s1vbn"]
+[ext_resource type="SpriteFrames" path="res://art/characters/emmet.tres" id="61_arki2"]
+[ext_resource type="SpriteFrames" path="res://art/characters/guerrilla.tres" id="62_lecxi"]
+[ext_resource type="SpriteFrames" path="res://art/characters/survivor.tres" id="63_wlliw"]
+[ext_resource type="SpriteFrames" path="res://art/characters/villager.tres" id="64_8r07r"]
+[ext_resource type="SpriteFrames" path="res://art/characters/soldier.tres" id="65_dhkjn"]
+[ext_resource type="PackedScene" path="res://scenes/props/loot.tscn" id="66_g63uc"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="67_ffkjd"]
+[ext_resource type="Script" path="res://scripts/world/quest_place.gd" id="68_8j6q4"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ssimg"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_882h0"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lw7de"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wcaui"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dnc2"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ou2n1"]
+size = Vector2(96, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0gp70"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ib0lb"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lrs88"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5whlo"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2o15"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqm61"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0v2ek"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kb1h"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nu74y"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0ab0"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7crg7"]
+size = Vector2(960, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gxfs"]
+size = Vector2(96, 1040)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_quj62"]
+size = Vector2(96, 1040)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hh151"]
+size = Vector2(336, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kyd7f"]
+size = Vector2(336, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_76ql3"]
+size = Vector2(80, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7esjt"]
+size = Vector2(120, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4d6mj"]
+size = Vector2(136, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ehonk"]
+size = Vector2(136, 400)
+
+[node name="CastleYard" type="Node2D" unique_id=196584378]
+y_sort_enabled = true
+script = ExtResource("1_n11qq")
+id = &"castle_yard"
+camera_area = Rect2i(0, 0, 960, 1216)
+
+[node name="Room" type="Sprite2D" parent="." unique_id=576459214]
+z_index = -5
+texture = ExtResource("2_sytwd")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Room" unique_id=289208956]
+material = SubResource("CanvasItemMaterial_ssimg")
+texture = ExtResource("3_fbpmk")
+centered = false
+
+[node name="Objects" type="Node2D" parent="." unique_id=190146866]
+y_sort_enabled = true
+
+[node name="Fountain" type="Node2D" parent="Objects" unique_id=85159949 instance=ExtResource("4_4jfbk")]
+position = Vector2(480, 520)
+
+[node name="Pillar310_350" type="Node2D" parent="Objects" unique_id=2038857945 instance=ExtResource("5_3ijbx")]
+position = Vector2(310, 350)
+
+[node name="Pillar650_350" type="Node2D" parent="Objects" unique_id=270112524 instance=ExtResource("5_3ijbx")]
+position = Vector2(650, 350)
+
+[node name="Pillar310_660" type="Node2D" parent="Objects" unique_id=665470014 instance=ExtResource("5_3ijbx")]
+position = Vector2(310, 660)
+
+[node name="Pillar650_660" type="Node2D" parent="Objects" unique_id=953246735 instance=ExtResource("5_3ijbx")]
+position = Vector2(650, 660)
+
+[node name="Stand1" type="Node2D" parent="Objects" unique_id=1722166402 instance=ExtResource("6_eclro")]
+position = Vector2(400, 226)
+
+[node name="Stand2" type="Node2D" parent="Objects" unique_id=994789198 instance=ExtResource("6_eclro")]
+position = Vector2(560, 226)
+
+[node name="GateLantern1" type="Node2D" parent="Objects" unique_id=1512194572 instance=ExtResource("7_3a72f")]
+position = Vector2(414, 812)
+
+[node name="GateLantern2" type="Node2D" parent="Objects" unique_id=1797898217 instance=ExtResource("7_3a72f")]
+position = Vector2(546, 812)
+
+[node name="Statue1" type="Node2D" parent="Objects" unique_id=1609223970 instance=ExtResource("8_nsfrl")]
+position = Vector2(380, 200)
+
+[node name="Statue2" type="Node2D" parent="Objects" unique_id=2070283520 instance=ExtResource("8_nsfrl")]
+position = Vector2(580, 200)
+
+[node name="WCart" type="Node2D" parent="Objects" unique_id=2131063519 instance=ExtResource("9_xag5j")]
+position = Vector2(218, 400)
+
+[node name="WBarrel1" type="Node2D" parent="Objects" unique_id=1244607419 instance=ExtResource("10_2ye8a")]
+position = Vector2(228, 452)
+
+[node name="WBarrel2" type="Node2D" parent="Objects" unique_id=942565025 instance=ExtResource("10_2ye8a")]
+position = Vector2(216, 466)
+
+[node name="WCrate1" type="Node2D" parent="Objects" unique_id=497130128 instance=ExtResource("11_0vawd")]
+position = Vector2(226, 560)
+
+[node name="WRack" type="Node2D" parent="Objects" unique_id=1945938357 instance=ExtResource("12_danbi")]
+position = Vector2(214, 640)
+
+[node name="WBarrel3" type="Node2D" parent="Objects" unique_id=811617034 instance=ExtResource("10_2ye8a")]
+position = Vector2(228, 700)
+
+[node name="WCrate2" type="Node2D" parent="Objects" unique_id=1695588395 instance=ExtResource("11_0vawd")]
+position = Vector2(218, 738)
+
+[node name="ECart" type="Node2D" parent="Objects" unique_id=1830681406 instance=ExtResource("9_xag5j")]
+position = Vector2(746, 620)
+
+[node name="EBarrel1" type="Node2D" parent="Objects" unique_id=115129761 instance=ExtResource("10_2ye8a")]
+position = Vector2(734, 372)
+
+[node name="ECrate1" type="Node2D" parent="Objects" unique_id=358236728 instance=ExtResource("11_0vawd")]
+position = Vector2(742, 440)
+
+[node name="ECrate2" type="Node2D" parent="Objects" unique_id=67829038 instance=ExtResource("11_0vawd")]
+position = Vector2(732, 462)
+
+[node name="EBarrel2" type="Node2D" parent="Objects" unique_id=1128237530 instance=ExtResource("10_2ye8a")]
+position = Vector2(736, 540)
+
+[node name="ERack" type="Node2D" parent="Objects" unique_id=167053370 instance=ExtResource("12_danbi")]
+position = Vector2(748, 700)
+
+[node name="EBarrel3" type="Node2D" parent="Objects" unique_id=1765585822 instance=ExtResource("10_2ye8a")]
+position = Vector2(734, 740)
+
+[node name="Battle" type="Node2D" parent="Objects" unique_id=563462535]
+y_sort_enabled = true
+
+[node name="Fight184_386" type="Node2D" parent="Objects/Battle" unique_id=1787361979]
+position = Vector2(184, 386)
+script = ExtResource("13_so10c")
+left = ExtResource("14_j71cs")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight180_444" type="Node2D" parent="Objects/Battle" unique_id=2112297201]
+position = Vector2(180, 444)
+script = ExtResource("13_so10c")
+left = ExtResource("16_j3sw2")
+right = ExtResource("17_0sv6v")
+
+[node name="Fight194_502" type="Node2D" parent="Objects/Battle" unique_id=1258800459]
+position = Vector2(194, 502)
+script = ExtResource("13_so10c")
+left = ExtResource("18_7w8tj")
+right = ExtResource("19_fvjxx")
+
+[node name="Fight182_570" type="Node2D" parent="Objects/Battle" unique_id=235712327]
+position = Vector2(182, 570)
+script = ExtResource("13_so10c")
+left = ExtResource("20_m7xyf")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight190_636" type="Node2D" parent="Objects/Battle" unique_id=1792804281]
+position = Vector2(190, 636)
+script = ExtResource("13_so10c")
+left = ExtResource("21_enpff")
+right = ExtResource("22_4gagf")
+
+[node name="Fight182_716" type="Node2D" parent="Objects/Battle" unique_id=982866141]
+position = Vector2(182, 716)
+script = ExtResource("13_so10c")
+left = ExtResource("23_eje7k")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight776_392" type="Node2D" parent="Objects/Battle" unique_id=300436965]
+position = Vector2(776, 392)
+script = ExtResource("13_so10c")
+left = ExtResource("14_j71cs")
+right = ExtResource("17_0sv6v")
+
+[node name="Fight770_458" type="Node2D" parent="Objects/Battle" unique_id=582574537]
+position = Vector2(770, 458)
+script = ExtResource("13_so10c")
+left = ExtResource("20_m7xyf")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight780_520" type="Node2D" parent="Objects/Battle" unique_id=789492933]
+position = Vector2(780, 520)
+script = ExtResource("13_so10c")
+left = ExtResource("16_j3sw2")
+right = ExtResource("22_4gagf")
+
+[node name="Fight784_600" type="Node2D" parent="Objects/Battle" unique_id=1880552073]
+position = Vector2(784, 600)
+script = ExtResource("13_so10c")
+left = ExtResource("24_onoej")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight776_668" type="Node2D" parent="Objects/Battle" unique_id=1949944716]
+position = Vector2(776, 668)
+script = ExtResource("13_so10c")
+left = ExtResource("21_enpff")
+right = ExtResource("19_fvjxx")
+
+[node name="Fight772_736" type="Node2D" parent="Objects/Battle" unique_id=560741969]
+position = Vector2(772, 736)
+script = ExtResource("13_so10c")
+left = ExtResource("14_j71cs")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight456_980" type="Node2D" parent="Objects/Battle" unique_id=905896454]
+position = Vector2(456, 980)
+script = ExtResource("13_so10c")
+left = ExtResource("14_j71cs")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight500_1010" type="Node2D" parent="Objects/Battle" unique_id=1277155889]
+position = Vector2(500, 1010)
+script = ExtResource("13_so10c")
+left = ExtResource("16_j3sw2")
+right = ExtResource("17_0sv6v")
+
+[node name="Fight470_1046" type="Node2D" parent="Objects/Battle" unique_id=343966297]
+position = Vector2(470, 1046)
+script = ExtResource("13_so10c")
+left = ExtResource("21_enpff")
+right = ExtResource("22_4gagf")
+
+[node name="Fight492_1084" type="Node2D" parent="Objects/Battle" unique_id=346996077]
+position = Vector2(492, 1084)
+script = ExtResource("13_so10c")
+left = ExtResource("20_m7xyf")
+right = ExtResource("15_d1nmr")
+
+[node name="Fight462_1124" type="Node2D" parent="Objects/Battle" unique_id=1792508763]
+position = Vector2(462, 1124)
+script = ExtResource("13_so10c")
+left = ExtResource("14_j71cs")
+right = ExtResource("19_fvjxx")
+
+[node name="Fight498_1164" type="Node2D" parent="Objects/Battle" unique_id=1012301783]
+position = Vector2(498, 1164)
+script = ExtResource("13_so10c")
+left = ExtResource("23_eje7k")
+right = ExtResource("15_d1nmr")
+
+[node name="Blaze120Mark" type="Sprite2D" parent="Objects" unique_id=1648452013]
+z_index = -3
+position = Vector2(120, 344)
+texture = ExtResource("25_i0g1l")
+
+[node name="Blaze1200" type="Node2D" parent="Objects" unique_id=71695486 instance=ExtResource("26_g6xqv")]
+position = Vector2(112.666664, 344)
+
+[node name="Blaze1201" type="Node2D" parent="Objects" unique_id=1569029822 instance=ExtResource("27_srhq7")]
+position = Vector2(120, 335)
+
+[node name="Blaze1202" type="Node2D" parent="Objects" unique_id=2131460546 instance=ExtResource("27_srhq7")]
+position = Vector2(127.333336, 351)
+
+[node name="Blaze838Mark" type="Sprite2D" parent="Objects" unique_id=793648720]
+z_index = -3
+position = Vector2(838, 346)
+texture = ExtResource("25_i0g1l")
+
+[node name="Blaze8380" type="Node2D" parent="Objects" unique_id=56682999 instance=ExtResource("26_g6xqv")]
+position = Vector2(830.6667, 346)
+
+[node name="Blaze8381" type="Node2D" parent="Objects" unique_id=1347426637 instance=ExtResource("27_srhq7")]
+position = Vector2(838, 337)
+
+[node name="Blaze8382" type="Node2D" parent="Objects" unique_id=1065873039 instance=ExtResource("27_srhq7")]
+position = Vector2(845.3333, 353)
+
+[node name="Blaze130Mark" type="Sprite2D" parent="Objects" unique_id=1297206074]
+z_index = -3
+position = Vector2(130, 560)
+texture = ExtResource("25_i0g1l")
+
+[node name="Blaze1300" type="Node2D" parent="Objects" unique_id=580305567 instance=ExtResource("26_g6xqv")]
+position = Vector2(122.666664, 560)
+
+[node name="Blaze1301" type="Node2D" parent="Objects" unique_id=1451178894 instance=ExtResource("27_srhq7")]
+position = Vector2(130, 551)
+
+[node name="Blaze1302" type="Node2D" parent="Objects" unique_id=292799501 instance=ExtResource("27_srhq7")]
+position = Vector2(137.33333, 567)
+
+[node name="Blaze832Mark" type="Sprite2D" parent="Objects" unique_id=1790204393]
+z_index = -3
+position = Vector2(832, 560)
+texture = ExtResource("25_i0g1l")
+
+[node name="Blaze8320" type="Node2D" parent="Objects" unique_id=733153481 instance=ExtResource("26_g6xqv")]
+position = Vector2(824.6667, 560)
+
+[node name="Blaze8321" type="Node2D" parent="Objects" unique_id=1832231462 instance=ExtResource("27_srhq7")]
+position = Vector2(832, 551)
+
+[node name="Blaze8322" type="Node2D" parent="Objects" unique_id=710316840 instance=ExtResource("27_srhq7")]
+position = Vector2(839.3333, 567)
+
+[node name="@Sprite2D@2" type="Sprite2D" parent="Objects" unique_id=704757367]
+z_index = -3
+position = Vector2(120, 775)
+texture = ExtResource("28_gpqum")
+
+[node name="@Node2D@3" type="Node2D" parent="Objects" unique_id=178957846 instance=ExtResource("26_g6xqv")]
+position = Vector2(114.5, 775)
+
+[node name="@Node2D@4" type="Node2D" parent="Objects" unique_id=1636812830 instance=ExtResource("27_srhq7")]
+position = Vector2(125.5, 766)
+
+[node name="Blaze846Mark" type="Sprite2D" parent="Objects" unique_id=1995714594]
+z_index = -3
+position = Vector2(846, 772)
+texture = ExtResource("28_gpqum")
+
+[node name="Blaze8460" type="Node2D" parent="Objects" unique_id=1251573056 instance=ExtResource("26_g6xqv")]
+position = Vector2(840.5, 772)
+
+[node name="Blaze8461" type="Node2D" parent="Objects" unique_id=1581329100 instance=ExtResource("27_srhq7")]
+position = Vector2(851.5, 763)
+
+[node name="IsoldeAlly" type="CharacterBody2D" parent="Objects" unique_id=1611145158 instance=ExtResource("29_4iiv2")]
+position = Vector2(450, 236)
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("30_ec87i")
+place = Vector2(24, 16)
+data = ExtResource("31_8wsfm")
+
+[node name="WennaAlly" type="CharacterBody2D" parent="Objects" unique_id=1959392287 instance=ExtResource("32_2xo2h")]
+position = Vector2(510, 236)
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("30_ec87i")
+place = Vector2(46, 0)
+data = ExtResource("33_c7uov")
+
+[node name="TamsinAlly" type="CharacterBody2D" parent="Objects" unique_id=1116015197 instance=ExtResource("34_c4ydd")]
+position = Vector2(480, 244)
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("30_ec87i")
+place = Vector2(46, 0)
+data = ExtResource("35_wi4dv")
+
+[node name="Fiddler" type="Node2D" parent="Objects" unique_id=808236450]
+position = Vector2(548, 222)
+script = ExtResource("36_hth2m")
+prompt = "Talk"
+lines = PackedStringArray("He sits on the lowest step, with his back to the door, and plays. His eyes are shut. His fingers are bleeding.", "Fiddler: Three songs. He said: three songs, and then it\'s over. I\'m playing as slowly as I can.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Fiddler" unique_id=925319772 groups=["moving_shadow"]]
+sprite_frames = ExtResource("37_yqowq")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Fiddler" unique_id=921581455]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Fiddler/Body" unique_id=1645524044]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_882h0")
+
+[node name="Y1" type="Marker2D" parent="Objects" unique_id=1254278598]
+position = Vector2(380, 600)
+script = ExtResource("38_vapyt")
+id = &"yard_fight"
+monster = ExtResource("39_ve07w")
+hunts = true
+
+[node name="Y2" type="Marker2D" parent="Objects" unique_id=1322587014]
+position = Vector2(580, 600)
+script = ExtResource("38_vapyt")
+id = &"yard_fight"
+monster = ExtResource("39_ve07w")
+hunts = true
+
+[node name="Y3" type="Marker2D" parent="Objects" unique_id=389943814]
+position = Vector2(480, 640)
+script = ExtResource("38_vapyt")
+id = &"yard_fight"
+monster = ExtResource("40_snl2u")
+hunts = true
+
+[node name="Y4" type="Marker2D" parent="Objects" unique_id=2146834563]
+position = Vector2(560, 690)
+script = ExtResource("38_vapyt")
+id = &"yard_fight"
+monster = ExtResource("41_53b3o")
+hunts = true
+
+[node name="Y5" type="Marker2D" parent="Objects" unique_id=1711248573]
+position = Vector2(300, 700)
+script = ExtResource("38_vapyt")
+id = &"yard_fight"
+monster = ExtResource("42_qetcr")
+hunts = true
+
+[node name="Y6" type="Marker2D" parent="Objects" unique_id=1801929006]
+position = Vector2(680, 560)
+script = ExtResource("38_vapyt")
+id = &"yard_fight"
+monster = ExtResource("43_jommv")
+hunts = true
+
+[node name="CookTable" type="Node2D" parent="Objects" unique_id=872396454 instance=ExtResource("44_ek0uc")]
+position = Vector2(170, 262)
+
+[node name="Cook" type="Node2D" parent="Objects" unique_id=1465005927]
+position = Vector2(214, 256)
+script = ExtResource("36_hth2m")
+id = &"hold_out"
+prompt = "Talk"
+lines = PackedStringArray("Cook: You\'re late. The wounded are in my kitchen, on my tables, and if anybody bleeds into the dough, I\'ll be angry.", "Wenna: You came out to fetch them? Through THAT?", "Cook: With the lid of the big pot. Nobody hits an old woman with a lid. They don\'t know where to begin.", "Behind her skirt stand six small boys with wet cloths and very serious faces. The smallest one carries a bucket that\'s half as big as he is.", "Eiran: Tilo.", "The boy looks up, as if somebody had given him something.", "Cook: And I know it again. My name. Somebody out there shouted for his mother, and then I knew. It\'s Lisbet.", "Eiran: Then hold out for another hour, Lisbet.", "Cook: I\'ve held out for thirty years. Go away, you\'re standing in the light.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Cook" unique_id=180664530 groups=["moving_shadow"]]
+sprite_frames = ExtResource("45_c3og4")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Cook" unique_id=1737408325]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Cook/Body" unique_id=343090946]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lw7de")
+
+[node name="YDrawers" type="Node2D" parent="Objects" unique_id=1037008184 instance=ExtResource("46_vf0sv")]
+position = Vector2(800, 250)
+
+[node name="Clerk" type="Node2D" parent="Objects" unique_id=338756285]
+position = Vector2(746, 258)
+script = ExtResource("36_hth2m")
+id = &"hold_out"
+prompt = "Talk"
+lines = PackedStringArray("The clerk has dragged a whole cupboard of drawers into the yard, in the middle of a battle, alone. His hat is gone.", "Clerk: They\'re not in order any more. I don\'t know what to do. I\'ve opened them, and now they aren\'t in order.", "He\'s been giving the things back. A woman from the coast holds the bell of a goat in both hands and can\'t stop ringing it.", "Clerk: If nothing lies in the drawers, he can\'t read out anything. Then he can\'t PAY. Do you understand? I\'ve only ever kept them. I\'ve never once thought that one can also open them.", "Isolde: How many villages are there?", "Clerk: Two hundred and eleven. I know all of them by heart. Nobody has ever asked me.", "Isolde: Then say them. Loudly.", "And he does. In a thin voice, one after the other, like somebody who reads out a bill. At the sixth name, somebody at the wall shouts: HERE! At the ninth, two.", "Clerk: Reedwick. Third row, on the left. It\'s open. I believe that it\'s yours.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Clerk" unique_id=1688290536 groups=["moving_shadow"]]
+sprite_frames = ExtResource("47_d0gfv")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Clerk" unique_id=704298113]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Clerk/Body" unique_id=1818996773]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_wcaui")
+
+[node name="Spoon" type="Node2D" parent="Objects" unique_id=1106979096]
+position = Vector2(800, 262)
+script = ExtResource("36_hth2m")
+prompt = "Look closer"
+lines = PackedStringArray("The third row, on the left. \"Reedwick\". In the drawer lies a wooden spoon with a burnt handle.", "This time he takes it with him.")
+gives = Array[ExtResource("48_qlfwc")]([ExtResource("49_n5amn")])
+
+[node name="Garrick" type="Node2D" parent="Objects" unique_id=756254230]
+position = Vector2(440, 790)
+script = ExtResource("36_hth2m")
+id = &"hold_out"
+prompt = "Talk"
+lines = PackedStringArray("Garrick: The gate doesn\'t shut! They\'ve cut the chains. And out there stands every red coat in the world, and behind me stand six hundred people who can\'t swim.", "Eiran: Get them all in, and close it behind them.", "Garrick: With WHAT?", "Then he looks past Eiran. He begins to grin. It\'s a wide, slow, terrible grin.", "Garrick: I\'ve been dragging this thing along since Greyford. Everybody laughed. \"What do you want with a stone head, Garrick?\"", "Tamsin: The king\'s head.", "Garrick: As wide as a gate. I\'ve MEASURED it.", "It takes eleven people with oars. The stone face rolls down the ramp, over its own nose, again and again, and it looks more offended every time.", "Garrick: When the last of ours is in, I\'ll let go. Until then, somebody has to stand there and be unfriendly.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Garrick" unique_id=778169804 groups=["moving_shadow"]]
+sprite_frames = ExtResource("50_ttc5b")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Garrick" unique_id=1860682365]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Garrick/Body" unique_id=774809720]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_1dnc2")
+
+[node name="G1" type="Marker2D" parent="Objects" unique_id=1462345844]
+position = Vector2(480, 872)
+script = ExtResource("38_vapyt")
+id = &"gate_fight"
+monster = ExtResource("51_lqlum")
+hunts = true
+
+[node name="G2" type="Marker2D" parent="Objects" unique_id=1963274398]
+position = Vector2(450, 884)
+script = ExtResource("38_vapyt")
+id = &"gate_fight"
+monster = ExtResource("40_snl2u")
+hunts = true
+
+[node name="G3" type="Marker2D" parent="Objects" unique_id=761990334]
+position = Vector2(510, 884)
+script = ExtResource("38_vapyt")
+id = &"gate_fight"
+monster = ExtResource("40_snl2u")
+hunts = true
+
+[node name="G4" type="Marker2D" parent="Objects" unique_id=1254391932]
+position = Vector2(470, 850)
+script = ExtResource("38_vapyt")
+id = &"gate_fight"
+monster = ExtResource("41_53b3o")
+hunts = true
+
+[node name="G5" type="Marker2D" parent="Objects" unique_id=1212062026]
+position = Vector2(496, 890)
+script = ExtResource("38_vapyt")
+id = &"gate_fight"
+monster = ExtResource("42_qetcr")
+hunts = true
+
+[node name="Shut" type="Node2D" parent="Objects" unique_id=5090663]
+y_sort_enabled = true
+
+[node name="StoneHead" type="Node2D" parent="Objects/Shut" unique_id=1073648244 instance=ExtResource("52_ylq1i")]
+position = Vector2(480, 880)
+
+[node name="Solid" type="StaticBody2D" parent="Objects/Shut" unique_id=1688580156]
+collision_mask = 0
+
+[node name="ShutSolid" type="CollisionShape2D" parent="Objects/Shut/Solid" unique_id=1932835991]
+position = Vector2(480, 860)
+shape = SubResource("RectangleShape2D_ou2n1")
+
+[node name="GateHolds" type="Node2D" parent="Objects" unique_id=63296762]
+script = ExtResource("36_hth2m")
+id = &"gate_fight"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../Shut")])
+
+[node name="Waiting" type="Node2D" parent="Objects" unique_id=121422375]
+y_sort_enabled = true
+
+[node name="Isolde" type="Node2D" parent="Objects/Waiting" unique_id=1338617195]
+position = Vector2(500, 690)
+script = ExtResource("36_hth2m")
+id = &"isolde_yard"
+prompt = "Talk"
+lines = PackedStringArray("Isolde: He\'s in front of you in the queue. Don\'t forget that.")
+shows = Array[NodePath]([NodePath("../../KingComes")])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Isolde" unique_id=100977763 groups=["moving_shadow"]]
+sprite_frames = ExtResource("53_4dkx8")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Isolde" unique_id=23454958]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Isolde/Body" unique_id=297529802]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_0gp70")
+
+[node name="Wenna" type="Node2D" parent="Objects/Waiting" unique_id=2133164089]
+position = Vector2(430, 724)
+script = ExtResource("36_hth2m")
+prompt = "Talk"
+lines = PackedStringArray("Wenna: I\'ve got four arrows left. I\'m keeping one. I don\'t know yet what for.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Wenna" unique_id=1348308653 groups=["moving_shadow"]]
+sprite_frames = ExtResource("54_1eivd")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Wenna" unique_id=1140448552]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Wenna/Body" unique_id=1043198243]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ib0lb")
+
+[node name="Tamsin" type="Node2D" parent="Objects/Waiting" unique_id=1265963020]
+position = Vector2(540, 730)
+script = ExtResource("36_hth2m")
+prompt = "Talk"
+lines = PackedStringArray("Tamsin: They\'re coming over the wall with ladders now. We\'ll keep them away from you. You only do the one thing.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Tamsin" unique_id=364787053 groups=["moving_shadow"]]
+sprite_frames = ExtResource("55_a51ot")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Tamsin" unique_id=1387245602]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Tamsin/Body" unique_id=1948488353]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_lrs88")
+
+[node name="Brannoch" type="Node2D" parent="Objects/Waiting" unique_id=1244338230]
+position = Vector2(400, 700)
+script = ExtResource("36_hth2m")
+prompt = "Talk"
+lines = PackedStringArray("Brannoch: A hundred and sixty-nine coats, Eiran. Every one of them wanted to be here.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Brannoch" unique_id=96519553 groups=["moving_shadow"]]
+sprite_frames = ExtResource("56_5vd75")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Brannoch" unique_id=206522799]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Brannoch/Body" unique_id=588813944]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_5whlo")
+
+[node name="Yrsa" type="Node2D" parent="Objects/Waiting" unique_id=1899828248]
+position = Vector2(372, 720)
+script = ExtResource("36_hth2m")
+prompt = "Talk"
+lines = PackedStringArray("Yrsa: I stitched until the needle broke. It isn\'t straight. It doesn\'t have to be.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Yrsa" unique_id=1137182995 groups=["moving_shadow"]]
+sprite_frames = ExtResource("57_goaql")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Yrsa" unique_id=1118246864]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Yrsa/Body" unique_id=1213596986]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_c2o15")
+
+[node name="AllGather" type="Node2D" parent="Objects" unique_id=313228643]
+script = ExtResource("36_hth2m")
+id = &"yard_back"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../Waiting")])
+hides = Array[NodePath]([NodePath("../IsoldeAlly"), NodePath("../WennaAlly"), NodePath("../TamsinAlly")])
+
+[node name="KingComes" type="Node2D" parent="Objects" unique_id=295500708]
+position = Vector2(480, 420)
+script = ExtResource("58_3km3r")
+comes_from = Vector2(0, -210)
+id = &"king_talk"
+prompt = "Talk"
+lines = PackedStringArray("Malgrave: Take your time. I have plenty of it. I have yours.")
+hides = Array[NodePath]([NodePath(".")])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/KingComes" unique_id=1867357973 groups=["moving_shadow"]]
+sprite_frames = ExtResource("59_2fp5h")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/KingComes" unique_id=134788192]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/KingComes/Body" unique_id=2120863097]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_sqm61")
+
+[node name="KingSpot" type="Marker2D" parent="Objects" unique_id=1316987223]
+position = Vector2(480, 420)
+script = ExtResource("38_vapyt")
+id = &"malgrave"
+monster = ExtResource("60_s1vbn")
+hunts = true
+
+[node name="End" type="Node2D" parent="Objects" unique_id=1690116684]
+y_sort_enabled = true
+
+[node name="MalgraveLies" type="Node2D" parent="Objects/End" unique_id=174441446]
+position = Vector2(480, 420)
+script = ExtResource("36_hth2m")
+prompt = "Look closer"
+lines = PackedStringArray("He\'s much smaller than he was. Somebody has closed his eyes. Nobody has said who.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/End/MalgraveLies" unique_id=1841300093 groups=["moving_shadow"]]
+rotation = 1.5707964
+sprite_frames = ExtResource("59_2fp5h")
+animation = &"idle_down"
+offset = Vector2(0, -12)
+
+[node name="Gives1" type="AnimatedSprite2D" parent="Objects/End" unique_id=1521574213 groups=["moving_shadow"]]
+position = Vector2(330, 430)
+sprite_frames = ExtResource("61_arki2")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Gives2" type="AnimatedSprite2D" parent="Objects/End" unique_id=1982808647 groups=["moving_shadow"]]
+position = Vector2(352, 470)
+sprite_frames = ExtResource("61_arki2")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Gives3" type="AnimatedSprite2D" parent="Objects/End" unique_id=2131549579 groups=["moving_shadow"]]
+position = Vector2(630, 440)
+sprite_frames = ExtResource("61_arki2")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Gives4" type="AnimatedSprite2D" parent="Objects/End" unique_id=13777013 groups=["moving_shadow"]]
+position = Vector2(612, 482)
+sprite_frames = ExtResource("61_arki2")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Stays1" type="AnimatedSprite2D" parent="Objects/End" unique_id=420043610 groups=["moving_shadow"]]
+position = Vector2(250, 500)
+sprite_frames = ExtResource("62_lecxi")
+animation = &"idle_right"
+autoplay = "idle_right"
+offset = Vector2(0, -12)
+
+[node name="Stays2" type="AnimatedSprite2D" parent="Objects/End" unique_id=105286632 groups=["moving_shadow"]]
+position = Vector2(716, 500)
+sprite_frames = ExtResource("62_lecxi")
+animation = &"idle_left"
+autoplay = "idle_left"
+offset = Vector2(0, -12)
+
+[node name="Stays3" type="AnimatedSprite2D" parent="Objects/End" unique_id=1716562138 groups=["moving_shadow"]]
+position = Vector2(262, 560)
+sprite_frames = ExtResource("63_wlliw")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Stays4" type="AnimatedSprite2D" parent="Objects/End" unique_id=1218732560 groups=["moving_shadow"]]
+position = Vector2(700, 566)
+sprite_frames = ExtResource("37_yqowq")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Rest180_420" type="AnimatedSprite2D" parent="Objects/End" unique_id=1536740054 groups=["moving_shadow"]]
+position = Vector2(180, 420)
+sprite_frames = ExtResource("64_8r07r")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Rest196_500" type="AnimatedSprite2D" parent="Objects/End" unique_id=644061406 groups=["moving_shadow"]]
+position = Vector2(196, 500)
+sprite_frames = ExtResource("64_8r07r")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Rest178_620" type="AnimatedSprite2D" parent="Objects/End" unique_id=2074725454 groups=["moving_shadow"]]
+position = Vector2(178, 620)
+sprite_frames = ExtResource("64_8r07r")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Rest190_710" type="AnimatedSprite2D" parent="Objects/End" unique_id=1295787164 groups=["moving_shadow"]]
+position = Vector2(190, 710)
+sprite_frames = ExtResource("65_dhkjn")
+animation = &"idle_right"
+autoplay = "idle_right"
+offset = Vector2(0, -12)
+
+[node name="Rest780_430" type="AnimatedSprite2D" parent="Objects/End" unique_id=1804631820 groups=["moving_shadow"]]
+position = Vector2(780, 430)
+sprite_frames = ExtResource("65_dhkjn")
+animation = &"idle_left"
+autoplay = "idle_left"
+offset = Vector2(0, -12)
+
+[node name="Rest766_500" type="AnimatedSprite2D" parent="Objects/End" unique_id=666513339 groups=["moving_shadow"]]
+position = Vector2(766, 500)
+sprite_frames = ExtResource("64_8r07r")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Rest784_640" type="AnimatedSprite2D" parent="Objects/End" unique_id=2002491064 groups=["moving_shadow"]]
+position = Vector2(784, 640)
+sprite_frames = ExtResource("61_arki2")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Rest770_720" type="AnimatedSprite2D" parent="Objects/End" unique_id=224713979 groups=["moving_shadow"]]
+position = Vector2(770, 720)
+sprite_frames = ExtResource("61_arki2")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Arms1" type="Node2D" parent="Objects/End" unique_id=272523093 instance=ExtResource("66_g63uc")]
+position = Vector2(360, 450)
+
+[node name="Arms2" type="Node2D" parent="Objects/End" unique_id=1686152349 instance=ExtResource("66_g63uc")]
+position = Vector2(604, 462)
+
+[node name="KingFalls" type="Node2D" parent="Objects" unique_id=1520491287]
+script = ExtResource("36_hth2m")
+id = &"malgrave"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../End"), NodePath("../IsoldeComes"), NodePath("../WennaComes"), NodePath("../TamsinComes"), NodePath("../BrannochComes")])
+hides = Array[NodePath]([NodePath("../Battle"), NodePath("../Waiting")])
+
+[node name="IsoldeComes" type="Node2D" parent="Objects" unique_id=2064592011]
+position = Vector2(480, 566)
+script = ExtResource("58_3km3r")
+comes_from = Vector2(20, 130)
+looks = "up"
+id = &"isolde_end"
+prompt = "Talk"
+lines = PackedStringArray("Isolde: Sit down. Just sit down for a moment.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/IsoldeComes" unique_id=535742013 groups=["moving_shadow"]]
+sprite_frames = ExtResource("53_4dkx8")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/IsoldeComes" unique_id=1099788188]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/IsoldeComes/Body" unique_id=252863705]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_0v2ek")
+
+[node name="WennaComes" type="Node2D" parent="Objects" unique_id=1834918266]
+position = Vector2(440, 580)
+script = ExtResource("58_3km3r")
+comes_from = Vector2(-10, 140)
+looks = "up"
+prompt = "Talk"
+lines = PackedStringArray("Wenna: Is it over? It doesn\'t feel as if it was over. It only feels quiet.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/WennaComes" unique_id=953784869 groups=["moving_shadow"]]
+sprite_frames = ExtResource("54_1eivd")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/WennaComes" unique_id=540288000]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/WennaComes/Body" unique_id=1604708201]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_2kb1h")
+
+[node name="TamsinComes" type="Node2D" parent="Objects" unique_id=1926268738]
+position = Vector2(524, 580)
+script = ExtResource("58_3km3r")
+comes_from = Vector2(16, 150)
+looks = "up"
+prompt = "Talk"
+lines = PackedStringArray("Tamsin: Somebody out there has started to laugh. Somebody from THEIR side.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/TamsinComes" unique_id=680497495 groups=["moving_shadow"]]
+sprite_frames = ExtResource("55_a51ot")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/TamsinComes" unique_id=282398925]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/TamsinComes/Body" unique_id=543228497]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_nu74y")
+
+[node name="BrannochComes" type="Node2D" parent="Objects" unique_id=1583652936]
+position = Vector2(400, 560)
+script = ExtResource("58_3km3r")
+comes_from = Vector2(0, 140)
+looks = "right"
+prompt = "Talk"
+lines = PackedStringArray("Brannoch: I\'ve imagined this for two years. In none of them did I want to sit down so badly.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/BrannochComes" unique_id=1864911067 groups=["moving_shadow"]]
+sprite_frames = ExtResource("56_5vd75")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/BrannochComes" unique_id=1391423180]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/BrannochComes/Body" unique_id=1478386762]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_q0ab0")
+
+[node name="Water" type="Node2D" parent="Objects" unique_id=246510688]
+position = Vector2(480, 528)
+script = ExtResource("36_hth2m")
+id = &"splinter"
+prompt = "Look"
+lines = PackedStringArray("The water runs, as it did this morning. Somebody has swept the steps for nothing.")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1950148304]
+position = Vector2(480, 214)
+
+[node name="Atmosphere" parent="." unique_id=862411391 instance=ExtResource("67_ffkjd")]
+area = Rect2(0, 0, 960, 1216)
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=1368570880]
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Solid" unique_id=225781729]
+position = Vector2(480, 88)
+shape = SubResource("RectangleShape2D_7crg7")
+
+[node name="Wall2" type="CollisionShape2D" parent="Solid" unique_id=75651161]
+position = Vector2(48, 696)
+shape = SubResource("RectangleShape2D_5gxfs")
+
+[node name="Wall3" type="CollisionShape2D" parent="Solid" unique_id=1558605402]
+position = Vector2(912, 696)
+shape = SubResource("RectangleShape2D_quj62")
+
+[node name="Wall4" type="CollisionShape2D" parent="Solid" unique_id=409322648]
+position = Vector2(264, 1016)
+shape = SubResource("RectangleShape2D_hh151")
+
+[node name="Wall5" type="CollisionShape2D" parent="Solid" unique_id=1061714282]
+position = Vector2(696, 1016)
+shape = SubResource("RectangleShape2D_kyd7f")
+
+[node name="DoorSolid" type="CollisionShape2D" parent="Solid" unique_id=1464587095]
+position = Vector2(480, 175)
+shape = SubResource("RectangleShape2D_76ql3")
+
+[node name="BridgeEnd" type="CollisionShape2D" parent="Solid" unique_id=2076232647]
+position = Vector2(480, 908)
+shape = SubResource("RectangleShape2D_7esjt")
+
+[node name="WestSide" type="CollisionShape2D" parent="Solid" unique_id=718780592]
+position = Vector2(164, 552)
+shape = SubResource("RectangleShape2D_4d6mj")
+
+[node name="EastSide" type="CollisionShape2D" parent="Solid" unique_id=1596006483]
+position = Vector2(796, 552)
+shape = SubResource("RectangleShape2D_ehonk")
+
+[node name="MiddlePlace" type="Marker2D" parent="." unique_id=502817358]
+position = Vector2(480, 420)
+script = ExtResource("68_8j6q4")
+id = &"yard_middle"
+radius = 70.0
+retry_here = true
+
+[node name="BackPlace" type="Marker2D" parent="." unique_id=764579917]
+position = Vector2(480, 600)
+script = ExtResource("68_8j6q4")
+id = &"yard_back"
+radius = 46.0
+retry_here = true

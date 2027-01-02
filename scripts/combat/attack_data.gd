@@ -23,6 +23,9 @@ extends Resource
 ## Above 0, this many fires break out of the ground near the target when the attack strikes.
 @export var fires: int = 0
 
+## Cracks that break open in the ground where it strikes. Only a picture.
+@export var breaks_ground: bool = false
+
 @export_group("Timing in seconds")
 ## Preparing the attack. For an enemy this is the warning the player can react to.
 @export var windup: float = 0.1
@@ -59,6 +62,8 @@ extends Resource
 @export_group("Spectral power")
 ## Comes from the crystal. It can't be dodged by an assassin, and it doesn't fill the green bar.
 @export var is_spectral: bool = false
+## The colour of the light around its arrows. Green belongs to the hunter.
+@export var light: Color = Color(0.3, 1.0, 0.55)
 ## The blade goes round in full circles this many times. 0 is a normal swing. It hits everybody once.
 @export var turns: int = 0
 ## The arrow flies on through everybody it hits.

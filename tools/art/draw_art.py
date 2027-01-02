@@ -1208,6 +1208,45 @@ def castle_things():
         z=new[:,k*20:k*20+20]; g=z[...,:3].mean(2,keepdims=True); z[...,:3]=np.clip(g*np.array(c)*1.1,0,255)
     Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_9.png")
 IRON_C=hx("1e202c 3a3f52 646b80 aeb6c4")
+YARD=[(96,176,768,640),(432,816,96,112),(432,928,96,288)]
+def castle_yard():
+    """The yard of Karrow, one picture of 960 x 1216: the front of the castle with its door, the yard, the gate and the first part of the bridge. And the fountain."""
+    DARK=hx("1c1c2c 2e3044 474a60 666b80 888c9a acaeb0"); RUG=hx("2a0c18 4c1420 7c1f2a a8323a d8a050")
+    W,H=960,1216; s=S(W,H); s.a[:]=True; fl=np.zeros((H,W),bool); rep=lambda q:np.tile(q,(H//96+1,W//128+1,1))[:H,:W]
+    for r in YARD: fl|=s.rect(*r)
+    t=S(128,96); stones(t,t.rect(0,0,128,96),71,26,18,.46,(0,0,1.)); w=S(128,96); stones(w,w.rect(0,0,128,96),32,15,10,.5,ramp=DARK); d=S(128,96); stones(d,d.rect(0,0,128,96),33,12,9,.34,ramp=DARK)
+    water=s.rect(0,928,W,288); s.ramp(water,WATER,.3+(noise(H,W,11,21)-.5)*.35+.06*np.sin(s.y*.6+noise(H,W,30,4)*9),.4)
+    wall=s.rect(0,0,W,928)&~fl; s.c[wall]=rep(d.c)[wall]; s.n[wall]=rep(d.n)[wall]; roof=wall&((s.x<64)|(s.x>=W-64)); s.ramp(roof,hx("161a2a 242c42 36425c 50607c"),.45-((s.y%7)==0)*.2+(noise(H,W,5,8)-.5)*.2,.3)
+    for x0 in(64,W-96): m=s.rect(x0,176,32,640); s.c[m]=rep(d.c)[m]*1.12; s.ramp(m&((s.y%22)<11)&((s.x<x0+7) if x0<400 else (s.x>=x0+25)),DARK,.85,.2)
+    front=s.rect(64,0,W-128,176); s.c[front]=rep(w.c)[front]; s.n[front]=rep(w.n)[front]; s.c[front]*=np.clip(.62+s.y/320,0,1)[front][:,None]
+    s.ramp(s.rect(64,62,W-128,5),DARK,.9,.2); s.ramp(s.rect(64,67,W-128,3),DARK,.15,0)
+    def glass(x,y):
+        q=(np.abs(s.x-x)<11)&(s.y>y+10)&(s.y<y+52)|(np.hypot(s.x-x,s.y-y-11)<11); s.ramp(nd.binary_dilation(q,np.ones((5,5))),DARK,.85,.2); s.ramp(q,hx("7c3a1c c8742c ffb858 ffe8b0"),.5+((s.x-x)*.02+(y-s.y)*.006),.4); s.ramp(q&(((s.x-x)==0)|((s.y-y)%12==0)),DARK,.1,0); s.glow(q&((s.x-x)!=0)&((s.y-y)%12!=0),(255,170,80),170)
+    for x in(150,250,350,610,710,810): glass(x,84)
+    for x in(150,250,350,480,610,710,810): glass(x,2)
+    def cloth(x,y): m=s.rect(x-15,y,30,64)&(s.y<y+64-np.abs((s.x-x)%16-8)); s.ramp(m,hx("3a1026 64162c 961f30 c83a38"),.55+np.sin(s.x*.7)*.14-(s.y-y)*.005,.4); s.ramp(s.rect(x-18,y-2,36,3),STRAW,.8,0); [s.ramp(s.rect(x-7+i*2,y+18+row*2,2,2),LEAF,.93,0) for row,l in enumerate(["#..#..#","#.###.#","#######","#######"]) for i,c in enumerate(l) if c=="#"]
+    for x in(300,660): cloth(x,82)
+    door=(np.abs(s.x-480)<30)&(s.y>100)&(s.y<176)|(np.hypot(s.x-480,s.y-101)<30); s.ramp(nd.binary_dilation(door,np.ones((15,15)))&(s.y<176),DARK,.88,.3); s.ramp(door,hx("7c3a1c c8742c ffb858 ffe8b0"),.25+(s.y-70)*.006,.4); s.glow(door,(255,170,80),120)
+    for a,x0 in((-1,436),(1,508)): m=s.rect(x0,92,16,84); s.ramp(m,WOOD,.45-((s.x-x0)%5==0)*.2,.3); s.ramp(m&((np.abs(s.y-108)<2)|(np.abs(s.y-150)<2)),IRON_C,.6,0)   # the door stands open
+    face=fl&(s.y<816); s.c[fl]=rep(t.c)[fl]; s.n[fl]=rep(t.n)[fl]
+    for k in range(4): m=s.rect(436-k*9,176+k*7,88+k*18,7); s.ramp(m,STONE,.92-k*.09-(s.y-176-k*7)*.07,.25)   # the steps
+    m=s.rect(456,176,48,196)&(s.y<372-np.abs((s.x-456)%16-8)); s.ramp(m,RUG,.5+(noise(H,W,3,8,1)-.5)*.3-((s.y<204)&((s.y-176)%7>4))*.25,.3); s.ramp(m&((s.x<459)|(s.x>=501)),RUG,.95,0)
+    r=np.hypot((s.x-480),(s.y-500)*1.25)
+    for a,b,v in((150,156,.3),(142,145,.8),(96,100,.3)): s.ramp(face&(r>a)&(r<b),STONE,v,.3)
+    for i in range(7): q=i*2*math.pi/7-math.pi/2; X,Y=s.x-480,(s.y-500)*1.25; u=X*math.cos(q)+Y*math.sin(q); v=-X*math.sin(q)+Y*math.cos(q); s.ramp(face&(u>100)&(u<142)&(np.abs(v)<(142-u)*.28),DARK,.3+.25*(v>0),.3)   # a star with seven points
+    g=noise(H,W,26,77); s.c[fl]*=np.clip(1.06-np.clip(g-.55,0,1)*1.3,.55,1.1)[fl][:,None]
+    for x,y,R in((220,420,34),(700,300,28),(600,700,36),(330,660,26),(480,1010,30),(250,250,22)): q=np.hypot(s.x-x,(s.y-y)*1.3)/R+(noise(H,W,6,int(x))-.5)*.8; m=fl&(q<1); s.c[m]*=np.clip(.35+q*.6,0,1)[m][:,None]
+    for m in(s.rect(96,176,768,7)&~s.rect(432,176,96,7),s.rect(96,176,6,640),s.rect(858,176,6,640)): s.c[m&fl]*=.6
+    gw=s.rect(384,816,48,100)|s.rect(528,816,48,100); s.c[gw]=rep(w.c)[gw]*.9; s.ramp(gw&(s.y<826)&((s.x%16)<9),DARK,.95,.2)
+    for x0 in(420,528): m=s.rect(x0,928,12,288); s.c[m]=rep(w.c)[m]*1.35; s.n[m]=rep(w.n)[m]; s.ramp(m&((s.y%24)<4),DARK,.95,0)
+    s.ramp(s.rect(408,928,12,288)|s.rect(540,928,12,288),hx("10121e 1c2030"),.4,.3)
+    s.bump(1.1); s.save("castle_yard","ground"); Image.fromarray((fl[::16,::16]*255).astype(np.uint8)).save(f"{ROOT}/tools/art/castle_yard_floor.png")
+    s=S(104,92); e=lambda a,b,cy:((s.x-52)/a)**2+((s.y-cy)/b)**2   # the fountain
+    body=(e(48,24,62)<1)|(s.rect(4,50,96,14)&(np.abs(s.x-52)<48)); stones(s,body,91,13,8,.55); s.n[body,0]+=((s.x-52)/48)[body]; s.ramp(e(48,24,48)<1,STONE,.9,.3); s.ramp(e(41,19,48)<1,WATER,.45+(noise(92,104,5,3)-.5)*.5,.4); s.ramp((e(41,19,48)<1)&(e(41,19,51)>1),STONE,.25,.2)
+    m=s.rect(46,18,13,34); stones(s,m,92,8,7,.7); s.ramp(e(18,7,22)<1,STONE,.92,.2); s.ramp(e(14,5,21)<1,WATER,.7,.3); s.ramp(s.rect(49,4,7,15),STONE,.8-(s.x-52)*.05,.3); s.ramp(np.hypot(s.x-52,s.y-5)<4,STONE,.95-(s.x-52)*.06,.2)
+    for k in(-1,1):
+        for i in range(24): x,y=52+k*(15+i*.35),22+i*1.1; q=s.rect(round(x),round(y),1,2); s.ramp(q,WATER,.85,.3)
+    s.outline(); s.bump(); s.save("fountain")
 def fenwood_ground():
     """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""
     G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,128,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:128]
@@ -1280,7 +1319,7 @@ PARTS=dict(karrow_ground=karrow_ground,karrow=karrow,coast_ground=coast_ground,c
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),
- castle_inside=castle_inside,castle_tower_top=castle_tower_top,castle_things=castle_things,church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,meadows_ground=meadows_ground,fenwood_ground=fenwood_ground,cliff=cliff,fenwood_icons=fenwood_icons,meadows=meadows,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
+ castle_inside=castle_inside,castle_tower_top=castle_tower_top,castle_things=castle_things,castle_yard=castle_yard,church=church,home=home,deer=deer,villagers=villagers,greyford=greyford,captives=captives,outpost=outpost,outpost_ground=outpost_ground,hall=hall,crystal=crystal,hunter_eyes=hunter_eyes,wilds_ground=wilds_ground,meadows_ground=meadows_ground,fenwood_ground=fenwood_ground,cliff=cliff,fenwood_icons=fenwood_icons,meadows=meadows,icons=icons,grey_wolf=lambda:wolf("grey_wolf",hx("1d1820 3a2f34 5e4f4c 83705f a8957c d0c0a0")),
  village_green=lambda:ground("village_green",False),greyford_ground=lambda:ground("greyford",plan="greyford_ground"))
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

@@ -497,6 +497,12 @@ krrrkSSSak..kG
 .kkkkkkkkkk..k""".strip("\n").split("\n")
 for l in KING: assert len(l)==14,(len(l),l)
 
+# The king in the last battle: he walks and fights, so he is drawn like everybody else, only taller. draw_army.py malgrave adds
+# the crown, the shoulder plates with their spikes and the long red cloak.
+def _tall(rows_): return ["."*16]*1+rows_[:-6]+[rows_[-6]]*2+rows_[-5:]
+MALGRAVE=look(dict(ARMY,a="14121c",S="2e313e",W="787f90",e="ff4a38",R="8e2029",r="4c121c",q="c23a38",y="5c6272",Y="a4acb8",H="3a3e4c",L="2a2d3a",m="5a6072",l="1a1b26",t="1c1e2a",T="32364a",o="181922",O="3a3e4c",s="1c1418",f="2a2d3a"),
+    _tall(bald(HELM)+TABARD),_tall(bald(HELM_BACK)+TABARD_BACK),_tall(SIDE_PLAIN+TABARD_SIDE),4,arm=dict(L="2a2d3a",H="454a5a",m="5a6072",f="1e2029"))
+
 # ---- General Morcant, the first of the five generals: taller than everybody, black iron with glowing seams, two horns
 # and a long burned cloak. The horns, the shoulder plates and the cloak are drawn by draw_army.py general.
 MORCANT=look(dict(ARMY,a="14121a",S="2c2a34",W="625e6c",e="ff8a3a",R="5c1a20",r="34101a",q="8c2c2c",y="8a4a2a",Y="e08a3c",H="3c3844",L="2c2a34",m="4c4854",l="1a1620",t="1e1a24",T="302a36",o="1a1820",O="3c3844",s="1c1418",f="2c2a34"),

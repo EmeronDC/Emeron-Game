@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/castle_yard.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/oilskin_hood.tres" id="hood2"]
+[ext_resource type="Resource" path="res://resources/items/sea_boots.tres" id="boots2"]
+[ext_resource type="Resource" path="res://resources/items/bridge_penny.tres" id="penny"]
+[ext_resource type="Resource" path="res://resources/items/feathered_coat.tres" id="coat2"]
+[ext_resource type="Resource" path="res://resources/items/coat_of_names.tres" id="names"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Run down to the others"
+hint = "Past the fountain, to the gate."
+target = &"yard_middle"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("From the tower it was a colour. From here, it has faces.", "They've forced the gate. Oars against shields, scythes against pikes, all along the walls. Somebody fights with the lid of a pot.", "And on the steps of the castle sits a man and plays the fiddle. The first song is just coming to its end.", "Wenna: Why is he PLAYING?", "Isolde: Because he was told to. He was told to that night, too. Three songs. When the third one was over, everybody at the table was dead.", "Tamsin: Then we've got two.", "Isolde: Stay near me, Eiran.", "Eiran: Up, and down again. I'm down.", "Isolde: The day isn't over yet.", "Tamsin: To the left! And to the right! Oh, and in front of us, too.")
+heals = true
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Fight your way to the gate"
+hint = "Your friends fight beside you."
+target = &"yard_fight"
+count = 6
+prompt = ""
+dialogue = PackedStringArray("The second song begins. It's a slow one. People used to dance to it.", "Isolde: We can't win this. Not like this. There are too many of them, and every quarter of an hour there are more.", "Tamsin: We needn't win. We only have to be still here when the king isn't any more.", "Wenna: And where is he?", "Nobody looks at the open door behind them. There's light in it, and it's warm, and no one is standing there. Not yet.", "Eiran: First the gate. Then the wounded. And somebody's dragging a cupboard across the yard.")
+experience = 220
+heals = true
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Help the others to hold out"
+hint = "The cook in the west, the clerk in the east, and Garrick at the gate. In any order."
+target = &"hold_out"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+experience = 150
+heals = true
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Hold the gate until everybody is inside"
+hint = "A captain leads them. Don't let them past you."
+target = &"gate_fight"
+count = 5
+prompt = ""
+dialogue = PackedStringArray("Garrick: That's the last one! That's the LAST one! Out of the way, all of you!", "Eleven people let go at the same time.")
+dialogue_after = PackedStringArray("It sounds as if somebody had shut a very large book.", "The king's stone head is stuck in the king's gate, with its nose to the outside. On the other side, a whole army is standing in front of it. It's the first time that he's ever really been in their way.", "Garrick: I've waited for that since GREYFORD!")
+experience = 260
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Go back to the fountain"
+hint = ""
+target = &"yard_back"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Around the yard they're still fighting, those who got in on both sides. But here in the middle it's become strangely empty.", "Yrsa is waiting there. She has something blue over her arm, and she doesn't look at anybody.", "Yrsa: I've cut a piece out of every one of them. Brannoch said the names, and I sewed. A hundred and sixty-nine. They couldn't come themselves.", "It's heavy. It's the heaviest coat that he's ever worn, and as soon as he has it on, he stands up straighter.")
+gives = Array[ExtResource("item")]([ExtResource("names")])
+experience = 120
+heals = true
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Talk to Isolde"
+hint = ""
+target = &"isolde_yard"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: I said that I need until this evening. It's evening.", "Eiran: And?", "Isolde: I've thought about it the whole day, between one thing and another. It said Rowan, and then it said Corvin, and now it says you. Everybody believes that this is a list.", "Isolde: But it said somebody else long before all of you. Twenty-six years ago. And he's still standing there.", "Eiran: Malgrave.", "Isolde: It was never wrong. It was only late. So he's in front of you in the queue, Eiran. He's been pushing in for twenty-six years, always somebody else first, please, after you.", "Isolde: Don't let him push in again.", "He has to laugh. In the middle of all that. He hadn't known that he still could.", "And then it's quiet behind them. The fiddle has stopped. The second song is over.")
+dialogue_after = PackedStringArray("He doesn't come with guards. He comes down the steps alone, like a man who goes to his garden in the evening.", "And where he walks, they make room for him. First the red ones, and then the others, too.", "Malgrave: The third one, please.")
+experience = 120
+heals = true
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Face King Malgrave"
+hint = ""
+target = &"king_talk"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Malgrave: You haven't eaten anything. The soup was good.", "Eiran: You burned a chair and kept it.", "Malgrave: I keep something from everybody. People think that I don't care. I know all the names, Eiran. I've read out every one of them myself.", "Malgrave: Show me the splinter. Yes. It's warm, isn't it? It doesn't let you sleep. I was nineteen.", "Malgrave: I'll show you how it's done. It's quite simple. You say the name of a village. Any one. One that you've never seen. And tomorrow morning you wake up.", "Malgrave: You have a friend there. She has walked up two hundred and twelve steps for you. Do it for her. That's how I began, too.", "It's very quiet in the yard. Isolde says nothing. She could, and she doesn't.", "Eiran: I burnt a spoon once. It was only a spoon. My mother laughed about it for a week.", "Malgrave: ...I don't understand.", "Eiran: I know.", "The king nods, slowly. He almost looks disappointed. Then he puts his hand under his cloak and takes out a piece of a star, as long as a forearm, and it's red.", "Malgrave: I had five generals. Do you know why? Each of them was the best with one weapon. And each of them showed me how he'd kill me with it, if he wanted to. So I learned it. All of it. So that nobody ever could.", "The piece of star grows in his hand. It becomes an axe. It becomes a spear. It becomes two knives, a bow, a crossbow, and then a sword.", "Malgrave: And this morning it said a name again, after twenty-six years. And it wasn't mine. Can you imagine how well I slept?")
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Beat King Malgrave"
+hint = "Orange: dodge. Red: parry. After his last blow, he has to rest."
+target = &"malgrave"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("The sword breaks. It doesn't become an axe. It doesn't become anything any more.", "The third song is still playing. It's nearly at its end, but the fiddler plays the last part again. And then once more.", "Malgrave sits on the edge of the star, in the middle of the yard, and presses his hand against his side, and looks at it. He looks as if somebody had made a mistake in a bill.", "Malgrave: But I've PAID. Two hundred and eleven times. I have all the names. I've always paid.", "Eiran: Not with anything of yours.", "Malgrave: I was nineteen. I only wanted to wake up.", "Nobody says anything. Somewhere a goat's bell rings, very softly.", "Malgrave: Will you... you know how that goes. Somebody has to read it out. Otherwise nobody knows that...", "Eiran crouches down in front of him. He could say no. Everybody here would understand it.", "Eiran: Malgrave.", "The king closes his eyes, like somebody who's been called in for supper.", "The fiddler puts down the bow. It was the third song, and the table is empty, and they're still here.")
+halfway_dialogue = PackedStringArray("Malgrave: You don't run away. They always ran away.", "Malgrave: No matter. Once more, and a little faster.")
+last_phase_dialogue = PackedStringArray("It gets hot in Eiran's pocket. The splinter speaks. Not in a whisper. The whole yard hears it.", "It says: Malgrave.", "For the first time in twenty-six years, the king's face has no expression at all. And then it has one, and it's that of a boy of nineteen.", "Malgrave: No. No, no. I've PAID!", "Something steps out of him, red, with his shape and his crown. It's his fear. It has learned everything that he has.")
+dialogue_after = PackedStringArray("A sword falls onto the stones. Then a second one. Then it sounds like rain.", "The red ones take off their helmets. Under them they've got ears that stick out, and grey hair, and freckles. Some of them sit down right where they're standing.")
+gives = Array[ExtResource("item")]([])
+experience = 600
+heals = true
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Talk to Isolde"
+hint = ""
+target = &"isolde_end"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: You're down. You're down, and he's gone, and you're still standing. I told you. I TOLD you. He was in front of you.", "Eiran: You did.", "Brannoch: That's all of them. All five, and him. I don't know what one does now. I've never planned any further than this.", "Wenna: Soup. Lisbet said that there's soup.", "Tamsin: The ones outside have put down their flags. They're standing on the bridge and asking whether somebody can please let them go home. Garrick says that the gate is jammed.", "Everybody laughs. It's a strange, hoarse sound, and it goes round the whole yard, and it doesn't stop so quickly.", "Only Isolde doesn't laugh. She's looking at the blue coat. There's a dark spot on it, under the ribs, and it's getting bigger.", "Isolde: Eiran. Is that his?", "Eiran: I have to sit down for a moment. By the water.")
+experience = 150
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Sit down at the fountain"
+hint = ""
+target = &"splinter"
+count = 1
+prompt = "Sit down"
+dialogue = PackedStringArray("The edge of the fountain is cool. He takes out the splinter and holds it in his hand. It isn't warm any more. It's green again, as it was on the first day.", "Eiran: It said two names, Isolde.", "Isolde: No. It was late. It can be late. It can be twenty-six years late, you said so yourself. Eiran. EIRAN!", "Eiran: Up, and down again. I've remembered both.", "He hears her voice, and the water, and the bell of a goat. Then only the water.", "And then, quite close, as if from the next room, somebody laughs about a burnt spoon.")
+experience = 100
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 4, part 3"
+part_title = "The third song"
+level = ExtResource("level")
+arrive_at = "PlayerSpawn"
+hour = 20.0
+has_power = true
+has_skills = true
+experience = 7200
+wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("hood2"), ExtResource("boots2"), ExtResource("penny"), ExtResource("coat2")])
+opening = PackedStringArray("Two hundred and twelve steps down, and then the long gallery, and the hall. Halfway there, they can already hear it.", "They held the bridge the whole afternoon. Six hundred people, with what they had in their hands.", "Now it's getting dark. The bridge is lost, and the gate is open, and the king's whole army wants to come home.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10")])
+ending_title = "IT HAD SAID TWO NAMES"
+ending_text = "King Malgrave is dead. The gate of Karrow stands open, and all over the land people are lighting lamps without being afraid of who might see them. And at a fountain in the middle of the yard, somebody is holding a hunter's hand, and isn't letting go."

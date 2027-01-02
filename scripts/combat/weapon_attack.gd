@@ -66,6 +66,8 @@ func advance(delta: float) -> void:
 			_shoot()
 		else:
 			_swing_sound.play()
+			if attack.breaks_ground:
+				_break_ground()
 	if phase == Phase.ACTIVE:
 		if attack.volley > 0:
 			_shoot_volley()
@@ -78,6 +80,12 @@ func advance(delta: float) -> void:
 	if phase == Phase.RECOVERY and _time >= attack.recovery:
 		phase = Phase.NONE
 		finished.emit()
+
+
+func _break_ground() -> void:
+	var cracks := GroundCracks.new()
+	get_parent().get_parent().add_child(cracks)
+	cracks.begin((get_parent() as Node2D).global_position, direction, attack)
 
 
 ## How far the current phase has come, from 0 to 1.
