@@ -1,0 +1,191 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/castle.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+[ext_resource type="Resource" path="res://resources/items/corvins_star.tres" id="star"]
+[ext_resource type="Resource" path="res://resources/items/general_seal.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
+[ext_resource type="Resource" path="res://resources/items/rowans_rope.tres" id="rope"]
+[ext_resource type="Resource" path="res://resources/items/listeners_coat.tres" id="coat"]
+[ext_resource type="Resource" path="res://resources/items/dove_whistle.tres" id="whistle"]
+[ext_resource type="Resource" path="res://resources/items/oilskin_hood.tres" id="hood2"]
+[ext_resource type="Resource" path="res://resources/items/sea_boots.tres" id="boots2"]
+[ext_resource type="Resource" path="res://resources/items/bridge_penny.tres" id="penny"]
+[ext_resource type="Resource" path="res://resources/items/gatekeepers_mail.tres" id="mail"]
+[ext_resource type="Resource" path="res://resources/items/feathered_coat.tres" id="coat2"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Talk to Brannoch inside the gate"
+hint = ""
+target = &"gate_talk"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: That's the door I came in through, two years ago. I left through a window.", "Yrsa: It's the same carpet.", "Isolde: Do we have to go in there? I mean it. Nobody's forcing us.", "Brannoch: A hundred and sixty-nine of us are still sitting at that table, Isolde. I'd like to fetch them.", "Tamsin: You're very quiet, Eiran.", "Eiran: I'm listening.", "Isolde looks at him a moment too long.", "Brannoch: Nobody eats anything. Nobody sits down. And nobody goes first only because he thinks that he has to.")
+experience = 40
+heals = true
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Go into the great hall"
+hint = "Follow the red carpet."
+target = &"great_hall"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Two long tables, and on both sides the chairs, one beside the other, all the way to the end. The bread is still warm.", "Over nearly every chair hangs a blue coat.", "They've been washed. They've been mended. Wherever there was a hole, there are now very small, careful stitches.", "Brannoch: That's Orrin's. That's Little Ann's. That one is...", "He doesn't get any further.", "Wenna: Some of the chairs have no coat.", "Yrsa: Thirty-one. I don't have to count. There's a card on each of them. Mine is spelled right. Nobody ever spells me right.", "Isolde: Up there, at the high table. Two places are laid. Look at the small chair, Eiran.")
+heals = true
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Look at the small chair"
+hint = "At the high table, next to the king's."
+target = &"your_chair"
+count = 1
+prompt = "Look closer"
+dialogue = PackedStringArray("It isn't a chair from a castle. It's a chair from a kitchen, and on one side the wood is burnt black.", "In the left leg there's a notch. Eiran knows that notch. He cut it himself, when he was six, and there was trouble.", "On the plate lies a card. The writing is large, and the pen has gone through the paper.", "Isolde: \"Eat first. You've walked a long way. I've kept your chair, so that you feel at home.\"", "Isolde: \"Whoever stays at the table lives. Whoever stands up belongs to her. M.\"", "Wenna: Belongs to whom?", "On the long table, a candle goes out. Where the flame was, there's an arrow.", "Then the next one. Then the next. One after the other, down the whole table, and nobody hears more than a very small sound, like a finger on a glass.", "Brannoch: DOWN! Everybody DOWN!")
+dialogue_after = PackedStringArray("In the north, iron bars crash down from the wall. And then come boots, a lot of them, all in step.")
+experience = 60
+heals = true
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Fight off the king's guard"
+hint = "The pillars stop arrows."
+target = &"hall_fight"
+count = 5
+prompt = ""
+dialogue = PackedStringArray("One single candle is still burning, in front of the small chair. She has left them that one.", "Tamsin: She could have had us. All of us, in the time that it takes to say so. And she shoots at candles.", "Wenna: So she was playing?", "Tamsin: No. I think nobody had told her to do more than that.", "Brannoch: I'm staying here, with Yrsa. We'll take down the coats, one after the other, and say the names. Somebody should have done that two years ago.", "Isolde: And we climb a tower, to somebody who hits a candle in the dark. I'd like to know a bit more about her first.", "Eiran: A hunter doesn't follow an animal that he doesn't know.", "Wenna: In the kitchen they know everything. They always do.")
+experience = 120
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Find out who General Quill is"
+hint = "In the kitchen, in the east where the lists are kept, and in her own room. In any order."
+target = &"know_her"
+count = 3
+prompt = "Talk"
+dialogue = PackedStringArray()
+experience = 150
+heals = true
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Meet the others in front of the long gallery"
+hint = "North of the great hall."
+target = &"crossing"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("In front of the gallery, Isolde has stopped. She's standing in the middle of the carpet, and she doesn't look as if she wanted to step aside.")
+heals = true
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "Talk to Isolde"
+hint = ""
+target = &"isolde_asks"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: No. Not yet.", "Isolde: Since this morning you've been walking in front of everybody. You gave Wenna your bread. You've tied your boots twice. Corvin tied his boots twice.", "Eiran: It's nothing.", "Isolde: What did it say?", "He could lie. He's become quite good at it. But her hand is on his sleeve, and it's shaking.", "Eiran: It said my name.", "Nobody shouts. Wenna only sits down on the carpet, as if somebody had cut a string.", "Tamsin: It was late once. Twenty-six years. You heard him say it.", "Eiran: Because others paid. I won't do that, Tamsin. Not with one single village. Not with one goat.", "Isolde: Then we'll find something else. I don't know what yet. Give me until this evening.", "Eiran: Isolde...", "Isolde: No. You've listened to a stone the whole day. Now you listen to me. You go up there, and you come down again. That's two things. You can remember two things.", "Eiran: ...Up, and down again.", "Isolde: Good. She can only aim at one. If we all go, she shoots at us, because we're slower. So you run, and we come when she has turned her back.", "She lets go of his sleeve. She needs two attempts.")
+experience = 90
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Go into the long gallery"
+hint = ""
+target = &"gallery"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("The gallery is as long as a street. At the far end stands a woman with copper hair, and eats an apple.", "She puts it down. She picks up her bow. She isn't in a hurry.", "Quill: Please stay where you are. I don't like it when people come closer.")
+dialogue_after = PackedStringArray("The first arrow takes a hair off his head. It's almost polite.")
+heals = true
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Get to the other end of the gallery"
+hint = "Run from pillar to pillar. When the red line stops moving, she shoots."
+target = &"gallery_end"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Quill: You're... you're so NEAR.", "She takes a step back, and a second one. Her bow is shaking. It probably never has before.", "Then she turns round and runs up the stairs, and she takes three at a time, like a child in the dark.")
+experience = 120
+heals = true
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Climb the tower"
+hint = "The stairs are at the end of the gallery."
+target = &"castle_tower"
+count = 1
+prompt = ""
+dialogue = PackedStringArray()
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Go up to General Quill"
+hint = ""
+target = &"tower_top"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Two hundred and twelve steps. Then wind, and light, and far below the whole land, as small as something that you could fold up.", "Quill: He took me up here when I was little. He said: here, nobody can surprise you.", "Eiran: He wrote you forty-one letters.", "Quill: I know. I've read them.", "Eiran: There wasn't one bad word in them.", "Quill: I KNOW. I've looked.", "Quill: You don't understand. From up here they're small. They haven't got faces. They fall over, and it's quiet. And then you come up those stairs, with your FACE.", "Eiran: Put it down, Quill. He said that you can always come down.", "For a moment it looks as if she were thinking about it. Then she does what she has always done when she didn't know what to do.", "Quill: First breathe out. Then let go.")
+heals = true
+
+[sub_resource type="Resource" id="step_12"]
+script = ExtResource("step")
+objective = "Beat General Quill"
+hint = "Parry her arrows: they fly back to her, and she stumbles. Orange: behind a pillar."
+target = &"quill"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("The bow breaks. It's a small sound for such a large thing.", "Quill sits down against the wall, with both hands on her side. And she looks at him, straight into his face. She has never done that with anybody.", "Quill: Your eyes are green. You can't see that from up here.", "Down at the lake, somebody has begun to sing. First a few, and then many. They're carrying an old man to the water.", "Quill: What's that?", "Eiran: That's for Halvard.", "Quill: But he was one of us. Why would they do that?", "Eiran: Because he said a word.", "Quill: I never heard it. You don't hear anything up here. I always thought that it was quiet down there, too.", "She opens her hand. There's a penny in it, quite smooth from years of holding.", "Quill: He gave me that on the first day. For the way home. I never knew which way that is.", "Eiran: Down the stairs. Then over the bridge.", "Quill: That's all?", "Eiran: That's all.", "Quill: But that isn't far...", "She breathes out. And then she lets go.")
+halfway_dialogue = PackedStringArray("Quill: You send them BACK? Nobody sends them back!", "Quill: Then they'll just have to go round the corner.")
+last_phase_dialogue = PackedStringArray("Quill: Go away. Go away, go away, GO AWAY!", "She has stopped aiming. She shoots at everything that is near, and that's only him.")
+gives = Array[ExtResource("item")]([ExtResource("coat2")])
+experience = 260
+heals = true
+
+[sub_resource type="Resource" id="step_13"]
+script = ExtResource("step")
+objective = "Talk to Isolde"
+hint = ""
+target = &"isolde_tower"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Isolde: Two hundred and twelve steps. I ran all of them. You're alive.", "Eiran: Up. And now down again.", "Isolde: You remembered.", "Wenna takes an apple out of her pocket, one with a bite in it. She lays it beside the woman at the wall, and pulls the hood over her hair, as if it were cold.", "Wenna: I wanted to hate her. I'd been looking forward to it.", "Isolde: All five, Eiran. That was the last one. Now there's only him.", "Tamsin: ...Eiran. Come here, to the edge. Please tell me that I'm seeing it wrong.")
+dialogue_after = PackedStringArray("Over the hills that they came from themselves, something red is running down into the valley. It looks as if the land were bleeding.")
+experience = 90
+heals = true
+
+[sub_resource type="Resource" id="step_14"]
+script = ExtResource("step")
+objective = "Look down from the tower"
+hint = "At the northern edge, where Tamsin is standing."
+target = &"parapet"
+count = 1
+prompt = "Look down"
+dialogue = PackedStringArray("All the king's men. From the north, from the coast, from every burned village between here and the sea. He has called them all home, and they're closing the road.", "Wenna: How many is that?", "Tamsin: That isn't a number. That's a colour.", "And on the bridge stand six hundred people with oars and scythes, and are singing for an old man, and have their backs to it.", "Isolde: The gate was open. Nobody came out. He never wanted to keep us out.", "Eiran: He wanted us all in one place.", "Isolde: A laid table. An invitation. And then you lock the door. It's the same trick, Eiran. It's the SAME trick!", "Tamsin whistles with two fingers, so loud that it hurts. Far below, one single face turns up to them. It has a beard, and a hammer.", "And then, deep inside the castle, somebody begins to play the fiddle. Quite slowly. The first of three songs.", "And a voice, friendly, and a little tired. It doesn't shout. The walls carry it.", "Malgrave: You haven't eaten anything. Come down, Eiran, and bring the stone. I'll show you how one stays alive.", "In his pocket it gets warm. It says the name again. This time it doesn't whisper.")
+experience = 150
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 4, part 2"
+part_title = "Two hundred chairs"
+level = ExtResource("level")
+arrive_at = "PlayerSpawn"
+hour = 9.5
+has_power = true
+has_skills = true
+experience = 5400
+wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("hood2"), ExtResource("boots2"), ExtResource("penny"), ExtResource("mail")])
+opening = PackedStringArray("Behind the gate is a yard, and in the yard is a fountain, and the fountain is running. Somebody has swept the steps this morning.", "Six hundred people stay at the gate and on the bridge. A few go in.", "Eiran has told nobody what the splinter said. Isolde asked him twice. He said: it's only warm.", "He's never been a good liar. But today, everybody has something else to look at.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14")])
+ending_title = "HE HAS CALLED THEM ALL HOME"
+ending_text = "All five generals have fallen. Around the lake stands the whole army of the king. And in the castle below, a man who should have died twenty-six years ago is waiting for a guest."

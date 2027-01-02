@@ -344,6 +344,8 @@ func _enter_level(scene: PackedScene, arrive_at: String, quest: QuestData = _log
 	_place_locals()
 	for aid: AidPlace in get_tree().get_nodes_in_group(AidPlace.GROUP):
 		aid.hunter = _player
+	for archer: Sharpshooter in get_tree().get_nodes_in_group(Sharpshooter.GROUP):
+		archer.target = _player
 	if _log.current_step():
 		_set_goals(_log.current_step())
 		if not _log.is_waiting_for(_level.id):

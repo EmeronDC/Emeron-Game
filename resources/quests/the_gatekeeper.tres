@@ -20,6 +20,8 @@
 [ext_resource type="Resource" path="res://resources/items/bridge_penny.tres" id="penny"]
 [ext_resource type="Resource" path="res://resources/items/gatekeepers_mail.tres" id="mail"]
 
+[ext_resource type="Resource" path="res://resources/quests/the_last_general.tres" id="next"]
+
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 objective = "Talk to Brannoch at the map"
@@ -183,5 +185,4 @@ experience = 4300
 wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("coat"), ExtResource("whistle"), ExtResource("hood2"), ExtResource("boots2")])
 opening = PackedStringArray("Four days on foot, Crake's letter said nothing about the mud. They come from the coast, from the Kingsfields, from Greyford. Every evening there are a few more fires.", "And on the fifth morning, the forest ends, and there it is: a lake, a bridge, and behind it the largest house that Eiran has ever seen.", "Isolde: Karrow. I'd almost forgotten how well it can hide what it is.", "Eiran: Four of my people are buried under every window. I've only counted the lower row.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13")])
-ending_title = "THE GATE IS OPEN"
-ending_text = "The fourth general has fallen. One is left, in the highest tower, and below her, the king has laid the table. The splinter has said a name."
+next_part = ExtResource("next")

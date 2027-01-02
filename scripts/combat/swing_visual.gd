@@ -105,7 +105,16 @@ func _without_middle(shape: PackedVector2Array, inner: float) -> PackedVector2Ar
 
 ## Where an arrow will fly. The line gets stronger until he lets go.
 func _draw_aim(progress: float) -> void:
-	var along := _attacker.direction
-	var color := warning_color
+	var attack := _attacker.attack
+	var color := dodge_color if attack.must_be_dodged else warning_color
 	color.a *= 0.35 + 0.65 * progress
-	draw_line(along * 16.0, along * _attacker.attack.arrow_range, color, 1.0 + 2.0 * progress)
+	var width := (1.0 + 2.0 * progress) * (2.5 if attack.must_be_dodged else 1.0)
+	for along in attack.arrow_directions(_attacker.direction):
+		if attack.bounces == 0:
+			draw_line(along * 16.0, along * attack.arrow_range, color, width)
+			continue
+		var way := Arrow.way_of(get_world_2d(), attack, global_position, along)
+		for i in way.size():
+			way[i] -= global_position
+		way[0] = along * 16.0
+		draw_polyline(way, color, width)

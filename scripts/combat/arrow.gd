@@ -19,11 +19,32 @@ var _distance_left: float
 var _position: Vector2 # The exact position. The picture sits on whole pixels.
 var _shape := CircleShape2D.new()
 var _passed: Array[Hurtbox] = []
+## Only for an arrow that flies on after it meets a wall: the corners of its way that are still to come.
+var _corners: PackedVector2Array = []
 
 @onready var _picture: Sprite2D = $Picture
 @onready var _shadow: Sprite2D = $Shadow
 ## The green light around an arrow with the power of the crystal.
 @onready var _spectral: Node2D = $Spectral
+
+
+## The way of an arrow that is thrown back by walls: the start, every corner, and the end.
+static func way_of(world: World2D, attack: AttackData, from: Vector2, direction: Vector2) -> PackedVector2Array:
+	var way := PackedVector2Array([from])
+	var ground := Vector2(0, HEIGHT)
+	var left := attack.arrow_range
+	for i in attack.bounces + 1:
+		var ray := PhysicsRayQueryParameters2D.create(from + ground, from + ground + direction * left, WALLS)
+		var wall := world.direct_space_state.intersect_ray(ray)
+		if wall.is_empty():
+			way.append(from + direction * left)
+			break
+		var corner: Vector2 = (wall["position"] as Vector2) - ground - direction
+		way.append(corner)
+		left -= from.distance_to(corner)
+		from = corner
+		direction = direction.bounce(wall["normal"])
+	return way
 
 
 func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction: Vector2) -> void:
@@ -33,6 +54,9 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 	_distance_left = attack.arrow_range
 	_position = from
 	_shape.radius = THICKNESS
+	if attack.bounces > 0:
+		_corners = way_of(get_world_2d(), attack, from, direction)
+		_corners.remove_at(0)
 	if attack.missile:
 		for picture: Sprite2D in [_picture, _shadow]:
 			picture.texture = attack.missile
@@ -54,8 +78,16 @@ func _physics_process(delta: float) -> void:
 	while travel > 0.0:
 		var step := minf(travel, LONGEST_STEP)
 		travel -= step
-		_position += _direction * step
-		if _touches_wall() or _hits_target():
+		if not _corners.is_empty():
+			if not _fly_to_corner(step):
+				queue_free()
+				return
+		else:
+			_position += _direction * step
+			if _touches_wall():
+				queue_free()
+				return
+		if _hits_target():
 			queue_free()
 			return
 	if _attack.missile:
@@ -65,6 +97,19 @@ func _physics_process(delta: float) -> void:
 	visible = _distance_left < _attack.arrow_range - HIDDEN_AT_FIRST
 	if _distance_left <= 0.0:
 		queue_free()
+
+
+## Returns false at the end of the way.
+func _fly_to_corner(step: float) -> bool:
+	_position = _position.move_toward(_corners[0], step)
+	if _position.distance_to(_corners[0]) < 0.1:
+		var corner := _corners[0]
+		_corners.remove_at(0)
+		if _corners.is_empty():
+			return false
+		_direction = corner.direction_to(_corners[0])
+		_turn_picture()
+	return true
 
 
 ## One of 32 drawings, so that the arrow keeps clean pixels at every angle.

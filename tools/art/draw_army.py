@@ -468,6 +468,24 @@ def halvard():
         return done(p)
     attack("halvard_shove",128,shove,3,2,2)
 
+def quill():
+    """General Quill, the highest tower. A long pale bow, and nothing else. Up close she can only strike with the wood."""
+    A.LOOK[0]=look=looks.QUILL; BONE=hx("8c8a92 c8c4c4 f4f0e8")
+    def longbow(s,x,y,a,half=14,bend=4.5):
+        """x, y is the grip. a is the way the arrow would fly."""
+        ux,uy=math.cos(a),math.sin(a); pts=[(x-uy*t*half-ux*bend*t*t,y+ux*t*half-uy*bend*t*t) for t in(i/10-1 for i in range(21))]
+        for q,r in zip(pts,pts[1:]): s.ramp(s.line(*q,*r,1.9),BONE,.7-.2*(s.y>(q[1]+1)),0)
+        s.ramp(s.line(*pts[0],*pts[-1],1),hx("d8ccb0"),.5,0); s.outline()
+    def carry(p,a,step):
+        m=-1 if p.view=="down" else 1; s=S(64,64); b=p.bob; side=p.view=="side"; gx,gy=(p.ox+6,p.oy+6+b) if side else (p.ox+m*8,p.oy+1+b); longbow(s,gx,gy,.45 if side else (0 if m>0 else math.pi))
+        if not side: p.arm(-m,p.ox-m*6.5,p.oy+4+b)
+        (p.far if side else p.parts).append(s); p.arm(0 if side else m,gx,gy)
+    walk("quill",64,carry,10.0); m9=[(0,1,1,0,0),(.3,1,0,0,0),(.6,1,0,0,0),(.85,1,0,1,0),(1,1,0,1,1),(1,1,0,1,3),(0,0,0,0,0),(0,0,0,1,0),(0,0,1,0,0)]
+    A.shoot("quill_bow",m9,wood_ramp="8c8a92 c8c4c4 f4f0e8"); attack("quill_bow",48,None,6,1,2,4)
+    A.shoot("quill_sky",m9,high=True,light=(255,206,150),wood_ramp="8c8a92 c8c4c4 f4f0e8"); attack("quill_sky",48,None,6,1,2,4)
+    def staff(p,x,y,a,tip): s=S(p.size,p.size); longbow(s,x+math.cos(a)*tip*.35,y+math.sin(a)*tip*.35,a+math.pi/2,13,3); p.parts.append(s)
+    swing("quill_strike",staff,36,140,[(0,10,0,0,0,0),(0,-20,-1,1,0,0),(0,-42,-2,1,0,0),(0,-50,-2,1,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,2,1,1,0),(1,8,2,1,.6,0),(1,12,1,1,0,0),(1,26,0,0,0,0)],(4,3,3),size=96)
+
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
     def carry(p,a,step):
@@ -502,6 +520,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(halvard=halvard,crake=crake,king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
+PARTS=dict(quill=quill,halvard=halvard,crake=crake,king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

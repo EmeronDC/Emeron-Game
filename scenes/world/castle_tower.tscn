@@ -1,0 +1,407 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_8bpyp"]
+[ext_resource type="Texture2D" path="res://art/ground/castle_tower.tres" id="2_afgda"]
+[ext_resource type="PackedScene" path="res://scenes/props/broken_pillar.tscn" id="3_vqaeq"]
+[ext_resource type="PackedScene" path="res://scenes/props/lantern.tscn" id="4_0dsvg"]
+[ext_resource type="Texture2D" path="res://art/ground/castle_army.png" id="5_f4lby"]
+[ext_resource type="Script" path="res://scripts/world/monster_spawn.gd" id="6_mktqs"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/quill.tscn" id="7_hcpo2"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="8_ti5bi"]
+[ext_resource type="SpriteFrames" path="res://art/characters/quill.tres" id="9_gm7nl"]
+[ext_resource type="Script" path="res://scripts/world/arrival.gd" id="10_kjj81"]
+[ext_resource type="SpriteFrames" path="res://art/characters/isolde.tres" id="11_s0qjp"]
+[ext_resource type="SpriteFrames" path="res://art/characters/wenna.tres" id="12_brhpc"]
+[ext_resource type="SpriteFrames" path="res://art/characters/tamsin.tres" id="13_ywqg0"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="14_ascj5"]
+[ext_resource type="Script" path="res://scripts/world/quest_place.gd" id="15_k62vq"]
+[ext_resource type="Script" path="res://scripts/world/discovery.gd" id="16_uwcdu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_up51m"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwnl2"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tabq"]
+size = Vector2(12, 6)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_dwjgm"]
+points = PackedVector2Array(190, 0, 186.3492, 23.41084, 225.58061, 31.21445, 230, 0)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_6ftae"]
+points = PackedVector2Array(186.3492, 23.41084, 175.53711, 45.922016, 212.49228, 61.229355, 225.58061, 31.21445)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_lafrm"]
+points = PackedVector2Array(175.53711, 45.922016, 157.97922, 66.66843, 191.238, 88.891235, 212.49228, 61.229355)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_uxm8p"]
+points = PackedVector2Array(157.97922, 66.66843, 134.35028, 84.85281, 162.63455, 113.137085, 191.238, 88.891235)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_dntsp"]
+points = PackedVector2Array(134.35028, 84.85281, 105.55835, 99.77635, 127.78116, 133.03514, 162.63455, 113.137085)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ryqhu"]
+points = PackedVector2Array(105.55835, 99.77635, 72.709854, 110.86554, 88.01719, 147.82072, 127.78116, 133.03514)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_egdm6"]
+points = PackedVector2Array(72.709854, 110.86554, 37.067165, 117.69423, 44.87078, 156.92564, 88.01719, 147.82072)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_1tpoh"]
+points = PackedVector2Array(37.067165, 117.69423, -8.305164e-06, 120, -1.0053619e-05, 160, 44.87078, 156.92564)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_4ih05"]
+points = PackedVector2Array(-8.305164e-06, 120, -37.06716, 117.69423, -44.870773, 156.92564, -1.0053619e-05, 160)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_cuh1t"]
+points = PackedVector2Array(-37.06716, 117.69423, -72.70985, 110.86555, -88.01718, 147.82072, -44.870773, 156.92564)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yjpip"]
+points = PackedVector2Array(-72.70985, 110.86555, -105.558334, 99.77636, -127.78114, 133.03514, -88.01718, 147.82072)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_l6fht"]
+points = PackedVector2Array(-105.558334, 99.77636, -134.35028, 84.85281, -162.63455, 113.137085, -127.78114, 133.03514)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_8bfra"]
+points = PackedVector2Array(-134.35028, 84.85281, -157.97923, 66.66842, -191.23802, 88.89123, -162.63455, 113.137085)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ibm1n"]
+points = PackedVector2Array(-157.97923, 66.66842, -175.53711, 45.92202, -212.49228, 61.22936, -191.23802, 88.89123)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_6x0sr"]
+points = PackedVector2Array(-175.53711, 45.92202, -186.34921, 23.410837, -225.58063, 31.214449, -212.49228, 61.22936)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_x3e5p"]
+points = PackedVector2Array(-186.34921, 23.410837, -190, -1.0490733e-05, -230, -1.3987645e-05, -225.58063, 31.214449)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_lp62l"]
+points = PackedVector2Array(-190, -1.0490733e-05, -186.34921, -23.41083, -225.58063, -31.21444, -230, -1.3987645e-05)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_nv011"]
+points = PackedVector2Array(-186.34921, -23.41083, -175.53711, -45.922012, -212.49228, -61.229347, -225.58063, -31.21444)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_8shea"]
+points = PackedVector2Array(-175.53711, -45.922012, -157.97922, -66.668434, -191.23799, -88.89125, -212.49228, -61.229347)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_sq4p1"]
+points = PackedVector2Array(-157.97922, -66.668434, -134.3503, -84.852806, -162.63457, -113.13707, -191.23799, -88.89125)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_3nb1h"]
+points = PackedVector2Array(-134.3503, -84.852806, -105.55838, -99.77634, -127.7812, -133.03511, -162.63457, -113.13707)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_pg6o8"]
+points = PackedVector2Array(-105.55838, -99.77634, -72.70988, -110.86554, -88.01722, -147.82072, -127.7812, -133.03511)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_5owfs"]
+points = PackedVector2Array(-72.70988, -110.86554, -37.067173, -117.69423, -44.87079, -156.92564, -88.01722, -147.82072)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_bssqk"]
+points = PackedVector2Array(-37.067173, -117.69423, 2.2657273e-06, -120, 2.7427225e-06, -160, -44.87079, -156.92564)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_fmkmy"]
+points = PackedVector2Array(2.2657273e-06, -120, 37.067177, -117.69423, 44.870796, -156.92564, 2.7427225e-06, -160)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_kxqjc"]
+points = PackedVector2Array(37.067177, -117.69423, 72.709885, -110.86553, 88.01723, -147.82071, 44.870796, -156.92564)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_slfem"]
+points = PackedVector2Array(72.709885, -110.86553, 105.55831, -99.77637, 127.78111, -133.03516, 88.01723, -147.82071)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_x4dq3"]
+points = PackedVector2Array(105.55831, -99.77637, 134.35027, -84.85283, 162.63454, -113.1371, 127.78111, -133.03516)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_nnoan"]
+points = PackedVector2Array(134.35027, -84.85283, 157.97922, -66.668434, 191.238, -88.89125, 162.63454, -113.1371)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_h5oq3"]
+points = PackedVector2Array(157.97922, -66.668434, 175.53712, -45.922012, 212.4923, -61.229347, 191.238, -88.89125)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_cjgos"]
+points = PackedVector2Array(175.53712, -45.922012, 186.34921, -23.410828, 225.58063, -31.214437, 212.4923, -61.229347)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_ke42f"]
+points = PackedVector2Array(186.34921, -23.410828, 190, 2.0981466e-05, 230, 2.797529e-05, 225.58063, -31.214437)
+
+[node name="CastleTower" type="Node2D" unique_id=196584378]
+y_sort_enabled = true
+script = ExtResource("1_8bpyp")
+id = &"castle_tower"
+camera_area = Rect2i(70, 40, 500, 360)
+
+[node name="Room" type="Sprite2D" parent="." unique_id=576459214]
+z_index = -5
+texture = ExtResource("2_afgda")
+centered = false
+
+[node name="Objects" type="Node2D" parent="." unique_id=190146866]
+y_sort_enabled = true
+
+[node name="Pillar226_206" type="Node2D" parent="Objects" unique_id=734945734 instance=ExtResource("3_vqaeq")]
+position = Vector2(226, 206)
+
+[node name="Pillar414_206" type="Node2D" parent="Objects" unique_id=648844698 instance=ExtResource("3_vqaeq")]
+position = Vector2(414, 206)
+
+[node name="Pillar226_282" type="Node2D" parent="Objects" unique_id=2084454726 instance=ExtResource("3_vqaeq")]
+position = Vector2(226, 282)
+
+[node name="Pillar414_282" type="Node2D" parent="Objects" unique_id=366369046 instance=ExtResource("3_vqaeq")]
+position = Vector2(414, 282)
+
+[node name="TLantern" type="Node2D" parent="Objects" unique_id=598511065 instance=ExtResource("4_0dsvg")]
+position = Vector2(320, 136)
+
+[node name="Army" type="Sprite2D" parent="Objects" unique_id=359191600]
+z_index = -4
+texture = ExtResource("5_f4lby")
+centered = false
+
+[node name="QuillSpot" type="Marker2D" parent="Objects" unique_id=1190768882]
+position = Vector2(320, 180)
+script = ExtResource("6_mktqs")
+id = &"quill"
+monster = ExtResource("7_hcpo2")
+waits_in_sight = true
+hunts = true
+
+[node name="End" type="Node2D" parent="Objects" unique_id=1572960094]
+y_sort_enabled = true
+
+[node name="QuillLies" type="Node2D" parent="Objects/End" unique_id=12995941]
+position = Vector2(320, 160)
+script = ExtResource("8_ti5bi")
+prompt = "Look closer"
+lines = PackedStringArray("Her eyes are shut. In her hand is a penny, quite smooth from years of holding.", "Somebody has put the apple next to her.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/End/QuillLies" unique_id=1251934487 groups=["moving_shadow"]]
+rotation = 1.5707964
+sprite_frames = ExtResource("9_gm7nl")
+animation = &"idle_down"
+offset = Vector2(0, -12)
+
+[node name="QuillFalls" type="Node2D" parent="Objects" unique_id=493693388]
+script = ExtResource("8_ti5bi")
+id = &"quill"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../End"), NodePath("../IsoldeComes"), NodePath("../WennaComes"), NodePath("../TamsinComes")])
+
+[node name="IsoldeComes" type="Node2D" parent="Objects" unique_id=908749314]
+position = Vector2(312, 262)
+script = ExtResource("10_kjj81")
+comes_from = Vector2(4, 60)
+looks = "up"
+id = &"isolde_tower"
+prompt = "Talk"
+lines = PackedStringArray("Isolde: I\'m staying right next to you now. You can send me away, but I won\'t hear it.")
+shows = Array[NodePath]([NodePath("../Army")])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/IsoldeComes" unique_id=1822525091 groups=["moving_shadow"]]
+sprite_frames = ExtResource("11_s0qjp")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/IsoldeComes" unique_id=1089248729]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/IsoldeComes/Body" unique_id=203860352]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_up51m")
+
+[node name="WennaComes" type="Node2D" parent="Objects" unique_id=856746306]
+position = Vector2(284, 232)
+script = ExtResource("10_kjj81")
+comes_from = Vector2(36, 90)
+looks = "up"
+prompt = "Talk"
+lines = PackedStringArray("Wenna: She\'s hardly older than me.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/WennaComes" unique_id=18253374 groups=["moving_shadow"]]
+sprite_frames = ExtResource("12_brhpc")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/WennaComes" unique_id=1685560411]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/WennaComes/Body" unique_id=2031313373]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_xwnl2")
+
+[node name="TamsinComes" type="Node2D" parent="Objects" unique_id=1642137988]
+position = Vector2(372, 168)
+script = ExtResource("10_kjj81")
+comes_from = Vector2(-44, 150)
+looks = "up"
+prompt = "Talk"
+lines = PackedStringArray("Tamsin: I don\'t want to have good eyes today.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/TamsinComes" unique_id=1972255461 groups=["moving_shadow"]]
+sprite_frames = ExtResource("13_ywqg0")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/TamsinComes" unique_id=617586012]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/TamsinComes/Body" unique_id=1606854599]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_8tabq")
+
+[node name="Edge" type="Node2D" parent="Objects" unique_id=84054487]
+position = Vector2(372, 140)
+script = ExtResource("8_ti5bi")
+id = &"parapet"
+prompt = "Look"
+lines = PackedStringArray("The land, as small as something that you could fold up.")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1950148304]
+position = Vector2(320, 326)
+
+[node name="Atmosphere" parent="." unique_id=862411391 instance=ExtResource("14_ascj5")]
+area = Rect2(0, 0, 640, 480)
+
+[node name="Parapet" type="StaticBody2D" parent="." unique_id=1644145952]
+collision_mask = 0
+
+[node name="Edge0" type="CollisionShape2D" parent="Parapet" unique_id=1053736959]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_dwjgm")
+
+[node name="Edge1" type="CollisionShape2D" parent="Parapet" unique_id=2027599405]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_6ftae")
+
+[node name="Edge2" type="CollisionShape2D" parent="Parapet" unique_id=587563853]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_lafrm")
+
+[node name="Edge3" type="CollisionShape2D" parent="Parapet" unique_id=150890911]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_uxm8p")
+
+[node name="Edge4" type="CollisionShape2D" parent="Parapet" unique_id=740239548]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_dntsp")
+
+[node name="Edge5" type="CollisionShape2D" parent="Parapet" unique_id=80897078]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_ryqhu")
+
+[node name="Edge6" type="CollisionShape2D" parent="Parapet" unique_id=1432879072]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_egdm6")
+
+[node name="Edge7" type="CollisionShape2D" parent="Parapet" unique_id=284756508]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_1tpoh")
+
+[node name="Edge8" type="CollisionShape2D" parent="Parapet" unique_id=768550475]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_4ih05")
+
+[node name="Edge9" type="CollisionShape2D" parent="Parapet" unique_id=1606813646]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_cuh1t")
+
+[node name="Edge10" type="CollisionShape2D" parent="Parapet" unique_id=2049830639]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_yjpip")
+
+[node name="Edge11" type="CollisionShape2D" parent="Parapet" unique_id=1124934068]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_l6fht")
+
+[node name="Edge12" type="CollisionShape2D" parent="Parapet" unique_id=628009062]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_8bfra")
+
+[node name="Edge13" type="CollisionShape2D" parent="Parapet" unique_id=1830128952]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_ibm1n")
+
+[node name="Edge14" type="CollisionShape2D" parent="Parapet" unique_id=367007176]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_6x0sr")
+
+[node name="Edge15" type="CollisionShape2D" parent="Parapet" unique_id=251495194]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_x3e5p")
+
+[node name="Edge16" type="CollisionShape2D" parent="Parapet" unique_id=377378657]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_lp62l")
+
+[node name="Edge17" type="CollisionShape2D" parent="Parapet" unique_id=83107448]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_nv011")
+
+[node name="Edge18" type="CollisionShape2D" parent="Parapet" unique_id=1051010661]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_8shea")
+
+[node name="Edge19" type="CollisionShape2D" parent="Parapet" unique_id=1794579259]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_sq4p1")
+
+[node name="Edge20" type="CollisionShape2D" parent="Parapet" unique_id=753958760]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_3nb1h")
+
+[node name="Edge21" type="CollisionShape2D" parent="Parapet" unique_id=1558175534]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_pg6o8")
+
+[node name="Edge22" type="CollisionShape2D" parent="Parapet" unique_id=609064307]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_5owfs")
+
+[node name="Edge23" type="CollisionShape2D" parent="Parapet" unique_id=943753376]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_bssqk")
+
+[node name="Edge24" type="CollisionShape2D" parent="Parapet" unique_id=58339548]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_fmkmy")
+
+[node name="Edge25" type="CollisionShape2D" parent="Parapet" unique_id=168133950]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_kxqjc")
+
+[node name="Edge26" type="CollisionShape2D" parent="Parapet" unique_id=652656115]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_slfem")
+
+[node name="Edge27" type="CollisionShape2D" parent="Parapet" unique_id=1392021646]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_x4dq3")
+
+[node name="Edge28" type="CollisionShape2D" parent="Parapet" unique_id=633648964]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_nnoan")
+
+[node name="Edge29" type="CollisionShape2D" parent="Parapet" unique_id=1295575180]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_h5oq3")
+
+[node name="Edge30" type="CollisionShape2D" parent="Parapet" unique_id=113537666]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_cjgos")
+
+[node name="Edge31" type="CollisionShape2D" parent="Parapet" unique_id=60720584]
+position = Vector2(320, 236)
+shape = SubResource("ConvexPolygonShape2D_ke42f")
+
+[node name="TopPlace" type="Marker2D" parent="." unique_id=1483576579]
+position = Vector2(320, 300)
+script = ExtResource("15_k62vq")
+id = &"tower_top"
+radius = 32.0
+retry_here = true
+
+[node name="HighestTower" type="Marker2D" parent="." unique_id=236354830]
+position = Vector2(320, 290)
+script = ExtResource("16_uwcdu")
+id = &"highest_tower"
+title = "The highest tower"
+radius = 60.0

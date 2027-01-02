@@ -151,10 +151,11 @@ func report_hit(used_attack: AttackData, target: Hurtbox, towards: Vector2) -> H
 
 func _shoot() -> void:
 	_shot_sound.play()
-	var arrow: Arrow = (load(ARROW_SCENE) as PackedScene).instantiate()
-	# The arrow belongs to the world, so it does not move along with the shooter.
-	get_parent().get_parent().add_child(arrow)
-	arrow.launch(self, attack, global_position, direction)
+	for way in attack.arrow_directions(direction):
+		var arrow: Arrow = (load(ARROW_SCENE) as PackedScene).instantiate()
+		# The arrow belongs to the world, so it does not move along with the shooter.
+		get_parent().get_parent().add_child(arrow)
+		arrow.launch(self, attack, global_position, way)
 
 
 ## Shares the arrows among everybody who is there.

@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="data"]
+[ext_resource type="Texture2D" path="res://art/characters/quill.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/drawings/quill_bow.tres" id="bow"]
+[ext_resource type="Resource" path="res://resources/drawings/quill_sky.tres" id="sky"]
+[ext_resource type="Resource" path="res://resources/drawings/quill_strike.tres" id="strike"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(12, 12, 40, 40)
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("attack")
+drawings = ExtResource("strike")
+damage = 14.0
+knockback = 250.0
+windup = 0.42
+active = 0.12
+recovery = 0.3
+reach = 36.0
+lunge_speed = 0.0
+flinch_time = 0.2
+hit_stop = 0.05
+guard_weight = 1.0
+arrow_speed = 0.0
+arrow_range = 520.0
+arc_degrees = 150.0
+min_distance = 0.0
+max_distance = 34.0
+
+[sub_resource type="Resource" id="open"]
+script = ExtResource("attack")
+drawings = ExtResource("bow")
+damage = 20.0
+knockback = 60.0
+windup = 0.6
+active = 0.06
+recovery = 0.18
+reach = 24.0
+lunge_speed = 0.0
+flinch_time = 0.08
+hit_stop = 0.05
+guard_weight = 1.0
+arrow_speed = 330.0
+arrow_range = 520.0
+min_distance = 34.0
+max_distance = 420.0
+
+[sub_resource type="Resource" id="call"]
+script = ExtResource("attack")
+drawings = ExtResource("sky")
+damage = 20.0
+knockback = 60.0
+windup = 0.7
+active = 0.06
+recovery = 0.3
+reach = 1.0
+lunge_speed = 0.0
+flinch_time = 0.08
+hit_stop = 0.05
+guard_weight = 1.0
+arrow_speed = 0.0
+arrow_range = 520.0
+fires = 4
+min_distance = 9000.0
+max_distance = 9999.0
+
+[resource]
+script = ExtResource("data")
+display_name = "General Quill"
+description = "The last of the king's five generals, the eye in the highest tower. She has never missed, and she has never seen the face of anybody she hit. General Halvard taught her to shoot."
+advice = "Parry her arrows: they fly back to her, and she stumbles. That is the moment to run to her. Up close she strikes with the bow: parry that, too. The wide orange line goes through every guard, but not through stone. Near her end, each of her leaps ends with arrows in all directions: stand between two lines."
+portrait = SubResource("portrait")
+experience = 1000
+max_health = 1300.0
+move_speed = 76.0
+sight_distance = 600.0
+lose_distance = 3000.0
+stop_distance = 150.0
+attack_pause = 0.45
+stagger_limit = 320.0
+stun_time = 2.5
+attacks = Array[ExtResource("attack")]([SubResource("open"), SubResource("call")])
+retreat_distance = 84.0
