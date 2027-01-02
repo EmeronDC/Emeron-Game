@@ -7,7 +7,8 @@ extends Captain
 
 signal phase_reached(number: int)
 
-const FIRE_BURST := preload("res://scenes/weapons/fire_burst.tscn")
+## How far apart the circles are when they come in a line, in pixels.
+const LINE_STEP := 38.0
 ## Below these shares of his health, the second and the third phase begin.
 const PHASES: Array[float] = [0.66, 0.33]
 ## How long he gathers himself before a new phase. Nothing hurts him then.
@@ -21,15 +22,28 @@ const ROW_PARRY := 0.5
 ## The attacks that he starts with in the later phases.
 @export var second_attacks: Array[AttackData] = []
 @export var third_attacks: Array[AttackData] = []
+## What the attacks with "fires" call down: fire out of the ground, or arrows from the sky.
+@export var burst: PackedScene = preload("res://scenes/weapons/fire_burst.tscn")
+## The circles come all at once in a line across the way, instead of following the opponent one by one.
+@export var bursts_in_line: bool = false
+## Soldiers who step in when the second and the third phase begin.
+@export var second_helpers: Array[PackedScene] = []
+@export var third_helpers: Array[PackedScene] = []
 
 var phase: int = 1
 
 var _first_attacks: Array[AttackData] = []
 var _gather_left: float = 0.0
+var _helpers: Array[Enemy] = []
+## The middle of the place where the fight is.
+var _middle: Vector2
 
 
 func _ready() -> void:
 	super()
+	_middle = global_position
+	# When the fight begins again, or the level is left, nobody stays behind.
+	tree_exiting.connect(func() -> void: _for_helpers(func(helper: Enemy) -> void: helper.queue_free()))
 	# Each general changes his own copy. The file keeps the attacks of the first phase.
 	data = data.duplicate()
 	health.changed.connect(_on_health_changed)
@@ -109,17 +123,42 @@ func _begin_phase() -> void:
 	# A ring of fire around him makes room.
 	for i in 6:
 		_light_fire(global_position + Vector2.from_angle(TAU * i / 6.0) * Vector2(52, 40), 0.0)
+	_call_helpers(second_helpers if phase == 2 else third_helpers)
 	phase_reached.emit(phase)
 
 
 func _on_died() -> void:
 	super()
 	_gather_left = 0.0
+	# Without a general, nobody here fights on.
+	_for_helpers(func(helper: Enemy) -> void: helper.health.take_damage(helper.health.maximum))
+
+
+## They come from both sides at once.
+func _call_helpers(scenes: Array[PackedScene]) -> void:
+	for i in scenes.size():
+		var helper: Enemy = scenes[i].instantiate()
+		helper.hunts = true
+		get_parent().add_child(helper)
+		helper.global_position = _middle + Vector2(-120.0 if i % 2 == 0 else 120.0, 16.0)
+		helper.target = target
+		_helpers.append(helper)
+
+
+func _for_helpers(what: Callable) -> void:
+	for helper in _helpers:
+		if is_instance_valid(helper) and not helper.health.is_dead():
+			what.call(helper)
 
 
 ## The first fire comes where the opponent stands, the others where he is going.
 func _call_fires(count: int) -> void:
 	if foe == null:
+		return
+	if bursts_in_line:
+		var across := global_position.direction_to(foe.global_position).orthogonal() * LINE_STEP
+		for i in count:
+			_light_fire(foe.global_position + across * (i - (count - 1) / 2.0), 0.0)
 		return
 	for i in count:
 		var ahead := foe.velocity * 0.35 * i
@@ -128,6 +167,6 @@ func _call_fires(count: int) -> void:
 
 
 func _light_fire(place: Vector2, later: float) -> void:
-	var fire: FireBurst = FIRE_BURST.instantiate()
+	var fire: FireBurst = burst.instantiate()
 	get_parent().add_child(fire)
 	fire.begin(attacker, place, later)

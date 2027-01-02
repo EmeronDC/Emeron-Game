@@ -346,6 +346,33 @@ def vane():
         if side: p.sword(p.ox-3,p.oy+4+b,2.3,13); p.parts.append(s); p.arm(0,x,y+2)
         else: p.sword(p.ox+m*7,p.oy+4+b,math.pi/2+m*-.35,14); p.arm(m,p.ox+m*7,p.oy+4+b); p.parts.append(s); p.arm(-m,x-m*.5,y+3)
     walk("vane",64,carry)
+    def book(p,x,y,open_=False):
+        s=S(p.size,p.size); w=9 if open_ else 6; s.ramp(s.rect(round(x)-w//2,round(y)-4,w,8),hx("3c141c 64202a 8c3434"),.7,0)
+        if open_: s.ramp(s.rect(round(x)-w//2+1,round(y)-3,w-2,6),hx("b0a488 d8ccb0 f4eedc"),.8-((s.x-round(x))==0)*.5-((s.y%2)==0)*.15,0)
+        s.outline(); p.parts.append(s)
+    def other(p,m,y=0):
+        """The hand with the book stays close to her."""
+        if p.view=="side": return
+        book(p,p.ox-m*6.5,p.oy+2+p.bob+y); p.arm(-m,p.ox-m*7,p.oy+4+p.bob+y)
+    def thrust(long):
+        def draw(a,c):
+            far,lean,bob,tr,gl=[(3,0,0,0,0),(-1,-1,1,0,0),(-4,-2,1,0,0),(-5,-3,2,0,4 if long else 2),(10,3,1,1,0),(14,4,1,1,0),(14,4,1,1,0),(13,3,1,.5,0),(9,2,1,0,0),(4,0,0,0,0)][c]
+            p=Pose(128,a,bob=bob,lean=lean); m=-1 if p.view=="down" else 1; x,y=thrust_point(p,a,far); x-=math.sin(a)*2*m*(p.view!="side"); other(p,m)
+            p.sword(x,y,a,30); p.arm(m if p.view!="side" else 0,x,y)
+            if tr: streak(p,a,10,far+(44 if long else 32),5 if long else 2.6,tr,(255,206,150) if long else (232,236,244))
+            if gl: p.star(x+math.cos(a)*28,y+math.sin(a)*28,gl)
+            return done(p)
+        return draw
+    attack("vane_thrust",128,thrust(False),4,3,3); attack("vane_lunge",128,thrust(True),4,3,3)
+    swing("vane_cut",lambda p,x,y,a,tip:p.sword(x,y,a,tip),42,120,[(0,10,0,0,0,0),(0,-20,-1,1,0,0),(0,-42,-2,1,0,0),(0,-50,-2,1,0,2),(.3,0,1,0,1,0),(.7,0,2,1,1,0),(1,0,2,1,1,0),(1,8,2,1,.6,0),(1,12,1,1,0,0),(1,26,0,0,0,0)],(4,3,3),size=112,extra=lambda p,a,off:other(p,-off) if p.view!="side" else None)
+    def call(a,c):
+        """She opens the book and lifts her sword: the archers behind the circle shoot."""
+        up=[.3,.7,1,1,1,1,.8,.4,0][c]; p=Pose(112,a,bob=0 if c<6 else 1); m=-1 if p.view=="down" else 1; side=p.view=="side"; b=p.bob
+        bx,by=(p.ox+5,p.oy+1+b) if side else (p.ox-m*5,p.oy+b); book(p,bx,by,True); p.arm(0 if side else -m,bx-(0 if side else m*3),by+3)
+        x,y=(p.ox-1,p.oy+3+b-up*8) if side else (p.ox+m*8,p.oy+4+b-up*9); q=math.pi/2*(1-2*up)+m*.25*(1-up); p.sword(x,y,q,24); p.arm(0 if side else m,x,y)
+        if 2<=c<=5: p.star(x+math.cos(q)*22,y+math.sin(q)*22,[2,3,4,3][c-2])
+        return done(p)
+    attack("vane_call",112,call,4,2,3)
 
 def assassin():
     A.LOOK[0]=looks.ASSASSIN

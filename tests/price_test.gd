@@ -125,12 +125,18 @@ func _test_morning() -> void:
 	_check(await _walk([Vector2(50, 24), Vector2(58, 28.4)]), "the way to the square is free")
 	await _use("Dawn/Brannoch", Vector2(0, 14))
 	_check(_log.current_step().target == &"king_statue", "everybody looks at the statue")
-	await _use("KingStatue", Vector2(0, 14))
-	await _until_talk()
+	_player.global_position = _node("KingStatue").global_position + Vector2(0, 14)
+	await _wait(6)
+	for i in 100: # The next part begins right after the last words, so he looks while they still talk.
+		if _node("StatueDown").visible:
+			break
+		await _tap(KEY_F)
+		await _wait(6)
 	_check(_node("StatueDown").visible and not _node("Statue").visible, "the king falls on his face")
 	await _read_all()
 	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "the revolt has begun")
+	await _until_part_begins()
+	_check(_level() == "Kingsfields" and _player.belongings.items.any(func(item: ItemData) -> bool: return item.display_name == "Rowan's rope"), "the next part begins at once, and he keeps what he has")
 	print("      fell %d times" % _fell)
 
 

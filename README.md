@@ -1,7 +1,7 @@
 # Vendetta
 
 A 2D top-down pixel-art action RPG, made with **Godot 4.8 (stable)** and GDScript.
-Right now it holds the first part of chapter 3, where the king's revenge comes to Greyford and a revolt begins, the whole of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, frees their hideouts in the Fenwood and fights the first of the king's five generals, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
+Right now it holds the first two parts of chapter 3, where the king's revenge comes to Greyford, a revolt begins, and Eiran takes the stores of General Vane in the golden Kingsfields and faces her, the whole of chapter 2, where Eiran joins the blue guerrillas of the Northstar in the open meadows, learns skills, frees their hideouts in the Fenwood and fights the first of the king's five generals, the whole of chapter 1, where Eiran stops an execution in the village of Greyford, takes an outpost of the king's army together with the people he saved, and gets the power of a green crystal, and the whole prologue: the hunter Eiran hunts deer and wolves on a normal morning, runs back to his village
 while the king's soldiers burn it, and buries his people the next day. The start menu lets you begin with any part.
 The pictures are original and drawn by the scripts in `tools/art/`. The practice map and the
 sounds are still placeholders.
@@ -56,6 +56,7 @@ stunned and takes more damage.
 
 **Generals:** an orange area can't be blocked or parried, only dodged. When the ground glows in a circle, fire comes out of it a
 moment later. Nothing interrupts a general, and one parry does not end his row of strikes: hold on until the last one.
+Red circles in a line mean arrows from the sky: run through the line, not along it.
 
 **Practice fight:** to fight only the soldier, open `scenes/main/practice_fight.tscn` in Godot and press **F6**.
 
@@ -120,6 +121,7 @@ godot --headless --fixed-fps 60 --path . -s res://tests/meadows_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/hideouts_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/general_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/price_test.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/book_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/army_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/pictures_test.gd
 godot --headless --fixed-fps 60 --path . -s res://tests/mouse_test.gd

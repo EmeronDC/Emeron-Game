@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
 [ext_resource type="Resource" path="res://resources/items/rowans_rope.tres" id="rope"]
 
+[ext_resource type="Resource" path="res://resources/quests/the_book.tres" id="next"]
+
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 objective = "Talk to Brannoch"
@@ -200,5 +202,4 @@ already_happened = PackedStringArray("meadows/Objects/Ambush", "meadows/Objects/
 wears = Array[ExtResource("item")]([ExtResource("ring"), ExtResource("hunters_hood"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("jacket"), ExtResource("horn")])
 opening = PackedStringArray("Nine days later. It has rained for a week. The fires are out, and between the black patches the first grass is coming back.", "The Northstar doesn't hide any more. Its tents stand at the Singing Stones, where everybody can see them.", "Eiran: And everybody does. Every morning there are more.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14"), SubResource("step_15"), SubResource("step_16"), SubResource("step_17")])
-ending_title = "THE REVOLT HAS BEGUN"
-ending_text = "Chapter 3 goes on. General Vane has twenty-seven villages left in her book."
+next_part = ExtResource("next")

@@ -1,5 +1,28 @@
 # Development Log
 
+## Milestone 21: Chapter 3, part 2, the book (2027-01-02)
+
+**Built:** Eiran takes the stores of General Vane, in any order, on a new open map. She answers by burning Larkmoor. Corvin holds the
+door of the burning windmill and dies, and Eiran fights the general inside a ring of shields. Her book shows that somebody in the
+Northstar has sold the hideouts. The story of the traitor is still open.
+
+**How it fits together**
+- `resources/quests/the_book.tres` holds the story. It follows `the_price.tres` at once.
+- `scenes/world/kingsfields.tscn`: seven places to discover, two small finds, guards at the three stores. `Day`, `Evening`, `Lark` and
+  `Attack` are groups of things that the story shows and hides. The map is `draw_art.py kingsfields_ground kingsfields`.
+
+**General Vane** (`vane.tscn`, `vane.tres`) uses the script of the generals, which can do more now:
+- `burst` is what the attacks with `fires` call down. Hers is `arrow_rain.tscn`, the same script as the fire with other pictures.
+- `bursts_in_line`: the circles come all at once in a line across the way.
+- `second_helpers`, `third_helpers`: soldiers who step in when a phase begins. They fall with the general and are gone after a retry.
+- Measured alone at 195 health: the simulated player who reads every warning just wins, or just loses (1 of 4 tries). Against Morcant
+  the same player keeps 30 to 80 health. The player with good but simple tactics loses with about 40% of her health left, like against Morcant.
+
+**Tested** in Godot 4.8 stable on Linux: all eighteen automatic checks pass, `tests/book_test.gd` is new. The exported game was
+checked with `tests/export_check.gd`. Not tried on a real Windows PC.
+
+**Guesses:** all texts and new names, the death of Corvin, the traitor, the four gifts, every number of the fights.
+
 ## Milestone 20: Chapter 3, part 1, the price (2027-01-01)
 
 **Built:** the revolt begins. Refugees come to the open camp at the Singing Stones, General Vane burns Greyford, Eiran opens the locked
