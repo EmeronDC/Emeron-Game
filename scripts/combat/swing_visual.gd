@@ -78,6 +78,8 @@ func _draw_trail(from: float, to: float, color: Color) -> void:
 ## The faint area is where the attack will land. The stronger area grows, and the
 ## attack strikes when the two are the same size.
 func _draw_warning(progress: float) -> void:
+	if _attacker.attack.volley > 0:
+		return # Those arrows find their own way.
 	if _attacker.attack.is_ranged():
 		_draw_aim(progress)
 		return

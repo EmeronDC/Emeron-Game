@@ -1,0 +1,383 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/king.gd" id="enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/malgrave_fight.tres" id="data"]
+[ext_resource type="SpriteFrames" path="res://art/characters/malgrave_king.tres" id="frames"]
+[ext_resource type="Script" path="res://scripts/ui/stat_bar.gd" id="bar"]
+[ext_resource type="Script" path="res://scripts/combat/fighter_sprite.gd" id="sprite"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_warning.wav" id="warning_sound"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="health"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_attack.gd" id="attacker"]
+[ext_resource type="Script" path="res://scripts/combat/swing_visual.gd" id="swing"]
+[ext_resource type="Script" path="res://scripts/combat/hit_reaction.gd" id="reaction"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_shot.wav" id="shot_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_block.wav" id="block_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_parry.wav" id="parry_sound"]
+[ext_resource type="Script" path="res://scripts/combat/stagger.gd" id="stagger"]
+[ext_resource type="Script" path="res://scripts/enemies/stun_visual.gd" id="stun_visual"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_stun.wav" id="stun_sound"]
+[ext_resource type="Shader" path="res://art/effects/flash.gdshader" id="flash"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_swing.wav" id="swing_sound"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_hit.wav" id="hit_sound"]
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="attack"]
+[ext_resource type="Texture2D" path="res://art/effects/knife.png" id="knife"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_dodge.wav" id="step_sound"]
+[ext_resource type="Resource" path="res://resources/drawings/malgrave_spin.tres" id="spin_d"]
+[ext_resource type="Resource" path="res://resources/drawings/malgrave_bow.tres" id="bow_d"]
+[ext_resource type="Resource" path="res://resources/drawings/malgrave_axe.tres" id="axe_d"]
+[ext_resource type="Resource" path="res://resources/drawings/malgrave_spear.tres" id="spear_d"]
+[ext_resource type="Resource" path="res://resources/drawings/malgrave_dagger.tres" id="dagger_d"]
+[ext_resource type="Resource" path="res://resources/drawings/malgrave_crossbow.tres" id="crossbow_d"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/malgrave_echo.tscn" id="echo"]
+[ext_resource type="Texture2D" path="res://art/atmosphere/soft.png" id="soft"]
+
+[sub_resource type="Resource" id="spin"]
+script = ExtResource("attack")
+drawings = ExtResource("spin_d")
+damage = 34.0
+knockback = 230.0
+windup = 0.85
+active = 0.6
+recovery = 0.35
+reach = 66.0
+lunge_speed = 55.0
+flinch_time = 0.3
+hit_stop = 0.06
+guard_weight = 1.0
+turns = 2
+must_be_dodged = true
+light = Color(1, 0.3, 0.2, 1)
+
+[sub_resource type="Resource" id="volley1"]
+script = ExtResource("attack")
+drawings = ExtResource("bow_d")
+damage = 13.0
+knockback = 40.0
+windup = 0.7
+active = 0.5
+recovery = 0.25
+reach = 24.0
+lunge_speed = 0.0
+flinch_time = 0.05
+hit_stop = 0.03
+guard_weight = 0.7
+arrow_speed = 250.0
+arrow_range = 420.0
+volley = 5
+is_spectral = true
+light = Color(1, 0.3, 0.2, 1)
+
+[sub_resource type="Resource" id="volley2"]
+script = ExtResource("attack")
+drawings = ExtResource("bow_d")
+damage = 13.0
+knockback = 40.0
+windup = 0.7
+active = 0.6000000000000001
+recovery = 0.25
+reach = 24.0
+lunge_speed = 0.0
+flinch_time = 0.05
+hit_stop = 0.03
+guard_weight = 0.7
+arrow_speed = 250.0
+arrow_range = 420.0
+volley = 7
+is_spectral = true
+light = Color(1, 0.3, 0.2, 1)
+
+[sub_resource type="Resource" id="volley3"]
+script = ExtResource("attack")
+drawings = ExtResource("bow_d")
+damage = 13.0
+knockback = 40.0
+windup = 0.7
+active = 0.7000000000000001
+recovery = 0.25
+reach = 24.0
+lunge_speed = 0.0
+flinch_time = 0.05
+hit_stop = 0.03
+guard_weight = 0.7
+arrow_speed = 250.0
+arrow_range = 420.0
+volley = 9
+is_spectral = true
+light = Color(1, 0.3, 0.2, 1)
+
+[sub_resource type="Resource" id="cone"]
+script = ExtResource("attack")
+drawings = ExtResource("axe_d")
+damage = 46.0
+knockback = 280.0
+windup = 1.0
+active = 0.12
+recovery = 0.5
+reach = 106.0
+lunge_speed = 0.0
+flinch_time = 0.7
+hit_stop = 0.13
+guard_weight = 1.0
+arc_degrees = 70.0
+must_be_dodged = true
+breaks_ground = true
+light = Color(1, 0.3, 0.2, 1)
+
+[sub_resource type="Resource" id="thrust1"]
+script = ExtResource("attack")
+drawings = ExtResource("spear_d")
+damage = 17.0
+knockback = 60.0
+windup = 0.8
+active = 0.12
+recovery = 0.07
+reach = 102.0
+lunge_speed = 50.0
+flinch_time = 0.1
+hit_stop = 0.06
+guard_weight = 0.8
+arc_degrees = 24.0
+
+[sub_resource type="Resource" id="thrust2"]
+script = ExtResource("attack")
+drawings = ExtResource("spear_d")
+damage = 17.0
+knockback = 60.0
+windup = 0.3
+active = 0.12
+recovery = 0.07
+reach = 102.0
+lunge_speed = 50.0
+flinch_time = 0.1
+hit_stop = 0.06
+guard_weight = 0.8
+arc_degrees = 24.0
+
+[sub_resource type="Resource" id="thrust3"]
+script = ExtResource("attack")
+drawings = ExtResource("spear_d")
+damage = 30.0
+knockback = 160.0
+windup = 0.72
+active = 0.12
+recovery = 0.4
+reach = 102.0
+lunge_speed = 90.0
+flinch_time = 0.25
+hit_stop = 0.06
+guard_weight = 1.3
+arc_degrees = 24.0
+
+[sub_resource type="Resource" id="stab1"]
+script = ExtResource("attack")
+drawings = ExtResource("dagger_d")
+damage = 16.0
+knockback = 60.0
+windup = 0.5
+active = 0.1
+recovery = 0.12
+reach = 42.0
+lunge_speed = 110.0
+flinch_time = 0.1
+hit_stop = 0.06
+guard_weight = 1.0
+arc_degrees = 80.0
+
+[sub_resource type="Resource" id="stab2"]
+script = ExtResource("attack")
+drawings = ExtResource("dagger_d")
+damage = 24.0
+knockback = 60.0
+windup = 0.62
+active = 0.1
+recovery = 0.35
+reach = 42.0
+lunge_speed = 130.0
+flinch_time = 0.2
+hit_stop = 0.06
+guard_weight = 1.0
+arc_degrees = 80.0
+
+[sub_resource type="Resource" id="bolt"]
+script = ExtResource("attack")
+drawings = ExtResource("crossbow_d")
+damage = 46.0
+knockback = 260.0
+windup = 1.0
+active = 0.06
+recovery = 0.4
+reach = 24.0
+lunge_speed = 0.0
+flinch_time = 0.35
+hit_stop = 0.1
+guard_weight = 1.0
+arrow_speed = 620.0
+arrow_range = 640.0
+must_be_dodged = true
+pierces = true
+is_spectral = true
+light = Color(1, 0.3, 0.2, 1)
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="hurt_shape"]
+size = Vector2(18, 24)
+
+[sub_resource type="ShaderMaterial" id="flash_material"]
+resource_local_to_scene = true
+shader = ExtResource("flash")
+shader_parameter/amount = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="bright"]
+light_mode = 1
+
+[node name="Malgrave" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("enemy")
+data = ExtResource("data")
+spin = SubResource("spin")
+volleys = Array[ExtResource("attack")]([SubResource("volley1"), SubResource("volley2"), SubResource("volley3")])
+cone = SubResource("cone")
+first_thrust = SubResource("thrust1")
+next_thrust = SubResource("thrust2")
+last_thrust = SubResource("thrust3")
+stab = SubResource("stab1")
+last_stab = SubResource("stab2")
+bolt = SubResource("bolt")
+echo = ExtResource("echo")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." groups=["moving_shadow"]]
+material = SubResource("flash_material")
+sprite_frames = ExtResource("frames")
+animation = &"idle_down"
+offset = Vector2(0, -12)
+script = ExtResource("sprite")
+
+[node name="Shine" type="Sprite2D" parent="Sprite"]
+visible = false
+material = SubResource("bright")
+offset = Vector2(0, -12)
+region_enabled = true
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("body_shape")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -9)
+shape = SubResource("hurt_shape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("health")
+
+[node name="Attacker" type="Node2D" parent="."]
+position = Vector2(0, -9)
+script = ExtResource("attacker")
+target_layers = 8
+
+[node name="Swing" type="Node2D" parent="Attacker"]
+script = ExtResource("swing")
+show_warning = true
+
+[node name="SwingSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("swing_sound")
+volume_db = -8.0
+
+[node name="Reaction" type="Node2D" parent="." node_paths=PackedStringArray("sprite")]
+position = Vector2(0, -10)
+script = ExtResource("reaction")
+sprite = NodePath("../Sprite")
+
+[node name="Sparks" type="CPUParticles2D" parent="Reaction"]
+z_index = 5
+emitting = false
+amount = 10
+lifetime = 0.28
+one_shot = true
+explosiveness = 1.0
+spread = 50.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 130.0
+scale_amount_min = 1.0
+scale_amount_max = 2.5
+color = Color(1, 0.85, 0.5, 1)
+
+[node name="HitSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("hit_sound")
+volume_db = -4.0
+
+[node name="HealthBar" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -46.0
+offset_right = 12.0
+offset_bottom = -42.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="WarningSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("warning_sound")
+volume_db = -10.0
+
+[node name="ShotSound" type="AudioStreamPlayer" parent="Attacker"]
+stream = ExtResource("shot_sound")
+volume_db = -8.0
+
+[node name="BlockSound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("block_sound")
+volume_db = -6.0
+
+[node name="ParrySound" type="AudioStreamPlayer" parent="Reaction"]
+stream = ExtResource("parry_sound")
+volume_db = -6.0
+
+[node name="Stagger" type="Node" parent="."]
+script = ExtResource("stagger")
+
+[node name="StaggerBar" type="Control" parent="."]
+z_index = 6
+layout_mode = 3
+anchors_preset = 0
+offset_left = -12.0
+offset_top = -44.0
+offset_right = 12.0
+offset_bottom = -41.0
+mouse_filter = 2
+script = ExtResource("bar")
+fill_color = Color(0.95, 0.78, 0.25, 1)
+starts_empty = true
+
+[node name="StunVisual" type="Node2D" parent="."]
+visible = false
+z_index = 6
+position = Vector2(0, -42)
+script = ExtResource("stun_visual")
+
+[node name="StunSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("stun_sound")
+volume_db = -8.0
+
+[node name="StepSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("step_sound")
+volume_db = -6.0
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -12)
+color = Color(1, 0.28, 0.2, 1)
+energy = 0.35
+texture = ExtResource("soft")
+texture_scale = 0.9
+height = 20.0

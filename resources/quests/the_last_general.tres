@@ -21,6 +21,8 @@
 [ext_resource type="Resource" path="res://resources/items/gatekeepers_mail.tres" id="mail"]
 [ext_resource type="Resource" path="res://resources/items/feathered_coat.tres" id="coat2"]
 
+[ext_resource type="Resource" path="res://resources/quests/the_third_song.tres" id="next"]
+
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 objective = "Talk to Brannoch inside the gate"
@@ -187,5 +189,4 @@ experience = 5400
 wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("hood2"), ExtResource("boots2"), ExtResource("penny"), ExtResource("mail")])
 opening = PackedStringArray("Behind the gate is a yard, and in the yard is a fountain, and the fountain is running. Somebody has swept the steps this morning.", "Six hundred people stay at the gate and on the bridge. A few go in.", "Eiran has told nobody what the splinter said. Isolde asked him twice. He said: it's only warm.", "He's never been a good liar. But today, everybody has something else to look at.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14")])
-ending_title = "HE HAS CALLED THEM ALL HOME"
-ending_text = "All five generals have fallen. Around the lake stands the whole army of the king. And in the castle below, a man who should have died twenty-six years ago is waiting for a guest."
+next_part = ExtResource("next")

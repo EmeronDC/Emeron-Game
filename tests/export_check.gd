@@ -3,7 +3,7 @@ extends SceneTree
 ## Exporting once dropped all the story text, and only the finished game showed it. Run it after every export:
 ##   godot --headless --fixed-fps 60 --main-pack build/windows/Vendetta.exe -s tests/export_check.gd
 
-const LEVELS: Array[String] = ["village", "village_attack", "village_morning", "greyford", "outpost", "hall", "meadows", "fenwood", "greyford_burns", "kingsfields", "coast", "karrow", "castle", "castle_tower"]
+const LEVELS: Array[String] = ["village", "village_attack", "village_morning", "greyford", "outpost", "hall", "meadows", "fenwood", "greyford_burns", "kingsfields", "coast", "karrow", "castle", "castle_tower", "castle_yard"]
 
 var _failures: int = 0
 var _box: DialogueBox

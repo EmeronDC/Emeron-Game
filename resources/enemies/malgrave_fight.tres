@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://art/characters/malgrave.png" id="picture"]
+[ext_resource type="Resource" path="res://resources/enemies/malgrave.tres" id="page"]
+
+[sub_resource type="AtlasTexture" id="portrait"]
+atlas = ExtResource("picture")
+region = Rect2(0, 0, 28, 39)
+
+[resource]
+script = ExtResource("2")
+display_name = "King Malgrave"
+description = "Once the king of one poor valley. Raiders killed his family, and he swore that nobody would ever be stronger than him again."
+advice = "His piece of the star turns into six weapons, in an order that nobody knows. Orange is the sword, the battleaxe and the crossbow: dodge them, or stand behind stone. Red is the bow, the spear and the daggers: parry them. After his last blow he has to rest. Near his end, his fear steps out of him and strikes at the same time as he does. One blow is enough for it."
+portrait = SubResource("portrait")
+same_as = ExtResource("page")
+experience = 1500
+max_health = 1500.0
+move_speed = 92.0
+sight_distance = 600.0
+lose_distance = 3000.0
+stop_distance = 34.0
+attack_pause = 0.35
+stagger_limit = 340.0
+stun_time = 2.5
