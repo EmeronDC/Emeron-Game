@@ -50,6 +50,7 @@ static func hunter_state(player: Player) -> Dictionary:
 		"melee": player.melee_weapon.resource_path,
 		"ranged": player.ranged_weapon.resource_path,
 		"uses_ranged": player.weapon == player.ranged_weapon,
+		"avenger": player.weapon.resource_path if player.has_avenger else "",
 		"coins": player.belongings.coins,
 		"items": items,
 		"worn": worn,
@@ -65,6 +66,9 @@ static func restore_hunter(player: Player, state: Dictionary) -> void:
 	var ranged := _find(state.get("ranged")) as WeaponData
 	if player.armed and melee and ranged:
 		player.take_weapons(melee, ranged, state.get("uses_ranged", false))
+	var shape := _find(state.get("avenger")) as WeaponData
+	if shape in player.avenger_shapes:
+		player.take_avenger(shape)
 	player.belongings.add_coins(int(state.get("coins", 0)))
 	var worn: Array = state.get("worn", [])
 	var paths: Array = state.get("items", [])

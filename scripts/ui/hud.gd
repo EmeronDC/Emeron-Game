@@ -3,6 +3,8 @@ extends CanvasLayer
 ## The hunter's bars, the controls reminder and the message at the end of a fight.
 ## It only listens and never changes the fight.
 
+## The same for the pictures of The Avenger.
+const SHAPE_ROOM := 19.0
 ## How far the words under the bars move down for the green bar, in pixels.
 const POWER_ROOM := 9.0
 
@@ -12,6 +14,7 @@ const POWER_ROOM := 9.0
 @onready var _power_hint: Label = $PowerHint
 @onready var _weapon: Label = $Weapon
 @onready var _time: Label = $Time
+@onready var _shapes: ShapeRow = $Shapes
 @onready var _level: Label = $Level
 @onready var _experience_bar: StatBar = $ExperienceBar
 @onready var _keys: Label = $Keys
@@ -27,6 +30,7 @@ func watch(player: Player) -> void:
 	player.stamina.changed.connect(_stamina_bar.show_value)
 	player.stamina.refused.connect(_stamina_bar.alert)
 	player.weapon_changed.connect(_show_weapon)
+	player.weapon_changed.connect(_show_shape.bind(player))
 	player.spectral.unlocked.connect(_make_room_for_power)
 	player.spectral.changed.connect(_show_power)
 	player.spectral.refused.connect(_spectral_bar.alert)
@@ -38,6 +42,19 @@ func watch(player: Player) -> void:
 func _show_weapon(weapon: WeaponData) -> void:
 	_weapon.text = weapon.display_name if weapon else "No weapon"
 	_controls.visible = weapon != null
+
+
+func _show_shape(weapon: WeaponData, player: Player) -> void:
+	if not player.has_avenger:
+		return
+	_weapon.text = "The Avenger: %s" % weapon.display_name.to_lower()
+	if not _shapes.visible:
+		_weapon.size.x = 200.0
+		_shapes.position.y = _weapon.position.y + 16.0
+		for below: Control in [_time, _level, _experience_bar]:
+			below.position.y += SHAPE_ROOM
+		_controls.text = _controls.text.replace("Q: sword or bow", "Q or 1 to 6: new shape")
+	_shapes.show_shape(player.avenger_shapes.find(weapon))
 
 
 func _show_progress(progress: Progress) -> void:

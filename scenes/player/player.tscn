@@ -34,6 +34,14 @@
 [ext_resource type="Resource" path="res://resources/skills/ranged.tres" id="t_ranged"]
 [ext_resource type="Resource" path="res://resources/skills/spectral.tres" id="t_spectral"]
 [ext_resource type="Resource" path="res://resources/skills/defence.tres" id="t_defence"]
+[ext_resource type="Resource" path="res://resources/weapons/avenger_sword.tres" id="av_sword"]
+[ext_resource type="Resource" path="res://resources/weapons/avenger_axe.tres" id="av_axe"]
+[ext_resource type="Resource" path="res://resources/weapons/avenger_spear.tres" id="av_spear"]
+[ext_resource type="Resource" path="res://resources/weapons/avenger_daggers.tres" id="av_daggers"]
+[ext_resource type="Resource" path="res://resources/weapons/avenger_bow.tres" id="av_bow"]
+[ext_resource type="Resource" path="res://resources/weapons/avenger_crossbow.tres" id="av_crossbow"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="weapon_data"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_shape.wav" id="shape_sound"]
 
 [sub_resource type="Gradient" id="spectral_colors"]
 offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
@@ -60,6 +68,7 @@ motion_mode = 1
 script = ExtResource("1_gmlin")
 melee_weapon = ExtResource("sword")
 ranged_weapon = ExtResource("bow")
+avenger_shapes = Array[ExtResource("weapon_data")]([ExtResource("av_sword"), ExtResource("av_axe"), ExtResource("av_spear"), ExtResource("av_daggers"), ExtResource("av_bow"), ExtResource("av_crossbow")])
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1804456027 groups=["moving_shadow"]]
 material = SubResource("flash_material")
@@ -231,3 +240,7 @@ height = 24.0
 [node name="Sound" type="AudioStreamPlayer" parent="SpectralVisual"]
 stream = ExtResource("spectral_sound")
 volume_db = -5.0
+
+[node name="ShapeSound" type="AudioStreamPlayer" parent="SpectralVisual"]
+stream = ExtResource("shape_sound")
+volume_db = -9.0

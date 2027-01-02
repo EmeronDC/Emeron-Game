@@ -18,6 +18,7 @@ const SPECTRAL_LIGHT := Color("b8ffcc")
 @onready var _ending: Control = $Ending
 @onready var _ending_title: Label = $Ending/Title
 @onready var _ending_text: Label = $Ending/Text
+@onready var _ending_hint: Label = $Ending/Again
 @onready var _part: Control = $Part
 @onready var _part_number: Label = $Part/Number
 @onready var _part_title: Label = $Part/Title
@@ -157,10 +158,14 @@ func show_ending(quest: QuestData) -> bool:
 	get_tree().paused = true
 	_ending_title.text = quest.ending_title
 	_ending_text.text = quest.ending_text
+	_ending_hint.text = "Press R to go on" if quest.next_part else "Press R to play again"
 	_ending.modulate.a = 0.0
 	_ending.show()
 	create_tween().tween_property(_ending, "modulate:a", 1.0, 2.0)
 	await _again
+	if quest.next_part:
+		_ending.hide()
+		get_tree().paused = false
 	return true
 
 

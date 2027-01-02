@@ -7,7 +7,13 @@ extends Node
 ## The light one therefore starts when the button is let go.
 
 const ACTIONS: Array[StringName] = [
-	&"attack_light", &"attack_heavy", &"dodge", &"guard", &"switch_weapon", &"spectral"]
+	&"attack_light", &"attack_heavy", &"dodge", &"guard", &"switch_weapon", &"spectral",
+	&"shape_1", &"shape_2", &"shape_3", &"shape_4", &"shape_5", &"shape_6"]
+## One key for each shape of The Avenger.
+const SHAPES: Array[StringName] = [&"shape_1", &"shape_2", &"shape_3", &"shape_4", &"shape_5", &"shape_6"]
+## Everything that puts another weapon into his hand.
+const SWITCHES: Array[StringName] = [&"switch_weapon", &"switch_back",
+	&"shape_1", &"shape_2", &"shape_3", &"shape_4", &"shape_5", &"shape_6"]
 
 ## How long a press is remembered, in seconds.
 @export var remember_time: float = 0.2
@@ -33,6 +39,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	for action in ACTIONS:
 		if event.is_action_pressed(action):
+			var wheel := event as InputEventMouseButton
+			if action == &"switch_weapon" and wheel and wheel.button_index == MOUSE_BUTTON_WHEEL_UP:
+				_remember(&"switch_back", false)
+				continue
 			# The power key aims at the pointer, unless the hunter is played with a gamepad.
 			_remember(action, event is InputEventMouseButton or (action == &"spectral" and event is InputEventKey))
 

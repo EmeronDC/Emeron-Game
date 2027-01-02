@@ -92,7 +92,11 @@ func _fill_gear() -> void:
 	_empty(_worn)
 	_empty(_bag)
 	var belongings := _player.belongings
-	for weapon: WeaponData in [_player.melee_weapon, _player.ranged_weapon]:
+	if _player.has_avenger:
+		var avenger := _add(_worn, "Weapon: The Avenger")
+		_explain(avenger, "The Avenger", "The crystal of Reedwick. It takes every shape that your hand needs.",
+				"Keys 1 to 6: " + ", ".join(_player.avenger_shapes.map(func(shape: WeaponData) -> String: return shape.display_name.to_lower())))
+	for weapon: WeaponData in [] if _player.has_avenger else [_player.melee_weapon, _player.ranged_weapon]:
 		var place := "Melee" if weapon == _player.melee_weapon else "Ranged"
 		var row := _add(_worn, "%s: %s" % [place, weapon.display_name if _player.armed else "none"])
 		row.disabled = not _player.armed

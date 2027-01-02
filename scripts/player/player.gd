@@ -7,6 +7,8 @@ extends CharacterBody2D
 
 signal died
 signal weapon_changed(weapon: WeaponData)
+## The Avenger took another shape in his hand.
+signal shape_taken(shape: WeaponData)
 
 enum State { FREE, ATTACK, DODGE, GUARD, DEAD }
 
@@ -18,6 +20,8 @@ const ENEMY_LAYER := 3
 @export var move_speed: float = 90.0
 @export var melee_weapon: WeaponData
 @export var ranged_weapon: WeaponData
+## The shapes of The Avenger, in the order of the keys 1 to 6. He has them only after the end of the story.
+@export var avenger_shapes: Array[WeaponData]
 ## Walking speed while blocking. 1 is normal speed.
 @export_range(0.0, 1.0, 0.05) var guard_move_factor: float = 0.4
 
@@ -37,6 +41,8 @@ var state: State = State.FREE
 var weapon: WeaponData
 ## Off until the hunter has taken his weapons. He can still walk and dodge.
 var armed: bool = true
+## The Avenger has replaced his old weapons.
+var has_avenger: bool = false
 ## The last direction walked or attacked in.
 var facing: Vector2 = Vector2.DOWN
 
@@ -139,10 +145,11 @@ func _start_waiting_action(walking: Vector2) -> void:
 		if can_defend and state != State.GUARD:
 			_input.clear()
 			_start_guard()
-	elif action == &"switch_weapon":
-		if ready_to_act:
+	elif action in CombatInput.SWITCHES:
+		# The Avenger flows into its next shape right after a blow.
+		if ready_to_act or (has_avenger and can_defend):
 			_input.clear()
-			_switch_weapon()
+			_switch_weapon(action)
 	elif action == &"spectral":
 		if ready_to_act:
 			_input.clear()
@@ -193,10 +200,37 @@ func take_weapons(melee: WeaponData, ranged: WeaponData, uses_ranged: bool = fal
 	weapon_changed.emit(weapon)
 
 
-func _switch_weapon() -> void:
+## From now on he carries The Avenger, in this shape.
+func take_avenger(shape: WeaponData = avenger_shapes[0]) -> void:
+	has_avenger = true
+	armed = true
+	weapon = shape
+	weapon_changed.emit(weapon)
+
+
+func _switch_weapon(action: StringName) -> void:
+	if has_avenger:
+		var now := avenger_shapes.find(weapon)
+		var wanted := CombatInput.SHAPES.find(action)
+		if wanted < 0:
+			wanted = wrapi(now + (-1 if action == &"switch_back" else 1), 0, avenger_shapes.size())
+		if wanted != now:
+			_change_shape(avenger_shapes[wanted])
+		return
+	if action in CombatInput.SHAPES:
+		return
 	_lower_guard()
 	weapon = ranged_weapon if weapon == melee_weapon else melee_weapon
 	weapon_changed.emit(weapon)
+
+
+func _change_shape(shape: WeaponData) -> void:
+	attacker.cancel()
+	guard.lower()
+	state = State.FREE
+	weapon = shape
+	weapon_changed.emit(weapon)
+	shape_taken.emit(weapon)
 
 
 ## The bow can still be turned while it is being drawn.
@@ -358,7 +392,7 @@ func _update_sprite(direction: Vector2) -> void:
 		State.ATTACK:
 			_sprite.show_attack(attacker, walking)
 		State.GUARD:
-			_sprite.show_guard(facing, guard.is_parrying(), walking)
+			_sprite.show_guard(facing, guard.is_parrying(), walking, weapon.guard_drawings)
 		State.DODGE:
 			_sprite.show_roll(_dodge_direction, _dodge_elapsed / dodge_time)
 		State.DEAD:

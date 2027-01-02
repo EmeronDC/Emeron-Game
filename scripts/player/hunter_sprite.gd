@@ -10,8 +10,8 @@ func show_walk(facing: Vector2, walking: bool) -> void:
 	show_plain("%s_%s" % ["walk" if walking else "idle", _facing_name(facing)])
 
 
-func show_guard(direction: Vector2, parrying: bool, walking: bool) -> void:
-	_show(guard_drawings, direction, 0 if parrying else 1, walking)
+func show_guard(direction: Vector2, parrying: bool, walking: bool, drawings: ActionDrawings = null) -> void:
+	_show(drawings if drawings else guard_drawings, direction, 0 if parrying else 1, walking)
 
 
 ## progress goes from 0 to 1 during the roll.

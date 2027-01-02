@@ -15,11 +15,13 @@ const FADE := 4.0
 @onready var _eyes: AnimatedSprite2D = $"../Sprite/Eyes"
 @onready var _sprite: AnimatedSprite2D = $"../Sprite"
 @onready var _sound: AudioStreamPlayer = $Sound
+@onready var _shape_sound: AudioStreamPlayer = $ShapeSound
 
 
 func _ready() -> void:
 	_power.released.connect(_on_released)
 	_power.unlocked.connect(func() -> void: _burst.restart())
+	_player.shape_taken.connect(_on_shape_taken)
 
 
 func _process(delta: float) -> void:
@@ -39,6 +41,13 @@ func _process(delta: float) -> void:
 func _is_releasing() -> bool:
 	return (_player.state == Player.State.ATTACK and _player.attacker.attack.is_spectral
 			and _player.attacker.phase == WeaponAttack.Phase.ACTIVE)
+
+
+## The Avenger melts into another shape.
+func _on_shape_taken(_shape: WeaponData) -> void:
+	_light.energy = RELEASE_LIGHT
+	_burst.restart()
+	_shape_sound.play()
 
 
 func _on_released(_weapon: WeaponData) -> void:

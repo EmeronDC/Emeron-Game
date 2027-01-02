@@ -242,7 +242,7 @@ func guard_cost() -> float:
 
 
 func _is_strong_shot(attack: AttackData) -> bool:
-	return attack == _player.ranged_weapon.heavy_attack
+	return attack == (_player.weapon if _player.has_avenger else _player.ranged_weapon).heavy_attack and attack.is_ranged()
 
 
 func _on_health_changed(value: float, _maximum: float) -> void:

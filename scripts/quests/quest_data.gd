@@ -18,6 +18,8 @@ extends Resource
 @export var starts_lying: bool = false
 ## He already has the power of the crystal.
 @export var has_power: bool = false
+## He already carries The Avenger.
+@export var has_avenger: bool = false
 ## He has already been taught to learn skills.
 @export var has_skills: bool = false
 ## The experience that he has at least, once he can learn skills.
@@ -33,8 +35,8 @@ extends Resource
 @export var steps: Array[QuestStep] = []
 
 @export_group("Ending")
-## The part that follows at once. Without one, the ending below is shown.
+## The part that follows. It begins at once, or after the ending below when that has a title.
 @export var next_part: QuestData
-## Shown on a dark screen when the last step is done.
+## Shown on a dark screen when the last step is done. Needed when no part follows.
 @export var ending_title: String = ""
 @export_multiline var ending_text: String = ""
