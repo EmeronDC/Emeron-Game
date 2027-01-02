@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/drawings/avenger_axe_light.tres" id="d0"]
+[ext_resource type="Resource" path="res://resources/drawings/avenger_axe_heavy.tres" id="d1"]
+[ext_resource type="Resource" path="res://resources/drawings/avenger_axe_guard.tres" id="guard"]
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("1")
+drawings = ExtResource("d0")
+damage = 32.0
+stamina_cost = 17.0
+stagger = 20.0
+knockback = 130.0
+flinch_time = 0.15
+hit_stop = 0.09
+windup = 0.22
+active = 0.13
+recovery = 0.28
+reach = 46.0
+arc_degrees = 150.0
+move_factor = 0.3
+lunge_speed = 35.0
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("1")
+drawings = ExtResource("d1")
+damage = 74.0
+stamina_cost = 36.0
+stagger = 50.0
+knockback = 220.0
+flinch_time = 0.7
+breaks_shields = true
+hit_stop = 0.14
+windup = 0.62
+active = 0.12
+recovery = 0.46
+reach = 64.0
+arc_degrees = 70.0
+move_factor = 0.1
+breaks_ground = true
+
+[sub_resource type="Resource" id="spectral"]
+script = ExtResource("1")
+drawings = ExtResource("d1")
+is_spectral = true
+breaks_shields = true
+flinch_time = 0.6
+hit_stop = 0.03
+damage = 125.0
+stagger = 110.0
+knockback = 260.0
+windup = 0.45
+active = 0.14
+recovery = 0.4
+reach = 118.0
+arc_degrees = 100.0
+move_factor = 0.1
+breaks_ground = true
+
+[resource]
+script = ExtResource("2")
+display_name = "Battle axe"
+description = "Slow, and nothing hits harder. Its power breaks the ground open."
+can_guard = true
+light_attack = SubResource("light")
+heavy_attack = SubResource("heavy")
+spectral_attack = SubResource("spectral")
+guard_drawings = ExtResource("guard")

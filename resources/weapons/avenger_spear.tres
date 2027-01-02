@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_data.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/drawings/avenger_spear_light.tres" id="d0"]
+[ext_resource type="Resource" path="res://resources/drawings/avenger_spear_heavy.tres" id="d1"]
+[ext_resource type="Resource" path="res://resources/drawings/avenger_spear_guard.tres" id="guard"]
+
+[sub_resource type="Resource" id="light"]
+script = ExtResource("1")
+drawings = ExtResource("d0")
+damage = 18.0
+stamina_cost = 11.0
+stagger = 9.0
+knockback = 90.0
+hit_stop = 0.05
+windup = 0.13
+active = 0.1
+recovery = 0.15
+reach = 64.0
+arc_degrees = 25.0
+move_factor = 0.45
+lunge_speed = 30.0
+
+[sub_resource type="Resource" id="heavy"]
+script = ExtResource("1")
+drawings = ExtResource("d1")
+damage = 40.0
+stamina_cost = 27.0
+stagger = 30.0
+knockback = 240.0
+flinch_time = 0.4
+breaks_shields = true
+hit_stop = 0.1
+windup = 0.36
+active = 0.16
+recovery = 0.32
+reach = 62.0
+arc_degrees = 170.0
+move_factor = 0.2
+
+[sub_resource type="Resource" id="spectral"]
+script = ExtResource("1")
+drawings = ExtResource("d0")
+is_spectral = true
+breaks_shields = true
+flinch_time = 0.6
+hit_stop = 0.03
+damage = 80.0
+stagger = 60.0
+knockback = 200.0
+windup = 0.3
+active = 0.08
+recovery = 0.3
+move_factor = 0.1
+arrow_speed = 520.0
+arrow_range = 280.0
+fan = 3
+fan_degrees = 30.0
+pierces = true
+
+[resource]
+script = ExtResource("2")
+display_name = "Spear"
+description = "Keeps everybody at a distance. Its power is three spears of light."
+can_guard = true
+light_attack = SubResource("light")
+heavy_attack = SubResource("heavy")
+spectral_attack = SubResource("spectral")
+guard_drawings = ExtResource("guard")

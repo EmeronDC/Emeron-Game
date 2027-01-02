@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/travel_menu.gd" id="menu"]
+[ext_resource type="AudioStream" path="res://audio/placeholder_quest.wav" id="sample"]
+
+[node name="TravelMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 6
+script = ExtResource("menu")
+places = Dictionary[String, String]({
+"res://scenes/world/village_spring.tscn": "Reedwick, home",
+"res://scenes/world/meadows.tscn": "The meadows",
+"res://scenes/world/fenwood.tscn": "Fenwood",
+"res://scenes/world/kingsfields.tscn": "The King's Fields",
+"res://scenes/world/coast.tscn": "The Grey Coast",
+"res://scenes/world/karrow.tscn": "The land of Karrow"
+})
+
+[node name="Dark" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 900.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.03, 0.03, 0.05, 0.65)
+
+[node name="Title" type="Label" parent="."]
+offset_top = 18.0
+offset_right = 480.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.949, 0.816, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "WHERE TO?"
+horizontal_alignment = 1
+
+[node name="Help" type="Label" parent="."]
+offset_top = 236.0
+offset_right = 480.0
+offset_bottom = 254.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.09, 0.11, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 9
+text = "Choose with the mouse, or with the arrow keys and Enter"
+horizontal_alignment = 1
+
+[node name="List" type="VBoxContainer" parent="."]
+offset_left = 130.0
+offset_top = 62.0
+offset_right = 350.0
+offset_bottom = 220.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Sample" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sample")
+volume_db = -6.0

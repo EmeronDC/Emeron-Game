@@ -272,6 +272,30 @@ switch_weapon={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":81), Object(InputEventMouseButton,"device":-1,"button_index":4), Object(InputEventMouseButton,"device":-1,"button_index":5), Object(InputEventJoypadButton,"device":-1,"button_index":10)]
 }
+shape_1={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":49)]
+}
+shape_2={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":50)]
+}
+shape_3={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":51)]
+}
+shape_4={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":52)]
+}
+shape_5={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":53)]
+}
+shape_6={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":54)]
+}
 interact={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"device":-1,"physical_keycode":70), Object(InputEventJoypadButton,"device":-1,"button_index":0)]

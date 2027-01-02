@@ -7,6 +7,8 @@ const HOPELESS_LOSS := 0.4
 
 ## What he learns from finding a new place.
 const DISCOVERY_EXPERIENCE := 20
+## How long the way from one part of the land to another takes.
+const TRAVEL_HOURS := 3.0
 
 ## The parts of the story that can be chosen on the start menu.
 @export var parts: Array[QuestData] = []
@@ -43,6 +45,8 @@ var _spent_point: bool = false
 var _other_maps: Dictionary[String, Dictionary] = {}
 ## The quest is in the middle of a talk or a change, which can't be saved halfway.
 var _in_scene: bool = false
+## The shapes of The Avenger that he has tried in this step.
+var _tried_shapes: Array[WeaponData] = []
 
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Player/Camera
@@ -51,6 +55,7 @@ var _in_scene: bool = false
 @onready var _dialogue: DialogueBox = $DialogueBox
 @onready var _menu: StartMenu = $StartMenu
 @onready var _pause_menu: PauseMenu = $PauseMenu
+@onready var _travel_menu: TravelMenu = $TravelMenu
 @onready var _gear: GearScreen = $GearScreen
 @onready var _weapon_choice: WeaponChoice = $WeaponChoice
 @onready var _interaction: Interaction = $Interaction
@@ -85,6 +90,7 @@ func _ready() -> void:
 	_player.health.changed.connect(_on_hopeless_health_changed)
 	_player.spectral.filled.connect(func() -> void: _log.report(&"power_full"))
 	_player.spectral.released.connect(_on_power_released)
+	_player.shape_taken.connect(_on_shape_taken)
 	_player.spectral.held_back.connect(func() -> void: _happen(&"power_held"))
 	_explorer.player = _player
 	_explorer.discovered.connect(_display.show_discovery)
@@ -129,6 +135,8 @@ func _begin_part(quest: QuestData) -> void:
 		_player.spectral.unlock()
 	if quest.has_skills:
 		_player.progress.unlock(quest.experience)
+	if quest.has_avenger and not _player.has_avenger:
+		_player.take_avenger()
 	_player.stamina.restore()
 	_display.hide_task()
 	_clock.hour = quest.hour
@@ -383,6 +391,8 @@ func _on_used(thing: Interactable) -> void:
 		await _finish_with(thing)
 	elif thing is Doorway and (thing as Doorway).is_open(_log.quest, _log.step_index):
 		_enter_level(load((thing as Doorway).level), (thing as Doorway).arrive_at)
+	elif thing is TravelPost:
+		_travel()
 	elif not thing.gives.is_empty():
 		_find_gift(thing)
 	else:
@@ -427,9 +437,12 @@ func _finish_with(thing: Interactable) -> void:
 		_clock.hour = step.hour_after(_clock.hour)
 		_atmosphere.set_night(_clock.is_night(), 0.0)
 		_hud.show_time(_clock.part())
-	if step.unlocks_power:
+	if step.unlocks_power or step.unlocks_avenger:
 		await _display.flash_in()
+	if step.unlocks_power:
 		_player.spectral.unlock()
+	if step.unlocks_avenger:
+		_player.take_avenger()
 	thing.change_surroundings()
 	_changed_things.append(_level.get_path_to(thing))
 	if not thing.shows.is_empty() or not thing.hides.is_empty():
@@ -441,7 +454,7 @@ func _finish_with(thing: Interactable) -> void:
 	await _walk_in(thing)
 	if step.unlocks_skills:
 		_player.progress.unlock(_log.quest.experience)
-	if step.unlocks_power:
+	if step.unlocks_power or step.unlocks_avenger:
 		await _display.flash_out()
 	if not step.dialogue_after.is_empty():
 		await _dialogue.play(step.dialogue_after)
@@ -497,6 +510,37 @@ func _on_power_released(weapon: WeaponData) -> void:
 	# The wave or the arrow is seen first.
 	await get_tree().create_timer(1.1, false).timeout
 	_log.report(&"power_ranged" if weapon.spectral_attack.is_ranged() else &"power_melee")
+
+
+## The step "all_shapes" counts each shape once.
+func _on_shape_taken(shape: WeaponData) -> void:
+	if _log.is_waiting_for(&"all_shapes") and shape not in _tried_shapes:
+		_tried_shapes.append(shape)
+		if _tried_shapes.size() == _log.current_step().count:
+			_tried_shapes.clear()
+			_happen(&"all_shapes")
+		else:
+			_log.report(&"all_shapes")
+
+
+## From a signpost to another part of the land. It takes a few hours.
+func _travel() -> void:
+	if _is_hunted():
+		_dialogue.play(["Not now. Somebody is hunting you."])
+		return
+	var goal: String = await _travel_menu.choose(_level.scene_file_path)
+	if goal == "":
+		return
+	await _display.fade_out()
+	_clock.hour = fmod(_clock.hour + TRAVEL_HOURS, 24.0)
+	_player.health.restore()
+	_enter_level(load(goal), "PlayerSpawn")
+	_hud.show_time(_clock.part())
+	await _display.fade_in()
+
+
+func _is_hunted() -> bool:
+	return _is_fighting_locals() or _monsters.values().any(func(monster: Enemy) -> bool: return monster.state != Enemy.State.WAIT)
 
 
 ## A place is reached when the hunter comes close enough.
@@ -563,6 +607,8 @@ func _set_goals(step: QuestStep) -> void:
 	for spawn: MonsterSpawn in get_tree().get_nodes_in_group(MonsterSpawn.GROUP):
 		if spawn.id == step.target and spawn.name not in _killed and spawn.name not in _monsters:
 			_place_monster(spawn)
+	if goal == null and _monsters.is_empty() and step.target != TravelPost.NO_GOAL:
+		goal = get_tree().get_first_node_in_group(TravelPost.POSTS) # What he needs is somewhere else.
 	if step.target in [&"wear_gear", &"spend_point"]:
 		goal = null # That happens on the gear screen.
 	_display.marker.goal = goal if _monsters.is_empty() else _nearest_monster()
@@ -716,6 +762,9 @@ func _on_quest_completed(done: QuestData) -> void:
 	_display.marker.goal = null
 	_gear.close()
 	if done.next_part:
+		if done.ending_title:
+			_write_save(done, true) # Whoever leaves now goes on with the next part.
+			await _display.show_ending(done)
 		_begin_part(done.next_part)
 		return
 	_write_save(done, true)

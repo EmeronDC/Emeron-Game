@@ -32,6 +32,8 @@ extends Resource
 @export_range(-1.0, 23.75, 0.25) var rests_until: float = -1.0
 ## Green light floods the screen, and the hunter gets the power of the crystal.
 @export var unlocks_power: bool = false
+## Green light floods the screen, and the crystal becomes The Avenger in his hand.
+@export var unlocks_avenger: bool = false
 ## Said afterwards, when the surroundings have changed or the night is over.
 @export_multiline var dialogue_after: PackedStringArray = []
 ## A fight that the hunter can't win. It ends when he is almost dead, or when his enemy has

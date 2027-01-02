@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ActionDrawings" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/action_drawings.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/characters/avenger_daggers_guard_lit.tres" id="lit"]
+[ext_resource type="Texture2D" path="res://art/characters/avenger_daggers_guard_e.png" id="shine"]
+
+[resource]
+script = ExtResource("1")
+picture = ExtResource("lit")
+shine = ExtResource("shine")
+size = 72
+prepare = 1
+strike = 1
+recover = 0
+walk_steps = 4

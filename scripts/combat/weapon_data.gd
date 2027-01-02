@@ -10,6 +10,8 @@ extends Resource
 @export_range(0.25, 3.0, 0.05) var attack_speed: float = 1.0
 ## Melee weapons can block and parry. Ranged weapons can't.
 @export var can_guard: bool = true
+## How it is held up to block. Empty for the sword.
+@export var guard_drawings: ActionDrawings
 @export var light_attack: AttackData
 @export var heavy_attack: AttackData
 ## Released with a full green bar.
