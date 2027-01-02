@@ -1,5 +1,24 @@
 # Development Log
 
+## Milestone 23: Generals who fight like their weapons (2027-01-02)
+
+Asked for by the person who plays, after playing. The numbers are in the files of each general.
+
+| General | Weapon | Style |
+| --- | --- | --- |
+| Morcant | battleaxe | Slow. Most damage, longest stagger, and a block costs twice the stamina. |
+| Vane | thin sword | In the middle of everything: fast and slow thrusts, cuts, a lunge, arrows. |
+| Crake | twin daggers | Very fast, in longer rows. Little damage, short stagger, easy to block. |
+| The fourth or fifth | spear | Not built. Longest reach, medium speed and damage. Holds the hunter at a distance and is weak up close. |
+| The fourth or fifth | bow | Not built. Strong from far away, hardly any stagger. Keeps running away, and is weak up close. |
+
+- `AttackData.guard_weight`: how much stamina a block costs. `flinch_time` is how long the hunter is staggered.
+- Morcant's fire is one huge circle with the hunter in its middle (`fire_circle.tscn`). It warns for 1.3 seconds
+  instead of 0.95, because the way out is longer. The ring around him between two phases is still made of small fires.
+
+**Tested** in Godot 4.8 stable on Linux: all automatic checks, and simulated fights.
+**Temporary guesses:** all exact numbers, and the styles of the bow and the spear.
+
 ## Milestone 22: Chapter 3, part 3, "The star" (2027-01-02)
 
 **Built:** the end of chapter 3. A new open map, the Grey Coast, with eight places to find. Eiran looks for the person who

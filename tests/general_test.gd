@@ -100,6 +100,18 @@ func _test_rules() -> void:
 	boss._next_in_row = boss.row.size()
 	boss._on_defended(Hurtbox.Result.PARRIED, _player.guard)
 	_check(boss.attacker.phase == WeaponAttack.Phase.NONE and boss.is_helpless(), "a parry of the last strike opens him")
+	# Every general fights like his weapon: the battleaxe is slow and heavy, the daggers are fast and light.
+	var vane: EnemyData = load("res://resources/enemies/vane.tres")
+	var crake: EnemyData = load("res://resources/enemies/crake.tres")
+	var order: Array[AttackData] = [slash, vane.attacks[0], crake.attacks[0]]
+	for number: String in ["windup", "damage", "flinch_time", "knockback", "guard_weight"]:
+		_check(order[0].get(number) > order[1].get(number) and order[1].get(number) > order[2].get(number), "%s: axe, sword, daggers" % number)
+	boss.foe = _player
+	boss._call_fires(boss.data.attacks[2].fires)
+	var circles := current_scene.get_node("Level").get_children().filter(func(child: Node) -> bool: return child is FireBurst)
+	_check(circles.size() == 1 and circles[0].attack.reach > 60.0 and circles[0].global_position.distance_to(_player.global_position) < 2.0, "one huge circle of fire, with the hunter in its middle")
+	circles[0].free()
+	boss.foe = null
 	# He dies here on purpose: everything begins again in the ring.
 	_player.guard.lower()
 	boss.health.take_damage(400.0)

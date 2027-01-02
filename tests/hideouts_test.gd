@@ -209,7 +209,9 @@ func _test_quarry() -> void:
 		await _use("Supplies%d" % number, Vector2(0, 14))
 	await _wait(5)
 	_check(_log.current_step().target == &"quarry_guards", "all three burn, and the tents wake up")
-	for number in 3:
+	for number in 9: # If he falls together with the last one, that one has to be beaten again.
+		if _log.current_step().target != &"quarry_guards":
+			break
 		await _win(Vector2(98, 42), "soldier %d from the tents" % (number + 1))
 	await _until_target(&"osric")
 

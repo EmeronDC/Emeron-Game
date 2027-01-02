@@ -11,6 +11,8 @@ extends Resource
 @export var stagger: float = 0.0
 ## How long the target is interrupted, in seconds. 0 means it keeps doing what it was doing.
 @export var flinch_time: float = 0.0
+## How heavy it feels on a raised guard: a block costs this many times the usual stamina.
+@export var guard_weight: float = 1.0
 ## Knocks a raised shield aside. For heavy attacks with a melee weapon.
 @export var breaks_shields: bool = false
 ## Both fighters freeze for this long when the attack lands. It makes a hit feel solid.

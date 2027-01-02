@@ -292,7 +292,7 @@ func _on_guarded(attack: AttackData, direction: Vector2, parried: bool) -> void:
 		_lower_guard() # Free to strike back at once.
 		return
 	health.take_damage(attack.damage * (1.0 - guard.block_reduction))
-	if not stamina.drain(guard.block_stamina * progress.guard_cost()):
+	if not stamina.drain(guard.block_stamina * attack.guard_weight * progress.guard_cost()):
 		_lower_guard()
 
 
