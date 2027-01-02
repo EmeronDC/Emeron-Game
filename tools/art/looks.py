@@ -551,3 +551,7 @@ CRAKE=look(dict(COAT,f="d8ccc4",F="9c8c92",x="f4ece4",e="f4f8f0",h="2c3038",H="4
 _HALVARD=dict(ARMY,a="3c4454",S="7c889c",W="ccd4dc",R="4a5468",r="2e3546",q="7484a0",y="a88a4a",Y="ecd088",h=("a8a4a8","3c4454"),H=("d0ccca","7c889c"),i=("f4f0ea","a88a4a"),b="dcd8d4",D="a8a4a8",x="f4f0ea",f=("d09a78","565c70"),F=("a06c58","3c4454"),e="1a1422",L="4a5468",m="9aa2b2")
 def _steel(head,v): return rows("\n".join(head.split("\n")[:11]))+SHIELDBEARER[v][0][11:]
 HALVARD=look(_HALVARD,_steel(FRONT,"down"),_steel(BACK,"up"),_steel(SIDE,"side"),arm=dict(L="7c889c",H="a88a4a",h="3c4454",m="ccd4dc",l="3c4454",f="565c70"))
+
+# General Quill: a young woman with copper hair and a dark coat. Its collar and its hem are made of grey feathers.
+_QUILL=dict(COAT,h=("6a2a1c","6c7080"),H=("a84a28","9ca0ac"),i=("e08448","dce0e4"),D="a84a28",x="e08448",b="a84a28",R="3a3e50",r="262838",q="5c6278",y="9ca0ac",Y="dce0e4",S="9ca0ac",W="dce0e4",O="2a2430",G="dce0e4",s="1e1a24",o="181620",t="262430",T="3c3a48",l="9ca0ac",L="3a3e50",m="5c6278")
+QUILL=look(_QUILL,_coat(plain(rows("\n".join(FRONT.split("\n")[:11]))),COAT_FRONT),_coat([l.replace("D","H") for l in NO_PACK[:11]],COAT_BACK),_coat([l.replace("b","f") if i>6 else l for i,l in enumerate(HAT)],COAT_SIDE),arm=dict(L="3a3e50",H="9ca0ac",h="262838",m="5c6278",l="262838"))

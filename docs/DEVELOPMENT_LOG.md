@@ -1,5 +1,35 @@
 # Development Log
 
+## Milestone 25: Chapter 4, part 2, "Two hundred chairs" (2027-01-02)
+
+**Built:** the inside of Karrow. The table of the feast is laid again, and the king's guard waits behind it. In three places, in any order, Eiran
+finds out who General Quill is, and what the king is paying for with other people's villages. He runs through the long gallery while she
+shoots, and faces her on the highest tower. All five generals have fallen, and the king's whole army closes the road.
+
+**How it fits together**
+- `resources/quests/the_last_general.tres` holds the story. It follows `the_gatekeeper.tres` at once.
+- `scenes/world/castle.tscn` is one map with all the rooms, `scenes/world/castle_tower.tscn` the top of the tower. The groups `Before`, `Bars`,
+  `After`, `Waiting`, `Archer` and `End` are shown and hidden by the story.
+- `Sharpshooter` is Quill at the end of the gallery. She can't be reached. She aims as soon as nothing stands between her and the hunter.
+- `Markswoman` adds to `General`: a blow with the bow for whoever is close, then a leap away. A parried arrow flies back to her and breaks off
+  her row, so the sword alone is enough. From time to time she draws the bow all the way: that arrow can't be parried, but stone stops it.
+- After the first play-through ("pretty easy", "chasing her was fun") she got faster: `Markswoman.hurry()` goes from 1 at full health to 0.5, and all
+  her pauses and the times between her leaps, heavy arrows and arrow rains are multiplied by it. In the second phase she also shoots when she lands.
+  The best simulated player won 2 of 8 fights before, and wins 0 of 8 now, with about 380 of her 1300 health left (median).
+- `AttackData.fan`, `fan_degrees` and `bounces`: several arrows at once, and arrows that walls throw back. `Arrow.way_of` works out the corners, for
+  the arrow and for the line on the ground.
+- Pictures: `draw_art.py castle_inside castle_tower_top castle_things` and `draw_army.py quill`.
+
+**Problems found and fixed**
+- General Vane, General Crake and General Halvard were missing in the glossary, so nobody could read how to fight them.
+- `tests/gatekeeper_test.gd` failed from time to time, when the last shield fell next to the bridge.
+
+**Tested** in Godot 4.8 stable on Linux: all automatic checks, with the new `tests/castle_test.gd`. Simulated players: see the pull request.
+
+**Not tested:** a real Windows PC.
+
+**Temporary guesses, not final design:** all texts and names, why the king burns villages, the life of Quill, the gifts, every number of the fights.
+
 ## Milestone 24: Chapter 4, part 1, "The gatekeeper" (2027-01-02)
 
 **Built:** the march on Karrow, the king's castle. A new open map with a lake, a bridge and seven places to find. Eiran cuts the ropes of
@@ -39,7 +69,7 @@ Asked for by the person who plays, after playing. The numbers are in the files o
 | Vane | thin sword | In the middle of everything: fast and slow thrusts, cuts, a lunge, arrows. |
 | Crake | twin daggers | Very fast, in longer rows. Little damage, short stagger, easy to block. |
 | Halvard | spear | Longest reach, medium speed and damage. Holds the hunter at a distance and is weak up close. |
-| Quill, the fifth | bow | Not built. Strong from far away, hardly any stagger. Keeps running away, and is weak up close. |
+| Quill | bow | Strong from far away, hardly any stagger. Keeps running away, and is weak up close. |
 
 - `AttackData.guard_weight`: how much stamina a block costs. `flinch_time` is how long the hunter is staggered.
 - Morcant's fire is one huge circle with the hunter in its middle (`fire_circle.tscn`). It warns for 1.3 seconds

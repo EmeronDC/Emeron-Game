@@ -94,9 +94,11 @@ func _test_battle() -> void:
 		if _log.current_step().target != &"shield_wall":
 			break
 		await _win(Vector2(56.5, 46), "The wall of shields %d" % (number + 1))
-	await _until_target(&"onto_bridge")
-	_check(_node("Battle/HalvardStands").visible, "an old man waits on the bridge")
-	await _walk([Vector2(56.5, 42), Vector2(56.5, 36)])
+	# Sometimes the last shield falls so close to the bridge that the next step begins at once.
+	if _log.current_step().target != &"halvard":
+		await _until_target(&"onto_bridge")
+		_check(_node("Battle/HalvardStands").visible, "an old man waits on the bridge")
+		await _walk([Vector2(56.5, 42), Vector2(56.5, 36)])
 	await _until_target(&"halvard")
 	await _wait(5)
 	_check(_node("Watching").visible and _following() == 0 and not _node("Battle/HalvardStands").visible and (current_scene.get_node("Hud/Boss") as Control).visible, "the others stay behind, and the fight begins")
@@ -215,8 +217,8 @@ func _test_gate() -> void:
 	var names := _player.belongings.items.map(func(item: ItemData) -> String: return item.display_name)
 	_check("Mail of the gatekeeper" in names and "Bridge penny" in names, "he has the mail and the penny")
 	await _use("Page", Vector2(0, 14))
-	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "the gate of Karrow is open")
+	await _until_part_begins()
+	_check(_level() == "Castle", "the gate of Karrow is open, and the next part begins at once")
 	print("      fell %d times before the general" % _fell)
 
 

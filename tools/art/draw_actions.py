@@ -180,7 +180,7 @@ def draw_arrow(s,x,y,a,length=14):
     s.ramp((u>=0)&(u<=length)&(np.abs(v)<=.6),hx("80503a c79a5b"),.8,0)
     s.ramp((u>=-1)&(u<3.5)&(np.abs(v)<=1.5),hx("8e2f38 eef0ee"),.2+.6*(v<0),0)
     s.ramp((u>length-3)&(u<=length+1)&(np.abs(v)<=(length+1-u)*.45+.3),STEEL,.75,0)
-def shoot(name,moments,high=False):
+def shoot(name,moments,high=False,wood_ramp="6e4430 b97d42 d9a35e",light=GREENS[3]):
     """moments: how far the string is pulled, arrow on the string, bow lowered, bob, glint.
     high: he aims into the air, and the arrow is made of green light."""
     def draw(a,c):
@@ -195,16 +195,16 @@ def shoot(name,moments,high=False):
         mid=(nx,ny) if pull>0 or arrow else ((pts[0][0]+pts[-1][0])/2,(pts[0][1]+pts[-1][1])/2)
         wood=S(48,48)
         for q,r in zip(pts,pts[1:]):
-            m=wood.line(*q,*r,2); wood.ramp(m,hx("6e4430 b97d42 d9a35e"),.55+.3*(wood.y<(q[1]+gy)/2),0)
+            m=wood.line(*q,*r,2); wood.ramp(m,hx(wood_ramp),.55+.3*(wood.y<(q[1]+gy)/2),0)
         grip=wood.line(gx,gy,gx,gy,2.6); wood.ramp(grip,hx("4b2b2e"),.5,0); wood.outline()
         for q in(pts[0],pts[-1]): s.ramp(s.line(*q,*mid,1.15),hx("e8dcc0"),.5,0)
         main=-1 if p.view=="down" else 1; free=(nx,ny) if arrow or pull else (p.ox-ux*3-main*(0 if p.view=="side" else 5),p.oy+2)
         p.arm(-main,gx,gy); p.parts+=[s,wood]
         if arrow: q=S(48,48); draw_arrow(q,nx,ny,aim); m=q.a.copy(); q.outline(); p.parts.append(q)
-        if arrow and high: p.glow[m]=(*GREENS[3],255)
+        if arrow and high: p.glow[m]=(*light,255)
         fist=S(48,48); fist.c[grip]=col("f"); fist.a|=grip; p.parts.append(fist); p.arm(main,*free)
         if p.view=="side" and math.sin(aim)<-.3: p.far=p.parts[:-1]; p.parts=p.parts[-1:]   # keeps the face free
-        if glint: p.star(nx+ux*14,ny+uy*14,glint,GREENS[3] if high else SHINE)
+        if glint: p.star(nx+ux*14,ny+uy*14,glint,light if high else SHINE)
         return p.done()
     sheet(name,48,draw,len(moments)*4)
 def bow_light():

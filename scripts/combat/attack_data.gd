@@ -48,6 +48,11 @@ extends Resource
 @export var arrow_speed: float = 0.0
 ## How far the arrow flies, in pixels.
 @export var arrow_range: float = 200.0
+## This many arrows leave at once, side by side in a fan. With 360 degrees they fly in all directions.
+@export var fan: int = 1
+@export_range(0.0, 360.0, 5.0) var fan_degrees: float = 0.0
+## An arrow flies on this many times after it meets a wall. The line on the ground shows where.
+@export var bounces: int = 0
 ## Something else that flies instead of an arrow, for example a knife. It turns in the air.
 @export var missile: Texture2D
 
@@ -77,6 +82,15 @@ extends Resource
 ## How far the attacker slides forward during the attack.
 func lunge_distance() -> float:
 	return lunge_speed * active
+
+
+## Where the arrows of one shot fly to.
+func arrow_directions(middle: Vector2) -> PackedVector2Array:
+	var ways := PackedVector2Array()
+	var step := deg_to_rad(fan_degrees) / (fan if fan_degrees >= 360.0 else maxi(fan - 1, 1))
+	for i in fan:
+		ways.append(middle.rotated(step * (i - (fan - 1) / 2.0)))
+	return ways
 
 
 func spins() -> bool:

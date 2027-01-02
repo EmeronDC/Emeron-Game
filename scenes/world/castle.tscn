@@ -1,0 +1,1058 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/level.gd" id="1_nhodp"]
+[ext_resource type="Texture2D" path="res://art/ground/castle.tres" id="2_u752p"]
+[ext_resource type="Texture2D" path="res://art/ground/castle_e.png" id="3_ymrql"]
+[ext_resource type="PackedScene" path="res://scenes/props/candle_stand.tscn" id="4_xbqbw"]
+[ext_resource type="PackedScene" path="res://scenes/props/statue.tscn" id="5_lgtb0"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="6_0tb3n"]
+[ext_resource type="SpriteFrames" path="res://art/characters/garrick.tres" id="7_y271f"]
+[ext_resource type="SpriteFrames" path="res://art/characters/brannoch.tres" id="8_v6w8r"]
+[ext_resource type="SpriteFrames" path="res://art/characters/yrsa.tres" id="9_rg1p8"]
+[ext_resource type="SpriteFrames" path="res://art/characters/isolde.tres" id="10_hmcnx"]
+[ext_resource type="SpriteFrames" path="res://art/characters/wenna.tres" id="11_ofn5b"]
+[ext_resource type="SpriteFrames" path="res://art/characters/tamsin.tres" id="12_2ycpi"]
+[ext_resource type="PackedScene" path="res://scenes/allies/isolde.tscn" id="13_alxxe"]
+[ext_resource type="Script" path="res://scripts/enemies/ally.gd" id="14_c14ta"]
+[ext_resource type="Resource" path="res://resources/allies/isolde.tres" id="15_20glq"]
+[ext_resource type="PackedScene" path="res://scenes/allies/wenna.tscn" id="16_0i2b5"]
+[ext_resource type="Resource" path="res://resources/allies/wenna.tres" id="17_pdvc5"]
+[ext_resource type="PackedScene" path="res://scenes/allies/tamsin.tscn" id="18_vr85w"]
+[ext_resource type="Resource" path="res://resources/allies/tamsin.tres" id="19_v8arv"]
+[ext_resource type="PackedScene" path="res://scenes/props/feast_table.tscn" id="20_dyudi"]
+[ext_resource type="PackedScene" path="res://scenes/props/feast_table_b.tscn" id="21_x7pmn"]
+[ext_resource type="PackedScene" path="res://scenes/props/high_table.tscn" id="22_ep52n"]
+[ext_resource type="PackedScene" path="res://scenes/props/stone_pillar.tscn" id="23_fhfn2"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="24_0w0rh"]
+[ext_resource type="Resource" path="res://resources/items/blue_hood.tres" id="25_yenxr"]
+[ext_resource type="PackedScene" path="res://scenes/props/iron_bars.tscn" id="26_0gwqv"]
+[ext_resource type="Script" path="res://scripts/world/monster_spawn.gd" id="27_r7xkr"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/soldier.tscn" id="28_j66ml"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/pikeman.tscn" id="29_d71me"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shieldbearer.tscn" id="30_wn4td"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/archer.tscn" id="31_lodtf"]
+[ext_resource type="PackedScene" path="res://scenes/props/kitchen_hearth.tscn" id="32_ql8iu"]
+[ext_resource type="PackedScene" path="res://scenes/props/kitchen_table.tscn" id="33_rqbng"]
+[ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="34_kbclb"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="35_fat5f"]
+[ext_resource type="PackedScene" path="res://scenes/props/salt.tscn" id="36_ugklo"]
+[ext_resource type="SpriteFrames" path="res://art/characters/cook.tres" id="37_2rbvx"]
+[ext_resource type="Resource" path="res://resources/items/servants_shoes.tres" id="38_8x4f7"]
+[ext_resource type="PackedScene" path="res://scenes/props/loot.tscn" id="39_5g081"]
+[ext_resource type="PackedScene" path="res://scenes/props/name_drawers.tscn" id="40_sw24y"]
+[ext_resource type="PackedScene" path="res://scenes/props/book_table.tscn" id="41_yq37l"]
+[ext_resource type="SpriteFrames" path="res://art/characters/clerk.tres" id="42_uactm"]
+[ext_resource type="PackedScene" path="res://scenes/props/banner.tscn" id="43_ustgp"]
+[ext_resource type="PackedScene" path="res://scenes/props/target.tscn" id="44_jpdle"]
+[ext_resource type="PackedScene" path="res://scenes/props/small_bed.tscn" id="45_r73ia"]
+[ext_resource type="PackedScene" path="res://scenes/props/spear_rack.tscn" id="46_orvdm"]
+[ext_resource type="PackedScene" path="res://scenes/props/toy_box.tscn" id="47_m38hq"]
+[ext_resource type="Resource" path="res://resources/items/candle_stub.tres" id="48_bcic0"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/quill_gallery.tscn" id="49_0y40t"]
+[ext_resource type="Script" path="res://scripts/enemies/sharpshooter.gd" id="50_0hgkg"]
+[ext_resource type="Resource" path="res://resources/enemies/quill_gallery.tres" id="51_75eov"]
+[ext_resource type="Script" path="res://scripts/world/doorway.gd" id="52_b0mrm"]
+[ext_resource type="PackedScene" path="res://scenes/world/atmosphere.tscn" id="53_5ifrs"]
+[ext_resource type="Resource" path="res://resources/looks/indoors.tres" id="54_3mhcc"]
+[ext_resource type="Resource" path="res://resources/looks/indoors_night.tres" id="55_xn2fc"]
+[ext_resource type="Script" path="res://scripts/world/quest_place.gd" id="56_ms5di"]
+[ext_resource type="Script" path="res://scripts/world/discovery.gd" id="57_xkeg2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ssimg"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8x2gi"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jtd3"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4nbad"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ojfc"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n7bim"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61b4m"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eamrq"]
+size = Vector2(64, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4r706"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shr1i"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjvih"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wf22"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxl4b"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfmep"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ighec"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xix46"]
+size = Vector2(1280, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14sp7"]
+size = Vector2(560, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_32o2q"]
+size = Vector2(560, 576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gbuy"]
+size = Vector2(48, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wutnr"]
+size = Vector2(48, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qp06n"]
+size = Vector2(192, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4y6cs"]
+size = Vector2(160, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngsw4"]
+size = Vector2(160, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pfje"]
+size = Vector2(192, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ga0c2"]
+size = Vector2(80, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7p3gp"]
+size = Vector2(80, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0kcpv"]
+size = Vector2(80, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0u7jj"]
+size = Vector2(80, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pygbk"]
+size = Vector2(208, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ehqgj"]
+size = Vector2(128, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u78g3"]
+size = Vector2(128, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70wvs"]
+size = Vector2(208, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7axmp"]
+size = Vector2(128, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d5rod"]
+size = Vector2(128, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8u0d"]
+size = Vector2(64, 608)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frhjh"]
+size = Vector2(64, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_70b2p"]
+size = Vector2(64, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udanh"]
+size = Vector2(64, 608)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pvn5d"]
+size = Vector2(64, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5wfl"]
+size = Vector2(64, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu4id"]
+size = Vector2(192, 432)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d4nc2"]
+size = Vector2(192, 432)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aoitt"]
+size = Vector2(288, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fswao"]
+size = Vector2(288, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_calvr"]
+size = Vector2(176, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_82v2f"]
+size = Vector2(176, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnasp"]
+size = Vector2(288, 48)
+
+[node name="Castle" type="Node2D" unique_id=196584378]
+y_sort_enabled = true
+script = ExtResource("1_nhodp")
+id = &"castle"
+camera_area = Rect2i(0, 0, 1280, 1664)
+is_open_map = true
+
+[node name="Room" type="Sprite2D" parent="." unique_id=576459214]
+z_index = -5
+texture = ExtResource("2_u752p")
+centered = false
+
+[node name="Glow" type="Sprite2D" parent="Room" unique_id=289208956]
+material = SubResource("CanvasItemMaterial_ssimg")
+texture = ExtResource("3_ymrql")
+centered = false
+
+[node name="Objects" type="Node2D" parent="." unique_id=190146866]
+y_sort_enabled = true
+
+[node name="EStand1" type="Node2D" parent="Objects" unique_id=711163426 instance=ExtResource("4_xbqbw")]
+position = Vector2(512, 1466)
+
+[node name="EStand2" type="Node2D" parent="Objects" unique_id=865127966 instance=ExtResource("4_xbqbw")]
+position = Vector2(768, 1466)
+
+[node name="EStatue1" type="Node2D" parent="Objects" unique_id=160857479 instance=ExtResource("5_lgtb0")]
+position = Vector2(560, 1470)
+
+[node name="EStatue2" type="Node2D" parent="Objects" unique_id=1017657585 instance=ExtResource("5_lgtb0")]
+position = Vector2(720, 1470)
+
+[node name="Garrick" type="Node2D" parent="Objects" unique_id=434239776]
+position = Vector2(706, 1580)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Garrick: Six hundred are holding the gate and the bridge. I\'m staying with them. I don\'t like it when a door is open and nobody complains.", "Garrick: The king\'s stone head lies in front of the steps now. People wipe their boots on it. I didn\'t even have to ask.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Garrick" unique_id=386798685 groups=["moving_shadow"]]
+sprite_frames = ExtResource("7_y271f")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Garrick" unique_id=929864072]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Garrick/Body" unique_id=140864271]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_8x2gi")
+
+[node name="Before" type="Node2D" parent="Objects" unique_id=1874013137]
+y_sort_enabled = true
+
+[node name="Brannoch" type="Node2D" parent="Objects/Before" unique_id=1318075361]
+position = Vector2(606, 1528)
+script = ExtResource("6_0tb3n")
+id = &"gate_talk"
+prompt = "Talk"
+lines = PackedStringArray("Brannoch: I came in through this door, and I went out through a window.")
+shows = Array[NodePath]([NodePath("../../IsoldeAlly"), NodePath("../../WennaAlly"), NodePath("../../TamsinAlly")])
+hides = Array[NodePath]([NodePath("../Isolde"), NodePath("../Wenna"), NodePath("../Tamsin")])
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Before/Brannoch" unique_id=139938332 groups=["moving_shadow"]]
+sprite_frames = ExtResource("8_v6w8r")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Before/Brannoch" unique_id=1347032038]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Before/Brannoch/Body" unique_id=1014763354]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_2jtd3")
+
+[node name="Yrsa" type="Node2D" parent="Objects/Before" unique_id=2002385772]
+position = Vector2(582, 1540)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Yrsa: Even the carpet is the same. They\'ve got the stains out.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Before/Yrsa" unique_id=1906465255 groups=["moving_shadow"]]
+sprite_frames = ExtResource("9_rg1p8")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Before/Yrsa" unique_id=1629751452]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Before/Yrsa/Body" unique_id=1087300678]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_4nbad")
+
+[node name="Isolde" type="Node2D" parent="Objects/Before" unique_id=1816131185]
+position = Vector2(672, 1552)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Isolde: There was a fiddler here, that night. He only knew three songs. I still can\'t listen to any of them.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Before/Isolde" unique_id=978612410 groups=["moving_shadow"]]
+sprite_frames = ExtResource("10_hmcnx")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Before/Isolde" unique_id=504850659]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Before/Isolde/Body" unique_id=1434487187]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_5ojfc")
+
+[node name="Wenna" type="Node2D" parent="Objects/Before" unique_id=1791676968]
+position = Vector2(576, 1570)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Wenna: It smells like a holiday. I hate that.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Before/Wenna" unique_id=1253040145 groups=["moving_shadow"]]
+sprite_frames = ExtResource("11_ofn5b")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Before/Wenna" unique_id=1521173021]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Before/Wenna/Body" unique_id=567862731]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_n7bim")
+
+[node name="Tamsin" type="Node2D" parent="Objects/Before" unique_id=187570068]
+position = Vector2(556, 1552)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Tamsin: No guards, no dogs, no voices. Somebody has told this whole house to hold its breath.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Before/Tamsin" unique_id=2066839022 groups=["moving_shadow"]]
+sprite_frames = ExtResource("12_2ycpi")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Before/Tamsin" unique_id=1250071381]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Before/Tamsin/Body" unique_id=1872056745]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_61b4m")
+
+[node name="IsoldeAlly" type="CharacterBody2D" parent="Objects" unique_id=1710243668 instance=ExtResource("13_alxxe")]
+position = Vector2(672, 1552)
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("14_c14ta")
+place = Vector2(24, 16)
+data = ExtResource("15_20glq")
+
+[node name="WennaAlly" type="CharacterBody2D" parent="Objects" unique_id=1826642821 instance=ExtResource("16_0i2b5")]
+position = Vector2(576, 1570)
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("14_c14ta")
+place = Vector2(46, 0)
+data = ExtResource("17_pdvc5")
+
+[node name="TamsinAlly" type="CharacterBody2D" parent="Objects" unique_id=993176233 instance=ExtResource("18_vr85w")]
+position = Vector2(556, 1552)
+collision_layer = 0
+motion_mode = 1
+script = ExtResource("14_c14ta")
+place = Vector2(46, 0)
+data = ExtResource("19_v8arv")
+
+[node name="Table1" type="Node2D" parent="Objects" unique_id=961129694 instance=ExtResource("20_dyudi")]
+position = Vector2(424, 1326)
+
+[node name="Table2" type="Node2D" parent="Objects" unique_id=148951506 instance=ExtResource("21_x7pmn")]
+position = Vector2(856, 1326)
+
+[node name="HighTable" type="Node2D" parent="Objects" unique_id=484368304 instance=ExtResource("22_ep52n")]
+position = Vector2(640, 1052)
+
+[node name="Stand336_984" type="Node2D" parent="Objects" unique_id=557317738 instance=ExtResource("4_xbqbw")]
+position = Vector2(336, 984)
+
+[node name="Stand944_984" type="Node2D" parent="Objects" unique_id=1489019815 instance=ExtResource("4_xbqbw")]
+position = Vector2(944, 984)
+
+[node name="Stand336_1360" type="Node2D" parent="Objects" unique_id=1608876531 instance=ExtResource("4_xbqbw")]
+position = Vector2(336, 1360)
+
+[node name="Stand944_1360" type="Node2D" parent="Objects" unique_id=2041409372 instance=ExtResource("4_xbqbw")]
+position = Vector2(944, 1360)
+
+[node name="Stand500_1044" type="Node2D" parent="Objects" unique_id=1931608718 instance=ExtResource("4_xbqbw")]
+position = Vector2(500, 1044)
+
+[node name="Stand780_1044" type="Node2D" parent="Objects" unique_id=451159189 instance=ExtResource("4_xbqbw")]
+position = Vector2(780, 1044)
+
+[node name="Pillar560_1130" type="Node2D" parent="Objects" unique_id=1783463628 instance=ExtResource("23_fhfn2")]
+position = Vector2(560, 1130)
+
+[node name="Pillar720_1130" type="Node2D" parent="Objects" unique_id=952083143 instance=ExtResource("23_fhfn2")]
+position = Vector2(720, 1130)
+
+[node name="Pillar560_1290" type="Node2D" parent="Objects" unique_id=343532592 instance=ExtResource("23_fhfn2")]
+position = Vector2(560, 1290)
+
+[node name="Pillar720_1290" type="Node2D" parent="Objects" unique_id=1616607326 instance=ExtResource("23_fhfn2")]
+position = Vector2(720, 1290)
+
+[node name="Chair" type="Node2D" parent="Objects" unique_id=1530191264]
+position = Vector2(660, 1062)
+script = ExtResource("6_0tb3n")
+id = &"your_chair"
+prompt = "Look closer"
+lines = PackedStringArray("A small chair, and a plate for one. The soup is still steaming.")
+
+[node name="Coats" type="Node2D" parent="Objects" unique_id=1342636535]
+position = Vector2(484, 1200)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("Under every collar somebody has sewn a name, with very small stitches. Not one of them is spelled wrong.")
+
+[node name="ColdChair" type="Node2D" parent="Objects" unique_id=1209023191]
+position = Vector2(796, 1250)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("A chair without a coat. On the card stands: \"Isolde\".", "Under it, in another hand: \"She ran so fast. I hope that she\'s well.\"", "Over the back hangs a blue hood.")
+gives = Array[ExtResource("24_0w0rh")]([ExtResource("25_yenxr")])
+
+[node name="Bars" type="Node2D" parent="Objects" unique_id=532566626]
+y_sort_enabled = true
+
+[node name="BarsNorth" type="Node2D" parent="Objects/Bars" unique_id=1572899174 instance=ExtResource("26_0gwqv")]
+position = Vector2(640, 962)
+
+[node name="Solid" type="StaticBody2D" parent="Objects/Bars" unique_id=815219372]
+collision_mask = 0
+
+[node name="BarsSolid" type="CollisionShape2D" parent="Objects/Bars/Solid" unique_id=2032466794]
+position = Vector2(640, 955)
+shape = SubResource("RectangleShape2D_eamrq")
+
+[node name="BarsLook" type="Node2D" parent="Objects/Bars" unique_id=753553275]
+position = Vector2(640, 970)
+script = ExtResource("6_0tb3n")
+prompt = "Look"
+lines = PackedStringArray("Iron bars, as thick as an arm. They go up from the other side.")
+
+[node name="H1" type="Marker2D" parent="Objects" unique_id=970900954]
+position = Vector2(580, 1010)
+script = ExtResource("27_r7xkr")
+id = &"hall_fight"
+monster = ExtResource("28_j66ml")
+hunts = true
+
+[node name="H2" type="Marker2D" parent="Objects" unique_id=831295722]
+position = Vector2(700, 1010)
+script = ExtResource("27_r7xkr")
+id = &"hall_fight"
+monster = ExtResource("28_j66ml")
+hunts = true
+
+[node name="H3" type="Marker2D" parent="Objects" unique_id=258504658]
+position = Vector2(640, 990)
+script = ExtResource("27_r7xkr")
+id = &"hall_fight"
+monster = ExtResource("29_d71me")
+hunts = true
+
+[node name="H4" type="Marker2D" parent="Objects" unique_id=161622064]
+position = Vector2(640, 1366)
+script = ExtResource("27_r7xkr")
+id = &"hall_fight"
+monster = ExtResource("30_wn4td")
+hunts = true
+
+[node name="H5" type="Marker2D" parent="Objects" unique_id=2139309269]
+position = Vector2(350, 1020)
+script = ExtResource("27_r7xkr")
+id = &"hall_fight"
+monster = ExtResource("31_lodtf")
+hunts = true
+
+[node name="After" type="Node2D" parent="Objects" unique_id=1723814722]
+y_sort_enabled = true
+
+[node name="Brannoch" type="Node2D" parent="Objects/After" unique_id=2023569243]
+position = Vector2(508, 1180)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Brannoch: Orrin. Little Ann. Both of the Fenn brothers. I take the coat, I say the name, I fold it. Then the next.", "Brannoch: I\'ve been afraid of this room for two years. It\'s only a room.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/After/Brannoch" unique_id=1490723805 groups=["moving_shadow"]]
+sprite_frames = ExtResource("8_v6w8r")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/After/Brannoch" unique_id=131206732]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/After/Brannoch/Body" unique_id=692493127]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_4r706")
+
+[node name="Yrsa" type="Node2D" parent="Objects/After" unique_id=1081240387]
+position = Vector2(508, 1216)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Yrsa: A hundred and sixty-nine. I write them all down once more. On good paper this time.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/After/Yrsa" unique_id=1030732021 groups=["moving_shadow"]]
+sprite_frames = ExtResource("9_rg1p8")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/After/Yrsa" unique_id=1524182420]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/After/Yrsa/Body" unique_id=512399245]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_shr1i")
+
+[node name="HallWon" type="Node2D" parent="Objects" unique_id=1552417833]
+script = ExtResource("6_0tb3n")
+id = &"hall_fight"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../After")])
+hides = Array[NodePath]([NodePath("../Bars"), NodePath("../Before")])
+
+[node name="Hearth" type="Node2D" parent="Objects" unique_id=782559936 instance=ExtResource("32_ql8iu")]
+position = Vector2(160, 1062)
+
+[node name="KTable" type="Node2D" parent="Objects" unique_id=1692036518 instance=ExtResource("33_rqbng")]
+position = Vector2(168, 1150)
+
+[node name="KBarrel1" type="Node2D" parent="Objects" unique_id=757852790 instance=ExtResource("34_kbclb")]
+position = Vector2(84, 1080)
+
+[node name="KBarrel2" type="Node2D" parent="Objects" unique_id=1675991678 instance=ExtResource("34_kbclb")]
+position = Vector2(100, 1072)
+
+[node name="KCrate" type="Node2D" parent="Objects" unique_id=2038186201 instance=ExtResource("35_fat5f")]
+position = Vector2(236, 1076)
+
+[node name="KCrate2" type="Node2D" parent="Objects" unique_id=573849688 instance=ExtResource("35_fat5f")]
+position = Vector2(82, 1210)
+
+[node name="Flour" type="Node2D" parent="Objects" unique_id=1436761133 instance=ExtResource("36_ugklo")]
+position = Vector2(112, 1216)
+
+[node name="Cook" type="Node2D" parent="Objects" unique_id=1954275004]
+position = Vector2(168, 1106)
+script = ExtResource("6_0tb3n")
+id = &"know_her"
+prompt = "Talk"
+lines = PackedStringArray("Cook: If you\'ve come to burn it all down, please wait until the bread is out. The bread hasn\'t done anything.", "Eiran: We\'re looking for the woman in the tower.", "Cook: The one plate. That\'s what we call her. Every evening one plate goes up, and it comes back full. Only the apple is gone. Always only the apple.", "Cook: In nine years she\'s been down here once. She stood there by the fire, and somebody dropped a pan. She was under the table with her hands over her ears before it had stopped ringing.", "Cook: I thought about that for a long time. I think you learn to shoot very far when you can\'t bear it that somebody is near.", "Wenna: What\'s your name?", "Cook: Cook.", "Wenna: No. Your NAME.", "The old woman opens her mouth, and then she thinks. It takes quite a while, and it isn\'t nice to watch.", "Cook: ...There was an L in it.", "Wenna: Then we\'ll start with the L. When the bread is out, come to the bridge. All of you. And bring the bread.", "Cook: There\'s a little one missing. In a velvet coat that\'s too big for him.", "Isolde: He\'s already over there. He smelled the onions.", "The cook sits down on a sack of flour. She holds her apron in front of her face, and her shoulders shake, and it takes a moment until everybody understands that she\'s laughing.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Cook" unique_id=1538737570 groups=["moving_shadow"]]
+sprite_frames = ExtResource("37_2rbvx")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Cook" unique_id=1335458966]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Cook/Body" unique_id=1119116689]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_jjvih")
+
+[node name="KitchenDoor" type="Node2D" parent="Objects" unique_id=622398870]
+position = Vector2(236, 1210)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("Forty pairs of shoes, all the same, with soles of felt. One pair is new, and nobody seems to be waiting for it.")
+gives = Array[ExtResource("24_0w0rh")]([ExtResource("38_8x4f7")])
+
+[node name="ShoeHeap" type="Node2D" parent="Objects" unique_id=1437572317 instance=ExtResource("39_5g081")]
+position = Vector2(236, 1204)
+
+[node name="Drawers1" type="Node2D" parent="Objects" unique_id=231622319 instance=ExtResource("40_sw24y")]
+position = Vector2(1076, 1064)
+
+[node name="Drawers2" type="Node2D" parent="Objects" unique_id=1703562814 instance=ExtResource("40_sw24y")]
+position = Vector2(1168, 1064)
+
+[node name="ClerkTable" type="Node2D" parent="Objects" unique_id=784198672 instance=ExtResource("41_yq37l")]
+position = Vector2(1130, 1150)
+
+[node name="CStand" type="Node2D" parent="Objects" unique_id=342059822 instance=ExtResource("4_xbqbw")]
+position = Vector2(1204, 1180)
+
+[node name="Drawers3" type="Node2D" parent="Objects" unique_id=189563603 instance=ExtResource("40_sw24y")]
+position = Vector2(1076, 1224)
+
+[node name="Clerk" type="Node2D" parent="Objects" unique_id=1165489783]
+position = Vector2(1130, 1118)
+script = ExtResource("6_0tb3n")
+id = &"know_her"
+prompt = "Talk"
+lines = PackedStringArray("Clerk: Please don\'t touch the drawers. They\'re in order. Nothing else here is.", "In every drawer lies one thing. A key. A wooden spoon. The bell of a goat. And on every drawer there\'s a name.", "Tamsin: Those aren\'t people. Those are villages.", "Clerk: He takes something from each of them, before. So that the stone knows who is meant.", "Eiran: Before what?", "Clerk: Hasn\'t anybody ever told you what it\'s for? The wars? The villages? You thought that he wants LAND?", "Clerk: Twenty-six years ago a piece of a star lay on his father\'s desk. He was nineteen. He put his hand on it, and it said one single word. It said: Malgrave.", "Eiran has stopped breathing. Isolde sees it.", "Clerk: It names those who are going to die. I think you know that. He didn\'t sleep for a week. And then he had an idea. He burned down a village, and read its name to the stone, like somebody who pays a bill. And the next morning he was still alive.", "Clerk: So he did it again. He\'s been paying for twenty-six years. Always with other people.", "Tamsin: And does it work?", "Clerk: He\'s alive. The villages aren\'t. I only keep the drawers.", "Eiran: And if somebody doesn\'t want to pay like that?", "Clerk: Nobody has ever asked me that. But I\'ll tell you something that isn\'t in any drawer. That stone was never wrong. But once, it was twenty-six years late.", "Isolde: The woman in the tower. What does she know about it?", "Clerk: She? Nothing. She once asked why they never shoot back. I said: because they\'re farmers. She said: I can\'t see that from up there.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Clerk" unique_id=1725806001 groups=["moving_shadow"]]
+sprite_frames = ExtResource("42_uactm")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Clerk" unique_id=1946638937]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Clerk/Body" unique_id=2092522426]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_6wf22")
+
+[node name="Reedwick" type="Node2D" parent="Objects" unique_id=992080829]
+position = Vector2(1076, 1076)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("In the third row, on the left: \"Reedwick\". The label is still quite white.", "In the drawer lies a wooden spoon with a burnt handle. Eiran knows who burnt it, and when, and how much they laughed.", "He shuts the drawer again. Quite gently, as if somebody were asleep in it.")
+
+[node name="XStand1" type="Node2D" parent="Objects" unique_id=613491262 instance=ExtResource("4_xbqbw")]
+position = Vector2(496, 776)
+
+[node name="XStand2" type="Node2D" parent="Objects" unique_id=2034113112 instance=ExtResource("4_xbqbw")]
+position = Vector2(784, 776)
+
+[node name="XBanner1" type="Node2D" parent="Objects" unique_id=1423233463 instance=ExtResource("43_ustgp")]
+position = Vector2(580, 764)
+
+[node name="XBanner2" type="Node2D" parent="Objects" unique_id=216963271 instance=ExtResource("43_ustgp")]
+position = Vector2(700, 764)
+
+[node name="Paintings" type="Node2D" parent="Objects" unique_id=1797431898]
+position = Vector2(528, 760)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("Four villages, painted with great care. Under every picture is a small brass plate, and on every plate the name has been scratched out.", "The last frame is empty. It already has a plate. \"Greyford\", it says. Somebody was a bit too early.")
+
+[node name="C1" type="Marker2D" parent="Objects" unique_id=1653234947]
+position = Vector2(620, 800)
+script = ExtResource("27_r7xkr")
+monster = ExtResource("30_wn4td")
+lives_here = true
+
+[node name="C2" type="Marker2D" parent="Objects" unique_id=1391974388]
+position = Vector2(670, 790)
+script = ExtResource("27_r7xkr")
+monster = ExtResource("28_j66ml")
+lives_here = true
+
+[node name="C3" type="Marker2D" parent="Objects" unique_id=725223543]
+position = Vector2(644, 770)
+script = ExtResource("27_r7xkr")
+monster = ExtResource("31_lodtf")
+lives_here = true
+
+[node name="Target" type="Node2D" parent="Objects" unique_id=45853599 instance=ExtResource("44_jpdle")]
+position = Vector2(226, 752)
+
+[node name="HerBed" type="Node2D" parent="Objects" unique_id=915518480 instance=ExtResource("45_r73ia")]
+position = Vector2(376, 790)
+
+[node name="Desk" type="Node2D" parent="Objects" unique_id=1588101703 instance=ExtResource("41_yq37l")]
+position = Vector2(296, 770)
+
+[node name="Arrows" type="Node2D" parent="Objects" unique_id=1906330992 instance=ExtResource("46_orvdm")]
+position = Vector2(216, 860)
+
+[node name="Desk2" type="Node2D" parent="Objects" unique_id=692692560]
+position = Vector2(296, 776)
+script = ExtResource("6_0tb3n")
+id = &"know_her"
+prompt = "Look closer"
+lines = PackedStringArray("A bed, a table, a target. In the middle of the target there\'s only one hole. All the arrows have gone through it.", "On the table lies a bundle of letters. They\'re all open. None of them has been answered.", "Wenna: \"Dear Quill. The swallows are back, under the third arch. You\'d like them. H.\"", "Wenna: \"Dear Quill. I\'ve told the new ones about you. She was seven, I said, and she came over my bridge with a bow that was longer than she was, and asked whether this is where you learn not to be afraid. H.\"", "Wenna: \"Dear Quill. You needn\'t answer. I only want you to know that you can always come down. H.\"", "Tamsin: Forty-one letters. I know how much that is.", "Under the letters lies a small bow for a child. On the handle somebody has carved: First breathe out.", "Isolde: She\'s read every one of them. And this morning she shot him.", "On the back of the last letter there\'s a line in another hand, small and neat, and the ink is still wet.", "Wenna: \"He said the word. I had my order. It was a good shot. Why am I so cold?\"")
+
+[node name="Apples" type="Node2D" parent="Objects" unique_id=1150414615]
+position = Vector2(376, 800)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("Under the bed stands a box with apple seeds. Nine years of them. She\'s never had any place to put them.")
+
+[node name="Bed0" type="Node2D" parent="Objects" unique_id=324379642 instance=ExtResource("45_r73ia")]
+position = Vector2(912, 790)
+
+[node name="Bed1" type="Node2D" parent="Objects" unique_id=1971062181 instance=ExtResource("45_r73ia")]
+position = Vector2(944, 796)
+
+[node name="Bed2" type="Node2D" parent="Objects" unique_id=1069321094 instance=ExtResource("45_r73ia")]
+position = Vector2(976, 790)
+
+[node name="Bed3" type="Node2D" parent="Objects" unique_id=1043231676 instance=ExtResource("45_r73ia")]
+position = Vector2(1008, 796)
+
+[node name="Bed4" type="Node2D" parent="Objects" unique_id=971639227 instance=ExtResource("45_r73ia")]
+position = Vector2(1040, 790)
+
+[node name="Bed5" type="Node2D" parent="Objects" unique_id=592491635 instance=ExtResource("45_r73ia")]
+position = Vector2(1072, 796)
+
+[node name="Toys" type="Node2D" parent="Objects" unique_id=1876045960 instance=ExtResource("47_m38hq")]
+position = Vector2(1060, 860)
+
+[node name="BStand" type="Node2D" parent="Objects" unique_id=713904232 instance=ExtResource("4_xbqbw")]
+position = Vector2(896, 850)
+
+[node name="Beds" type="Node2D" parent="Objects" unique_id=1492408705]
+position = Vector2(976, 806)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("Six beds for six pages. They all have the same blanket and the same number of folds.", "But under every bed, where nobody ever looks, something has been scratched into the wood. \"Jost.\" \"Perrin.\" \"Ansel, from the mill.\"", "Under the smallest one, three times, one below the other: \"I am Tilo. I am Tilo. I am Tilo.\"", "Eiran: So he does have one. He was only afraid to say it.", "On the floor lies the stub of a candle. They must have taken turns.")
+gives = Array[ExtResource("24_0w0rh")]([ExtResource("48_bcic0")])
+
+[node name="Waiting" type="Node2D" parent="Objects" unique_id=433059762]
+y_sort_enabled = true
+
+[node name="Isolde" type="Node2D" parent="Objects/Waiting" unique_id=931083862]
+position = Vector2(640, 786)
+script = ExtResource("6_0tb3n")
+id = &"isolde_asks"
+prompt = "Talk"
+lines = PackedStringArray("Isolde: Up, and down again. Two things.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Isolde" unique_id=1597247668 groups=["moving_shadow"]]
+sprite_frames = ExtResource("10_hmcnx")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Isolde" unique_id=1506426507]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Isolde/Body" unique_id=518346530]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_dxl4b")
+
+[node name="Wenna" type="Node2D" parent="Objects/Waiting" unique_id=46096348]
+position = Vector2(606, 800)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Wenna: I\'m not saying goodbye. I\'ve stopped doing that. It doesn\'t help anybody.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Wenna" unique_id=212101909 groups=["moving_shadow"]]
+sprite_frames = ExtResource("11_ofn5b")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Wenna" unique_id=1122378691]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Wenna/Body" unique_id=1121368648]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_qfmep")
+
+[node name="Tamsin" type="Node2D" parent="Objects/Waiting" unique_id=919942937]
+position = Vector2(674, 800)
+script = ExtResource("6_0tb3n")
+prompt = "Talk"
+lines = PackedStringArray("Tamsin: She breathes out before every shot. When the line on the floor stops moving, she\'s breathing out. Then you have to be gone.")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Objects/Waiting/Tamsin" unique_id=399182710 groups=["moving_shadow"]]
+sprite_frames = ExtResource("12_2ycpi")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -12)
+
+[node name="Body" type="StaticBody2D" parent="Objects/Waiting/Tamsin" unique_id=2026232270]
+
+[node name="Shape" type="CollisionShape2D" parent="Objects/Waiting/Tamsin/Body" unique_id=1349391766]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_ighec")
+
+[node name="SheComes" type="Node2D" parent="Objects" unique_id=498213626]
+script = ExtResource("6_0tb3n")
+id = &"gallery"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../Archer")])
+
+[node name="GPillar0" type="Node2D" parent="Objects" unique_id=2040788352 instance=ExtResource("23_fhfn2")]
+position = Vector2(596, 612)
+
+[node name="GPillar1" type="Node2D" parent="Objects" unique_id=1344136448 instance=ExtResource("23_fhfn2")]
+position = Vector2(684, 536)
+
+[node name="GPillar2" type="Node2D" parent="Objects" unique_id=844813106 instance=ExtResource("23_fhfn2")]
+position = Vector2(596, 460)
+
+[node name="GPillar3" type="Node2D" parent="Objects" unique_id=1399436996 instance=ExtResource("23_fhfn2")]
+position = Vector2(684, 384)
+
+[node name="GPillar4" type="Node2D" parent="Objects" unique_id=1656751361 instance=ExtResource("23_fhfn2")]
+position = Vector2(596, 308)
+
+[node name="GPillar5" type="Node2D" parent="Objects" unique_id=856418238 instance=ExtResource("23_fhfn2")]
+position = Vector2(684, 232)
+
+[node name="GStandA0" type="Node2D" parent="Objects" unique_id=1654085839 instance=ExtResource("4_xbqbw")]
+position = Vector2(572, 560)
+
+[node name="GStandB0" type="Node2D" parent="Objects" unique_id=566131931 instance=ExtResource("4_xbqbw")]
+position = Vector2(708, 500)
+
+[node name="GStandA1" type="Node2D" parent="Objects" unique_id=1056799816 instance=ExtResource("4_xbqbw")]
+position = Vector2(572, 410)
+
+[node name="GStandB1" type="Node2D" parent="Objects" unique_id=1533252471 instance=ExtResource("4_xbqbw")]
+position = Vector2(708, 350)
+
+[node name="GStandA2" type="Node2D" parent="Objects" unique_id=1297330856 instance=ExtResource("4_xbqbw")]
+position = Vector2(572, 260)
+
+[node name="GStandB2" type="Node2D" parent="Objects" unique_id=1512501351 instance=ExtResource("4_xbqbw")]
+position = Vector2(708, 200)
+
+[node name="Sill" type="Node2D" parent="Objects" unique_id=1116038218 instance=ExtResource("35_fat5f")]
+position = Vector2(590, 176)
+
+[node name="Archer" type="Node2D" parent="Objects" unique_id=1490587047]
+y_sort_enabled = true
+
+[node name="QuillGallery" type="CharacterBody2D" parent="Objects/Archer" unique_id=608780949 instance=ExtResource("49_0y40t")]
+position = Vector2(640, 178)
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("50_0hgkg")
+data = ExtResource("51_75eov")
+
+[node name="SheRuns" type="Node2D" parent="Objects" unique_id=431934486]
+script = ExtResource("6_0tb3n")
+id = &"gallery_end"
+lines = PackedStringArray()
+happens_by_itself = true
+hides = Array[NodePath]([NodePath("../Archer")])
+
+[node name="Apple" type="Node2D" parent="Objects" unique_id=698028031]
+position = Vector2(590, 184)
+script = ExtResource("6_0tb3n")
+prompt = "Look closer"
+lines = PackedStringArray("An apple with one bite in it. The bite isn\'t even brown yet.")
+
+[node name="TowerDoor" type="Node2D" parent="Objects" unique_id=605672706]
+position = Vector2(640, 168)
+script = ExtResource("52_b0mrm")
+level = "res://scenes/world/castle_tower.tscn"
+opens_at_step = 9
+opens_in = PackedStringArray()
+prompt = "Climb the tower"
+lines = PackedStringArray("A narrow staircase, and very far up, a bit of light.")
+
+[node name="AllKnown" type="Node2D" parent="Objects" unique_id=1648504529]
+script = ExtResource("6_0tb3n")
+id = &"crossing"
+lines = PackedStringArray()
+happens_by_itself = true
+shows = Array[NodePath]([NodePath("../Waiting")])
+hides = Array[NodePath]([NodePath("../IsoldeAlly"), NodePath("../WennaAlly"), NodePath("../TamsinAlly")])
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1950148304]
+position = Vector2(640, 1590)
+
+[node name="Atmosphere" parent="." unique_id=862411391 instance=ExtResource("53_5ifrs")]
+day = ExtResource("54_3mhcc")
+night = ExtResource("55_xn2fc")
+area = Rect2(0, 0, 1280, 1664)
+fire_factor = 0.8
+
+[node name="Solid" type="StaticBody2D" parent="." unique_id=643500102]
+collision_mask = 0
+
+[node name="Wall1" type="CollisionShape2D" parent="Solid" unique_id=2070567842]
+position = Vector2(640, 80)
+shape = SubResource("RectangleShape2D_xix46")
+
+[node name="Wall2" type="CollisionShape2D" parent="Solid" unique_id=2129673832]
+position = Vector2(280, 448)
+shape = SubResource("RectangleShape2D_14sp7")
+
+[node name="Wall3" type="CollisionShape2D" parent="Solid" unique_id=1573661356]
+position = Vector2(1000, 448)
+shape = SubResource("RectangleShape2D_32o2q")
+
+[node name="Wall4" type="CollisionShape2D" parent="Solid" unique_id=537813279]
+position = Vector2(584, 720)
+shape = SubResource("RectangleShape2D_7gbuy")
+
+[node name="Wall5" type="CollisionShape2D" parent="Solid" unique_id=529361015]
+position = Vector2(696, 720)
+shape = SubResource("RectangleShape2D_wutnr")
+
+[node name="Wall6" type="CollisionShape2D" parent="Solid" unique_id=90917162]
+position = Vector2(96, 896)
+shape = SubResource("RectangleShape2D_qp06n")
+
+[node name="Wall7" type="CollisionShape2D" parent="Solid" unique_id=3299471]
+position = Vector2(480, 744)
+shape = SubResource("RectangleShape2D_4y6cs")
+
+[node name="Wall8" type="CollisionShape2D" parent="Solid" unique_id=1865392125]
+position = Vector2(800, 744)
+shape = SubResource("RectangleShape2D_ngsw4")
+
+[node name="Wall9" type="CollisionShape2D" parent="Solid" unique_id=109217658]
+position = Vector2(1184, 896)
+shape = SubResource("RectangleShape2D_3pfje")
+
+[node name="Wall10" type="CollisionShape2D" parent="Solid" unique_id=1497330299]
+position = Vector2(440, 776)
+shape = SubResource("RectangleShape2D_ga0c2")
+
+[node name="Wall11" type="CollisionShape2D" parent="Solid" unique_id=1090165008]
+position = Vector2(840, 776)
+shape = SubResource("RectangleShape2D_7p3gp")
+
+[node name="Wall12" type="CollisionShape2D" parent="Solid" unique_id=960264960]
+position = Vector2(440, 904)
+shape = SubResource("RectangleShape2D_0kcpv")
+
+[node name="Wall13" type="CollisionShape2D" parent="Solid" unique_id=1128729322]
+position = Vector2(840, 904)
+shape = SubResource("RectangleShape2D_0u7jj")
+
+[node name="Wall14" type="CollisionShape2D" parent="Solid" unique_id=983987997]
+position = Vector2(296, 920)
+shape = SubResource("RectangleShape2D_pygbk")
+
+[node name="Wall15" type="CollisionShape2D" parent="Solid" unique_id=1683621515]
+position = Vector2(544, 920)
+shape = SubResource("RectangleShape2D_ehqgj")
+
+[node name="Wall16" type="CollisionShape2D" parent="Solid" unique_id=1929472763]
+position = Vector2(736, 920)
+shape = SubResource("RectangleShape2D_u78g3")
+
+[node name="Wall17" type="CollisionShape2D" parent="Solid" unique_id=1983099056]
+position = Vector2(984, 920)
+shape = SubResource("RectangleShape2D_70wvs")
+
+[node name="Wall18" type="CollisionShape2D" parent="Solid" unique_id=2019946463]
+position = Vector2(256, 1008)
+shape = SubResource("RectangleShape2D_7axmp")
+
+[node name="Wall19" type="CollisionShape2D" parent="Solid" unique_id=510589573]
+position = Vector2(1024, 1008)
+shape = SubResource("RectangleShape2D_d5rod")
+
+[node name="Wall20" type="CollisionShape2D" parent="Solid" unique_id=977972358]
+position = Vector2(32, 1360)
+shape = SubResource("RectangleShape2D_n8u0d")
+
+[node name="Wall21" type="CollisionShape2D" parent="Solid" unique_id=389607513]
+position = Vector2(288, 1096)
+shape = SubResource("RectangleShape2D_frhjh")
+
+[node name="Wall22" type="CollisionShape2D" parent="Solid" unique_id=336064847]
+position = Vector2(992, 1096)
+shape = SubResource("RectangleShape2D_70b2p")
+
+[node name="Wall23" type="CollisionShape2D" parent="Solid" unique_id=1638969342]
+position = Vector2(1248, 1360)
+shape = SubResource("RectangleShape2D_udanh")
+
+[node name="Wall24" type="CollisionShape2D" parent="Solid" unique_id=1465402763]
+position = Vector2(288, 1424)
+shape = SubResource("RectangleShape2D_pvn5d")
+
+[node name="Wall25" type="CollisionShape2D" parent="Solid" unique_id=1589100853]
+position = Vector2(992, 1424)
+shape = SubResource("RectangleShape2D_h5wfl")
+
+[node name="Wall26" type="CollisionShape2D" parent="Solid" unique_id=500681286]
+position = Vector2(160, 1448)
+shape = SubResource("RectangleShape2D_pu4id")
+
+[node name="Wall27" type="CollisionShape2D" parent="Solid" unique_id=793749723]
+position = Vector2(1120, 1448)
+shape = SubResource("RectangleShape2D_d4nc2")
+
+[node name="Wall28" type="CollisionShape2D" parent="Solid" unique_id=692451509]
+position = Vector2(464, 1408)
+shape = SubResource("RectangleShape2D_aoitt")
+
+[node name="Wall29" type="CollisionShape2D" parent="Solid" unique_id=128691582]
+position = Vector2(816, 1408)
+shape = SubResource("RectangleShape2D_fswao")
+
+[node name="Wall30" type="CollisionShape2D" parent="Solid" unique_id=911238530]
+position = Vector2(408, 1552)
+shape = SubResource("RectangleShape2D_calvr")
+
+[node name="Wall31" type="CollisionShape2D" parent="Solid" unique_id=1615175068]
+position = Vector2(872, 1552)
+shape = SubResource("RectangleShape2D_82v2f")
+
+[node name="Wall32" type="CollisionShape2D" parent="Solid" unique_id=2083032565]
+position = Vector2(640, 1640)
+shape = SubResource("RectangleShape2D_dnasp")
+
+[node name="GalleryPlace" type="Marker2D" parent="." unique_id=258507959]
+position = Vector2(640, 672)
+script = ExtResource("56_ms5di")
+id = &"gallery"
+radius = 26.0
+retry_here = true
+
+[node name="GalleryEnd" type="Marker2D" parent="." unique_id=1972989892]
+position = Vector2(640, 206)
+script = ExtResource("56_ms5di")
+id = &"gallery_end"
+radius = 50.0
+
+[node name="HallPlace" type="Marker2D" parent="." unique_id=576698333]
+position = Vector2(640, 1350)
+script = ExtResource("56_ms5di")
+id = &"great_hall"
+radius = 40.0
+retry_here = true
+
+[node name="GreatHall" type="Marker2D" parent="." unique_id=725136620]
+position = Vector2(640, 1200)
+script = ExtResource("57_xkeg2")
+id = &"great_hall"
+title = "The great hall"
+radius = 120.0
+
+[node name="Kitchen" type="Marker2D" parent="." unique_id=1321128979]
+position = Vector2(160, 1140)
+script = ExtResource("57_xkeg2")
+id = &"kitchen"
+title = "The kitchen"
+radius = 70.0
+
+[node name="RoomOfNames" type="Marker2D" parent="." unique_id=824911068]
+position = Vector2(1120, 1140)
+script = ExtResource("57_xkeg2")
+id = &"room_of_names"
+title = "The room of the names"
+radius = 70.0
+
+[node name="HerRoom" type="Marker2D" parent="." unique_id=973693707]
+position = Vector2(296, 810)
+script = ExtResource("57_xkeg2")
+id = &"her_room"
+title = "The room of the archer"
+radius = 70.0
+
+[node name="BoysRoom" type="Marker2D" parent="." unique_id=644608544]
+position = Vector2(984, 810)
+script = ExtResource("57_xkeg2")
+id = &"boys_room"
+title = "The room of the pages"
+radius = 70.0
+
+[node name="CrossingPlace" type="Marker2D" parent="." unique_id=1652460142]
+position = Vector2(640, 850)
+script = ExtResource("56_ms5di")
+id = &"crossing"
+radius = 70.0
