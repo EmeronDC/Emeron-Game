@@ -24,6 +24,8 @@ const ROW_PARRY := 0.5
 @export var third_attacks: Array[AttackData] = []
 ## What the attacks with "fires" call down: fire out of the ground, or arrows from the sky.
 @export var burst: PackedScene = preload("res://scenes/weapons/fire_burst.tscn")
+## The ring around him when a new phase begins. Empty: the same as above.
+@export var ring_burst: PackedScene
 ## The circles come all at once in a line across the way, instead of following the opponent one by one.
 @export var bursts_in_line: bool = false
 ## Above 0, this many seconds after his last circles he calls the next ones, from any distance.
@@ -144,7 +146,7 @@ func _begin_phase() -> void:
 	_warning_sound.play()
 	# A ring of fire around him makes room.
 	for i in 6:
-		_light_fire(global_position + Vector2.from_angle(TAU * i / 6.0) * Vector2(52, 40), 0.0)
+		_light_fire(global_position + Vector2.from_angle(TAU * i / 6.0) * Vector2(52, 40), 0.0, ring_burst if ring_burst else burst)
 	_call_helpers(second_helpers if phase == 2 else third_helpers)
 	phase_reached.emit(phase)
 
@@ -188,7 +190,7 @@ func _call_fires(count: int) -> void:
 		_light_fire(foe.global_position + ahead + aside, 0.28 * i)
 
 
-func _light_fire(place: Vector2, later: float) -> void:
-	var fire: FireBurst = burst.instantiate()
+func _light_fire(place: Vector2, later: float, kind: PackedScene = burst) -> void:
+	var fire: FireBurst = kind.instantiate()
 	get_parent().add_child(fire)
 	fire.begin(attacker, place, later)

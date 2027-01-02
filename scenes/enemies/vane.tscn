@@ -40,10 +40,11 @@ recovery = 0.12
 reach = 46.0
 arc_degrees = 50.0
 lunge_speed = 110.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
 min_distance = 0.0
 max_distance = 48.0
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="sting"]
 script = ExtResource("attack")
@@ -56,8 +57,9 @@ recovery = 0.12
 reach = 46.0
 arc_degrees = 50.0
 lunge_speed = 110.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="sting2"]
 script = ExtResource("attack")
@@ -70,8 +72,9 @@ recovery = 0.12
 reach = 46.0
 arc_degrees = 50.0
 lunge_speed = 110.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="pause"]
 script = ExtResource("attack")
@@ -84,8 +87,9 @@ recovery = 0.3
 reach = 46.0
 arc_degrees = 50.0
 lunge_speed = 150.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="sweep"]
 script = ExtResource("attack")
@@ -98,8 +102,9 @@ recovery = 0.12
 reach = 44.0
 arc_degrees = 140.0
 lunge_speed = 70.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="sweep_last"]
 script = ExtResource("attack")
@@ -112,8 +117,9 @@ recovery = 0.35
 reach = 46.0
 arc_degrees = 140.0
 lunge_speed = 90.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="lunge_end"]
 script = ExtResource("attack")
@@ -126,9 +132,10 @@ recovery = 0.4
 reach = 46.0
 arc_degrees = 36.0
 lunge_speed = 280.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
 must_be_dodged = true
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="lunge_fast"]
 script = ExtResource("attack")
@@ -141,11 +148,12 @@ recovery = 0.35
 reach = 46.0
 arc_degrees = 36.0
 lunge_speed = 320.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
 must_be_dodged = true
 min_distance = 60.0
 max_distance = 170.0
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="call"]
 script = ExtResource("attack")
@@ -158,12 +166,13 @@ recovery = 0.3
 reach = 40.0
 arc_degrees = 170.0
 lunge_speed = 0.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
 must_be_dodged = true
 fires = 3
 min_distance = 100.0
 max_distance = 600.0
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="call5"]
 script = ExtResource("attack")
@@ -176,12 +185,13 @@ recovery = 0.3
 reach = 40.0
 arc_degrees = 170.0
 lunge_speed = 0.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
 must_be_dodged = true
 fires = 5
 min_distance = 90.0
 max_distance = 600.0
+guard_weight = 1.0
 
 [sub_resource type="Resource" id="call_end"]
 script = ExtResource("attack")
@@ -194,10 +204,11 @@ recovery = 0.3
 reach = 40.0
 arc_degrees = 170.0
 lunge_speed = 0.0
-flinch_time = 0.2
+flinch_time = 0.25
 hit_stop = 0.08
 must_be_dodged = true
 fires = 5
+guard_weight = 1.0
 
 [sub_resource type="RectangleShape2D" id="body_shape"]
 size = Vector2(16, 8)

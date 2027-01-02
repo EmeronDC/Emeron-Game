@@ -56,6 +56,7 @@ stunned and takes more damage.
 
 **Generals:** an orange area can't be blocked or parried, only dodged. When the ground glows in a circle, fire comes out of it a
 moment later. Nothing interrupts a general, and one parry does not end his row of strikes: hold on until the last one.
+General Morcant's circle is huge: run or roll out of it at once, and don't block his axe for long.
 Red circles in a line mean arrows from the sky: run through the line, not along it.
 General Crake comes out of the fog with shapes of mist. Mist has no shadow, and one blow is enough for it.
 
