@@ -9,6 +9,8 @@ const HEIGHT := 6.0
 const LONGEST_STEP := 5.0
 ## The arrow shows only after this many pixels, so that it is not drawn across the shooter.
 const HIDDEN_AT_FIRST := 10.0
+## How fast a thrown knife turns, in full circles per second.
+const SPINS := 3.0
 
 var _shooter: WeaponAttack
 var _attack: AttackData
@@ -31,7 +33,12 @@ func launch(shooter: WeaponAttack, attack: AttackData, from: Vector2, direction:
 	_distance_left = attack.arrow_range
 	_position = from
 	_shape.radius = THICKNESS
-	_turn_picture()
+	if attack.missile:
+		for picture: Sprite2D in [_picture, _shadow]:
+			picture.texture = attack.missile
+			picture.hframes = 1
+	else:
+		_turn_picture()
 	global_position = from.round()
 	_spectral.visible = attack.is_spectral
 	hide()
@@ -51,6 +58,9 @@ func _physics_process(delta: float) -> void:
 		if _touches_wall() or _hits_target():
 			queue_free()
 			return
+	if _attack.missile:
+		_picture.rotation += TAU * SPINS * delta
+		_shadow.rotation = _picture.rotation
 	global_position = _position.round()
 	visible = _distance_left < _attack.arrow_range - HIDDEN_AT_FIRST
 	if _distance_left <= 0.0:

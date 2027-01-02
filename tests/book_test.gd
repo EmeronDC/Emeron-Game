@@ -111,6 +111,17 @@ func _test_vane_rules() -> void:
 	_check(places.size() == 5 and places.all(func(place: Vector2) -> bool: return absf(place.y - places[0].y) < 1.0), "the arrows come in a line across his way")
 	for burst in _bursts():
 		burst.free()
+	boss._tired_left = 0.0
+	boss._pause_left = 0.0
+	boss.state = Enemy.State.CHASE
+	boss._since_call = boss.call_every - 1.0
+	_check(not boss._wants_to_call(), "she doesn't call her arrows all the time")
+	boss._since_call = boss.call_every
+	boss._think(0.0)
+	_check(boss.state == Enemy.State.ATTACK and boss.attacker.attack.fires == 3, "but every few seconds, also when he stands close to her")
+	boss.attacker.cancel()
+	boss.state = Enemy.State.CHASE
+	boss._since_call = 0.0
 	boss.foe = null
 	boss.health.take_damage(400.0)
 	await _wait(3)
@@ -161,8 +172,8 @@ func _test_book() -> void:
 	_player.global_position = Vector2(1940, 760)
 	_check(await _walk([Vector2(124.4, 45.6)]), "the way to the grave is free")
 	await _use("CorvinGrave", Vector2(0, 14))
-	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "two generals have fallen")
+	await _until_part_begins()
+	_check(_level() == "Coast" and _player.belongings.items.any(func(item: ItemData) -> bool: return item.display_name == "Vane's ring"), "the next part begins at once, and he keeps what he has")
 	print("      fell %d times before the general" % _fell)
 
 

@@ -51,8 +51,8 @@ func _process(_delta: float) -> void:
 
 
 func _follow(picture: AnimatedSprite2D, from_sun: Sprite2D, from_fire: Sprite2D) -> void:
-	# Someone lying on the ground has no long shadow.
-	var standing := is_zero_approx(picture.rotation) and not picture.flip_v
+	# Someone lying on the ground has no long shadow, and someone who isn't there has none at all.
+	var standing := is_zero_approx(picture.rotation) and not picture.flip_v and picture.is_visible_in_tree()
 	var frame := picture.sprite_frames.get_frame_texture(picture.animation, picture.frame)
 	for shadow: Sprite2D in [from_sun, from_fire]:
 		shadow.visible = standing
