@@ -1,0 +1,187 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_data.gd" id="quest"]
+[ext_resource type="Script" path="res://scripts/quests/quest_step.gd" id="step"]
+[ext_resource type="Script" path="res://scripts/inventory/item_data.gd" id="item"]
+[ext_resource type="PackedScene" path="res://scenes/world/karrow.tscn" id="level"]
+[ext_resource type="Resource" path="res://resources/items/vanes_ring.tres" id="ring2"]
+[ext_resource type="Resource" path="res://resources/items/hunters_hood.tres" id="hunters_hood"]
+[ext_resource type="Resource" path="res://resources/items/wool_trousers.tres" id="wool_trousers"]
+[ext_resource type="Resource" path="res://resources/items/soft_boots.tres" id="soft_boots"]
+[ext_resource type="Resource" path="res://resources/items/northstar_jacket.tres" id="jacket"]
+[ext_resource type="Resource" path="res://resources/items/corvins_star.tres" id="star"]
+[ext_resource type="Resource" path="res://resources/items/general_seal.tres" id="ring"]
+[ext_resource type="Resource" path="res://resources/items/hales_horn.tres" id="horn"]
+[ext_resource type="Resource" path="res://resources/items/rowans_rope.tres" id="rope"]
+[ext_resource type="Resource" path="res://resources/items/listeners_coat.tres" id="coat"]
+[ext_resource type="Resource" path="res://resources/items/dove_whistle.tres" id="whistle"]
+[ext_resource type="Resource" path="res://resources/items/oilskin_hood.tres" id="hood2"]
+[ext_resource type="Resource" path="res://resources/items/sea_boots.tres" id="boots2"]
+[ext_resource type="Resource" path="res://resources/items/bridge_penny.tres" id="penny"]
+[ext_resource type="Resource" path="res://resources/items/gatekeepers_mail.tres" id="mail"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+objective = "Talk to Brannoch at the map"
+hint = ""
+target = &"war_table"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: So this is Karrow. One wall, one lake, one bridge. I've thought about it every day for two years, and I still haven't found a second bridge.", "Yrsa: There are three hills in front of it, and on every hill stands a bolt thrower. They're aimed at the road. If we march like this, half of us will never see the water.", "Eiran: Then I'll start with the hills.", "Brannoch: Cut the ropes. Wood they can mend in a night. For a rope like that, they need a month and forty horses.", "Isolde: And then? The gate opens only from inside.", "Brannoch: And then we need somebody who opens it from inside.", "Nobody says anything to that. Two hundred bows stand on that wall, and not one of them is a friend.", "Wenna: The hills first. I like hills.")
+experience = 40
+heals = true
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+objective = "Cut the ropes of the three bolt throwers"
+hint = "On the three hills. In any order."
+target = &"bolt_throwers"
+count = 3
+prompt = "Cut the rope"
+dialogue = PackedStringArray()
+dialogue_after = PackedStringArray("The rope jumps away like a snake. On the wall, somebody begins to shout.", "Down by the lake, in the door of the toll house, a soldier puts his sword on the ground. Then he sits down next to it, and waits.")
+experience = 120
+heals = true
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+objective = "Talk to the soldier at the toll house"
+hint = ""
+target = &"deserter"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Tobin: I've put it down. You've seen that, haven't you? It's over there. I'm over here.", "Wenna: Why?", "Tobin: Because I'm from Ashwell. I got a letter from my mother in the spring, and then there weren't any more letters. And last week somebody read the names out of Vane's book. Ashwell was on the second page.", "Eiran: ...There's a child in our camp with a hen. From Ashwell, too.", "Tobin: A hen? A brown one? That's PELL! That's our hen! They're alive?", "He holds on to the door frame for a while. Isolde looks at the lake, and takes her time with it.", "Tobin: Ask me. Ask me whatever you want.", "Eiran: How do we get through that gate?", "Tobin: You don't. It opens for one voice only. General Halvard. The Gatekeeper. He's stood on that bridge for eighteen years, in every weather. He says \"open\", and it opens. He says nothing, and it stays shut.", "Isolde: Another butcher.", "Tobin: No. He's never burned anything. He's the only one of the five who knows our names. He gives everybody a penny on the first day. For the way home, he says.", "Tobin: I asked him once if he had ever let anybody through. He said: once I looked at the water, for a whole hour. I don't know what he meant.", "Isolde doesn't say anything. But she has turned very pale.", "Tobin: Here, take the penny. I don't need it any more. I know the way.")
+gives = Array[ExtResource("item")]([ExtResource("penny")])
+experience = 80
+heals = true
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+objective = "Tell Brannoch about the Gatekeeper"
+hint = ""
+target = &"brannoch_evening"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: Once he looked at the water.", "Isolde: We ran over that bridge, Brannoch. Thirty-one of us. In the middle of the night, in blue coats, with the moon behind us.", "Brannoch: I always thought that it was luck.", "Yrsa: I've written it down like that. \"Luck.\" I'll have to cross it out.", "Eiran: Then he's on our side.", "Brannoch: No. He let thirty-one out, and he let a hundred and sixty-nine die, and the next morning he stood on that bridge again. I don't know what you call that. But it isn't a side.", "Brannoch: Tomorrow at sunrise. Tell everybody to sleep. And when they don't, tell them to sit close together.")
+dialogue_after = PackedStringArray("Nobody sleeps. Eight hundred and forty-one people sit around the fires, and all of them are talking about small things.", "On the other side of the lake, every window of the castle is lit.")
+experience = 60
+rests_until = 20.5
+heals = true
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+objective = "Sit with your friends by the fire"
+hint = "Isolde, Wenna and Garrick. In any order."
+target = &"fire_friends"
+count = 3
+prompt = "Sit down"
+dialogue = PackedStringArray()
+experience = 90
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+objective = "Lie down in your tent"
+hint = ""
+target = &"bedroll"
+count = 1
+prompt = "Lie down"
+dialogue = PackedStringArray("The splinter lies in his hand. Since Larkmoor it has been as cold as a stone in a stream.", "Eiran: You've told me Rowan. You've told me Corvin. Say something, or don't. But don't be like him, and only look at the water.", "The splinter says nothing. Outside, somebody laughs, and somebody says \"psst\", and then both of them laugh.", "Aldric once said: a hunter sleeps before the hunt, because the forest doesn't wait. So Eiran shuts his eyes.")
+dialogue_after = PackedStringArray("A horn. Then a second one, and then so many that nobody can count them.", "Brannoch: NORTHSTAR! Two years ago, we ran out of that gate!", "Brannoch: TODAY WE'RE GOING BACK IN!")
+experience = 40
+rests_until = 6.5
+heals = true
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+objective = "March to the road"
+hint = "East of the camp. Everybody is waiting for you."
+target = &"battle_road"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("They come out of the grass on both sides. People with bows and with oars, with scythes, with one very old frying pan.", "Garrick: On the hills, it's quiet. Listen to that. That's you, Eiran.", "Isolde: There! On the road!")
+heals = true
+
+[sub_resource type="Resource" id="step_8"]
+script = ExtResource("step")
+objective = "Clear the road to the bridge"
+hint = "Your friends fight beside you. Stay close to them."
+target = &"road_fight"
+count = 5
+prompt = ""
+dialogue = PackedStringArray("Tamsin: They're falling back to the bridge!", "Garrick: Then let's not keep them waiting. I've got something heavy here!")
+experience = 60
+heals = true
+
+[sub_resource type="Resource" id="step_9"]
+script = ExtResource("step")
+objective = "Break the wall of shields"
+hint = "A heavy strike pushes the shields aside."
+target = &"shield_wall"
+count = 5
+prompt = ""
+dialogue = PackedStringArray("The last shield falls, and then it's suddenly quiet. Nobody runs forward, and nobody knows why.", "In the middle of the bridge stands an old man. He's alone. He's been standing there the whole time.", "Wenna: The bows on the wall. They're all up. And they aren't shooting.")
+experience = 80
+heals = true
+
+[sub_resource type="Resource" id="step_10"]
+script = ExtResource("step")
+objective = "Go onto the bridge"
+hint = "Brannoch and the others are forty steps behind you."
+target = &"onto_bridge"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("Halvard: That's far enough for eight hundred. This bridge has carried kings and sheep, but never an army.", "Halvard: Send one of you. As long as he stands, nobody on that wall shoots. You have my word.", "Isolde: The word of a general!", "Brannoch: His is worth something. I'm the last one who wants to say that.", "Brannoch: Halvard! You looked at the water.", "Halvard: ...It was very loud that night.", "Brannoch: A hundred and sixty-nine, Halvard!", "Halvard: I know. I've counted them every night. I've never got a different number.", "Eiran: Then open the gate.", "Halvard: I swore that nobody crosses while I'm standing, boy. It's the only thing in my life that I haven't broken. So you'll have to see to it that I'm not standing.")
+dialogue_after = PackedStringArray("Isolde: We're right here, do you hear? You're not alone. We're only... standing behind you.", "Halvard turns the spear round once. It sounds like a big bird.")
+heals = true
+
+[sub_resource type="Resource" id="step_11"]
+script = ExtResource("step")
+objective = "Beat General Halvard"
+hint = "Too close, and his spear misses you. Parry the shaft. Orange: step aside, then strike."
+target = &"halvard"
+count = 1
+prompt = ""
+dialogue = PackedStringArray("The spear falls on the stones, and rolls, and stops at the edge. Halvard is on his knees. He looks surprised, and then he looks almost young.", "Halvard: Eighteen years. So that's how the sky looks from down here.", "Eiran: You aren't standing any more.", "Halvard: No. No, I'm not, am I?", "He takes a breath. It's the breath of a man who has practised one word for two years.", "Halvard: OPEN THE GATE!", "For a moment nothing happens. Then, deep in the wall, chains begin to move. Somebody in there has waited for that word, too.", "Halvard: There. That wasn't hard at all. Why did I think that it was so...", "The arrow comes from the highest tower. It makes no sound. It's simply there.", "Isolde: SHIELDS! Everybody down!", "Halvard: Don't bother. She only needs one. That's Quill... I taught her that. Breathe out first, I said... then let go...", "He opens his hand. There's a penny in it. He looks at it as if he wanted to ask which way.", "High up, in the window, somebody puts a bow down on the sill, quite gently, and is gone.")
+halfway_dialogue = PackedStringArray("Halvard: You come in close. Good. Most people are afraid of the point, and that's where it's most dangerous.", "Halvard: Now I'm awake. Forgive me.")
+last_phase_dialogue = PackedStringArray("Halvard: I hope that you win, boy. I've never told anybody that.", "Halvard: But I won't help you. I don't know how that's done.")
+gives = Array[ExtResource("item")]([ExtResource("mail")])
+experience = 220
+heals = true
+
+[sub_resource type="Resource" id="step_12"]
+script = ExtResource("step")
+objective = "Talk to Brannoch on the bridge"
+hint = ""
+target = &"brannoch_bridge"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Brannoch: I've hated him for two years. I was good at it. And now he goes and does that.", "Isolde: Once he looked away, and once he looked. Is that enough?", "Brannoch: No.", "Brannoch closes the old man's eyes, and puts the penny back into his hand, and closes that, too.", "Brannoch: But it's more than most people ever do. Carry him to the lake. Not to the wall. To the lake.", "Tamsin: Brannoch. The gate is open, and nobody's coming out. No soldiers. Nothing.", "Wenna: Somebody is. Look.")
+dialogue_after = PackedStringArray("A boy comes out of the light. He's perhaps nine years old. He's wearing a velvet coat that's too big for him, and he's carrying a candle in broad daylight.")
+experience = 80
+heals = true
+
+[sub_resource type="Resource" id="step_13"]
+script = ExtResource("step")
+objective = "Talk to the boy in the gate"
+hint = ""
+target = &"gate"
+count = 1
+prompt = "Talk"
+dialogue = PackedStringArray("Page: Good morning. I'm supposed to say it without a mistake. May I start?", "Isolde: ...Yes. Start.", "Page: \"His Majesty is pleased. The table is laid. There are two hundred chairs, the same ones as last time. He has kept them all.\"", "Brannoch makes a sound that Eiran has never heard from him.", "Page: \"He asks the Northstar to sit down and finish the meal. And he asks the boy with the green eyes to sit next to him.\"", "Page: That was it. Was it right?", "Eiran: It was right. What's your name?", "Page: I don't know. He says I don't need one.", "Isolde takes the candle out of his hand, blows it out, and puts her coat around him.", "Isolde: Go over this bridge, and then straight on, until you smell onions. Tell the man with the spoon that Isolde sent you. And think of a name on the way. A good one.", "Behind the gate is a yard, and behind the yard is a hall, and in the hall, eight hundred candles are burning. It's quiet. It smells of roast meat.", "And in Eiran's pocket, something gets warm.", "He takes it out. The splinter is glowing, for the first time since Larkmoor. Everybody can see it. Only he can hear it.", "First it said Rowan. Then it said Corvin.", "Now it says: Eiran.")
+experience = 120
+
+[resource]
+script = ExtResource("quest")
+title = "Chapter 4, part 1"
+part_title = "The gatekeeper"
+level = ExtResource("level")
+arrive_at = "PlayerSpawn"
+hour = 9.0
+has_power = true
+has_skills = true
+experience = 4300
+wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("wool_trousers"), ExtResource("coat"), ExtResource("whistle"), ExtResource("hood2"), ExtResource("boots2")])
+opening = PackedStringArray("Four days on foot, Crake's letter said nothing about the mud. They come from the coast, from the Kingsfields, from Greyford. Every evening there are a few more fires.", "And on the fifth morning, the forest ends, and there it is: a lake, a bridge, and behind it the largest house that Eiran has ever seen.", "Isolde: Karrow. I'd almost forgotten how well it can hide what it is.", "Eiran: Four of my people are buried under every window. I've only counted the lower row.")
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13")])
+ending_title = "THE GATE IS OPEN"
+ending_text = "The fourth general has fallen. One is left, in the highest tower, and below her, the king has laid the table. The splinter has said a name."

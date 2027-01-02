@@ -1,5 +1,26 @@
 # Development Log
 
+## Milestone 24: Chapter 4, part 1, "The gatekeeper" (2027-01-02)
+
+**Built:** the march on Karrow, the king's castle. A new open map with a lake, a bridge and seven places to find. Eiran cuts the ropes of
+three bolt throwers in any order, listens to a soldier who gives up, sits by the fire with his friends, fights on the road beside four of
+them, and faces General Halvard, the fourth of the five generals, alone on the bridge.
+
+**How it fits together**
+- `resources/quests/the_gatekeeper.tres` holds the story. It follows `the_star.tres` at once.
+- `scenes/world/karrow.tscn`: `Day`, `DayGuard`, `Night`, `Battle`, `Watching` and `End` are groups that the story shows and hides.
+- `Gatekeeper` adds to `General`: he pushes away whoever is too close, jumps back and thrusts again. Every 9 seconds he runs along a line.
+  If he misses, he is open for 2.2 seconds. In the last phase he turns round and runs again first.
+- `AttackData.inner_reach`: whoever is closer than this is not hit. The red area on the ground has a gap there.
+- `Captain.row_distance` was a fixed number. A spear needs more.
+- Pictures: `draw_art.py karrow_ground karrow` and `draw_army.py halvard`.
+
+**Tested** in Godot 4.8 stable on Linux: all automatic checks, with the new `tests/gatekeeper_test.gd`. Simulated players: see the pull request.
+
+**Not tested:** a real Windows PC.
+
+**Temporary guesses, not final design:** all texts and names, what Halvard did two years ago, the gifts, every number of the fights.
+
 ## Milestone 23: Generals who fight like their weapons (2027-01-02)
 
 Asked for by the person who plays, after playing. The numbers are in the files of each general.
@@ -9,8 +30,8 @@ Asked for by the person who plays, after playing. The numbers are in the files o
 | Morcant | battleaxe | Slow. Most damage, longest stagger, and a block costs twice the stamina. |
 | Vane | thin sword | In the middle of everything: fast and slow thrusts, cuts, a lunge, arrows. |
 | Crake | twin daggers | Very fast, in longer rows. Little damage, short stagger, easy to block. |
-| The fourth or fifth | spear | Not built. Longest reach, medium speed and damage. Holds the hunter at a distance and is weak up close. |
-| The fourth or fifth | bow | Not built. Strong from far away, hardly any stagger. Keeps running away, and is weak up close. |
+| Halvard | spear | Longest reach, medium speed and damage. Holds the hunter at a distance and is weak up close. |
+| Quill, the fifth | bow | Not built. Strong from far away, hardly any stagger. Keeps running away, and is weak up close. |
 
 - `AttackData.guard_weight`: how much stamina a block costs. `flinch_time` is how long the hunter is staggered.
 - Morcant's fire is one huge circle with the hunter in its middle (`fire_circle.tscn`). It warns for 1.3 seconds

@@ -16,6 +16,8 @@
 [ext_resource type="Resource" path="res://resources/items/listeners_coat.tres" id="coat"]
 [ext_resource type="Resource" path="res://resources/items/dove_whistle.tres" id="whistle"]
 
+[ext_resource type="Resource" path="res://resources/quests/the_gatekeeper.tres" id="next"]
+
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 objective = "Talk to Brannoch and Yrsa"
@@ -201,5 +203,4 @@ experience = 3200
 wears = Array[ExtResource("item")]([ExtResource("ring2"), ExtResource("hunters_hood"), ExtResource("wool_trousers"), ExtResource("soft_boots"), ExtResource("jacket"), ExtResource("star"), ExtResource("ring"), ExtResource("horn"), ExtResource("rope")])
 opening = PackedStringArray("The wheat ends, and then the earth ends, too. The Northstar camps on the Grey Coast, because no army likes to march on sand.", "Six hundred people, and it's quiet. They share their bread, and they look at each other's hands.", "Eiran: One of us drew a star. I'd rather have a general in front of me than that.")
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7"), SubResource("step_8"), SubResource("step_9"), SubResource("step_10"), SubResource("step_11"), SubResource("step_12"), SubResource("step_13"), SubResource("step_14"), SubResource("step_15")])
-ending_title = "THE LIGHT IS LIT"
-ending_text = "Chapter 3 is over. Three generals have fallen, two are left. The king is waiting, and this time, nobody goes alone."
+next_part = ExtResource("next")

@@ -117,7 +117,7 @@ func _hit_targets() -> void:
 	for result: Dictionary in get_world_2d().direct_space_state.intersect_shape(query):
 		var target := result["collider"] as Hurtbox
 		# One swing hits each target only once.
-		if target == null or target in _already_hit or _wall_between(target):
+		if target == null or target in _already_hit or _wall_between(target) or _is_inside(target):
 			continue
 		var towards := direction
 		if attack.spins():
@@ -129,6 +129,12 @@ func _hit_targets() -> void:
 			_already_hit.append(target)
 		if phase == Phase.NONE:
 			return # Parried: the swing is over.
+
+
+## Too close for the point of a long spear.
+func _is_inside(target: Hurtbox) -> bool:
+	var fighter := target.get_parent() as Node2D
+	return attack.inner_reach > 0.0 and fighter.global_position.distance_to((get_parent() as Node2D).global_position) < attack.inner_reach
 
 
 ## Hits the target and tells the owner how it went.

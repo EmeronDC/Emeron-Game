@@ -184,8 +184,8 @@ func _test_morning() -> void:
 	var names := _player.belongings.items.map(func(item: ItemData) -> String: return item.display_name)
 	_check("Coat of the Listener" in names and "Levin's whistle" in names, "he has the coat and the whistle")
 	await _use("Morning/Brannoch", Vector2(0, 14))
-	await _wait(10)
-	_check((current_scene.get_node("QuestDisplay/Ending") as Control).visible, "three generals have fallen")
+	await _until_part_begins()
+	_check(_level() == "Karrow", "three generals have fallen, and chapter 4 begins at once")
 	print("      fell %d times before the general" % _fell)
 
 

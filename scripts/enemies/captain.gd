@@ -4,11 +4,11 @@ extends Enemy
 ## a row, and after the last strike he is out of breath. Below half of his health he strikes more often.
 
 const ANGRY_BELOW := 0.5
-## How close the hunter must be for the next strike of a row, in pixels.
-const ROW_DISTANCE := 62.0
 
 ## The strikes that follow the first one. The last of them is the slow one.
 @export var row: Array[AttackData] = []
+## How close the hunter must be for the next strike of a row, in pixels.
+@export var row_distance: float = 62.0
 ## How long he is out of breath after the last strike, in seconds.
 @export var tired_time: float = 1.6
 
@@ -48,7 +48,7 @@ func _on_attack_finished() -> void:
 	if was_last:
 		_tired_left = tired_time
 		_pause_left = tired_time + 0.2
-	elif foe and global_position.distance_to(foe.global_position) < ROW_DISTANCE:
+	elif foe and global_position.distance_to(foe.global_position) < row_distance:
 		var following := row[_next_in_row]
 		var number := _next_in_row + 1
 		facing = global_position.direction_to(foe.global_position)

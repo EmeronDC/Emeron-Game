@@ -1008,6 +1008,82 @@ def coast():
     for k,c in enumerate(((1.1,1.2,1.35),(2.0,1.55,.5),(.6,.85,1.1),(1.2,1.25,1.3))):
         z=new[:,k*20:k*20+20]; g=z[...,:3].mean(2,keepdims=True); z[...,:3]=np.clip(g*np.array(c)*1.1,0,255)
     Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_7.png")
+def karrow_ground():
+    """The land in front of the castle of Karrow: 112 x 92 tiles. A lake in the north, and one bridge."""
+    G,D,B,Q,P=(80,140,70),(160,115,75),(70,62,62),(60,110,160),(150,150,165); a=np.zeros((92,112,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:112]
+    def path(pts,w=3):
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]):
+            n=int(max(abs(x1-x0),abs(y1-y0)))*2+1
+            for i in range(n+1): x,y=x0+(x1-x0)*i/n,y0+(y1-y0)*i/n; a[round(y-w/2):round(y+w/2),round(x-w/2):round(x+w/2)]=D
+    def blob(c,x0,x1,y0,y1,p=2.6): a[np.abs((X-(x0+x1)/2)/((x1-x0)/2))**p+np.abs((Y-(y0+y1)/2)/((y1-y0)/2))**p<1]=c
+    path([(22,78),(56.5,78),(56.5,40)],4); path([(30,77),(26,60),(20,48)],2); path([(56,62),(40,58)],2); path([(57,66),(74,60),(90,52)],2); path([(57,44),(72,45)],2); path([(57,78),(86,77)],2); path([(20,48),(9,44)],2)
+    for p in((9,36,68,88),(11,29,42,54),(32,47,50,63),(83,100,44,58),(66,80,41,51),(76,98,68,86),(46,68,38,48),(4,13,39,48)): blob(D,*p)
+    for p in((77,86,69,77),(88,97,76,85),(62,70,54,60),(44,51,66,71)): blob(B,*p,2.)
+    south=36.5+1.2*np.sin(X*.19)+.8*np.sin(X*.43)+3.5*np.clip((np.abs(X-56)-22)/30,0,1); a[(Y<south)&(Y>=18)]=Q; a[:18]=P; a[17:40,52:61]=P
+    Image.fromarray(a).save(f"{ROOT}/tools/art/karrow_ground.png"); ground("karrow",plan="karrow_ground",pebbles=.5)
+def karrow():
+    """The castle of Karrow: the wall, a tower, the gate shut and open, the keep behind it, the parapet of the bridge. And what stands in front of it."""
+    DARK=hx("1c1c2c 2e3044 474a60 666b80 888c9a acaeb0"); IRON_=hx("1e202c 3a3f52 646b80 aeb6c4"); CR=hx("3a1026 64162c 961f30 c83a38"); SL=hx("161a2a 242c42 36425c 50607c 7888a0")
+    def teeth(s,x0,x1,y,seed,w=12,gap=8,h=13):
+        for x in range(x0,x1-w+1,w+gap): stones(s,s.rect(x,y-h,w,h+1),seed+x,9,6,.66,ramp=DARK); s.ramp(s.rect(x,y-h,w,2),DARK,.95,0)
+    def slit(s,cx,y,h=14): s.ramp(s.rect(cx-3,y-2,7,h+4),DARK,.8,0); s.ramp(s.rect(cx-1,y,3,h),CHAR,.1,0)
+    def flag(s,cx,y,h):
+        m=(np.abs(s.x-cx)<9)&(s.y>=y)&(s.y<y+h-np.abs((s.x-cx)%9-4)*2); s.ramp(m,CR,.62+np.sin(s.x*.8)*.16-(s.y-y)/h*.35,.4); s.ramp(s.rect(cx-11,y-2,23,3),STRAW,.8,0)
+        for row,t in enumerate(["#..#..#","#.###.#","#######","#######"]):
+            for i,c in enumerate(t):
+                if c=="#": s.ramp(s.rect(cx-3+i,y+12+row,1,1),LEAF,.93,0)
+    s=S(160,124); stones(s,s.rect(0,16,160,108),201,16,10,.5,ramp=DARK); teeth(s,4,160,16,202); s.ramp(s.rect(0,16,160,3),DARK,.95,.2); s.ramp(s.rect(0,32,160,3),DARK,.85,.2); s.ramp(s.rect(0,35,160,4),DARK,.2,.2)   # the wall
+    for x in(20,140): slit(s,x,56)
+    flag(s,80,44,46); wet=(s.y>100)&(noise(124,160,10,5)+(s.y-100)/40>.72); s.ramp(wet,GRASS,.3+(noise(124,160,2,7)-.5)*.5,.4); s.outline(); s.bump(1.2); s.save("castle_wall")
+    s=S(84,196); cx=42; m=(s.y>=70)&(np.abs(s.x-cx)<32); stones(s,m,211,14,10,.56,ramp=DARK); s.n[m,0]+=((s.x-cx)/32)[m]; top=(s.y>=52)&(s.y<74)&(np.abs(s.x-cx)<37); stones(s,top,212,12,8,.66,ramp=DARK); s.ramp(top&(s.y<55),DARK,.95,0); s.ramp(top&(s.y>70),DARK,.2,0)   # a tower
+    sh=m|top; s.c[sh]*=(1-np.clip((s.x-cx)/36,0,1)*.4)[sh][:,None]; roof=(s.y>4)&(s.y<=52)&(np.abs(s.x-cx)<(s.y-2)*.78); shingles(s,roof,213,4,52,SL); s.c[roof&(s.x>cx)]*=.8
+    for y in(92,136): slit(s,cx,y)
+    window(s,cx-4,57,9,10,lit=True); s.outline(); s.bump(1.2); s.save("castle_tower")
+    for name,is_open in(("castle_gate",False),("castle_gate_open",True)):
+        s=S(208,206); cx=104
+        for x in(34,174): m=(s.y>=44)&(np.abs(s.x-x)<30); stones(s,m,221+x,14,10,.58,ramp=DARK); s.n[m,0]+=((s.x-x)/30)[m]; s.c[m]*=(1-np.clip((s.x-x)/30,0,1)*.35)[m][:,None]
+        stones(s,s.rect(60,62,88,144),222,16,10,.54,ramp=DARK); teeth(s,62,150,62,223); teeth(s,4,66,44,224,11,7); teeth(s,144,206,44,225,11,7)
+        s.ramp(s.rect(3,44,62,3)|s.rect(143,44,62,3)|s.rect(62,62,84,3),DARK,.95,.2)
+        arch=lambda r,g=0,yt=104: (np.abs(s.x-cx)<=r+g)&((s.y>=yt+r)|(np.hypot(s.x-cx,s.y-yt-r)<=r+g))
+        s.ramp(arch(34,7),DARK,.85-.3*((np.floor(np.degrees(np.arctan2(s.y-138,s.x-cx))/12)%2)==0),.3,SOUTH); d=arch(34); s.ramp(d,CHAR,.3,.2)
+        if is_open:
+            far=arch(25,0,118); s.ramp(far,hx("2a1a20 6a3424 b86a30 f0b050 ffe090"),.25+(s.y-118)/110+(noise(206,208,9,4)-.5)*.2,.5); e=np.dstack([s.c.astype(np.uint8),np.full((s.h,s.w),150,np.uint8)]); s.e[far]=e[far]
+            steps=far&(s.y>186)&(s.y%5==0); s.ramp(steps,CHAR,.5,0)
+        bars=d&(s.y<(126 if is_open else 206)); s.ramp(bars&(((s.x-cx)%11<3)|((s.y-104)%13<3)),IRON_,.6-((s.x-cx)%11==2)*.3,0); s.ramp(bars&((s.x-cx)%11<3)&((s.y-104)%13<3),IRON_,.95,0)
+        if is_open: s.e[bars&(((s.x-cx)%11<3)|((s.y-104)%13<3))]=0
+        flag(s,34,80,56); flag(s,174,80,56); window(s,cx-5,76,11,14,lit=True); s.outline(); s.bump(1.3); s.save(name)
+    s=S(380,230)   # the keep behind the wall. Its highest tower sees everything.
+    for x,w,y,seed in((20,90,120,231),(270,90,112,232),(96,190,88,233)):
+        m=s.rect(x,y,w,230-y); stones(s,m,seed,15,10,.4,ramp=DARK); teeth(s,x+3,x+w,y,seed+5)
+        for k in range(x+18,x+w-14,26):
+            for yy in range(y+22,206,38): window(s,k,yy,7,11,lit=(k*7+yy)%3!=0)
+    for x,r,y in((66,24,70),(316,24,62),(190,27,54)):
+        m=(s.y>=y)&(np.abs(s.x-x)<r); stones(s,m,240+x,12,9,.5,ramp=DARK); s.c[m]*=(1-np.clip((s.x-x)/r,0,1)*.4)[m][:,None]; h=52; roof=(s.y>y-h)&(s.y<=y)&(np.abs(s.x-x)<(s.y-y+h)*.56); shingles(s,roof,250+x,y-h,y,SL); s.c[roof&(s.x>x)]*=.8; window(s,x-4,y+12,9,13,lit=True)
+    s.outline(); s.bump(1.1); s.save("castle_keep")
+    s=S(18,62)   # the parapet of the bridge, from above and a bit from the south
+    stones(s,s.rect(3,14,12,48),261,12,9,.55,ramp=DARK); s.ramp(s.rect(3,14,12,34),DARK,.82-((s.y%16)==0)*.4+(noise(62,18,4,3)-.5)*.3,.3); s.ramp(s.rect(1,2,16,14),DARK,.95-(s.y-2)*.012,.3); s.ramp(s.rect(1,16,16,8),DARK,.5,.3); s.outline(); s.bump(); s.save("bridge_rail")
+    PALE=hx("23172a 3f2a30 614038 8a5c40 b48450 d8ac70")
+    for name,cut in(("bolt_thrower",False),("bolt_thrower_cut",True)):   # a bow as large as a cart
+        s=S(76,56)
+        for x in(18,58): s.ramp((np.abs(np.hypot(s.x-x,s.y-44)-7)<1.7)|((np.hypot(s.x-x,s.y-44)<7)&((np.abs(s.x-x)<1)|(np.abs(s.y-44)<1))),PALE,.55,0)
+        s.beam(10,42,66,42,5,ramp=PALE); s.beam(38,48,38,10,6,ramp=PALE,base=.6); s.beam(24,46,38,30,3,ramp=PALE); s.beam(52,46,38,30,3,ramp=PALE)
+        if cut:
+            for q in((38,18,10,30),(38,18,62,34)): s.beam(*q,3.6,ramp=IRON_)
+            s.ramp(s.line(10,30,14,46,1.2)|s.line(62,34,58,49,1.2),STRAW,.8,0)
+        else:
+            for k in(-1,1):
+                q=(38,14)
+                for dx,dy in((12,1),(11,5),(8,9)): r=(q[0]+k*dx,q[1]+dy); s.beam(*q,*r,4,ramp=IRON_); q=r
+                s.ramp(s.line(*q,38,36,1.2),STRAW,.9,0)
+            s.beam(38,36,38,1,2,ramp=STONE,base=.7); s.ramp((s.y<8)&(np.abs(s.x-38)<s.y*.5),STONE,.9,0)
+        s.outline(); s.bump(); s.save(name)
+    s=S(46,50)   # a rack full of spears
+    for k in range(5): x=7+k*8; s.beam(x,46,x+2,10,2,ramp=PALE,base=.6); s.ramp((np.abs(s.x-x-2)<=np.clip((s.y-2)*.5,0,2))&(s.y>2)&(s.y<12),STONE,.9,0)
+    s.beam(2,24,44,24,3,ramp=PALE); s.beam(2,42,44,42,3,ramp=PALE); s.outline(); s.bump(); s.save("spear_rack")
+    q=np.array(Image.open(f"{ROOT}/art/ui/gear_icons.png").convert("RGBA")); new=np.concatenate([q[:20,20:40],q[:20,0:20],q[:20,60:80],q[:20,80:100]],1).astype(float)   # the mail of the gatekeeper, a straw-coloured hood, marsh boots, a penny
+    for k,c in enumerate(((1.35,1.4,1.5),(1.3,1.0,.7),(.75,1.0,.7),(1.9,1.2,.7))):
+        z=new[:,k*20:k*20+20]; g=z[...,:3].mean(2,keepdims=True); z[...,:3]=np.clip(g*np.array(c)*1.1,0,255)
+    Image.fromarray(new.astype(np.uint8)).save(f"{ROOT}/art/ui/gear_icons_8.png")
 def fenwood_ground():
     """The Fenwood: 128 x 92 tiles. A river, ponds, the road from the meadows, the mill and the quarry."""
     G,D,Q=(80,140,70),(160,115,75),(60,110,160); a=np.zeros((92,128,3),np.uint8); a[:]=G; Y,X=np.mgrid[0:92,0:128]
@@ -1076,7 +1152,7 @@ def icons():
     t=np.hypot((X(6)-5)*1.1,sh.y-9.5); sh.ramp((np.abs(t-8.5)<1.2)&(X(6)>=5),LE,.9,.2); sh.ramp(q(6,5,1,1,17),PLAS,.9,0)
     t=np.hypot(X(7)-9.5,(sh.y-11.5)*1.05); sh.ramp((np.abs(t-5)<1.3)&(X(7)>=0),STRAW,.85-(sh.y-6)*.04,.3); sh.ramp(q(7,7,3,6,5),hx("16241f 234238 39664a 56885a 7fae68 c8e8a0"),.9-(sh.y-3)*.13,.3)
     sh.outline(); sh.save("gear_icons","ui")
-PARTS=dict(coast_ground=coast_ground,coast=coast,burning=burning,revolt=revolt,kingsfields_ground=kingsfields_ground,kingsfields=kingsfields,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
+PARTS=dict(karrow_ground=karrow_ground,karrow=karrow,coast_ground=coast_ground,coast=coast,burning=burning,revolt=revolt,kingsfields_ground=kingsfields_ground,kingsfields=kingsfields,house_burning=house_burning,house_broken=lambda:(house_broken(),mirror("house_broken","house_broken_b")),chapel=chapel,
  oaks=lambda:(oak("oak_red",LEAF,3),oak("oak_green",GRASS,7)),pines=lambda:(pine("pine1",1),pine("pine2",2,78)),dead_tree=dead_tree,small=small,
  ruins=lambda:(ruin("ruin_home",140,11),ruin("ruin_small",124,4)),den=den,fire=fire,hunter=hunter,wolf=wolf,survivor=survivor,decals=decals,ground=ground,
  cottages=lambda:(cottage("cottage",ROOF,21),cottage("cottage_straw",STRAW,34),cottage("chief_house",BLUE,47,164),cottage("home_outside",GRASS[:1]+PINE[1:]+GRASS[4:],18)),

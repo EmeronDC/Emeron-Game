@@ -417,6 +417,57 @@ def crake():
     class Air: size=16; parts=[]; far=[]
     dagger(Air,4,9,0,1,10); Air.parts[0].save("knife","effects")   # the knife in the air
 
+def halvard():
+    """General Halvard, the Gatekeeper. His spear is longer than two men."""
+    A.LOOK[0]=looks.HALVARD; GREY=hx("161c28 263042 3a4860 566a86 7c92ac")
+    def cape(p):
+        b=p.bob; x0,y0=p.ox+p.lean,p.oy+b; side=p.view=="side"; s=S(p.size,p.size); t=(s.y-(y0-4))/15; half=(6 if side else 7.2)+t*2; X=s.x-(x0-(3.5 if side else 0))+.5
+        m=(t>=0)&(t<=1)&(np.abs(X)<half)
+        if side: m&=X<3.5
+        s.ramp(m,GREY,.66-np.abs(X)*.035-t*.2+np.sin(X*1.3)*.13,.3); s.ramp(m&(t>.95),GOLD,.3,0); s.outline(); (p.parts if p.view=="up" else p.far).append(s)
+    def lance(p,x,y,a,front,back):
+        s=S(p.size,p.size); ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux; n=front-15
+        s.ramp((u>=-back)&(u<=n)&(np.abs(v)<=1),hx("1c1c26 343848 565c70 8a90a0"),.6+.25*(v<0),0); s.ramp((u<-back+4)&(u>=-back-1)&(np.abs(v)<=1.7),GOLD,.6,0)
+        s.ramp((u>n-7)&(u<n-1)&(np.abs(v)<=2.4-.3*(u-n+7)*.5),hx("8c8c98 d8d8e0 ffffff"),.6-.2*v,0); s.ramp((np.abs(u-n)<1.2)&(np.abs(v)<4),GOLD,.7,0)
+        w=np.minimum((front-u)*.5+.2,np.minimum(3.3,(u-n)*.9+1)); s.ramp((u>n+1)&(u<=front)&(np.abs(v)<=w),STEEL,.62+.3*(v<0)-.3*(np.abs(v)<.6),0); s.outline(); p.parts.append(s)
+    def carry(p,a,step):
+        cape(p); b=p.bob
+        if p.view=="side": lance(p,p.ox+6.5,p.oy+b,-math.pi/2+.05,36,20); p.arm(0,p.ox+6.5,p.oy+b)
+        else: m=-1 if p.view=="down" else 1; p.arm(-m,p.ox-m*7.5,p.oy+4+b); lance(p,p.ox+m*10,p.oy+b,-math.pi/2+m*.03,36,20); p.arm(m,p.ox+m*10,p.oy+b)
+    walk("halvard",96,carry,6.0)
+    def hold(p,a,far,front=52,back=24):
+        cape(p); m=-1 if p.view=="down" else 1; side=0 if p.view=="side" else 3*m; x,y=thrust_point(p,a,far); x-=math.sin(a)*side; y+=math.cos(a)*side*.6; q=(x-math.cos(a)*10,y-math.sin(a)*10)
+        if p.view!="side": p.arm(-m,x-math.cos(a),y-math.sin(a))
+        lance(p,x,y,a,front,back); p.arm(m if p.view!="side" else 0,*q)
+        if p.view=="side": p.arm(0,x,y)
+        return x+math.cos(a)*front,y+math.sin(a)*front
+    def thrust(a,c):
+        far,lean,bob,tr,gl=[(6,0,0,0,0),(2,-1,1,0,0),(-3,-2,1,0,0),(-5,-3,2,0,3),(12,2,1,1,0),(17,3,1,1,0),(18,4,1,1,0),(16,3,1,.5,0),(11,2,1,0,0),(6,0,0,0,0)][c]; p=Pose(176,a,bob=bob,lean=lean); tip=hold(p,a,far)
+        if tr: streak(p,a,34,far+54,4.5,tr)
+        if gl: p.star(tip[0]-math.cos(a)*5,tip[1]-math.sin(a)*5,gl)
+        return done(p)
+    attack("halvard_thrust",176,thrust,4,3,3)
+    def charge(a,c):
+        """He lowers the spear and runs."""
+        far,lean,bob,tr,gl=[(4,0,0,0,0),(0,-2,1,0,0),(-4,-3,2,0,3),(-5,-3,3,0,5),(10,4,1,1,0),(11,5,2,1,0),(10,4,1,1,0),(11,5,2,1,0),(10,4,3,.4,0),(6,2,2,0,0),(5,0,1,0,0)][c]; p=Pose(176,a,walk=(c%4 if 4<=c<8 else None),bob=bob,lean=lean); tip=hold(p,a,far,46,28)
+        if tr: streak(p,a,16,far+50,9,tr*.8,(255,206,150))
+        if gl: p.star(tip[0]-math.cos(a)*5,tip[1]-math.sin(a)*5,gl,(255,206,150))
+        return done(p)
+    attack("halvard_charge",176,charge,4,4,3)
+    def sweep(a,c):
+        t=[-.1,-.16,-.18,-.2,0,.17,.34,.5,.67,.84,1,1.02,1.03][c]; now=a+2*math.pi*t; p=Pose(176,now,bob=2 if c>2 else 1); tip=hold(p,now,8,54,16)
+        if 4<c<=10: p.sweep(now-min(2*math.pi*t,2.4),now,64,1,True,.3)
+        if c==3: p.star(tip[0],tip[1],5,(255,206,150))
+        return done(p)
+    attack("halvard_sweep",176,sweep,4,7,2)
+    def shove(a,c):
+        """The shaft across, and both arms behind it."""
+        far,lean,bob,tr=[(6,0,0,0),(2,-2,1,0),(1,-3,2,0),(10,3,1,1),(14,4,1,1),(12,3,1,.4),(7,0,0,0)][c]; p=Pose(128,a,bob=bob,lean=lean); cape(p); x,y=thrust_point(p,a,far); b=a+math.pi/2 if p.view!="side" else a-math.pi/2+.25
+        lance(p,x+math.cos(b)*6,y+math.sin(b)*6,b,34,34); w=p.view!="side"; p.arm(-1 if w else 0,x-6*w,y+(0 if w else 4)); p.arm(1 if w else 0,x+6*w,y-(0 if w else 5))
+        if tr: p.sweep(a-.7,a+.7,30,tr*.8,False,.3)
+        return done(p)
+    attack("halvard_shove",128,shove,3,2,2)
+
 def assassin():
     A.LOOK[0]=looks.ASSASSIN
     def carry(p,a,step):
@@ -451,6 +502,6 @@ def king():
     s=S(44,58); stones(s,s.rect(4,38,36,18),90,9,6,.5); s.ramp(s.rect(2,36,40,4),STONE,.85,.3,(0,-.3,.9)); s.ramp(s.rect(2,54,40,3),STONE,.6,.3)
     paint(s,8,1,stone); moss=s.a&(s.y>30)&(np.random.RandomState(4).rand(58,44)>.86); s.ramp(moss,hx("264a3c 356243"),.6,0); s.outline(); s.bulge(4,.8); s.bump(); s.save("statue")
 
-PARTS=dict(crake=crake,king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
+PARTS=dict(halvard=halvard,crake=crake,king=king,soldier=soldier,captain=captain,pikeman=pikeman,shieldbearer=shieldbearer,archer=archer,assassin=assassin,rowan=rowan,wenna=wenna,garrick=garrick,northstar=northstar,fenwood=fenwood,general=general,brode=brode,vane=vane)
 if __name__=="__main__":
     for name in (sys.argv[1:] or PARTS): PARTS[name]()

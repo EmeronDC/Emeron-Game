@@ -90,7 +90,17 @@ func _draw_warning(progress: float) -> void:
 			# Stretch the slice forward along the path of the lunge.
 			for i in range(1, shape.size()):
 				shape[i] += lunge * size
+		if _attacker.attack.inner_reach > 0.0:
+			shape = _without_middle(shape, _attacker.attack.inner_reach)
 		draw_colored_polygon(shape, dodge_color if _attacker.attack.must_be_dodged else warning_color)
+
+
+## Cuts off the part close to the attacker, where nobody is hit.
+func _without_middle(shape: PackedVector2Array, inner: float) -> PackedVector2Array:
+	var ring := shape.slice(1)
+	for i in range(shape.size() - 1, 0, -1):
+		ring.append(shape[i].limit_length(minf(inner, shape[i].length() - 1.0)))
+	return ring
 
 
 ## Where an arrow will fly. The line gets stronger until he lets go.
