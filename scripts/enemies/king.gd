@@ -28,7 +28,9 @@ const THRUSTS: Array[int] = [2, 3, 4]
 const STABS: Array[int] = [2, 3, 4]
 const BOLTS: Array[int] = [1, 2, 2]
 const BLOWS: Array[int] = [1, 1, 2]
-## How much faster everything is when he is almost dead.
+## How much faster all his attacks are than they are written down, during the whole fight. 1 is as written.
+const QUICKNESS := 1.2
+## How much faster still everything is when he is almost dead.
 const FASTEST := 1.25
 ## He steps into the dark and comes back next to the hunter.
 const FADE := 0.16
@@ -93,9 +95,12 @@ func _think(delta: float) -> Vector2:
 			_use_weapon()
 			return Vector2.ZERO
 		if _follow_left <= 0.0:
-			_bag.push_front(weapon) # Later, when the hunter is close.
+			var too_short := weapon
 			_take(_far_weapon())
-	return super(delta)
+			_bag.push_front(too_short) # Later, when he can reach the hunter with it.
+	var way := super(delta)
+	# A faster thrust takes less time, so he has to step faster to come just as far.
+	return way * QUICKNESS if state == State.ATTACK else way
 
 
 func _is_in_range() -> bool:
@@ -113,12 +118,14 @@ func _next_weapon() -> Weapon:
 	return _bag.pop_back()
 
 
+## Arrows and daggers find the hunter behind the fountain too, a bolt doesn't.
 func _far_weapon() -> Weapon:
+	var kinds := FAR_WEAPONS.filter(func(kind: Weapon) -> bool: return kind != weapon and (kind != Weapon.CROSSBOW or _has_clear_shot()))
 	for kind in _bag:
-		if kind in FAR_WEAPONS:
+		if kind in kinds:
 			_bag.erase(kind)
 			return kind
-	return FAR_WEAPONS.pick_random()
+	return kinds.pick_random()
 
 
 ## The piece of the star changes its shape, and it flares up.
@@ -170,9 +177,9 @@ func _start_attack(attack: AttackData) -> void:
 	attacker.start(attack, facing, pace())
 
 
-## 1 at full health. The less he has left, the faster he is.
+## QUICKNESS at full health. The less he has left, the faster he is.
 func pace() -> float:
-	return lerpf(FASTEST, 1.0, health.value / health.maximum)
+	return QUICKNESS * lerpf(FASTEST, 1.0, health.value / health.maximum)
 
 
 func _on_attack_finished() -> void:

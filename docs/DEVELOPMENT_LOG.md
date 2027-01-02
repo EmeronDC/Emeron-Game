@@ -29,7 +29,13 @@ piercing bolt.
 - `Skirmish`: two people who fight each other at the edge of the picture. Nobody can touch them.
 - Pictures: `draw_art.py castle_yard` and `draw_army.py malgrave`.
 
-**Measured** with a simulated player who never dies. Health lost for every 100 points of damage that he deals: about 22 on average against the
+**After the first play** (2027-01-02): the person liked the fight, but found it a little easy and asked for 20% more movement and attack speed
+during the whole fight. `King.QUICKNESS` makes every attack a fifth faster, his echo's too, and he walks at 110 instead of 92. How long he rests,
+his damage and the flight of his arrows are unchanged. Also fixed: with the crossbow in his hand he could stand behind the fountain forever
+without attacking. Now he takes the bow or the daggers instead. The simulated player loses as much health as before (48 instead of 47 for
+every 100 points over the whole fight, eight fights each), because it reacts at once. Only a person can tell how much harder it is.
+
+**Measured before that change** with a simulated player who never dies. Health lost for every 100 points of damage that he deals: about 22 on average against the
 five generals (from 12 against Halvard to 33 against Vane), 23 against the king at full health, 40 in the middle and 59 near his end.
 
 **Tested** in Godot 4.8 stable on Linux: all automatic checks, with the new `tests/yard_test.gd`.

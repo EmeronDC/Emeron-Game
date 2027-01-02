@@ -160,6 +160,29 @@ func _test_weapons() -> void:
 	before = _player.health.value
 	await _until_rest(king)
 	_check(_player.health.value == before, "stone stops the bolt")
+	# Whoever hides behind the fountain gets another weapon instead.
+	king._bag.assign([King.Weapon.CROSSBOW])
+	king._pause_left = 0.0
+	king._tired_left = 0.0
+	king.weapon = King.Weapon.NONE
+	var used := King.Weapon.NONE
+	for i in 400:
+		king.global_position = Vector2(480, 440) if king.state != Enemy.State.ATTACK and not king.is_hidden() else king.global_position
+		_player.global_position = Vector2(480, 600)
+		if king.attacker.phase == WeaponAttack.Phase.WINDUP:
+			used = king.weapon
+			break
+		await physics_frame
+	_check(used in [King.Weapon.BOW, King.Weapon.DAGGERS], "behind the fountain, he takes the bow or the daggers instead (%d)" % used)
+	_player.health.restore()
+	await _until_rest(king)
+	# Asked for by the person who plays: everything a fifth faster, from the beginning.
+	_check(await _until_weapon(king, King.Weapon.AXE, 60.0), "the battleaxe once more")
+	var frames := 0
+	while king.attacker.phase == WeaponAttack.Phase.WINDUP:
+		frames += 1
+		await physics_frame
+	_check(absf(frames / 60.0 - king.cone.windup / 1.2) < 0.04, "his attacks are a fifth faster than they are written down (%d frames)" % frames)
 
 
 func _test_phases() -> void:
