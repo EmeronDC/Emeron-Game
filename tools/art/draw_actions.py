@@ -139,13 +139,15 @@ def sword_heavy():
         (.25,0,1,0,1,0),(.55,0,2,1,1,0),(.85,0,3,2,1,0),(1,0,3,2,1,0),
         (1,6,3,2,.66,0),(1,8,3,2,.42,0),(1,8,2,2,0,0),(1,20,0,1,0,0)],True,True)
 
-def sword_spin():
+def sword_spin(name="hunter_sword_spin",light=GREENS,dress=None,finish=Pose.done):
     """The power of the sword: two full turns. He turns with the blade, and green light makes it longer.
+    King Malgrave has the same one in another light. dress adds his cloak and his crown.
     Only four rows, for the direction in which he begins. Three moments to prepare, sixteen turning, four to end."""
     size,reach=144,66; rows_=4; spin=16; total=3+spin+4; out=S(size*total,size*rows_)
     def draw(a,c,sg):
         # sg: which way round he turns in this picture. The left side is a mirror image.
         turning=3<=c<3+spin; p=Pose(size,a,bob=(1 if turning else [1,2,2][c] if c<3 else [2,2,1,0][c-3-spin]),lean=2 if turning else 0)
+        if dress: dress(p)
         r=7.; x=p.ox+math.cos(a)*r+p.lean/2; y=p.oy+math.sin(a)*r*.85+p.bob*.5-.5; main=-1 if p.view=="down" else 1
         grip=(x-math.cos(a)*2.5,y-math.sin(a)*2.5)
         p.arm(-main if p.view!="side" else 0,*grip); p.sword(x,y,a,28); p.arm(main,x,y)
@@ -157,14 +159,14 @@ def sword_spin():
             t=1-behind/length; inner=reach*(.95-.62*np.clip(t,0,1)**1.2); m=(t>0)&(rr<=reach)&(rr>=inner)
             edge=np.clip((rr-inner)/np.maximum(reach-inner,1),0,1); v=(t*.62+edge*.42+(g-.5)*.5)*fade
             k=np.clip((v+b*.26)*4,0,3.99).astype(int); al=np.array([0,95,165,235])[k]; m&=(al>0)&~p.body.a
-            p.glow[m]=np.dstack([np.array(GREENS)[k],al]).astype(np.uint8)[m]
+            p.glow[m]=np.dstack([np.array(light)[k],al]).astype(np.uint8)[m]
         # the long blade of light around the steel one
         ux,uy=math.cos(a),math.sin(a); u=(f.x-x)*ux+(f.y-y)*uy; v=np.abs(-(f.x-x)*uy+(f.y-y)*ux); tip=26+(reach-r-27)*grow
         if grow>0:
             w=np.where(u>tip-9,3.4*(tip-u)/9,3.4)
             for lim,q,al in((1.,1,200),(.62,2,235),(.3,3,255)):
-                m=(u>3)&(u<=tip)&(v<=w*lim)&~p.body.a&~((v<1.3)&(u<28)); p.glow[m]=(*GREENS[q],al)
-        return p.done()
+                m=(u>3)&(u<=tip)&(v<=w*lim)&~p.body.a&~((v<1.3)&(u<28)); p.glow[m]=(*light[q],al)
+        return finish(p)
     for row in range(rows_):
         for c in range(total):
             turn=(c-3)*math.pi/4 if 3<=c<3+spin else -math.radians([20,45,60][c]) if c<3 else spin*math.pi/4-math.pi/4+math.radians([14,20,22,22][c-3-spin])
@@ -173,7 +175,7 @@ def sword_spin():
             if mirror: f=flip(f)
             q=(slice(row*size,(row+1)*size),slice(c*size,(c+1)*size))
             for k in("c","a","n","e"): getattr(out,k)[q]=getattr(f,k)
-    out.save("hunter_sword_spin","characters")
+    out.save(name,"characters")
 
 def draw_arrow(s,x,y,a,length=14):
     ux,uy=math.cos(a),math.sin(a); u=(s.x-x)*ux+(s.y-y)*uy; v=-(s.x-x)*uy+(s.y-y)*ux
